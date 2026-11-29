@@ -1,22 +1,26 @@
 import './ActiveFilters.css';
+
 /**
- * Displays the number of currently active filters.
- * Counts selected area and method filters.
+ * Displays the number of active filters.
  *
- * @param {Object} props - Component properties.
- * @param {string} props.area - Currently selected area.
- * @param {string} props.method - Currently selected method.
+ * @param {Object} props
+ * @param {string} props.keyword - Selected keyword.
+ * @param {string} props.documentType - Selected document type.
  */
-export default function ActiveFilters({ area, method }) {
-  const activeCount = Number(Boolean(area)) + Number(Boolean(method));
+export default function ActiveFilters({
+  keyword,
+  documentType
+}) {
+  const count = Number(Boolean(keyword)) +
+                Number(Boolean(documentType));
+
+  if (count === 0) {
+    return null;
+  }
 
   return (
     <span className="active-filters">
-      {activeCount === 0
-        ? 'Inga filter valda'
-        : activeCount === 1
-          ? '1 filter valt'
-          : `${activeCount} filter valda`}
+      {count} {count === 1 ? 'aktivt filter' : 'aktiva filter'}
     </span>
   );
 }
