@@ -102,6 +102,7 @@ class KeywordMatcher:
             results.append({
                 "score": score,
                 "matched_keywords": matched_keywords,
+                "keywords": document_keywords,
             })
 
             # print(results)

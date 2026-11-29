@@ -173,6 +173,7 @@ class SearchEngine:
                 "keyword_score": keyword_score,
                 "ner_score": ner_score,
                 "cos_score": cos_score,
+                "keywords": keyword_result.get("keywords", []),
                 "matched_keywords": keyword_result["matched_keywords"],
                 "matched_ner": matched_ner,
             })
