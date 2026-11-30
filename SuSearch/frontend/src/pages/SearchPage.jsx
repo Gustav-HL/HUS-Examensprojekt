@@ -1,7 +1,4 @@
-
 import { useState } from 'react';
-
-import LoadingSpinner from '../components/common/LoadingSpinner';
 
 import TextSearch from '../components/search/TextSearch';
 import DocumentSearch from '../components/search/DocumentSearch';
@@ -14,6 +11,32 @@ import SearchResults from '../components/results/SearchResults';
 import ProjectCardSkeleton from '../components/results/ProjectCardSkeleton';
 
 import './SearchPage.css';
+
+/**
+ * Extracts unique keywords from a project.
+ */
+function getKeywords(project) {
+  return [...new Set(
+    (project.keywords ?? [])
+      .map((item) => item.keyword)
+      .filter((keyword) => typeof keyword === 'string')
+      .map((keyword) => keyword.trim().toLowerCase())
+      .filter(Boolean)
+  )];
+}
+
+/**
+ * Extracts the document type from the file path.
+ */
+function getDocumentType(project) {
+  const fileName = project.file_path?.split(/[\\/]/).pop();
+
+  if (!fileName || !fileName.includes('.')) {
+    return '';
+  }
+
+  return fileName.split('.').pop().toUpperCase();
+}
 
 /**
  * Main search page for SuSearch.
@@ -32,10 +55,44 @@ export default function SearchPage({
   onSelectProject
 }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [area, setArea] = useState('');
-  const [method, setMethod] = useState('');
+  const [keyword, setKeyword] = useState('');
+  const [documentType, setDocumentType] = useState('');
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
+
+  // Count document keywords across search results.
+  const keywordCounts = new Map();
+
+   results.slice(0, 5).forEach((project) => {
+    getKeywords(project).forEach((word) => {
+      keywordCounts.set(
+        word,
+        (keywordCounts.get(word) ?? 0) + 1
+      );
+    });
+  });
+
+  // Select the 10 most common keywords.
+  const keywordOptions = [...keywordCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sv'))
+    .slice(0, 10)
+    .map(([word]) => word);
+
+  // Extract available document types.
+  const documentTypeOptions = [...new Set(
+    results.map(getDocumentType).filter(Boolean)
+  )].sort();
+
+  // Filter the existing search results.
+  const filteredResults = results.filter((project) => {
+    const matchesKeyword =
+      !keyword || getKeywords(project).includes(keyword);
+
+    const matchesDocumentType =
+      !documentType || getDocumentType(project) === documentType;
+
+    return matchesKeyword && matchesDocumentType;
+  });
 
   /**
    * Sends the current search values to the parent component.
@@ -49,12 +106,11 @@ export default function SearchPage({
     }
 
     setHasSearched(true);
+    handleClearFilters();
 
     if (onSearch) {
       onSearch({
         query: searchTerm.trim(),
-        area,
-        method,
         document: selectedDocument
       });
     }
@@ -64,8 +120,8 @@ export default function SearchPage({
    * Resets the selected filters.
    */
   const handleClearFilters = () => {
-    setArea('');
-    setMethod('');
+    setKeyword('');
+    setDocumentType('');
   };
 
   /**
@@ -130,10 +186,12 @@ export default function SearchPage({
           aria-label="Filtrera sökresultat"
         >
           <FilterPanel
-            area={area}
-            method={method}
-            onAreaChange={setArea}
-            onMethodChange={setMethod}
+            keyword={keyword}
+            documentType={documentType}
+            keywordOptions={loading ? [] : keywordOptions}
+            documentTypeOptions={loading ? [] : documentTypeOptions}
+            onKeywordChange={setKeyword}
+            onDocumentTypeChange={setDocumentType}
             onClearFilters={handleClearFilters}
           />
         </section>
@@ -146,12 +204,16 @@ export default function SearchPage({
             Sökresultat
           </h2>
 
-          {!loading && hasSearched && results.length > 0 && (
-            <ResultCount count={results.length} />
+          {!loading && hasSearched && (
+            <ResultCount count={filteredResults.length} />
           )}
+
           {loading ? (
             <div role="status">
-              <span className="sr-only">Söker efter projekt...</span>
+              <span className="sr-only">
+                Söker efter projekt...
+              </span>
+
               <div className="search-results" aria-hidden="true">
                 <div className="project-list">
                   {[0, 1, 2].map((index) => (
@@ -160,9 +222,9 @@ export default function SearchPage({
                 </div>
               </div>
             </div>
-          ) : results.length > 0 ? (
+          ) : filteredResults.length > 0 ? (
             <SearchResults
-              results={results}
+              results={filteredResults}
               onSelectProject={onSelectProject}
             />
           ) : (

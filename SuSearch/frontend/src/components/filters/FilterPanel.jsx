@@ -1,29 +1,23 @@
 import { useState } from 'react';
-import AreaFilter from './AreaFilter';
-import MethodFilter from './MethodFilter';
+import KeywordFilter from './KeywordFilter';
+import DocumentTypeFilter from './DocumentTypeFilter';
 import ActiveFilters from './ActiveFilters';
-import "./FilterPanel.css";
-/**
- * Displays the filter panel and allows users to filter projects.
- * Handles opening and closing the panel and shows active filter count.
- *
- * @param {Object} props - Component properties.
- * @param {string} props.area - Currently selected area.
- * @param {Function} props.onAreaChange - Updates the selected area.
- * @param {Function} props.onClearFilters - Clears selected filters.
- * @param {string} props.method - Currently selected method.
- * @param {Function} props.onMethodChange - Updates the selected method.
- */
+import './FilterPanel.css';
 
+/**
+ * Displays the filter panel and manages keyword
+ * and document type filters.
+ */
 export default function FilterPanel({
-  area,
-  method,
-  onAreaChange,
-  onMethodChange,
+  keyword,
+  documentType,
+  keywordOptions = [],
+  documentTypeOptions = [],
+  onKeywordChange,
+  onDocumentTypeChange,
   onClearFilters
 }) {
   const [isOpen, setIsOpen] = useState(false);
-
 
   return (
     <>
@@ -45,7 +39,10 @@ export default function FilterPanel({
           <span>Filtrera</span>
         </button>
 
-        <ActiveFilters area={area} method={method} />
+        <ActiveFilters
+          keyword={keyword}
+          documentType={documentType}
+        />
       </div>
 
       <div
@@ -53,14 +50,16 @@ export default function FilterPanel({
         id="filterPanel"
       >
         <div className="filter-grid">
-          <AreaFilter
-            value={area}
-            onChange={onAreaChange}
+          <KeywordFilter
+            value={keyword}
+            options={keywordOptions}
+            onChange={onKeywordChange}
           />
 
-          <MethodFilter
-            value={method}
-            onChange={onMethodChange}
+          <DocumentTypeFilter
+            value={documentType}
+            options={documentTypeOptions}
+            onChange={onDocumentTypeChange}
           />
         </div>
 
