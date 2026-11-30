@@ -134,11 +134,8 @@ export default function SearchPage({
   return (
     <main className="search-page">
       <div className="wrap">
+        <div className="searchBanner">
 
-        <section
-          className="search-section"
-          aria-labelledby="search-heading"
-        >
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
               Sök efter projekt
@@ -148,40 +145,62 @@ export default function SearchPage({
             </p>
           </header>
 
+        <section
+          className="search-section"
+          aria-labelledby="search-heading"
+        >
+     
+
           <form className="search-bar" onSubmit={handleSearch}>
+
+             <TextSearch
+                value={searchTerm}
+                onChange={setSearchTerm}
+              />
+          
+            <button
+              type="submit"
+              className="search-submit-btn"
+              disabled={loading}
+            >
+
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" />
+              </svg>
+              
+              {loading ? 'Söker...' : 'Sök'}
+            </button>
+          </form>
+            
+            <div className="selected-doc-container">
             <div className="folder-choice-wrapper">
               <DocumentSearch onFileChange={setSelectedDocument} />
             </div>
 
             <div className="divider" aria-hidden="true" />
 
-            <div className="text-search-wrapper">
-              <TextSearch
-                value={searchTerm}
-                onChange={setSearchTerm}
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="search-submit-btn"
-              disabled={loading}
-            >
-              {loading ? 'Söker...' : 'Sök'}
-            </button>
-          </form>
+             
 
           {selectedDocument && (
-            <div className="selected-doc-container">
               <DisplaySelectedDocumentTitle
                 file={selectedDocument}
                 onRemove={handleRemoveDocument}
               />
-            </div>
           )}
-        </section>
+           </div>
 
-        <section
+
+        <div
           className="filter-section"
           aria-label="Filtrera sökresultat"
         >
@@ -194,8 +213,11 @@ export default function SearchPage({
             onDocumentTypeChange={setDocumentType}
             onClearFilters={handleClearFilters}
           />
+        </div>
         </section>
 
+    
+        </div>  
         <section
           className="results-section"
           aria-labelledby="results-heading"

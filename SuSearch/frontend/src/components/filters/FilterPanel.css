@@ -7,6 +7,7 @@
   @apply flex w-full items-center justify-between
          gap-3 border-t border-lightgray
          pt-[14px] mt-[14px];
+        flex-direction: row-row;
 }
 
 /* Filter button */
@@ -14,15 +15,15 @@
   @apply inline-flex items-center justify-center
          gap-[9px] min-h-[38px]
          px-[10px] py-0
-         border border-transparent rounded-[2px]
-         bg-primary text-white
+         border border-transparent rounded-lg
+         bg-secondary text-white
          text-[0.9rem] font-semibold
          cursor-pointer transition-colors;
 }
 
 /* Hover */
 .filter-button:hover {
-  @apply bg-secondary text-white;
+  @apply bg-primary text-white;
 }
 
 /* Open filter state */
