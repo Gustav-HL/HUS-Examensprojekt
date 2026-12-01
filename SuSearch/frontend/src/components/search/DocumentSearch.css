@@ -11,9 +11,8 @@
 .folder-icon-btn {
   @apply inline-flex items-center justify-center
   gap-2 h-11 px-4 rounded-lg
-  border border-secondary
-  bg-secondary/10 text-primary
-  font-ui font-medium cursor-pointer
+  bg-secondary text-white
+  font-ui font-semibold cursor-pointer
   transition-colors;
 }
 
@@ -35,9 +34,9 @@
 
 /* Dark mode */
 :root[data-theme="dark"] .folder-icon-btn {
-  @apply border-accent bg-accent/10 text-accent;
+  @apply bg-primary text-white;
 }
 
 :root[data-theme="dark"] .folder-icon-btn:hover {
-  @apply bg-secondary text-white rounded-lg;
+  @apply bg-primary/50 text-white rounded-lg;
 }

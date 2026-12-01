@@ -147,11 +147,11 @@
 }
 
 :root[data-theme="dark"] .search-submit-btn {
-  @apply bg-accent text-navy;
+  @apply bg-primary text-white;
 }
 
 :root[data-theme="dark"] .search-submit-btn:hover {
-  @apply bg-secondary text-white;
+  @apply bg-primary/50 text-white;
 }
 
 :root[data-theme="dark"] .results-section {

@@ -126,21 +126,41 @@ export default function SearchPage({
   const handleSearch = (event) => {
     event?.preventDefault();
 
-    if (!searchTerm.trim() && !selectedDocument) {
-      alert('OBS! Ange sökord, mening eller välj ett dokument.');
+    if (!searchTerm.trim()) {
+      alert('OBS! Ange sökord, mening.');
       return;
     }
 
+    selectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
 
     if (onSearch) {
       onSearch({
         query: searchTerm.trim(),
-        document: selectedDocument
       });
     }
   };
+
+  /**
+   * Starts a document search when file is selected.
+   */
+  const handleDocumentSearch = (file) => {
+    if (!file || loading) {
+      return;
+    }
+
+    setSelectedDocument(file);
+    setSearchTerm('');
+    setHasSearched(true);
+    handleClearFilters();
+
+    if (onSearch) {
+      onSearch({
+        document: file
+      });
+    }
+  }
 
   /**
    * Resets all selected filters.
@@ -207,7 +227,7 @@ export default function SearchPage({
 
             <div className="selected-doc-container">
               <div className="folder-choice-wrapper">
-                <DocumentSearch onFileChange={setSelectedDocument} />
+                <DocumentSearch onFileChange={handleDocumentSearch} />
               </div>
 
               {selectedDocument && (
