@@ -1,58 +1,60 @@
-/* Shared Tailwind v4 theme */
 @reference "../../index.css";
 
-/* Method filter */
-.method-filter {
-  @apply flex w-full min-w-0 flex-col;
+/* Document type section */
+.document-type-filter {
+  @apply w-full border-t border-lightgray pt-3;
 }
 
-.method-filter label {
-  @apply mb-[6px] block text-[0.83rem] font-semibold text-navy;
+.document-type-filter .filter-group-title {
+  @apply float-left mb-0 mr-4
+         flex min-h-[34px] w-auto items-center;
 }
 
-/* Dropdown with local SVG arrow instead of browser-native styling */
-.method-filter select {
-  @apply block h-[42px] w-full appearance-none cursor-pointer rounded-md
-         border border-lightgray bg-white pl-3 pr-10 text-[0.9rem] text-navy
-         transition-colors duration-150;
-  background-image: url("/images/chevron-down.svg");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px 16px;
+.document-type-options {
+  @apply flex flex-wrap items-center gap-2;
 }
 
-.method-filter select:hover {
-  @apply border-secondary;
+.document-type-option {
+  @apply min-h-[34px] w-fit gap-2;
 }
 
-.method-filter select:focus-visible {
-  @apply border-secondary;
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+.document-type-icon {
+  @apply h-4 w-4 shrink-0 text-primary/70;
+
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
 }
 
-.method-filter select:disabled {
-  @apply cursor-not-allowed opacity-60;
+.document-type-option:hover .document-type-icon {
+  @apply text-primary;
+
+  transform: translateY(-1px);
 }
 
 /* Dark mode */
-:root[data-theme="dark"] .method-filter label {
-  @apply text-white;
+:root[data-theme="dark"] .document-type-filter {
+  @apply border-accent/20;
 }
 
-:root[data-theme="dark"] .method-filter select {
-  @apply border-accent/40 bg-primary/20 text-white;
-  background-image: url("/images/chevron-down-light.svg");
-  color-scheme: dark;
+:root[data-theme="dark"] .document-type-icon {
+  @apply text-accent;
 }
 
-:root[data-theme="dark"] .method-filter select:hover,
-:root[data-theme="dark"] .method-filter select:focus-visible {
-  @apply border-accent;
+/* Responsive layout */
+@media (max-width: 480px) {
+  .document-type-filter .filter-group-title {
+    @apply float-none mb-2 mr-0 min-h-0;
+  }
 }
 
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .method-filter select {
+  .document-type-icon {
     transition: none;
+  }
+
+  .document-type-option:hover .document-type-icon {
+    transform: none;
   }
 }

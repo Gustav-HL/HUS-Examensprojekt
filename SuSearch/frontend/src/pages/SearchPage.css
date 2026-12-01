@@ -16,7 +16,7 @@
 .searchBanner {
   @apply mx-auto flex min-h-[40vh] w-full
          flex-col items-center justify-start
-         gap-6 bg-green-100 py-12
+         gap-6 bg-background py-12
          font-ui text-navy;
 }
 
@@ -29,8 +29,8 @@
 
 /* Search section */
 .search-section {
-  @apply flex flex-col items-center rounded-lg;
-  background-color: white;
+  @apply flex flex-col items-center
+         rounded-lg bg-white;
 }
 
 .search-header {
@@ -122,12 +122,20 @@
   @apply bg-navy text-white;
 }
 
+:root[data-theme="dark"] .searchBanner {
+  @apply bg-green-100 text-navy;
+}
+
+:root[data-theme="dark"] .search-section {
+  @apply bg-navy text-white;
+}
+
 :root[data-theme="dark"] .search-title {
-  @apply text-white;
+  @apply text-navy;
 }
 
 :root[data-theme="dark"] .search-subtitle {
-  @apply text-white/75;
+  @apply text-navy/75;
 }
 
 :root[data-theme="dark"] .search-bar {
@@ -186,6 +194,7 @@
   }
 }
 
+/* accessibility */
 @media (prefers-reduced-motion: reduce) {
   .search-bar,
   .search-submit-btn {
