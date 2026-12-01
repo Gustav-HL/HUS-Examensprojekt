@@ -6,7 +6,8 @@
  * @returns 
  */
 
-export default function ProjectTags({ tags = [] }){
+export default function ProjectTags({ 
+    tags = [] }){
     
     const projectTextTags = tags.join (' · ');
     

@@ -42,7 +42,7 @@ export default function App() {
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
-// Controls the contextual help mode on the search page.
+// Controls the contextual overlay help mode on the search page.
 const [helpMode, setHelpMode] = useState(false);
 
 /**
@@ -154,6 +154,7 @@ const handleCloseHelp = () => {
           <ThemeToggle
             theme={theme}
             onToggleTheme={handleToggleTheme}
+            helpMode={helpMode}
           />
         }
         helpToggle={

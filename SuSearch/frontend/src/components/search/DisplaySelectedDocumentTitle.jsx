@@ -1,6 +1,8 @@
 import './DisplaySelectedDocumentTitle.css'
 
-export default function DisplaySelectedDocumentTitle({ file, onRemove }) {
+export default function DisplaySelectedDocumentTitle({ 
+    file, 
+    onRemove }) {
     if (!file) return null;
 
     return (

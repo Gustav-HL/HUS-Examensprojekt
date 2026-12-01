@@ -5,7 +5,8 @@ import './ResultCount.css';
  * @param {Object} props - Komponentens egenskaper.
  * @param {number} props.count - Antal hittade projekt.
  */
-export default function ResultCount({ count = 0 }) {
+export default function ResultCount({ 
+  count = 0 }) {
   return (
     <p className="result-count" role="status">
       {count === 1

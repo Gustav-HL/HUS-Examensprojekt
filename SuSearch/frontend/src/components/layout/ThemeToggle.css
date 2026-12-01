@@ -26,6 +26,7 @@
   @apply border-accent/40 bg-white/10;
 }
 
+
 :root[data-theme="dark"] .theme-toggle:hover {
   @apply border-accent bg-white/20;
 }

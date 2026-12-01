@@ -3,7 +3,7 @@
 
 /* Shared header */
 .app-header {
-  @apply relative z-40 w-full border-b border-lightgray
+  @apply relative w-full border-b border-lightgray
          bg-white text-navy transition-colors duration-200;
 }
 
