@@ -18,7 +18,11 @@
 }
 
 .folder-icon-btn:hover {
-  @apply bg-secondary/20;
+  @apply bg-primary text-white rounded-lg;
+}
+
+.folder-icon-btn:hover .preview-icon {
+  @apply text-white;
 }
 
 .document-search-control:focus-within .folder-icon-btn {
@@ -35,5 +39,5 @@
 }
 
 :root[data-theme="dark"] .folder-icon-btn:hover {
-  @apply bg-accent/20;
+  @apply bg-secondary text-white rounded-lg;
 }

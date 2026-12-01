@@ -16,7 +16,7 @@
 .searchBanner {
   @apply mx-auto flex min-h-[40vh] w-full
          flex-col items-center justify-start
-         gap-6 bg-background py-12
+         gap-6 bg-green-100 py-12
          font-ui text-navy;
 }
 
