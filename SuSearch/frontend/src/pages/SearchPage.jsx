@@ -195,10 +195,10 @@ export default function SearchPage({
           >
             <form className="search-bar" onSubmit={handleSearch}>
               <TextSearch
-              className={`text-search-input ${helpHighlight}`}
-                value={searchTerm} 
-                onChange={setSearchTerm}
-              />
+              value={searchTerm}
+              onChange={setSearchTerm}
+              helpHighlight={helpHighlight}
+            />
 
               <button
                 type="submit"

@@ -8,16 +8,15 @@ export default function TextSearch({
     helpHighlight = ''
  }) {
     return (
-            <textarea
-                id="searchText"
-                className={`text-search-input ${helpHighlight}`}
-                type="search"
-                placeholder="Skriv din sökning här ..."
-                aria-label="Sök efter projekt"
-                value={value}
-                onChange={(event) => onChange(event.target.value)}
-            />
-      
+             <textarea
+            id="searchText"
+            className={`text-search-input ${helpHighlight} ${
+                helpHighlight ? 'bg-white! dark:bg-navy!' : ''
+            }`}
+            placeholder="Skriv din sökning här ..."
+            aria-label="Sök efter projekt"
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+        />
     );
 }
-
