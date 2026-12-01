@@ -18,7 +18,12 @@ STOPWORDS = {
     "dig", "saker", "nej", "man", "kommer", "går", "välkommen", "bli",
     "vill", "dig", "jag", "vara", "finns", "gick", "varit", "namn",
     "visa", "varje", "mängder", "följas", "gärna", "kom", "tycker",
-    "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång",
+    "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång", "arbeta", 
+    
+    "många", "finns", "man", "kommer", "går", "många", "Användaren ansvarar",
+    "11-16 Jenny", "efter", "minska", "Lagras elektroniskt", "Aster kommer",
+    "entre", "vara", "bakom", "medlem frånvarande", "jag", "gör", "göra", "ab,ö",
+    "allt"
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
