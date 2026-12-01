@@ -210,8 +210,6 @@ export default function SearchPage({
                 <DocumentSearch onFileChange={setSelectedDocument} />
               </div>
 
-              <div className="divider" aria-hidden="true" />
-
               {selectedDocument && (
                 <DisplaySelectedDocumentTitle
                   file={selectedDocument}
