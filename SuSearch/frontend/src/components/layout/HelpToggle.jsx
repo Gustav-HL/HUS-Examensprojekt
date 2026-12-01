@@ -13,7 +13,7 @@ export default function HelpToggle({ helpMode, onToggleHelp }) {
       relative z-60 inline-flex h-11 w-11 shrink-0
       cursor-pointer items-center justify-center
       rounded-full border border-lightgray bg-background
-      text-secondary transition-colors duration-200
+      --color-primary transition-colors duration-200
       hover:border-secondary hover:bg-secondary/10
       focus-visible:outline-2 focus-visible:outline-offset-2
       focus-visible:outline-accent
@@ -27,7 +27,7 @@ export default function HelpToggle({ helpMode, onToggleHelp }) {
       title={helpMode ? 'Stäng hjälp' : 'Hjälp'}
     >
       <span
-        className="help-toggle__icon"
+        className="text-[22px] font-semibold leading-none"
         aria-hidden="true"
       >
         {helpMode ? '×' : '?'}

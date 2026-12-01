@@ -4,10 +4,10 @@
 /*gemensamma designvärden*/
 @theme {
 /* Brand colors from Table 1/design dok*/
-  --color-primary: #00528C;
-  --color-secondary: #008D96;
-  --color-accent: #37AEAD;
-  --color-background: #F9F9F3;
+  --color-primary: #00528C; /*   */
+  --color-secondary: #008D96; /*   */
+  --color-accent: #37AEAD;/*   */
+  --color-background: #F9F9F3;/*   */
 
 /* Additional colors from Table 2/design dok */
   --color-navy:         #142C46;

@@ -64,7 +64,10 @@ export default function SearchPage({
   const [selectedDocumentTypes, setSelectedDocumentTypes] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
-
+// Raises selected elements above the overlay and applies a white glow.
+  const helpHighlight = helpMode
+  ? 'relative z-50 shadow-[0_0_8pt_#fff]'
+  : '';
   // Count keywords from the five highest ranked results.
   const keywordCounts = new Map();
 
@@ -197,7 +200,7 @@ export default function SearchPage({
 
               <button
                 type="submit"
-                className="search-submit-btn"
+                className={`search-submit-btn ${helpHighlight}`}
                 disabled={loading}
               >
                 <svg

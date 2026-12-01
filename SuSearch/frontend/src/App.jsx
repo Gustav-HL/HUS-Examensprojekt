@@ -62,6 +62,7 @@ const handleCloseHelp = () => {
    * Opens the selected project.
    */
   const handleSelectProject = (project) => {
+    setHelpMode(false);
     setSelectedProject(project);
   };
 
@@ -174,6 +175,8 @@ const handleCloseHelp = () => {
           loading={isLoading}
           onSearch={handleSearch}
           onSelectProject={handleSelectProject}
+          helpMode={helpMode}
+          onCloseHelp={handleCloseHelp}
         />
         <FolderSelector
           selectedFolder={selectedFolder}
