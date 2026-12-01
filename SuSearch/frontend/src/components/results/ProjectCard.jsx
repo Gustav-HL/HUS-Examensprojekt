@@ -8,6 +8,7 @@ import './ProjectCard.css';
  * @param {Object} props.project - Project data to display.
  * @param {string[]} [props.project.tags] - Tags to display when the list isn't empty. 
  * @param {Function} props.onSelectProject - Opens the selected project.
+ * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
  */
 
 function LimitTextLength(text, maxLength = 500){
@@ -25,7 +26,7 @@ function LimitProjectTagLength(tags, maxLength = 100){
     return shortTagsLenght;
 }
 
-function ProjectCard({ project, onSelectProject }) {
+function ProjectCard({ project, onSelectProject, helpHighlight = '' }) {
     
     const tags = [
     ...(project.matched_keywords ?? []),
@@ -56,7 +57,7 @@ function ProjectCard({ project, onSelectProject }) {
                 {project.id != null && (
                     <button
                         type="button"
-                        className="project-card-link"
+                        className={`project-card-link ${helpHighlight}`}
                         onClick={() => onSelectProject?.(project)}
                     >
                         Visa projekt

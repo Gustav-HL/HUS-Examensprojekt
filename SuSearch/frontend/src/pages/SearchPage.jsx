@@ -66,7 +66,7 @@ export default function SearchPage({
   const [hasSearched, setHasSearched] = useState(false);
 // Raises selected elements above the overlay and applies a white glow.
   const helpHighlight = helpMode
-  ? 'relative z-50 shadow-[0_0_8pt_#fff]'
+  ? 'relative z-50 rounded-lg shadow-[0_0_8pt_#fff]'
   : '';
   // Count keywords from the five highest ranked results.
   const keywordCounts = new Map();
@@ -222,8 +222,8 @@ export default function SearchPage({
             </form>
 
             <div className="selected-doc-container">
-              <div className="folder-choice-wrapper">
-                <DocumentSearch onFileChange={setSelectedDocument} />
+              <div className={`folder-choice-wrapper ${helpHighlight}`}>
+              <DocumentSearch onFileChange={setSelectedDocument} />
               </div>
 
               <div className="divider" aria-hidden="true" />
@@ -237,7 +237,7 @@ export default function SearchPage({
             </div>
 
             {hasSearched && !loading && (
-              <div className="filter-section">
+              <div className= {`filter-section ${helpHighlight}`}>
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
                   selectedDocumentTypes={selectedDocumentTypes}
@@ -282,6 +282,7 @@ export default function SearchPage({
             <SearchResults
               results={filteredResults}
               onSelectProject={onSelectProject}
+              helpHighlight={helpHighlight}
             />
           ) : (
             <p role="status">

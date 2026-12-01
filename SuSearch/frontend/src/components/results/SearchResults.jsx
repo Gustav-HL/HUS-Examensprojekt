@@ -8,10 +8,12 @@ import './SearchResults.css';
  * @param {Object} props - Component properties.
  * @param {Array} props.results - List of matching projects.
  * @param {Function} props.onSelectProject - Opens a selected project.
+ * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
  */
 export default function SearchResults({
   results = [],
-  onSelectProject
+  onSelectProject,
+  helpHighlight = ''
 }) {
   if (results.length === 0) {
     return <p>Inga projekt hittades.</p>;
@@ -25,6 +27,7 @@ export default function SearchResults({
             key={project.id}
             project={project}
             onSelectProject={onSelectProject}
+            helpHighlight={helpHighlight}
           />
         ))}
       </div>
