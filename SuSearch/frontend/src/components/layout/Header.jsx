@@ -3,13 +3,14 @@ import './Header.css';
 /**
  * Header for SuSearch.
  * Displays HUT logo, project breadcrumb navigation,
- * and the theme toggle.
+ * theme toggle and contextual help toggle.
  *
  * @param {Object} props - Component properties.
  * @param {'search'|'project'} [props.variant='search'] - Active page.
  * @param {string} [props.projectTitle] - Selected project title.
  * @param {Function} [props.onNavigate] - Navigates back to search.
- * @param {React.ReactNode} [props.themeToggle] - Existing theme toggle.
+ * @param {React.ReactNode} [props.themeToggle] - Theme toggle.
+ * @param {React.ReactNode} [props.helpToggle] - Contextual help toggle.
  */
 export default function Header({
   variant = 'search',

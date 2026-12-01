@@ -42,7 +42,22 @@ export default function App() {
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
+// Controls the contextual help mode on the search page.
+const [helpMode, setHelpMode] = useState(false);
 
+/**
+ * Activates or deactivates contextual help mode.
+ */
+const handleToggleHelp = () => {
+  setHelpMode((prev) => !prev);
+};
+
+/**
+ * Closes contextual help mode.
+ */
+const handleCloseHelp = () => {
+  setHelpMode(false);
+};
   /**
    * Opens the selected project.
    */

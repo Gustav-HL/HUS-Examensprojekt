@@ -47,12 +47,17 @@ function getDocumentType(project) {
  * @param {boolean} props.loading - Indicates if a search is loading.
  * @param {Function} props.onSearch - Starts a search.
  * @param {Function} props.onSelectProject - Opens the selected project.
+ * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
+ * @param {Function} props.onCloseHelp - Closes contextual help mode.
+ * 
  */
 export default function SearchPage({
   results = [],
   loading = false,
   onSearch,
-  onSelectProject
+  onSelectProject,
+  helpMode = false,
+  onCloseHelp
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
@@ -159,6 +164,14 @@ export default function SearchPage({
 
   return (
     <main className="search-page">
+      {/* ADD THE CLASSES TO BE HIGHTLIGHTED - Dims the page when contextual help mode is active. Clicking the overlay closes help mode. */}
+      {helpMode && (
+      <div
+        className="fixed inset-0 z-40 bg-black/50"
+        aria-hidden="true"
+        onClick={onCloseHelp}
+      />
+    )}
       <div className="wrap">
         <div className="searchBanner">
 
