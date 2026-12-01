@@ -1,7 +1,7 @@
 import json
 import torch
 from pathlib import Path
-from .file_handler import FileHandler
+from .meta_text_extractor import MetaTextExtractor
 from .keyword_matcher import KeywordMatcher
 from models.document import Document
 from models.chunk import Chunk
@@ -11,7 +11,7 @@ from services.vector_extractor import Vectorizer
 class SearchEngine:
     def __init__(self, data_extractor, database):
         self._data_extractor = data_extractor
-        self._file_handler = FileHandler()
+        self._file_handler = MetaTextExtractor()
         self._database = database
 
     def process_text(self, text: str, source_name: str, file_path: Path | None = None) -> Document:
