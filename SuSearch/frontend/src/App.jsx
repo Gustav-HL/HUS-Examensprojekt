@@ -7,7 +7,7 @@ import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle from './components/layout/ThemeToggle';
 import './App.css';
-
+import HelpToggle from './components/layout/HelpToggle';
 
 /**
  * Main application component.
@@ -140,7 +140,13 @@ export default function App() {
             onToggleTheme={handleToggleTheme}
           />
         }
-      />
+        helpToggle={
+          !selectedProject && (
+            <HelpToggle helpMode={helpMode} onToggleHelp={handleToggleHelp}
+  />
+    )
+  }
+/>
 
       {/* Preserve search state when navigating between pages. */}
       <div hidden={selectedProject !== null}>

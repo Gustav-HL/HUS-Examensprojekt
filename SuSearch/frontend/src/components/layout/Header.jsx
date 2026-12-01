@@ -15,7 +15,8 @@ export default function Header({
   variant = 'search',
   projectTitle = '',
   onNavigate,
-  themeToggle
+  themeToggle,
+  helpToggle
 }) {
   const isProjectPage = variant === 'project';
 
@@ -54,6 +55,7 @@ export default function Header({
           ) : (
             <div className="app-header__brand">
               {brand}
+              
             </div>
           )}
         </div>
@@ -81,6 +83,7 @@ export default function Header({
 
         <div className="app-header__actions">
           {themeToggle}
+          {helpToggle}
         </div>
       </div>
     </header>
