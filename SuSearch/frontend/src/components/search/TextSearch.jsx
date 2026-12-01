@@ -1,11 +1,16 @@
 
 import './TextSearch.css';
 
-export default function TextSearch({ value, onChange, loading = false }) {
+export default function TextSearch({ 
+    value, 
+    onChange, 
+    loading = false,
+    helpHighlight = ''
+ }) {
     return (
             <textarea
                 id="searchText"
-                className="text-search-input"
+                className={`text-search-input ${helpHighlight}`}
                 type="search"
                 placeholder="Skriv din sökning här ..."
                 aria-label="Sök efter projekt"
@@ -15,3 +20,4 @@ export default function TextSearch({ value, onChange, loading = false }) {
       
     );
 }
+

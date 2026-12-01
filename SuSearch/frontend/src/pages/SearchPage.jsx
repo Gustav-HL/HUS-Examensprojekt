@@ -58,6 +58,7 @@ export default function SearchPage({
   onSelectProject,
   helpMode = false,
   onCloseHelp
+  
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
@@ -194,7 +195,8 @@ export default function SearchPage({
           >
             <form className="search-bar" onSubmit={handleSearch}>
               <TextSearch
-                value={searchTerm}
+              className={`text-search-input ${helpHighlight}`}
+                value={searchTerm} 
                 onChange={setSearchTerm}
               />
 
@@ -225,7 +227,7 @@ export default function SearchPage({
               <div className= "folder-choice-wrapper">
               <DocumentSearch 
                 onFileChange={setSelectedDocument} 
-                helpHighlight={helpHighlight}/>
+              helpHighlight={helpHighlight}/>
               </div>
 
               <div className="divider" aria-hidden="true" />
