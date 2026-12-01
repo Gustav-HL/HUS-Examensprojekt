@@ -222,8 +222,10 @@ export default function SearchPage({
             </form>
 
             <div className="selected-doc-container">
-              <div className={`folder-choice-wrapper ${helpHighlight}`}>
-              <DocumentSearch onFileChange={setSelectedDocument} />
+              <div className= "folder-choice-wrapper">
+              <DocumentSearch 
+                onFileChange={setSelectedDocument} 
+                helpHighlight={helpHighlight}/>
               </div>
 
               <div className="divider" aria-hidden="true" />
@@ -237,7 +239,7 @@ export default function SearchPage({
             </div>
 
             {hasSearched && !loading && (
-              <div className= {`filter-section ${helpHighlight}`}>
+              <div className="filter-section">
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
                   selectedDocumentTypes={selectedDocumentTypes}
@@ -246,6 +248,7 @@ export default function SearchPage({
                   onKeywordChange={handleKeywordChange}
                   onDocumentTypeChange={handleDocumentTypeChange}
                   onClearFilters={handleClearFilters}
+                  helpHighlight={helpHighlight}
                 />
               </div>
             )}

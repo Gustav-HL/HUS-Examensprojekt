@@ -13,7 +13,8 @@ export default function FilterPanel({
   documentTypeOptions = [],
   onKeywordChange,
   onDocumentTypeChange,
-  onClearFilters
+  onClearFilters,
+  helpHighlight = ''
 }) {
   return (
     <section
@@ -43,7 +44,7 @@ export default function FilterPanel({
         </div>
 
         <button
-          className="clear-button"
+          className={`clear-button ${helpHighlight}`}
           type="button"
           onClick={onClearFilters}
         >
@@ -65,8 +66,10 @@ export default function FilterPanel({
           Nollställ
         </button>
       </div>
-
-      <div className="filter-content">
+      
+      <div className={`filter-content ${helpHighlight} ${
+        helpHighlight ? 'bg-white dark:bg-navy' : ''
+        }`}>
         <KeywordFilter
           selectedKeywords={selectedKeywords}
           options={keywordOptions}
