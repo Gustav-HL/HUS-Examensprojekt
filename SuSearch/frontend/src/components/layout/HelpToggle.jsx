@@ -5,7 +5,9 @@
  * @param {boolean} props.helpMode - Current help mode state.
  * @param {Function} props.onToggleHelp - Toggles help mode.
  */
-export default function HelpToggle({ helpMode, onToggleHelp }) {
+export default function HelpToggle({ 
+  helpMode, 
+  onToggleHelp }) {
   return (
     <button
       type="button"
@@ -13,7 +15,7 @@ export default function HelpToggle({ helpMode, onToggleHelp }) {
       relative z-60 inline-flex h-11 w-11 shrink-0
       cursor-pointer items-center justify-center
       rounded-full border border-lightgray bg-background
-      --color-primary transition-colors duration-200
+      text-primary transition-colors duration-200
       hover:border-secondary hover:bg-secondary/10
       focus-visible:outline-2 focus-visible:outline-offset-2
       focus-visible:outline-accent

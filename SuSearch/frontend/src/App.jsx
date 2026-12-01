@@ -70,6 +70,7 @@ const handleCloseHelp = () => {
    * Returns to the search results.
    */
   const handleBack = () => {
+    setHelpMode(false);
     setSelectedProject(null);
   };
 
@@ -157,13 +158,13 @@ const handleCloseHelp = () => {
             helpMode={helpMode}
           />
         }
-        helpToggle={
-          !selectedProject && (
-            <HelpToggle helpMode={helpMode} onToggleHelp={handleToggleHelp}
-  />
-    )
-  }
-/>
+        helpToggle={ 
+        <HelpToggle
+        helpMode={helpMode}
+        onToggleHelp={handleToggleHelp}
+        />
+        }
+        />
 
       {/* Preserve search state when navigating between pages. */}
       <div hidden={selectedProject !== null}>
@@ -191,6 +192,8 @@ const handleCloseHelp = () => {
           project={selectedProject}
           onBack={handleBack}
           onSelectProject={handleSelectProject}
+          helpMode={helpMode}
+          onCloseHelp={handleCloseHelp}
         />
       )}
 

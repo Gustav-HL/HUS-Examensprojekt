@@ -6,10 +6,12 @@
  * @param {Object} props - Component properties.
  * @param {Array} props.projects - List of related projects.
  * @param {Function} props.onSelectProject - Opens a related project.
+ * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
  */
 export default function RelatedProjects({
   projects = [],
-  onSelectProject
+  onSelectProject,
+  helpHighlight = ''
 }) {
   const relatedProjects = Array.isArray(projects)
     ? projects.filter((project) => project && typeof project === 'object')
@@ -20,7 +22,10 @@ export default function RelatedProjects({
       className="related-projects"
       aria-label="Relaterade projekt"
     >
-      <h2>Relaterade projekt</h2>
+      <h2 className={helpHighlight}>  Relaterade projekt
+        </h2>
+
+
 
       {relatedProjects.length === 0 ? (
         <p>Inga relaterade projekt hittades.</p>

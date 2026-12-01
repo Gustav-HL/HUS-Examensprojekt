@@ -6,9 +6,13 @@ import './ProjectFactCards.css';
  *
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Project data to display.
- */
+ * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
+* */
 
-export default function ProjectFactCards({ project = {} }) {
+export default function ProjectFactCards({ 
+  project = {},
+  helpHighlight = '' 
+}) {
 
   /**
    * Formats project information for display.
@@ -58,7 +62,8 @@ export default function ProjectFactCards({ project = {} }) {
           className="project-fact-card"
           key={fact.label}
         >
-          <h3 className="project-fact-label">
+          <h3 className={`project-fact-label ${helpHighlight}`}>
+
             {fact.label}
           </h3>
 
