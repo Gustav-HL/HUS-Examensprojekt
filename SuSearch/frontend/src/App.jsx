@@ -5,7 +5,7 @@ import Test from './BackendTest';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
-import ThemeToggle from './components/layout/ThemeToggle';
+import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
 
 
@@ -30,6 +30,12 @@ export default function App() {
   // Switch between light and dark themes.
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  const [isHighContrast, setHighContrast] = useState(false);
+
+  const handleToggleContrast = () => {
+    setHighContrast((prev) => !prev);
   };
 
   const [showTest, setShowTest] = useState(false);
@@ -135,11 +141,17 @@ export default function App() {
         projectTitle={selectedProject?.title}
         onNavigate={handleBack}
         themeToggle={
+          <>
           <ThemeToggle
             theme={theme}
             onToggleTheme={handleToggleTheme}
           />
-        }
+          <ContrastToggle
+            isHighContrast={isHighContrast}
+            onToggleContrast={handleToggleContrast}
+      />
+      </>
+      }
       />
 
       {/* Preserve search state when navigating between pages. */}
