@@ -4,10 +4,10 @@
 
 export const searchHelpTexts = {
   searchInput:
-    'BLA BL BLA BLA BLASDVAD SOMETHING',
+    'Här kan du skriva både ord och hela meningar för att söka',
 
   searchButton:
-    'info about the knapp lots and lots of info blablabla SOMETHING',
+    'Klicka för att utföra textsökning',
 
   document:
     'document SOMETHING',
@@ -16,7 +16,7 @@ export const searchHelpTexts = {
     'keywords SOMETHING',
 
   documentType:
-    'documentType SOMETHING',
+    'När du laddar upp ett dokument så startar sökning automatiskt',
 
   reset:
     'Här kan du ta bort alla dina aktiva filter med ett klick',
