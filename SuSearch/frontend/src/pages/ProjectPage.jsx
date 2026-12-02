@@ -1,9 +1,9 @@
 import RelatedProjects from '../components/displayProject/RelatedProjects';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
-import './ProjectPage.css';
-import ProjectInformation from '../components/displayProject/ProjectInformation';
 import { projectHelpTexts } from '../components/help/HelpTexts';
+import './ProjectPage.css';
+
 /**
  * Displays information about the selected project
  * and its related projects.
@@ -22,7 +22,6 @@ export default function ProjectPage({
     onSelectProject,
     helpMode = false,
     onCloseHelp
-    
 }) {
     // Raises selected elements above the overlay and applies a white glow.
     const helpHighlight = helpMode
@@ -79,18 +78,12 @@ export default function ProjectPage({
                         <h2 className={helpTextHighlight}>
                             Projektfakta
                         </h2>
-                        <p>
-                            <strong className={helpTextHighlight}>
-                                Organisation:
-                            </strong>{' '}
-                    <ProjectInformation project={project} />
-
-     
-
-                        <p>
-                            <strong>Organisation:</strong>{' '}
-                            {project.organization || '-'}
-                        </p>
+                            <p>
+                    <strong className={helpTextHighlight}>
+                        Organisation:
+                        </strong>{' '}
+                        {project.organization || '-'}
+                </p>
                         <p>
                             <strong className={helpTextHighlight}>
                                 Plats:
@@ -120,5 +113,6 @@ export default function ProjectPage({
                 />
 
             </div>
-        </main>
+               </main>
     );
+}

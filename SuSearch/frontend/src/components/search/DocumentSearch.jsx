@@ -74,7 +74,7 @@ export default function DocumentSearch({
             />
             {/* Displays the document search help box to the right of the control when contextual help mode is active. */}'
             {helpMode && (
-                <HelpBox id="help-document" position="right">
+                <HelpBox id="help-document" position="bottom">
                     {searchHelpTexts.document}
                     </HelpBox>
                 )}

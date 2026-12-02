@@ -143,7 +143,7 @@ export default function SearchPage({
       return;
     }
 
-    selectedDocument(null);
+   setSelectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
 
@@ -255,7 +255,9 @@ export default function SearchPage({
               <DocumentSearch 
               onFileChange={handleDocumentSearch}
               helpMode={helpMode}
-              helpHighlight={helpHighlight}/>
+              helpHighlight={helpHighlight}
+              />
+             </div>
               
 
               {selectedDocument && (

@@ -32,10 +32,11 @@ export default function HelpBox({
     return (
         <p
             id={id}
+            
             className={`
                 absolute z-70 w-56
-                rounded-xl border-2 border-white
-                bg-navy p-3
+                rounded-xl border-2 border-white 
+                p-3  backdrop-blur-[6px]
                 font-body text-sm font-normal text-white
                 text-left shadow-lg
                 before:absolute before:content-['']

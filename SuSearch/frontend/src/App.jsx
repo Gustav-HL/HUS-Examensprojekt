@@ -5,9 +5,9 @@ import Test from './BackendTest';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
-import ThemeToggle from './components/layout/ThemeToggle';
-import HelpToggle from './components/layout/HelpToggle';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
+import HelpToggle from './components/layout/HelpToggle';
+
 import './App.css';
 
 /**
