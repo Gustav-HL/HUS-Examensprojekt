@@ -59,7 +59,6 @@ export default function SearchPage({
   onSearch,
   onSelectProject,
   helpMode = false,   // Controls the visibility of help boxes.
-  helpHighlight = '', // Applies highlight classes to selected elements.
   onCloseHelp
   
   
@@ -227,12 +226,15 @@ export default function SearchPage({
               helpMode={helpMode}
               helpHighlight={helpHighlight}
             />
-
-              {/* Applies the contextual help highlight to the search button. */}
-              <button
+              {/* Displays contextual help for the search button. */}
+              <div className={`relative shrink-0 ${helpMode ? 'z-50' : ''}`}>
+                
+                {/* Applies the contextual help highlight to the search button. */}
+                <button
                 type="submit"
                 className={`search-submit-btn ${helpHighlight}`} 
                 disabled={loading}
+                aria-describedby={helpMode ? 'help-searchButton' : undefined}
               >
                 <svg
                   width="18"
@@ -250,6 +252,12 @@ export default function SearchPage({
 
                 {loading ? 'Söker...' : 'Sök'}
               </button>
+              {helpMode && (
+                <HelpBox id="help-searchButton" position="top">
+                  {searchHelpTexts.searchButton}
+                </HelpBox>
+                  )}
+            </div>
             </form>
 
             <div className="selected-doc-container">
