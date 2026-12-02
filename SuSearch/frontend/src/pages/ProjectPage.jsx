@@ -1,5 +1,6 @@
 import RelatedProjects from '../components/displayProject/RelatedProjects';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
+import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import { projectHelpTexts } from '../components/help/HelpTexts';
@@ -82,6 +83,12 @@ export default function ProjectPage({
                             <strong className={helpTextHighlight}>
                                 Organisation:
                             </strong>{' '}
+                    <ProjectInformation project={project} />
+
+     
+
+                        <p>
+                            <strong>Organisation:</strong>{' '}
                             {project.organization || '-'}
                         </p>
                         <p>
@@ -115,4 +122,3 @@ export default function ProjectPage({
             </div>
         </main>
     );
-}

@@ -35,4 +35,38 @@ export default function ThemeToggle({
       />
     </button>
   );
+
+}
+
+
+/**
+ * Turns on and off WCAG high contrast mode.
+ * The icons are local files in public/images.
+ *
+ * @param {Object} props - Component properties.
+ * @param {'light'|'dark'} props.theme - Current theme.
+ * @param {Function} props.onToggleContrast - Toggles the WCAG theme.
+ */
+  export function ContrastToggle({ isHighContrast, onToggleContrast}){
+    const wcagContrast = isHighContrast
+    ? "Stäng av WCAG hög kontrast"
+    : "Slå på WCAG hög kontrast";
+ 
+  return (
+    <button 
+        type="button"
+        className="theme-toggle"
+        onClick={onToggleContrast}
+        aria-label={wcagContrast}
+        title={wcagContrast}
+    >
+
+    <img 
+      className="theme-toggle__icon theme-toggle_icon--eye"
+      src="/images/visibility-eye.svg"
+      alt="Icon symbolises an eye"
+      aria-hidden="true"
+      />
+    </button>
+  );
 }

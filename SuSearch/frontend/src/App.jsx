@@ -7,6 +7,7 @@ import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle from './components/layout/ThemeToggle';
 import HelpToggle from './components/layout/HelpToggle';
+import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
 
 /**
@@ -30,6 +31,12 @@ export default function App() {
   // Switch between light and dark themes.
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  const [isHighContrast, setHighContrast] = useState(false);
+
+  const handleToggleContrast = () => {
+    setHighContrast((prev) => !prev);
   };
 
   const [showTest, setShowTest] = useState(false);
@@ -146,24 +153,30 @@ const handleCloseHelp = () => {
   return (
     <div id="wrapper">
 
-      {/* Shared header for SearchPage and ProjectPage. */}
-      <Header
-        variant={selectedProject ? 'project' : 'search'}
-        projectTitle={selectedProject?.title}
-        onNavigate={handleBack}
-        themeToggle={
-          <ThemeToggle
-            theme={theme}
-            onToggleTheme={handleToggleTheme}
-            helpMode={helpMode}
-          />
-        }
-        helpToggle={ 
-        <HelpToggle
-        helpMode={helpMode}
-        onToggleHelp={handleToggleHelp}
-        />
-        }
+  {/* Shared header for SearchPage and ProjectPage. */}
+        <Header
+          variant={selectedProject ? 'project' : 'search'}
+          projectTitle={selectedProject?.title}
+          onNavigate={handleBack}
+          themeToggle={
+            <>
+              <ThemeToggle
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+                helpMode={helpMode}
+              />
+
+              <HelpToggle
+                helpMode={helpMode}
+                onToggleHelp={handleToggleHelp}
+              />
+
+              <ContrastToggle
+                isHighContrast={isHighContrast}
+                onToggleContrast={handleToggleContrast}
+              />
+            </>
+          }
         />
 
       {/* Preserve search state when navigating between pages. */}

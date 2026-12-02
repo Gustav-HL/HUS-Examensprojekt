@@ -59,9 +59,10 @@ export default function DocumentSearch({
                 <path d="M10 9H8"/>
                 <path d="M16 13H8"/>
                 <path d="M16 17H8"/>
-                </svg>
-                <span>Dokument</span>
-            </label>
+            </svg>
+
+            <span>Sök med dokument</span>
+        </label>
 
             <input
                 id="documentFile"

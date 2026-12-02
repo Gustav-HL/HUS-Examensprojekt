@@ -21,12 +21,18 @@
   @apply block h-[22px] w-[22px];
 }
 
+.theme-toggle_icon--eye {
+  @apply w-8 h-8;
+}
+
 /* Dark mode */
 :root[data-theme="dark"] .theme-toggle {
   @apply border-accent/40 bg-white/10;
 }
 
-
+:root[data-theme="dark"] .theme-toggle_icon--eye{
+  @apply invert;
+}
 :root[data-theme="dark"] .theme-toggle:hover {
   @apply border-accent bg-white/20;
 }
