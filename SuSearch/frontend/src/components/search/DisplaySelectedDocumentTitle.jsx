@@ -1,13 +1,22 @@
+import HelpBox from '../help/HelpBox';
+import { searchHelpTexts } from '../help/HelpTexts';
 import './DisplaySelectedDocumentTitle.css'
 
 export default function DisplaySelectedDocumentTitle({ 
     file, 
-    onRemove }) {
+    onRemove,
+    helpMode = false,    // Controls the visibility of help boxes.
+    helpHighlight = ''   // Applies highlight classes to selected elements.
+     }) {
     if (!file) return null;
 
     return (
-        <div className="selected-document">
-            
+        <div 
+            className={`selected-document ${helpHighlight} ${
+                helpMode ? 'bg-background! dark:bg-navy!' : ''
+                }`}
+                aria-describedby={helpMode ? 'help-selectedDocument' : undefined}
+                >
             <svg xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -60,6 +69,12 @@ export default function DisplaySelectedDocumentTitle({
                     <path d="m6 6 12 12" />
                 </svg>
             </button>
-        </div>
-    );
-}
+            {/* Displays contextual help for the selected document. */}
+            {helpMode && (
+                <HelpBox id="help-selectedDocument" position="bottom">
+                    {searchHelpTexts.selectedDocument}
+                    </HelpBox>
+                )}
+                </div>
+                );
+            }

@@ -24,6 +24,10 @@ export const searchHelpTexts = {
   theme:
     'theme SOMETHING',
 
+  contrast: 'Växla mellan standardläge och högkontrastläge.',
+
+  selectedDocument: 'Här visas dokumentet som används som underlag för din sökning. Klicka på krysset för att ta bort dokumentet.',
+
   close:
     'close SOMETHING',
 

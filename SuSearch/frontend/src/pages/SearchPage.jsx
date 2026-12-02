@@ -274,6 +274,7 @@ export default function SearchPage({
                 <DisplaySelectedDocumentTitle
                   file={selectedDocument}
                   onRemove={handleRemoveDocument}
+                  helpMode={helpMode}
                   helpHighlight={helpHighlight}
 
                 />
