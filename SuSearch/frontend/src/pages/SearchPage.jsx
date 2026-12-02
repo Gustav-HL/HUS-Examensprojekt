@@ -55,15 +55,15 @@ export default function SearchPage({
   onSelectProject
 }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [keyword, setKeyword] = useState('');
-  const [documentType, setDocumentType] = useState('');
+  const [selectedKeywords, setSelectedKeywords] = useState([]);
+  const [selectedDocumentTypes, setSelectedDocumentTypes] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  // Count document keywords across search results.
+  // Count keywords from the five highest ranked results.
   const keywordCounts = new Map();
 
-   results.slice(0, 5).forEach((project) => {
+  results.slice(0, 5).forEach((project) => {
     getKeywords(project).forEach((word) => {
       keywordCounts.set(
         word,
@@ -83,16 +83,42 @@ export default function SearchPage({
     results.map(getDocumentType).filter(Boolean)
   )].sort();
 
-  // Filter the existing search results.
+  // Match at least one selected value within each filter group.
   const filteredResults = results.filter((project) => {
     const matchesKeyword =
-      !keyword || getKeywords(project).includes(keyword);
+      selectedKeywords.length === 0 ||
+      selectedKeywords.some((keyword) =>
+        getKeywords(project).includes(keyword)
+      );
 
     const matchesDocumentType =
-      !documentType || getDocumentType(project) === documentType;
+      selectedDocumentTypes.length === 0 ||
+      selectedDocumentTypes.includes(getDocumentType(project));
 
     return matchesKeyword && matchesDocumentType;
   });
+
+  /**
+   * Selects or deselects a keyword.
+   */
+  const handleKeywordChange = (keyword) => {
+    setSelectedKeywords((previous) =>
+      previous.includes(keyword)
+        ? previous.filter((item) => item !== keyword)
+        : [...previous, keyword]
+    );
+  };
+
+  /**
+   * Selects or deselects a document type.
+   */
+  const handleDocumentTypeChange = (documentType) => {
+    setSelectedDocumentTypes((previous) =>
+      previous.includes(documentType)
+        ? previous.filter((item) => item !== documentType)
+        : [...previous, documentType]
+    );
+  };
 
   /**
    * Sends the current search values to the parent component.
@@ -100,28 +126,48 @@ export default function SearchPage({
   const handleSearch = (event) => {
     event?.preventDefault();
 
-    if (!searchTerm.trim() && !selectedDocument) {
-      alert('OBS! Ange sökord, mening eller välj ett dokument.');
+    if (!searchTerm.trim()) {
+      alert('OBS! Ange sökord, mening.');
       return;
     }
 
+    setSelectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
 
     if (onSearch) {
       onSearch({
         query: searchTerm.trim(),
-        document: selectedDocument
       });
     }
   };
 
   /**
-   * Resets the selected filters.
+   * Starts a document search when file is selected.
+   */
+  const handleDocumentSearch = (file) => {
+    if (!file || loading) {
+      return;
+    }
+
+    setSelectedDocument(file);
+    setSearchTerm('');
+    setHasSearched(true);
+    handleClearFilters();
+
+    if (onSearch) {
+      onSearch({
+        document: file
+      });
+    }
+  }
+
+  /**
+   * Resets all selected filters.
    */
   const handleClearFilters = () => {
-    setKeyword('');
-    setDocumentType('');
+    setSelectedKeywords([]);
+    setSelectedDocumentTypes([]);
   };
 
   /**
@@ -134,67 +180,79 @@ export default function SearchPage({
   return (
     <main className="search-page">
       <div className="wrap">
+        <div className="searchBanner">
 
-        <section
-          className="search-section"
-          aria-labelledby="search-heading"
-        >
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
               Sök efter projekt
             </h1>
+
             <p className="search-subtitle">
               Hitta information, metoder och erfarenheter från tidigare projekt.
             </p>
           </header>
 
-          <form className="search-bar" onSubmit={handleSearch}>
-            <div className="folder-choice-wrapper">
-              <DocumentSearch onFileChange={setSelectedDocument} />
-            </div>
-
-            <div className="divider" aria-hidden="true" />
-
-            <div className="text-search-wrapper">
+          <section
+            className="search-section"
+            aria-labelledby="search-heading"
+          >
+            <form className="search-bar" onSubmit={handleSearch}>
               <TextSearch
                 value={searchTerm}
                 onChange={setSearchTerm}
               />
-            </div>
 
-            <button
-              type="submit"
-              className="search-submit-btn"
-              disabled={loading}
-            >
-              {loading ? 'Söker...' : 'Sök'}
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="search-submit-btn"
+                disabled={loading}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16 16 4 4" />
+                </svg>
 
-          {selectedDocument && (
+                {loading ? 'Söker...' : 'Sök'}
+              </button>
+            </form>
+
             <div className="selected-doc-container">
-              <DisplaySelectedDocumentTitle
-                file={selectedDocument}
-                onRemove={handleRemoveDocument}
-              />
-            </div>
-          )}
-        </section>
+              <div className="folder-choice-wrapper">
+                <DocumentSearch onFileChange={handleDocumentSearch} />
+              </div>
 
-        <section
-          className="filter-section"
-          aria-label="Filtrera sökresultat"
-        >
-          <FilterPanel
-            keyword={keyword}
-            documentType={documentType}
-            keywordOptions={loading ? [] : keywordOptions}
-            documentTypeOptions={loading ? [] : documentTypeOptions}
-            onKeywordChange={setKeyword}
-            onDocumentTypeChange={setDocumentType}
-            onClearFilters={handleClearFilters}
-          />
-        </section>
+              {selectedDocument && (
+                <DisplaySelectedDocumentTitle
+                  file={selectedDocument}
+                  onRemove={handleRemoveDocument}
+                />
+              )}
+            </div>
+
+            {hasSearched && !loading && (
+              <div className="filter-section">
+                <FilterPanel
+                  selectedKeywords={selectedKeywords}
+                  selectedDocumentTypes={selectedDocumentTypes}
+                  keywordOptions={keywordOptions}
+                  documentTypeOptions={documentTypeOptions}
+                  onKeywordChange={handleKeywordChange}
+                  onDocumentTypeChange={handleDocumentTypeChange}
+                  onClearFilters={handleClearFilters}
+                />
+              </div>
+            )}
+          </section>
+        </div>
 
         <section
           className="results-section"

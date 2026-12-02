@@ -1,36 +1,44 @@
 import './KeywordFilter.css';
 
 /**
- * Displays a dropdown with matched document keywords.
- *
- * @param {Object} props
- * @param {string} props.value - Selected keyword.
- * @param {Function} props.onChange - Updates the selected keyword.
- * @param {string[]} props.options - Available keywords.
+ * Displays dynamically generated keyword checkboxes.
  */
 export default function KeywordFilter({
-  value,
+  selectedKeywords = [],
   onChange,
   options = []
 }) {
   return (
-    <div className="filter-field area-filter">
-      <label htmlFor="keywordFilter">Nyckelord</label>
+    <fieldset className="filter-group keyword-filter">
+      <legend className="filter-group-title">
+        Nyckelord
+      </legend>
 
-      <select
-        id="keywordFilter"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        disabled={options.length === 0}
-      >
-        <option value="">Alla nyckelord</option>
+      {options.length === 0 ? (
+        <p className="filter-empty-message">
+          Inga nyckelord tillgängliga.
+        </p>
+      ) : (
+        <div className="keyword-options">
+          {options.map((keyword) => (
+            <label
+              className="filter-option"
+              key={keyword}
+            >
+              <input
+                className="filter-checkbox"
+                type="checkbox"
+                checked={selectedKeywords.includes(keyword)}
+                onChange={() => onChange(keyword)}
+              />
 
-        {options.map((keyword) => (
-          <option key={keyword} value={keyword}>
-            {keyword}
-          </option>
-        ))}
-      </select>
-    </div>
+              <span className="filter-option-text">
+                {keyword}
+              </span>
+            </label>
+          ))}
+        </div>
+      )}
+    </fieldset>
   );
 }

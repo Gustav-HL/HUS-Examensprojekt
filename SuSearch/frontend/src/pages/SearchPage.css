@@ -9,7 +9,14 @@
 .wrap {
   @apply mx-auto flex min-h-[80vh] w-full
          flex-col items-center justify-start
-         gap-6 bg-background px-6 py-12
+         gap-6 bg-background pb-12
+         font-ui text-navy;
+}
+
+.searchBanner {
+  @apply mx-auto flex min-h-[40vh] w-full
+         flex-col items-center justify-start
+         gap-6 bg-darkgreen/30 py-12
          font-ui text-navy;
 }
 
@@ -17,12 +24,13 @@
 .search-section,
 .filter-section,
 .results-section {
-  @apply w-full max-w-[680px] min-w-0;
+  @apply w-full max-w-[950px] min-w-0;
 }
 
 /* Search section */
 .search-section {
-  @apply flex flex-col items-center;
+  @apply flex flex-col items-center
+         rounded-lg bg-white;
 }
 
 .search-header {
@@ -41,8 +49,8 @@
 /* Search bar */
 .search-bar {
   @apply flex min-h-[52px] w-full items-center
-         rounded-full border border-lightgray
-         bg-white py-1 pl-3 pr-2
+         border-lightgray rounded-lg
+         bg-white pt-3 pb-1 pl-3 pr-2
          transition-colors;
 }
 
@@ -52,10 +60,6 @@
 
 .folder-choice-wrapper {
   @apply flex shrink-0 items-center justify-center;
-}
-
-.divider {
-  @apply mx-3 h-6 w-px shrink-0 bg-lightgray;
 }
 
 /* Text search */
@@ -75,14 +79,15 @@
 
 /* Search button */
 .search-submit-btn {
-  @apply ml-2 h-[38px] cursor-pointer
-         rounded-full border-0 bg-primary
-         px-5 text-sm font-medium text-white
+  @apply inline-flex items-center gap-2
+         ml-2 h-[40px] cursor-pointer
+         rounded-lg border-0 bg-secondary
+         px-5 text-sm font-semibold text-white
          transition-colors;
 }
 
 .search-submit-btn:hover {
-  @apply bg-secondary;
+  @apply bg-primary;
 }
 
 .search-submit-btn:disabled {
@@ -91,12 +96,12 @@
 
 /* Selected document */
 .selected-doc-container {
-  @apply mt-3 w-full;
+  @apply mt-3 flex w-full flex-wrap items-center gap-3 px-3 pb-3;
 }
 
 /* Filters and results */
 .filter-section {
-  @apply mt-2;
+  @apply mt-2 px-3 pb-3;
 }
 
 .results-section {
@@ -113,20 +118,24 @@
   @apply bg-navy text-white;
 }
 
+:root[data-theme="dark"] .searchBanner {
+  @apply bg-navy text-white;
+}
+
+:root[data-theme="dark"] .search-section {
+  @apply bg-navy text-white;
+}
+
 :root[data-theme="dark"] .search-title {
   @apply text-white;
 }
 
 :root[data-theme="dark"] .search-subtitle {
-  @apply text-white/75;
+  @apply text-white;
 }
 
 :root[data-theme="dark"] .search-bar {
   @apply border-accent/40 bg-primary/20;
-}
-
-:root[data-theme="dark"] .divider {
-  @apply bg-accent/40;
 }
 
 :root[data-theme="dark"] .text-search-wrapper input {
@@ -138,11 +147,11 @@
 }
 
 :root[data-theme="dark"] .search-submit-btn {
-  @apply bg-accent text-navy;
+  @apply bg-primary text-white;
 }
 
 :root[data-theme="dark"] .search-submit-btn:hover {
-  @apply bg-secondary text-white;
+  @apply bg-primary/50 text-white;
 }
 
 :root[data-theme="dark"] .results-section {
@@ -164,10 +173,6 @@
            px-3 py-2;
   }
 
-  .divider {
-    @apply hidden;
-  }
-
   .text-search-wrapper {
     @apply min-w-[140px];
   }
@@ -177,6 +182,65 @@
   }
 }
 
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .search-page,
+:root[data-contrast="high"] .wrap {
+  @apply bg-navy/75 text-yellow-300;
+}
+
+:root[data-contrast="high"] .wrap {
+  @apply bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .searchBanner {
+  @apply bg-navy/75 text-yellow-300;
+}
+
+:root[data-contrast="high"] .search-section {
+  @apply bg-navy text-yellow-300 text-xl ;
+}
+
+:root[data-contrast="high"] .search-title {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .search-subtitle {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .search-bar {
+  @apply border-accent/40 bg-primary/20;
+}
+
+:root[data-contrast="high"] .divider {
+  @apply bg-accent/40;
+}
+
+:root[data-contrast="high"] .text-search-wrapper input {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .text-search-wrapper input::placeholder {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .search-submit-btn {
+  @apply bg-accent text-navy;
+}
+
+:root[data-contrast="high"] .search-submit-btn:hover {
+  @apply bg-secondary text-yellow-300;
+}
+
+:root[data-contrast="high"] .results-section {
+  @apply text-yellow-300 text-xl;
+}
+
+
+
+/* accessibility  */
 @media (prefers-reduced-motion: reduce) {
   .search-bar,
   .search-submit-btn {

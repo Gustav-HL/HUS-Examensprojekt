@@ -1,12 +1,13 @@
-
 import { useState, useEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
+import FolderSetupModal from './components/settings/FolderSetupModal';
 import Test from './BackendTest';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
-import ThemeToggle from './components/layout/ThemeToggle';
+import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
+import { use } from 'react';
 
 
 /**
@@ -32,11 +33,29 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const [isHighContrast, setHighContrast] = useState(false);
+
+    useEffect(() =>{
+      document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+    }, [isHighContrast] )
+
+  const handleToggleContrast = () => {
+    setHighContrast((prev) => !prev);
+  };
+
   const [showTest, setShowTest] = useState(false);
 
   const [selectedFolder, setSelectedFolder] = useState(() => {
     return window.localStorage.getItem('selectedFolder') || '';
   });
+
+    // Allow frontend preview during development.
+  const isPreviewMode = import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get('preview') === 'true';
+
+  const [showFolderModal, setShowFolderModal] = useState(!selectedFolder && !isPreviewMode);
+  const [isScanning, setIsScanning] = useState(false);
+  const [folderError, setFolderError] = useState('');
 
   const [selectedProject, setSelectedProject] = useState(null);
   const [results, setSearchResults] = useState([]);
@@ -61,10 +80,15 @@ export default function App() {
    * Opens the folder selector through pywebview.
    */
   async function handleSelectFolder() {
-    if (!window.pywebview?.api?.select_folder) {
+    setFolderError('');
+
+    if (!window.pywebview?.api?.handle_documents) {
       console.warn('Folder selection requires pywebview');
+      setFolderError('Det gick inte att öppna mappväljaren.');
       return;
     }
+
+    setIsScanning(true);
 
     try {
       const folder = await window.pywebview.api.handle_documents();
@@ -72,10 +96,27 @@ export default function App() {
       if (folder) {
         setSelectedFolder(folder);
         localStorage.setItem('selectedFolder', folder);
+        setSearchResults([]);
+        setSelectedProject(null);
+        setShowFolderModal(false);
       }
     } catch (error) {
       console.error('Failed to select folder', error);
+      setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
+    } finally {
+      setIsScanning(false);
     }
+  }
+ 
+  /**
+   * Removes the selected folder from local storage.
+   */
+  function handleRemoveFolder() {
+    setSelectedFolder('');
+    localStorage.removeItem('selectedFolder');
+    setSearchResults([]);
+    setSelectedProject(null);
+    setShowFolderModal(true);
   }
 
 /**
@@ -129,17 +170,41 @@ export default function App() {
   return (
     <div id="wrapper">
 
+      {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
+        <FolderSetupModal
+          selectedFolder={selectedFolder}
+          onSelectFolder={handleSelectFolder}
+          onRemoveFolder={handleRemoveFolder}
+          onClose={() => {
+            if ((selectedFolder || isPreviewMode) && !isScanning) {
+              setFolderError('');
+              setShowFolderModal(false);
+            }
+          }}
+          isScanning={isScanning}
+          folderError={folderError}
+          isPreviewMode={isPreviewMode}
+        />
+      )}
+      
+      <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
       {/* Shared header for SearchPage and ProjectPage. */}
       <Header
         variant={selectedProject ? 'project' : 'search'}
         projectTitle={selectedProject?.title}
         onNavigate={handleBack}
         themeToggle={
+          <>
           <ThemeToggle
             theme={theme}
             onToggleTheme={handleToggleTheme}
           />
-        }
+          <ContrastToggle
+            isHighContrast={isHighContrast}
+            onToggleContrast={handleToggleContrast}
+      />
+      </>
+      }
       />
 
       {/* Preserve search state when navigating between pages. */}
@@ -156,7 +221,7 @@ export default function App() {
         />
         <FolderSelector
           selectedFolder={selectedFolder}
-          onSelectFolder={handleSelectFolder}
+          onSelectFolder={() => setShowFolderModal(true)}
         />
       </div>
 
@@ -180,6 +245,7 @@ export default function App() {
         </div>
       )}
 
+     </div>
     </div>
   );
 }
