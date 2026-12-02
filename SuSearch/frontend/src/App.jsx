@@ -7,6 +7,7 @@ import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
+import { use } from 'react';
 
 
 /**
@@ -33,6 +34,10 @@ export default function App() {
   };
 
   const [isHighContrast, setHighContrast] = useState(false);
+
+    useEffect(() =>{
+      document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+    }, [isHighContrast] )
 
   const handleToggleContrast = () => {
     setHighContrast((prev) => !prev);
