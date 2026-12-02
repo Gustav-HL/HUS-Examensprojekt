@@ -1,6 +1,8 @@
 import RelatedProjects from '../components/displayProject/RelatedProjects';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import './ProjectPage.css';
+import ProjectInformation from '../components/displayProject/ProjectInformation';
+import { projectHelpTexts } from '../components/help/HelpTexts';
 /**
  * Displays information about the selected project
  * and its related projects.
@@ -11,6 +13,7 @@ import './ProjectPage.css';
  * @param {Function} props.onSelectProject - Opens a related project.
  * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  * @param {Function} props.onCloseHelp - Closes contextual help mode.
+ * 
  */
 export default function ProjectPage({
     project,
@@ -18,6 +21,7 @@ export default function ProjectPage({
     onSelectProject,
     helpMode = false,
     onCloseHelp
+    
 }) {
     // Raises selected elements above the overlay and applies a white glow.
     const helpHighlight = helpMode
@@ -40,7 +44,10 @@ export default function ProjectPage({
     return (
         <main className="project-page">
 
-            {/* Dims the page when contextual help mode is active. */}
+            {/* Contextual help overlay.
+            Covers the entire viewport with a semi-transparent black background.
+            Elements using the highlight classes are positioned above the overlay.
+            Clicking the overlay closes help mode */}
             {helpMode && (
                 <div
                     className="fixed inset-0 z-40 bg-black/50"
@@ -57,22 +64,16 @@ export default function ProjectPage({
                     ← Tillbaka till sökresultat
                 </button>
                 <div className="project-page-layout">
-                    <section className="project-main">
-                        {project.area && (
-                            <p className="project-category">
-                                {project.area}
-                            </p>
-                        )}
-                        <h1>{project.title}</h1>
-                        <h2 className={helpTextHighlight}>
-                            Om projektet
-                        </h2>
-                        <p>
-                            {project.description ||
-                                'Ingen beskrivning tillgänglig.'}
-                        </p>
-                    </section>
-                    <aside className="project-facts">
+                    
+                        {/* Passes the contextual help state and highlight classes  to the project information component. */}
+                        <ProjectInformation
+                        project={project}
+                        helpMode={helpMode}
+                        helpHighlight={helpTextHighlight}
+                        />
+                        
+                        {/* Highlights individual project fact headings and labels while keeping their corresponding values dimmed. */}
+                        <aside className="project-facts">
 
                         <h2 className={helpTextHighlight}>
                             Projektfakta
@@ -97,14 +98,14 @@ export default function ProjectPage({
                             {project.status || '-'}
                         </p>
 
-                        {/* Display additional project facts */}
+                        {/* Display additional project facts and passes the highlight classes to the corresponding fact labels.*/}
                         <ProjectFactCards
                             project={project}
                             helpHighlight={helpTextHighlight}
                         />
                     </aside>
                 </div>
-                {/* Display related projects */}
+                {/* Display related projects and passes the highlight classes to the related projects component*/}
                 <RelatedProjects
                     projects={relatedProjects}
                     onSelectProject={onSelectProject}

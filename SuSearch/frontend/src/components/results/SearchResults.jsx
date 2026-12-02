@@ -13,7 +13,7 @@ import './SearchResults.css';
 export default function SearchResults({
   results = [],
   onSelectProject,
-  helpHighlight = ''
+  helpHighlight = ''          // Applies highlight classes to selected elements.
 }) {
   if (results.length === 0) {
     return <p>Inga projekt hittades.</p>;

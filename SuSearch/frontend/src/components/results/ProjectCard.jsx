@@ -26,7 +26,11 @@ function LimitProjectTagLength(tags, maxLength = 100){
     return shortTagsLenght;
 }
 
-function ProjectCard({ project, onSelectProject, helpHighlight = '' }) {
+function ProjectCard({ 
+    project, 
+    onSelectProject, 
+    helpHighlight = ''          // Applies highlight classes to selected elements.
+}) {
     
     const tags = [
     ...(project.matched_keywords ?? []),

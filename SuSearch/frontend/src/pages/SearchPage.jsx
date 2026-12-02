@@ -10,8 +10,10 @@ import ResultCount from '../components/results/ResultCount';
 import SearchResults from '../components/results/SearchResults';
 import ProjectCardSkeleton from '../components/results/ProjectCardSkeleton';
 
-import './SearchPage.css';
+import HelpBox from '../components/help/HelpBox';
+import { searchHelpTexts } from '../components/help/HelpTexts';
 
+import './SearchPage.css';
 /**
  * Extracts unique keywords from a project.
  */
@@ -59,15 +61,16 @@ export default function SearchPage({
   helpMode = false,
   onCloseHelp
   
+  
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
   const [selectedDocumentTypes, setSelectedDocumentTypes] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
-// Raises selected elements above the overlay and applies a white glow.
-  const helpHighlight = helpMode
-  ? 'relative z-50 rounded-lg shadow-[0_0_8pt_#fff]'
+  const helpHighlight = helpMode    // Defines the highlight classes used during contextual help mode.
+  // z-50 places the elements above the overlay, while shadow adds a white glow.
+  ? 'relative z-50 rounded-lg shadow-[0_0_8pt_#fff]' 
   : '';
   // Count keywords from the five highest ranked results.
   const keywordCounts = new Map();
@@ -168,7 +171,10 @@ export default function SearchPage({
 
   return (
     <main className="search-page">
-      {/* ADD THE CLASSES TO BE HIGHTLIGHTED - Dims the page when contextual help mode is active. Clicking the overlay closes help mode. */}
+       {/* Contextual help overlay.
+        Covers the entire viewport with a semi-transparent black background.
+        Elements using helpHighlight are positioned above the overlay.
+        Clicking the overlay closes help mode. */}
       {helpMode && (
       <div
         className="fixed inset-0 z-40 bg-black/50"
@@ -200,9 +206,10 @@ export default function SearchPage({
               helpHighlight={helpHighlight}
             />
 
+              {/* Applies the contextual help highlight to the search button. */}
               <button
                 type="submit"
-                className={`search-submit-btn ${helpHighlight}`}
+                className={`search-submit-btn ${helpHighlight}`} 
                 disabled={loading}
               >
                 <svg
@@ -226,7 +233,8 @@ export default function SearchPage({
             <div className="selected-doc-container">
               <div className= "folder-choice-wrapper">
               <DocumentSearch 
-                onFileChange={setSelectedDocument} 
+              onFileChange={setSelectedDocument} 
+              helpMode={helpMode}
               helpHighlight={helpHighlight}/>
               </div>
 
@@ -250,6 +258,7 @@ export default function SearchPage({
                   onKeywordChange={handleKeywordChange}
                   onDocumentTypeChange={handleDocumentTypeChange}
                   onClearFilters={handleClearFilters}
+                  helpMode={helpMode}
                   helpHighlight={helpHighlight}
                 />
               </div>

@@ -1,11 +1,10 @@
-
 import './TextSearch.css';
 
 export default function TextSearch({ 
     value, 
     onChange, 
     loading = false,
-    helpHighlight = ''
+    helpHighlight = '' // Applies highlight classes to selected elements.
  }) {
     return (
              <textarea

@@ -2,21 +2,27 @@ import KeywordFilter from './KeywordFilter';
 import DocumentTypeFilter from './DocumentTypeFilter';
 import ActiveFilters from './ActiveFilters';
 import './FilterPanel.css';
+import HelpBox from '../help/HelpBox';
+import { searchHelpTexts } from '../help/HelpTexts';
 
 /**
  * Displays the available filters and selected values.
  */
 export default function FilterPanel({
-  selectedKeywords = [],
-  selectedDocumentTypes = [],
-  keywordOptions = [],
-  documentTypeOptions = [],
-  onKeywordChange,
-  onDocumentTypeChange,
-  onClearFilters,
-  helpHighlight = ''
+  selectedKeywords = [],      // Currently selected keywords.
+  selectedDocumentTypes = [], // Currently selected document types.
+  keywordOptions = [],        // Available keywords for filtering.
+  documentTypeOptions = [],   // Available document types for filtering.
+  onKeywordChange,            // Handles keyword selection and deselection.
+  onDocumentTypeChange,       // Handles document type selection and deselection.
+  onClearFilters,             // Resets all selected filters.
+  helpMode = false,           // Controls the visibility of help boxes.
+  helpHighlight = ''          // Applies highlight classes to selected elements.
+  
 }) {
+  console.log('FilterPanel helpMode:', helpMode);
   return (
+    
     <section
       className="filter-panel"
       aria-labelledby="filter-heading"
@@ -42,12 +48,12 @@ export default function FilterPanel({
             </p>
           </div>
         </div>
-
-        <button
+        <div className={`relative ${helpMode ? 'z-50' : ''}`}>
+          <button
           className={`clear-button ${helpHighlight}`}
           type="button"
           onClick={onClearFilters}
-        >
+          aria-describedby={helpMode ? 'help-reset' : undefined}>
           <svg
             width="16"
             height="16"
@@ -65,6 +71,12 @@ export default function FilterPanel({
 
           Nollställ
         </button>
+         {helpMode && (
+          <HelpBox id="help-reset" position="left">
+            {searchHelpTexts.reset}
+          </HelpBox>
+            )}
+        </div>
       </div>
       
       <div className={`filter-content ${helpHighlight} ${
