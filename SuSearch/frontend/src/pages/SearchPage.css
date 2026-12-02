@@ -138,6 +138,10 @@
   @apply border-accent/40 bg-transparent;
 }
 
+:root[data-theme="dark"] #searchText {
+  @apply  text-white;
+}
+
 :root[data-theme="dark"] .text-search-wrapper input {
   @apply text-white;
 }
@@ -199,7 +203,7 @@
 }
 
 :root[data-contrast="high"] .search-section {
-  @apply bg-navy/50 bg-white/10  text-yellow-300 text-xl ;
+  @apply bg-navy/50 bg-white/10 text-yellow-300 text-xl ;
 
 }
 
@@ -219,6 +223,18 @@
   @apply bg-accent/40;
 }
 
+:root[data-contrast="high"] #searchText {
+  @apply border-yellow-300 text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] #searchText::placeholder {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] #searchText:hover::placeholder {
+  @apply text-white;
+}
+
 :root[data-contrast="high"] .text-search-wrapper input {
   @apply text-yellow-300 text-xl;
 }
@@ -228,11 +244,23 @@
 }
 
 :root[data-contrast="high"] .search-submit-btn {
-  @apply bg-accent text-navy;
+  @apply bg-primary text-yellow-300 text-xl;
 }
 
 :root[data-contrast="high"] .search-submit-btn:hover {
-  @apply bg-secondary text-yellow-300;
+  @apply bg-navy/80 text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-icon-btn{
+  @apply bg-primary text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-icon-btn:hover {
+  @apply bg-navy/80 text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-icon-btn:hover .preview-icon {
+  @apply text-yellow-300;
 }
 
 :root[data-contrast="high"] .results-section {
