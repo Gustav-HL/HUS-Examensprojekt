@@ -79,6 +79,7 @@ class DesktopBridge:
         print(folderP)
         try:
             process_all_documents(self.data_extractor, self.file_scanner, folderPath,  self.database)
+            return folderP
         except Exception as e:
             print(f"Error in process_all_documents: {e}")
             raise
