@@ -131,7 +131,7 @@ export default function SearchPage({
       return;
     }
 
-    selectedDocument(null);
+    setSelectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
 
