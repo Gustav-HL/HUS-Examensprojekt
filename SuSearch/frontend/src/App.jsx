@@ -167,13 +167,14 @@ const handleCloseHelp = () => {
               />
 
               <HelpToggle
-                helpMode={helpMode}
                 onToggleHelp={handleToggleHelp}
+                helpMode={helpMode}
               />
 
               <ContrastToggle
                 isHighContrast={isHighContrast}
                 onToggleContrast={handleToggleContrast}
+                helpMode={helpMode}
               />
             </>
           }
