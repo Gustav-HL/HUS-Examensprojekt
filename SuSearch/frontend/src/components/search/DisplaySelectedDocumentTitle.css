@@ -1,18 +1,54 @@
 @reference "../../index.css";
 
-.removeButton{
-    @apply flex items-center gap-3;
+.selected-document {
+  @apply flex items-center gap-3
+          min-w-0 max-w-full
+          rounded-lg bg-background
+          px-3 py-1 text-navy font-ui;
 }
 
-.removeButton > button{
-    @apply inline-flex min-h-[38px] items-center justify-center
-         rounded-lg border border-transparent
-         border border-transparent rounded-lg
-         bg-secondary px-[4px] py-0 text-[0.9rem] 
-         text-white font-semibold
-         cursor-pointer transition-colors;;
+.selected-document-icon {
+  @apply shrink-0 text-navy/60;
 }
 
-.removeButton > button:hover {
-  @apply bg-primary;
+.selected-document-info {
+  @apply flex min-w-0 flex-col;
+}
+
+.selected-document-name {
+  @apply truncate text-sm font-medium;
+}
+
+.remove-document-btn {
+  @apply inline-flex shrink-0 items-center justify-center
+         h-8 w-8 rounded-md
+         bg-transparent text-navy/60
+         cursor-pointer transition-colors;
+}
+
+.remove-document-btn:hover {
+  @apply bg-navy/10 text-navy;
+}
+
+.remove-document-btn:focus-visible {
+  @apply outline-2 outline-accent outline-offset-2;
+}
+
+.selected-document-label {
+  @apply text-xs text-navy/70;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .selected-document {
+  @apply bg-white/10 text-white;
+}
+
+:root[data-theme="dark"] .selected-document-icon,
+:root[data-theme="dark"] .selected-document-label,
+:root[data-theme="dark"] .remove-document-btn {
+  @apply text-white/70;
+}
+
+:root[data-theme="dark"] .remove-document-btn:hover {
+  @apply bg-white/10 text-white;
 }
