@@ -4,13 +4,13 @@
 
 export const searchHelpTexts = {
   searchInput:
-    'Här kan du skriva både ord och hela meningar för att söka',
+    'Här kan du söka med enstaka ord eller beskriva det med hela meningar.',
 
   searchButton:
-    'Klicka för att utföra textsökning',
+    'Klicka på Sök för att hitta material som matchar din text',
 
   document:
-    'document SOMETHING',
+    'Välj ett dokument som sökunderlag',
 
   keywords:
     'keywords SOMETHING',
@@ -19,14 +19,14 @@ export const searchHelpTexts = {
     'När du laddar upp ett dokument så startar sökning automatiskt',
 
   reset:
-    'Här kan du ta bort alla dina aktiva filter med ett klick',
+    'Ta bort alla valda filter',
 
   theme:
-    'theme SOMETHING',
+    'Växla mellan ljust och mörkt läge',
 
   contrast: 'Växla mellan standardläge och högkontrastläge.',
 
-  selectedDocument: 'Här visas dokumentet som används som underlag för din sökning. Klicka på krysset för att ta bort dokumentet.',
+  selectedDocument: 'Här visas dokumentet som används som sökunderlag',
 
   close:
     'close SOMETHING',
@@ -37,13 +37,13 @@ export const searchHelpTexts = {
 
 export const projectHelpTexts = {
   back:
-    'back SOMETHING',
+    'Gå tillbaka till sökresultaten för att undersöka andra träffar.',
 
   about:
-    'about SOMETHING',
+    'Här visas text från dokumentet',
 
   facts:
-     'facts SOMETHING',
+     'Här visas tillgängli metadata om dokumentet',
 
   organization:
     'organization SOMETHING',
@@ -58,11 +58,11 @@ export const projectHelpTexts = {
     'period SOMETHING',
 
   area:
-    'area SOMETHING',
+    'Här visas uppgiften om vilket område träffen hör till, om den finns tillgänglig',
 
   partners:
-    'partnersSOMETHING',
+    'Här visas uppgifter om samarbetspartner, om de finns tillgängliga',
 
   relatedProjects:
-    'relatedProjects SOMETHING',
+    'Här visas relaterade träffar, om det finns några. Öppna en träff för att undersöka innehållet',
 };

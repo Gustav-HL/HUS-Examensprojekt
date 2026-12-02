@@ -23,7 +23,8 @@ export default function TextSearch({
                         onChange={(event) => onChange(event.target.value)}
                     />
                         {helpMode && (
-                            <HelpBox id="help-searchInput" position="top">
+                            <HelpBox id="help-searchInput" inFlow align="start">
+
                                 {searchHelpTexts.searchInput}
                             </HelpBox>
                         )}

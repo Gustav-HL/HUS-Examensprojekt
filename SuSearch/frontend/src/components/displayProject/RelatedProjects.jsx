@@ -1,4 +1,5 @@
-
+import HelpBox from '../help/HelpBox';
+import { projectHelpTexts } from '../help/HelpTexts';
 /**
  * Displays projects related to the selected project.
  * Allows users to open a related project.
@@ -7,10 +8,12 @@
  * @param {Array} props.projects - List of related projects.
  * @param {Function} props.onSelectProject - Opens a related project.
  * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
+ * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  */
 export default function RelatedProjects({
   projects = [],
   onSelectProject,
+  helpMode = false,
   helpHighlight = ''
 }) {
   const relatedProjects = Array.isArray(projects)
@@ -22,8 +25,21 @@ export default function RelatedProjects({
       className="related-projects"
       aria-label="Relaterade projekt"
     >
-      <h2 className={helpHighlight}>  Relaterade projekt
-        </h2>
+      {/* Displays contextual help for the related projects heading. */}
+<div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
+  <h2
+    className={helpHighlight}
+    aria-describedby={helpMode ? 'help-relatedProjects' : undefined}
+  >
+    Relaterade projekt
+  </h2>
+
+  {helpMode && (
+    <HelpBox id="help-relatedProjects" position="right">
+      {projectHelpTexts.relatedProjects}
+    </HelpBox>
+  )}
+</div>
 
 
 

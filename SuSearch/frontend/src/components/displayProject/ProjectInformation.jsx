@@ -39,7 +39,7 @@ export default function ProjectInformation({
                     {helpMode && (
                         <HelpBox
                             id="help-about"
-                            className="left-full top-0 ml-4"
+                            position="bottom"
                         >
                             Läs texten från dokumentet för att bedöma
                             om träffen är användbar för dig.

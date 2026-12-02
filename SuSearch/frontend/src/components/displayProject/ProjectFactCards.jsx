@@ -1,4 +1,6 @@
 
+import HelpBox from '../help/HelpBox';
+import { projectHelpTexts } from '../help/HelpTexts';
 import './ProjectFactCards.css';
 /**
  * Displays reusable fact cards with key project information.
@@ -7,10 +9,12 @@ import './ProjectFactCards.css';
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Project data to display.
  * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
+ * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
 * */
 
 export default function ProjectFactCards({ 
   project = {},
+  helpMode = false,
   helpHighlight = '' 
 }) {
 
@@ -37,20 +41,30 @@ export default function ProjectFactCards({
   };
 
   // Project facts to display.
-  const facts = [
+// Project facts and their contextual help configurations.
+const facts = [
     {
-      label: 'Tidsperiod',
-      value: project.period ?? project.duration
+        label: 'Tidsperiod',
+        value: project.period ?? project.duration,
+        helpId: 'help-period',
+        helpText: projectHelpTexts.period,
+        position: 'right'
     },
     {
-      label: 'Område',
-      value: project.area ?? project.areas
+        label: 'Område',
+        value: project.area ?? project.areas,
+        helpId: 'help-area',
+        helpText: projectHelpTexts.area,
+        position: 'left'
     },
     {
-      label: 'Samarbetspartners',
-      value: project.partners ?? project.collaborationPartners
+        label: 'Samarbetspartners',
+        value: project.partners ?? project.collaborationPartners,
+        helpId: 'help-partners',
+        helpText: projectHelpTexts.partners,
+        position: 'right'
     }
-  ];
+];
 
   return (
     <section
@@ -62,11 +76,24 @@ export default function ProjectFactCards({
           className="project-fact-card"
           key={fact.label}
         >
-          <h3 className={`project-fact-label ${helpHighlight}`}>
+          {/* Displays contextual help for each project fact label. */}
+<div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
+    <h3
+        className={`project-fact-label ${helpHighlight}`}
+        aria-describedby={helpMode ? fact.helpId : undefined}
+    >
+        {fact.label}
+    </h3>
 
-            {fact.label}
-          </h3>
-
+    {helpMode && (
+        <HelpBox
+            id={fact.helpId}
+            position={fact.position}
+        >
+            {fact.helpText}
+        </HelpBox>
+    )}
+</div>
           <p className="project-fact-value">
             {formatValue(fact.value)}
           </p>
