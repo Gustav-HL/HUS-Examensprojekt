@@ -12,9 +12,9 @@ export default function ProjectInformation({ project }) {
     }
 
     return (
-        <section>
+        <section className="project-main">
             {project.area && (
-                <p>{project.area}</p>
+                <p className="project-category">{project.area}</p>
             )}
 
             <h1>{project.title || 'Namnlöst projekt'}</h1>

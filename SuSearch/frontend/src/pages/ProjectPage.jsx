@@ -1,6 +1,7 @@
 
 import RelatedProjects from '../components/displayProject/RelatedProjects';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
+import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
 
 /**
@@ -43,22 +44,7 @@ export default function ProjectPage({
 
                 <div className="project-page-layout">
 
-                    <section className="project-main">
-                        {project.area && (
-                            <p className="project-category">
-                                {project.area}
-                            </p>
-                        )}
-
-                        <h1>{project.title}</h1>
-
-                        <h2>Om projektet</h2>
-
-                        <p>
-                            {project.description ||
-                            'Ingen beskrivning tillgänglig.'}
-                        </p>
-                    </section>
+                    <ProjectInformation project={project} />
 
                     <aside className="project-facts">
                         <h2>Projektfakta</h2>
