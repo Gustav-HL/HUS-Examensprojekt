@@ -1,6 +1,6 @@
-
 import { useState, useEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
+import FolderSetupModal from './components/settings/FolderSetupModal';
 import Test from './BackendTest';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
@@ -38,6 +38,10 @@ export default function App() {
     return window.localStorage.getItem('selectedFolder') || '';
   });
 
+  const [showFolderModal, setShowFolderModal] = useState(!selectedFolder);
+  const [isScanning, setIsScanning] = useState(false);
+  const [folderError, setFolderError] = useState('');
+
   const [selectedProject, setSelectedProject] = useState(null);
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -61,10 +65,15 @@ export default function App() {
    * Opens the folder selector through pywebview.
    */
   async function handleSelectFolder() {
-    if (!window.pywebview?.api?.select_folder) {
+    setFolderError('');
+
+    if (!window.pywebview?.api?.handle_documents) {
       console.warn('Folder selection requires pywebview');
+      setFolderError('Det gick inte att öppna mappväljaren.');
       return;
     }
+
+    setIsScanning(true);
 
     try {
       const folder = await window.pywebview.api.handle_documents();
@@ -72,10 +81,27 @@ export default function App() {
       if (folder) {
         setSelectedFolder(folder);
         localStorage.setItem('selectedFolder', folder);
+        setSearchResults([]);
+        setSelectedProject(null);
+        setShowFolderModal(false);
       }
     } catch (error) {
       console.error('Failed to select folder', error);
+      setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
+    } finally {
+      setIsScanning(false);
     }
+  }
+ 
+  /**
+   * Removes the selected folder from local storage.
+   */
+  function handleRemoveFolder() {
+    setSelectedFolder('');
+    localStorage.removeItem('selectedFolder');
+    setSearchResults([]);
+    setSelectedProject(null);
+    setShowFolderModal(true);
   }
 
 /**
@@ -129,6 +155,23 @@ export default function App() {
   return (
     <div id="wrapper">
 
+      {(showFolderModal || !selectedFolder) && (
+        <FolderSetupModal
+          selectedFolder={selectedFolder}
+          onSelectFolder={handleSelectFolder}
+          onRemoveFolder={handleRemoveFolder}
+          onClose={() => {
+            if (selectedFolder && !isScanning) {
+              setFolderError('');
+              setShowFolderModal(false);
+            }
+          }}
+          isScanning={isScanning}
+          folderError={folderError}
+        />
+      )}
+      
+      <div className="contents" inert={showFolderModal || !selectedFolder}>
       {/* Shared header for SearchPage and ProjectPage. */}
       <Header
         variant={selectedProject ? 'project' : 'search'}
@@ -156,7 +199,7 @@ export default function App() {
         />
         <FolderSelector
           selectedFolder={selectedFolder}
-          onSelectFolder={handleSelectFolder}
+          onSelectFolder={() => setShowFolderModal(true)}
         />
       </div>
 
@@ -180,6 +223,7 @@ export default function App() {
         </div>
       )}
 
+     </div>
     </div>
   );
 }
