@@ -32,9 +32,9 @@ class FileProcessor:
 
                     file_record = data.get("files", {}).get(file_path, {})
 
-                # if file_record.get("state") is not True:
-                #     print(f"Skipping {file_info['name']}")
-                #     continue
+                if file_record.get("state") is not True:
+                     print(f"Skipping {file_info['name']}")
+                     continue
 
                 self.process_document(name, file_full_path)
                 
@@ -45,13 +45,14 @@ class FileProcessor:
         raw_text = self.meta_text_extractor.extract_text(folder)
         metadata = self.meta_text_extractor.extract_metadata(folder)
         keyword_extractor = self.data_extractor._keyword_extractor
-        extract_yake = keyword_extractor.get_yake(raw_text)
+        extract_yake = keyword_extractor.get_yake([raw_text])
+        full_extract_yake = extract_yake[0] if extract_yake else []
 
         document = Document(
             name = name,
             path = folder,
             raw_text = raw_text,
-            keywords = extract_yake,
+            keywords = full_extract_yake,
             metadata = metadata
         )
 
