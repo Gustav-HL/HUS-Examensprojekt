@@ -1,0 +1,25 @@
+@reference "../../index.css";
+
+/* Folder selector */
+.folder-selector {
+    @apply bg-background px-6 py-5 text-navy;
+    @apply dark:bg-navy dark:text-background;
+}
+
+.folder-selector h2 {
+    @apply mb-2 text-lg font-semibold;
+}
+
+.folder-selector p {
+    @apply mb-3 break-all text-sm;
+}
+
+.folder-selector button {
+    @apply rounded-lg bg-primary px-4 py-2 text-white;
+    @apply transition-colors hover:bg-primary/80;
+}
+
+.folder-selector button:focus-visible {
+    @apply outline-2 outline-offset-4 outline-primary;
+    @apply dark:outline-accent;
+}

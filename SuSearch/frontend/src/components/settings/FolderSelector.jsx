@@ -1,3 +1,5 @@
+import './FolderSelector.css';
+
 /**
  * Displays the selected folder and allows users
  * to choose or change the folder for scanning.
@@ -9,7 +11,7 @@
 export default function FolderSelector({selectedFolder, onSelectFolder}) {
 
     return (
-        <section>
+        <section className="folder-selector">
             <h2>Projektmapp</h2>
 
             <p>
