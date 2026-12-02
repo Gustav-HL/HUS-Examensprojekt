@@ -72,7 +72,7 @@ export default function DocumentSearch({
                 className="visually-hidden-file-input"
                 aria-describedby={helpMode ? 'help-document' : undefined}
             />
-            {/* Displays the document search help box to the right of the control when contextual help mode is active. */}'
+            {/* Displays the document search help box to the right of the control when contextual help mode is active. */}
             {helpMode && (
                 <HelpBox id="help-document" position="bottom">
                     {searchHelpTexts.document}

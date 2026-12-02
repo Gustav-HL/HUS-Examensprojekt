@@ -4,10 +4,10 @@
 
 export const searchHelpTexts = {
   searchInput:
-    'searchInput SOMETHING',
+    'BLA BL BLA BLA BLASDVAD SOMETHING',
 
   searchButton:
-    'searchButton SOMETHING',
+    'info about the knapp lots and lots of info blablabla SOMETHING',
 
   document:
     'document SOMETHING',

@@ -58,7 +58,8 @@ export default function SearchPage({
   loading = false,
   onSearch,
   onSelectProject,
-  helpMode = false,
+  helpMode = false,   // Controls the visibility of help boxes.
+  helpHighlight = '', // Applies highlight classes to selected elements.
   onCloseHelp
   
   
@@ -223,6 +224,7 @@ export default function SearchPage({
               <TextSearch
               value={searchTerm}
               onChange={setSearchTerm}
+              helpMode={helpMode}
               helpHighlight={helpHighlight}
             />
 
@@ -264,6 +266,8 @@ export default function SearchPage({
                 <DisplaySelectedDocumentTitle
                   file={selectedDocument}
                   onRemove={handleRemoveDocument}
+                  helpHighlight={helpHighlight}
+
                 />
               )}
             </div>

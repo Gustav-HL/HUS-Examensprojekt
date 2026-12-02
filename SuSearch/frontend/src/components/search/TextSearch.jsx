@@ -1,21 +1,32 @@
+import HelpBox from '../help/HelpBox';
+import { searchHelpTexts } from '../help/HelpTexts';
 import './TextSearch.css';
 
 export default function TextSearch({ 
     value, 
     onChange, 
     loading = false,
-    helpHighlight = '' // Applies highlight classes to selected elements.
+    helpMode = false,           // Controls the visibility of help boxes.
+    helpHighlight = ''          // Applies highlight classes to selected elements.
  }) {
     return (
-             <textarea
-            id="searchText"
-            className={`text-search-input ${helpHighlight} ${
-                helpHighlight ? 'bg-white! dark:bg-navy!' : ''
-            }`}
-            placeholder="Skriv din sökning här ..."
-            aria-label="Sök efter projekt"
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
-        />
+            <div className={`relative flex-1 min-w-0 ${helpMode ? 'z-50' : ''}`}>
+                    <textarea
+                        id="searchText"
+                        className={`text-search-input ${helpHighlight} ${
+                            helpHighlight ? 'bg-white! dark:bg-navy!' : ''
+                        }`}
+                        placeholder="Skriv din sökning här ..."
+                        aria-label="Sök efter projekt"
+                        aria-describedby={helpMode ? 'help-searchInput' : undefined}
+                        value={value}
+                        onChange={(event) => onChange(event.target.value)}
+                    />
+                        {helpMode && (
+                            <HelpBox id="help-searchInput" position="top">
+                                {searchHelpTexts.searchInput}
+                            </HelpBox>
+                        )}
+            </div>
     );
 }
