@@ -8,7 +8,7 @@ import logging
 
 from services.document_chunker import DocumentChunker
 from services.keyword_extractor import KeywordExtractor
-from services.file_handler import FileHandler
+from services.meta_text_extractor import MetaTextExtractor
 from pathlib import Path
 from models.document import Document
 from models.chunk import Chunk
@@ -192,7 +192,7 @@ class DesktopBridge:
 
 def process_all_documents(data_extractor: DataExtractor, file_scanner: DocumentScanner, folder: Path, database: LocalDataStorage):
     total_start = time.perf_counter()
-    file_handler = FileHandler()
+    file_handler = MetaTextExtractor()
     folder_data = file_scanner.fetch_data()
 
     for file_path, file_info in folder_data.get("files", {}).items():
@@ -252,7 +252,7 @@ def process_all_documents(data_extractor: DataExtractor, file_scanner: DocumentS
     
 
 def process_document(data_extractor: DataExtractor, file_scanner: DocumentScanner, folder: Path, name: str, database: LocalDataStorage):
-    file_handler = FileHandler()
+    file_handler = MetaTextExtractor()
     
     find_path = None
     for root, dirs, files in os.walk(folder):
