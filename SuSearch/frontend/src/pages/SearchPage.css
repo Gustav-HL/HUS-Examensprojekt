@@ -16,7 +16,7 @@
 .searchBanner {
   @apply mx-auto flex min-h-[40vh] w-full
          flex-col items-center justify-start
-         gap-6 bg-background py-12
+         gap-6 bg-darkgreen/30 py-12
          font-ui text-navy;
 }
 
@@ -123,7 +123,7 @@
 }
 
 :root[data-theme="dark"] .searchBanner {
-  @apply bg-green-100 text-navy;
+  @apply bg-navy text-white;
 }
 
 :root[data-theme="dark"] .search-section {
@@ -131,11 +131,11 @@
 }
 
 :root[data-theme="dark"] .search-title {
-  @apply text-navy;
+  @apply text-white;
 }
 
 :root[data-theme="dark"] .search-subtitle {
-  @apply text-navy/75;
+  @apply text-white;
 }
 
 :root[data-theme="dark"] .search-bar {
@@ -194,7 +194,65 @@
   }
 }
 
-/* accessibility */
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .search-page,
+:root[data-contrast="high"] .wrap {
+  @apply bg-navy/75 text-yellow-300;
+}
+
+:root[data-contrast="high"] .wrap {
+  @apply bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .searchBanner {
+  @apply bg-navy/75 text-yellow-300;
+}
+
+:root[data-contrast="high"] .search-section {
+  @apply bg-navy text-yellow-300 text-xl ;
+}
+
+:root[data-contrast="high"] .search-title {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .search-subtitle {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .search-bar {
+  @apply border-accent/40 bg-primary/20;
+}
+
+:root[data-contrast="high"] .divider {
+  @apply bg-accent/40;
+}
+
+:root[data-contrast="high"] .text-search-wrapper input {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .text-search-wrapper input::placeholder {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .search-submit-btn {
+  @apply bg-accent text-navy;
+}
+
+:root[data-contrast="high"] .search-submit-btn:hover {
+  @apply bg-secondary text-yellow-300;
+}
+
+:root[data-contrast="high"] .results-section {
+  @apply text-yellow-300 text-xl;
+}
+
+
+
+/* accessibility  */
 @media (prefers-reduced-motion: reduce) {
   .search-bar,
   .search-submit-btn {
