@@ -1,22 +1,16 @@
 import webview
-import json
 import tempfile
 import base64
 import logging
-
-from services.document_chunker import DocumentChunker
-from services.keyword_extractor import KeywordExtractor
-from services.meta_text_extractor import MetaTextExtractor
+import threading
 from pathlib import Path
-from models.document import Document
-from models.chunk import Chunk
-from services.vector_extractor import Vectorizer
+
 from services.file_scanner import DocumentScanner
 from services.search_engine import SearchEngine
 from repositories.database import LocalDataStorage
 from services.file_processor import FileProcessor
+from services.data_extractor import DataExtractor
 
-import logging
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
 
@@ -26,35 +20,22 @@ BASE_DB = Path(__file__).resolve().parent
 # Create a path to the database file from repositories folder.
 DB_PATH = BASE_DB / "repositories" / "HUT_DATA.db"
 
-class DataExtractor:
-    """
-    
-    """
-    def __init__(self):
-        self._keyword_extractor = KeywordExtractor(     
-            lan = "sv",
-            n = 2, # Amount of words per phrase
-            dedupLim = 0.4, # Let duplicates
-            top = 25,  # Amount of results
-            features = None
-        )
-        self._vectorizer = Vectorizer()
-
-    def get_chunks(self, raw_document: str, document_name: str) -> list[str]:
-        chunker = DocumentChunker(raw_document, document_name)
-        return chunker.chunk_document()
      
 class DesktopBridge:
     """ 
     Acts as a bridge between frontend and backend.
     """
-    def __init__(self, search_engine: SearchEngine, data_extractor: DataExtractor, file_scanner: DocumentScanner, database: LocalDataStorage):
-        self.search_engine = search_engine
+    def __init__(self):
+        self.search_engine = None
+        self.data_extractor = None
+        self.file_scanner = None
+        self.database = None
         self._window = None
-        self.data_extractor = data_extractor
-        self.file_scanner = file_scanner
-        self.database = database
+        self.is_ready = False
 
+    def check_load_ready(self):
+        return self.is_ready
+    
     def select_folder(self):
         if not self._window:
             return None
@@ -82,32 +63,15 @@ class DesktopBridge:
         return str(folderPath)
 
     def search_text(self, query: str):
+        if not self.is_ready:
+            return []
+        
         query_doc = self.search_engine.process_query(query)
         if not query_doc:
             return []
 
         search_match, search_low = self.search_engine.search(query_doc)
-
-        for i, item in enumerate(search_low):
-            title = item.get("title") or "No Name"
-            keyword_score = item.get("keyword_score", 0.0)
-
-            matched = [
-                f"{match['query_keyword']} MATCHED {match['document_keyword']} ({match['score']})"
-                for match in item.get("matched_keywords", [])
-            ]
-            matched_ner = [
-                f"{match['query_keyword']} MATCHED {match['document_keyword']} ({match['score']})"
-                for match in item.get("matched_ner", [])
-            ]
-
-            print(f"{i}. {title}")
-            print(f"   Total score: {item.get('score', 0.0):.4f}")
-            print(f"   Keyword points: {keyword_score:.4f}")
-            print(f"   Matched Keywords: {', '.join(matched) if matched else 'None'}")
-            print(f"   NER points: {item.get('ner_score', 0.0):.4f}")
-            print(f"   Cos score: {item.get('cos_score', 0.0):.4f}")
-            print(f"   Matched NER: {', '.join(matched_ner) if matched_ner else 'None'}")
+        terminal_print_format(search_low)
 
         return search_match
 
@@ -118,6 +82,9 @@ class DesktopBridge:
         Process the document in same way as a search query with SearchEngine
         Remove the file
         """
+        if not self.is_ready:
+            return []
+        
         if isinstance(document_input, dict):
             if "data" in document_input:
                 raw_data = document_input["data"]
@@ -137,26 +104,7 @@ class DesktopBridge:
                     doc.name = original_name
                     doc_search, search_low = self.search_engine.search(doc)
                     
-                    for i, item in enumerate(search_low):
-                        title = item.get("title") or "No Name"
-                        keyword_score = item.get("keyword_score", 0.0)
-            
-                        matched = [
-                            f"{match['query_keyword']} MATCHED {match['document_keyword']} ({match['score']})"
-                            for match in item.get("matched_keywords", [])
-                        ]
-                        matched_ner = [
-                            f"{match['query_keyword']} MATCHED {match['document_keyword']} ({match['score']})"
-                            for match in item.get("matched_ner", [])
-                        ]
-
-                        print(f"{i}. {title}")
-                        print(f"   Total score: {item.get('score', 0.0):.4f}")
-                        print(f"   Keyword points: {keyword_score:.4f}")
-                        print(f"   Matched Keywords: {', '.join(matched) if matched else 'None'}")
-                        print(f"   NER points: {item.get('ner_score', 0.0):.4f}")
-                        print(f"   Cos score: {item.get('cos_score', 0.0):.4f}")
-                        print(f"   Matched NER: {', '.join(matched_ner) if matched_ner else 'None'}")
+                    terminal_print_format(search_low)
 
                     return doc_search
                 
@@ -186,17 +134,55 @@ class DesktopBridge:
         doc.name = path.name
         return self.search_engine.search(doc)
 
+def terminal_print_format(search_low):
+    """
+    Function to format thre search results to a easely readable format.
+    """
+
+    for i, item in enumerate(search_low):
+        title = item.get("title") or "No Name"
+        keyword_score = item.get("keyword_score", 0.0)
+
+        matched = [
+            f"{match['query_keyword']} MATCHED {match['document_keyword']} ({match['score']})"
+            for match in item.get("matched_keywords", [])
+        ]
+        matched_ner = [
+            f"{match['query_keyword']} MATCHED {match['document_keyword']} ({match['score']})"
+            for match in item.get("matched_ner", [])
+        ]
+
+        print(f"{i}. {title}")
+        print(f"   Total score: {item.get('score', 0.0):.4f}")
+        print(f"   Keyword points: {keyword_score:.4f}")
+        print(f"   Matched Keywords: {', '.join(matched) if matched else 'None'}")
+        print(f"   NER points: {item.get('ner_score', 0.0):.4f}")
+        print(f"   Cos score: {item.get('cos_score', 0.0):.4f}")
+        print(f"   Matched NER: {', '.join(matched_ner) if matched_ner else 'None'}")
+
+
 def main():
     """
     Instatiation of relevant classes and start program in react
     """
-    data_extractor = DataExtractor()
-    file_scanner = DocumentScanner()
-    database = LocalDataStorage(DB_PATH)
-    
-    search_engine = SearchEngine(data_extractor, database)
+    bridge = DesktopBridge()
 
-    bridge = DesktopBridge(search_engine, data_extractor, file_scanner, database)
+    def load_backend():
+        data_extractor = DataExtractor()
+        file_scanner = DocumentScanner()
+        database = LocalDataStorage(DB_PATH)
+        search_engine = SearchEngine(data_extractor, database)
+
+        bridge.data_extractor = data_extractor
+        bridge.file_scanner = file_scanner
+        bridge.database = database
+        bridge.search_engine = search_engine
+        bridge.is_ready = True
+
+        if bridge._window:
+            bridge._window.evaluate_js("window.onBackendReady && window.onBackendReady()")
+
+    threading.Thread(target=load_backend, daemon=True).start()
     window = webview.create_window(
         title="SuSearch",
         url="http://localhost:5173",
