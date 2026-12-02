@@ -61,7 +61,7 @@ class FileProcessor:
         vector_results = self.data_extractor._vectorizer.vectorize_chunks(chunks)
 
         for index, (chunk, ner, vector) in enumerate(zip(chunks, extract_ner, vector_results), start=1):
-            ultimate_chunk = Chunk(text=chunk, source=name, keynames=ner, vector=vector)
+            ultimate_chunk = Chunk(text=chunk, source=name, keywords=[],keynames=ner, vector=vector)
             document.add_chunk(ultimate_chunk)
 
         self.database.save_document(document)

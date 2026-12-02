@@ -79,6 +79,7 @@ class DesktopBridge:
         except Exception as e:
             print(f"Error in process_all_documents: {e}")
             raise
+        return str(folderPath)
 
     def search_text(self, query: str):
         query_doc = self.search_engine.process_query(query)
