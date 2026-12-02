@@ -1,0 +1,89 @@
+@reference "../../index.css";
+
+/* Modal overlay */
+.folder-modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center;
+    @apply bg-black/50 p-4;
+}
+
+/* Modal container */
+.folder-modal {
+    @apply w-full max-w-lg max-h-full overflow-y-auto;
+    @apply rounded-xl bg-background p-6 text-navy shadow-xl;
+    @apply sm:p-8;
+    @apply dark:bg-navy dark:text-background;
+}
+
+.folder-modal:focus {
+    @apply outline-none;
+}
+
+/* Modal heading */
+.folder-modal h2 {
+    @apply mb-4 text-2xl font-semibold;
+}
+
+/* Modal description */
+.folder-modal p {
+    @apply mb-4 text-sm break-words leading-relaxed;
+}
+
+/* Folder selector */
+.folder-modal section {
+    @apply my-6 rounded-lg border border-lightgray p-4;
+}
+
+.folder-modal section h2 {
+    @apply mb-2 text-lg;
+}
+
+.folder-modal section p {
+    @apply break-all;
+}
+
+/* Buttons */
+.folder-modal button {
+    @apply rounded-lg bg-primary px-4 py-2 text-white;
+    @apply transition-colors hover:bg-primary/80;
+}
+
+.folder-modal button:focus-visible {
+    @apply outline-2 outline-offset-4 outline-primary;
+    @apply dark:outline-accent;
+}
+
+/* Modal actions */
+.folder-modal-actions {
+    @apply mt-6 flex flex-wrap justify-end gap-3;
+}
+
+/* Remove folder button */
+.folder-modal-actions .folder-modal-remove {
+    @apply border border-lightgray bg-transparent text-navy;
+    @apply hover:bg-lightgray/20 dark:text-background;
+}
+
+/* Scanning status */
+.folder-modal-loading {
+    @apply flex flex-col items-center gap-4 py-8 text-center;
+}
+
+.folder-modal-spinner {
+    @apply h-10 w-10 animate-spin rounded-full;
+    @apply border-4 border-lightgray border-t-primary;
+    @apply dark:border-t-accent;
+}
+
+.folder-modal-loading p {
+    @apply m-0 font-medium;
+}
+
+.folder-modal-loading-info {
+    @apply max-w-xs text-sm opacity-75;
+}
+
+/* Error message */
+.folder-modal-error {
+    @apply rounded-lg bg-red-50 p-3 text-sm text-red-700;
+    @apply dark:bg-red-950/30 dark:text-red-300;
+}
