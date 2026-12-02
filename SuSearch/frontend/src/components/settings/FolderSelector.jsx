@@ -8,7 +8,7 @@ import './FolderSelector.css';
  * @param {string} props.selectedFolder - Currently selected folder path.
  * @param {Function} props.onSelectFolder - Handles folder selection.
  */
-export default function FolderSelector({selectedFolder, onSelectFolder}) {
+export default function FolderSelector({selectedFolder, onSelectFolder, disabled = false}) {
 
     return (
         <section className="folder-selector">
@@ -18,7 +18,7 @@ export default function FolderSelector({selectedFolder, onSelectFolder}) {
                 {selectedFolder || "Ingen mapp vald."}
             </p>
 
-            <button type="button" onClick={onSelectFolder}>
+            <button type="button" onClick={onSelectFolder} disabled={disabled}>
                 {selectedFolder ? "Ändra mapp" : "Välj mapp"} 
             </button>
         </section>

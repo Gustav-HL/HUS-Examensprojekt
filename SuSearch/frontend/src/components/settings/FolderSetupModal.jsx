@@ -11,7 +11,8 @@ export default function FolderSetupModal({
     onRemoveFolder,
     onClose,
     isScanning,
-    folderError
+    folderError,
+    isPreviewMode
 }) {
     const modalRef = useRef(null);
 
@@ -24,7 +25,7 @@ export default function FolderSetupModal({
      * Handles keyboard navigation inside the modal.
      */
     function handleKeyDown(event) {
-        if (event.key === 'Escape' && selectedFolder && !isScanning) {
+        if (event.key === 'Escape' && (selectedFolder || isPreviewMode) && !isScanning) {
             onClose();
         }
 
@@ -94,7 +95,13 @@ export default function FolderSetupModal({
                         <FolderSelector
                             selectedFolder={selectedFolder}
                             onSelectFolder={onSelectFolder}
+                            disabled={isPreviewMode}
                         />
+                        {isPreviewMode && (
+                            <p>
+                                Mappval är endast tillgängligt i desktopappen.
+                            </p>
+                        )}
 
                         {folderError && (
                             <p className="folder-modal-error" role="alert">
@@ -102,9 +109,9 @@ export default function FolderSetupModal({
                             </p>
                         )}
 
-                        {selectedFolder && (
+                        {(selectedFolder || isPreviewMode) && (
                             <div className="folder-modal-actions">
-                                {onRemoveFolder && (
+                                {selectedFolder && onRemoveFolder && !isPreviewMode && (
                                     <button
                                         type="button"
                                         className="folder-modal-remove"

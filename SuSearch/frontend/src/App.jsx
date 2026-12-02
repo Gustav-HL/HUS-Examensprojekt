@@ -49,7 +49,11 @@ export default function App() {
     return window.localStorage.getItem('selectedFolder') || '';
   });
 
-  const [showFolderModal, setShowFolderModal] = useState(!selectedFolder);
+    // Allow frontend preview during development.
+  const isPreviewMode = import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get('preview') === 'true';
+
+  const [showFolderModal, setShowFolderModal] = useState(!selectedFolder && !isPreviewMode);
   const [isScanning, setIsScanning] = useState(false);
   const [folderError, setFolderError] = useState('');
 
@@ -166,23 +170,24 @@ export default function App() {
   return (
     <div id="wrapper">
 
-      {(showFolderModal || !selectedFolder) && (
+      {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
         <FolderSetupModal
           selectedFolder={selectedFolder}
           onSelectFolder={handleSelectFolder}
           onRemoveFolder={handleRemoveFolder}
           onClose={() => {
-            if (selectedFolder && !isScanning) {
+            if ((selectedFolder || isPreviewMode) && !isScanning) {
               setFolderError('');
               setShowFolderModal(false);
             }
           }}
           isScanning={isScanning}
           folderError={folderError}
+          isPreviewMode={isPreviewMode}
         />
       )}
       
-      <div className="contents" inert={showFolderModal || !selectedFolder}>
+      <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
       {/* Shared header for SearchPage and ProjectPage. */}
       <Header
         variant={selectedProject ? 'project' : 'search'}
