@@ -1,0 +1,60 @@
+@reference "../../index.css";
+
+/* Document type section */
+.document-type-filter {
+  @apply w-full border-t border-lightgray pt-3;
+}
+
+.document-type-filter .filter-group-title {
+  @apply float-left mb-0 mr-4
+         flex min-h-[34px] w-auto items-center;
+}
+
+.document-type-options {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.document-type-option {
+  @apply min-h-[34px] w-fit gap-2;
+}
+
+.document-type-icon {
+  @apply h-4 w-4 shrink-0 text-primary/70;
+
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.document-type-option:hover .document-type-icon {
+  @apply text-primary;
+
+  transform: translateY(-1px);
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .document-type-filter {
+  @apply border-accent/20;
+}
+
+:root[data-theme="dark"] .document-type-icon {
+  @apply text-accent;
+}
+
+/* Responsive layout */
+@media (max-width: 480px) {
+  .document-type-filter .filter-group-title {
+    @apply float-none mb-2 mr-0 min-h-0;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .document-type-icon {
+    transition: none;
+  }
+
+  .document-type-option:hover .document-type-icon {
+    transform: none;
+  }
+}

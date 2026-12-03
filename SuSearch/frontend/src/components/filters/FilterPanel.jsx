@@ -1,79 +1,91 @@
-import { useState } from 'react';
-import AreaFilter from './AreaFilter';
-import MethodFilter from './MethodFilter';
+import KeywordFilter from './KeywordFilter';
+import DocumentTypeFilter from './DocumentTypeFilter';
 import ActiveFilters from './ActiveFilters';
-import "./FilterPanel.css";
-/**
- * Displays the filter panel and allows users to filter projects.
- * Handles opening and closing the panel and shows active filter count.
- *
- * @param {Object} props - Component properties.
- * @param {string} props.area - Currently selected area.
- * @param {Function} props.onAreaChange - Updates the selected area.
- * @param {Function} props.onClearFilters - Clears selected filters.
- * @param {string} props.method - Currently selected method.
- * @param {Function} props.onMethodChange - Updates the selected method.
- */
+import './FilterPanel.css';
 
+/**
+ * Displays the available filters and selected values.
+ */
 export default function FilterPanel({
-  area,
-  method,
-  onAreaChange,
-  onMethodChange,
+  selectedKeywords = [],
+  selectedDocumentTypes = [],
+  keywordOptions = [],
+  documentTypeOptions = [],
+  onKeywordChange,
+  onDocumentTypeChange,
   onClearFilters
 }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-
   return (
-    <>
-      <div className="filter-line">
+    <section
+      className="filter-panel"
+      aria-labelledby="filter-heading"
+    >
+      <div className="filter-header">
+        <div className="filter-heading-group">
+          <div className="filter-icon-container">
+            <img
+              className="filter-icon"
+              src="/images/filter.svg"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+
+          <div>
+            <h2 id="filter-heading" className="filter-title">
+              Filtrera sökresultat
+            </h2>
+
+            <p className="filter-subtitle">
+              Välj ett eller flera alternativ för att begränsa sökresultaten.
+            </p>
+          </div>
+        </div>
+
         <button
-          className="filter-button"
+          className="clear-button"
           type="button"
-          aria-expanded={isOpen}
-          aria-controls="filterPanel"
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={onClearFilters}
         >
-          <img
-            className="filter-icon"
-            src="/images/filter.svg"
-            alt=""
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
-          />
-
-          <span>Filtrera</span>
-        </button>
-
-        <ActiveFilters area={area} method={method} />
-      </div>
-
-      <div
-        className={`filter-panel ${isOpen ? 'open' : ''}`}
-        id="filterPanel"
-      >
-        <div className="filter-grid">
-          <AreaFilter
-            value={area}
-            onChange={onAreaChange}
-          />
-
-          <MethodFilter
-            value={method}
-            onChange={onMethodChange}
-          />
-        </div>
-
-        <div className="filter-actions">
-          <button
-            className="clear-button"
-            type="button"
-            onClick={onClearFilters}
           >
-            Nollställ
-          </button>
-        </div>
+            <path d="M3 12a9 9 0 1 1 3 6.7" />
+            <path d="M3 4v8h8" />
+          </svg>
+
+          Nollställ
+        </button>
       </div>
-    </>
+
+      <div className="filter-content">
+        <KeywordFilter
+          selectedKeywords={selectedKeywords}
+          options={keywordOptions}
+          onChange={onKeywordChange}
+        />
+
+        <DocumentTypeFilter
+          selectedDocumentTypes={selectedDocumentTypes}
+          options={documentTypeOptions}
+          onChange={onDocumentTypeChange}
+        />
+      </div>
+
+      <ActiveFilters
+        selectedKeywords={selectedKeywords}
+        selectedDocumentTypes={selectedDocumentTypes}
+        onKeywordRemove={onKeywordChange}
+        onDocumentTypeRemove={onDocumentTypeChange}
+      />
+    </section>
   );
 }

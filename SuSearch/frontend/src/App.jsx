@@ -1,15 +1,13 @@
-
 import { useState, useEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
+import FolderSetupModal from './components/settings/FolderSetupModal';
 import Test from './BackendTest';
-import TextSearch from './components/search/TextSearch';
-import DocumentSearch from './components/search/DocumentSearch';
-import DisplaySelectedDocumentTitle from './components/search/DisplaySelectedDocumentTitle';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
-import ThemeToggle from './components/layout/ThemeToggle';
+import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
+import { use } from 'react';
 
 
 /**
@@ -35,17 +33,35 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const [isHighContrast, setHighContrast] = useState(false);
+
+    useEffect(() =>{
+      document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+    }, [isHighContrast] )
+
+  const handleToggleContrast = () => {
+    setHighContrast((prev) => !prev);
+  };
+
   const [showTest, setShowTest] = useState(false);
 
   const [selectedFolder, setSelectedFolder] = useState(() => {
     return window.localStorage.getItem('selectedFolder') || '';
   });
 
+    // Allow frontend preview during development.
+  const isPreviewMode = import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get('preview') === 'true';
+
+  const [showFolderModal, setShowFolderModal] = useState(!selectedFolder && !isPreviewMode);
+  const [isScanning, setIsScanning] = useState(false);
+  const [folderError, setFolderError] = useState('');
+
   const [selectedProject, setSelectedProject] = useState(null);
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
- 
+
   /**
    * Opens the selected project.
    */
@@ -64,86 +80,140 @@ export default function App() {
    * Opens the folder selector through pywebview.
    */
   async function handleSelectFolder() {
-    if (!window.pywebview?.api?.select_folder) {
+    setFolderError('');
+
+    if (!window.pywebview?.api?.handle_documents) {
       console.warn('Folder selection requires pywebview');
+      setFolderError('Det gick inte att öppna mappväljaren.');
       return;
     }
 
+    setIsScanning(true);
+
     try {
-      const folder = await window.pywebview.api.select_folder();
+      const folder = await window.pywebview.api.handle_documents();
 
       if (folder) {
         setSelectedFolder(folder);
         localStorage.setItem('selectedFolder', folder);
+        setSearchResults([]);
+        setSelectedProject(null);
+        setShowFolderModal(false);
       }
     } catch (error) {
       console.error('Failed to select folder', error);
+      setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
+    } finally {
+      setIsScanning(false);
     }
   }
-  
-   /**
-   * Sends a document or text query to the backend. 
-   * Stores the returned search results in state.
+ 
+  /**
+   * Removes the selected folder from local storage.
    */
+  function handleRemoveFolder() {
+    setSelectedFolder('');
+    localStorage.removeItem('selectedFolder');
+    setSearchResults([]);
+    setSelectedProject(null);
+    setShowFolderModal(true);
+  }
+
+/**
+ * Sends a document or text query to the backend.
+ * Stores the returned search results in state.
+ */
   async function handleSearch(searchData) {
-      console.log('Sökning: ', searchData);
-      setIsLoading(true);
+    console.log('Sökning: ', searchData);
+    setIsLoading(true);
 
-      try {
-        let results = null;
+    try {
+      let results = null;
 
-        if (searchData.document) {
-          const base64data = await new Promise((resolve, reject) => {
-            const reader = new Filereader();
-            reader.onload = () => resolve(reader.result);
-            reader.onerror = reject;
-            reader.readAsDataURL(searchData.document);
-          });
+      if (searchData.document) {
+        const base64data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(searchData.document);
+        });
 
-          results = await window.pywebview.api.search_by_document({
-            name: searchData.document.name,
-            data: base64data,
-          });
-        }
-
-        else if (searchData.query) {
-          results = await window.pywebview.api.search_text(searchData.query);
-        }
-
-        setSearchResults(results ?? []);
-
-      } catch (error) {
-        console.error('Search failed', error);
-        setSearchResults([]);
-
-      } finally {
-        setIsLoading(false);
+        results = await window.pywebview.api.search_by_document({
+          name: searchData.document.name,
+          data: base64data,
+        });
       }
+
+      else if (searchData.query) {
+        results = await window.pywebview.api.search_text(searchData.query);
+      }
+      console.log(results);
+      const projects = Array.isArray(results)
+        ? results.map((item) => ({
+          ...item,
+          id: item.id ?? item.doc_id,
+          description: item.description ?? item.preview_text ?? ''
+        }))
+        : [];
+
+      setSearchResults(projects);
+
+    } catch (error) {
+      console.error('Search failed', error);
+      setSearchResults([]);
+
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
     <div id="wrapper">
 
+      {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
+        <FolderSetupModal
+          selectedFolder={selectedFolder}
+          onSelectFolder={handleSelectFolder}
+          onRemoveFolder={handleRemoveFolder}
+          onClose={() => {
+            if ((selectedFolder || isPreviewMode) && !isScanning) {
+              setFolderError('');
+              setShowFolderModal(false);
+            }
+          }}
+          isScanning={isScanning}
+          folderError={folderError}
+          isPreviewMode={isPreviewMode}
+        />
+      )}
+      
+      <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
       {/* Shared header for SearchPage and ProjectPage. */}
       <Header
         variant={selectedProject ? 'project' : 'search'}
         projectTitle={selectedProject?.title}
         onNavigate={handleBack}
         themeToggle={
+          <>
           <ThemeToggle
             theme={theme}
             onToggleTheme={handleToggleTheme}
           />
-        }
+          <ContrastToggle
+            isHighContrast={isHighContrast}
+            onToggleContrast={handleToggleContrast}
+      />
+      </>
+      }
       />
 
       {/* Preserve search state when navigating between pages. */}
       <div hidden={selectedProject !== null}>
-       
-      {/* SearchPage receives the search results and loading status.
+
+        {/* SearchPage receives the search results and loading status.
           When the user searches or selects a project,
           it calls the corresponding function in App. */}
-       <SearchPage
+        <SearchPage
           results={results}
           loading={isLoading}
           onSearch={handleSearch}
@@ -151,7 +221,7 @@ export default function App() {
         />
         <FolderSelector
           selectedFolder={selectedFolder}
-          onSelectFolder={handleSelectFolder}
+          onSelectFolder={() => setShowFolderModal(true)}
         />
       </div>
 
@@ -175,6 +245,7 @@ export default function App() {
         </div>
       )}
 
+     </div>
     </div>
   );
 }

@@ -1,104 +1,272 @@
 
-/* Filter section */
-.filter-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 12px;
-  padding-top: 14px;
-  margin: 14px 0 0;
-  border-top: 1px solid var(--line);
-}
-
-/* Filter button */
-.filter-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 38px;
-  padding: 0 6px;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  background: var(--paper);
-  color: var(--green-dark);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.filter-button:hover {
-  background: var(--hover);
-}
-
-.filter-button[aria-expanded="true"] {
-  background: var(--tint);
-}
-
-/* Filter icon */
-.filter-icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-/* Adjust icon colors in dark mode */
-:root[data-theme="dark"] .filter-icon {
-  filter: brightness(0) invert(1);
-}
+@reference "../../index.css";
 
 /* Filter panel */
 .filter-panel {
-  display: none;
-  width: 100%;
-  padding-top: 16px;
+  @apply mt-2 w-full overflow-hidden rounded-lg
+         border border-lightgray bg-white
+         font-ui text-navy;
+
+  box-shadow: 0 4px 16px rgb(20 44 70 / 5%);
+  animation: filter-panel-enter 250ms ease-out;
 }
 
-.filter-panel.open {
-  display: block;
+/* Header */
+.filter-header {
+  @apply flex items-center justify-between gap-3
+         border-b border-lightgray
+         bg-primary/[0.04] px-4 py-3;
 }
 
-/* Filter layout */
-.filter-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+.filter-heading-group {
+  @apply flex min-w-0 items-center gap-2.5;
 }
 
-/* Reset filters section */
-.filter-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 14px;
+.filter-icon-container {
+  @apply flex h-8 w-8 shrink-0 items-center
+         justify-center rounded-md bg-primary;
+}
+
+.filter-icon {
+  @apply h-4 w-4 brightness-0 invert;
+}
+
+.filter-title {
+  @apply m-0 font-ui text-sm font-semibold text-navy;
+}
+
+.filter-subtitle {
+  @apply mt-0.5 text-xs leading-5 text-navy/70;
+}
+
+/* Filter groups */
+.filter-content {
+  @apply flex flex-col gap-3 px-4 py-3;
+}
+
+.filter-group {
+  @apply m-0 min-w-0 border-0 p-0;
+}
+
+.filter-group-title {
+  @apply mb-2 w-full p-0 text-sm font-semibold text-navy;
+}
+
+.filter-empty-message {
+  @apply text-sm text-navy/60;
+}
+
+/* Shared checkbox option */
+.filter-option {
+  @apply relative flex min-h-[34px] min-w-0
+         cursor-pointer items-center gap-2
+         rounded-md border border-lightgray
+         bg-white px-3 py-1.5
+         text-[0.82rem] text-navy;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.filter-option:hover {
+  @apply border-primary/50 bg-primary/[0.04];
+
+  box-shadow: 0 3px 8px rgb(20 44 70 / 7%);
+  transform: translateY(-2px);
+}
+
+.filter-option:active {
+  transform: scale(0.98);
+}
+
+.filter-option:has(.filter-checkbox:checked) {
+  @apply border-primary bg-primary/[0.08];
+}
+
+.filter-option:has(.filter-checkbox:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Checkbox */
+.filter-checkbox {
+  @apply m-0 grid h-4 w-4 shrink-0
+         cursor-pointer appearance-none
+         place-content-center rounded-[4px]
+         border border-navy/40 bg-white;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.filter-checkbox::before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+
+  transform: rotate(-45deg) scale(0);
+  transition: transform 180ms cubic-bezier(0.2, 1.5, 0.5, 1);
+}
+
+.filter-checkbox:checked {
+  @apply border-primary bg-primary;
+}
+
+.filter-checkbox:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+
+.filter-option-text {
+  @apply min-w-0 flex-1 leading-5;
+  overflow-wrap: anywhere;
+}
+
+.filter-checkbox:checked + .filter-option-text {
+  @apply font-semibold;
 }
 
 /* Reset button */
 .clear-button {
-  border: none;
-  background: transparent;
-  color: var(--green-dark);
-  padding: 8px 0;
-  font-weight: 700;
-  cursor: pointer;
+  @apply inline-flex shrink-0 cursor-pointer items-center
+         justify-center gap-1.5 rounded-md
+         border border-primary/25 bg-white
+         px-2.5 py-1.5 text-[0.8rem]
+         font-semibold text-primary;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .clear-button:hover {
-  text-decoration: underline;
+  @apply border-primary bg-primary text-white;
 }
 
-@media (max-width: 720px) {
-  .filter-grid {
-    grid-template-columns: 1fr;
+.clear-button:active {
+  transform: scale(0.96);
+}
+
+.clear-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.clear-button svg {
+  transition: transform 250ms ease;
+}
+
+.clear-button:hover svg {
+  transform: rotate(-35deg);
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .filter-panel {
+  @apply border-accent/25 bg-navy text-white;
+}
+
+:root[data-theme="dark"] .filter-header {
+  @apply border-accent/20 bg-primary/20;
+}
+
+:root[data-theme="dark"] .filter-title,
+:root[data-theme="dark"] .filter-group-title {
+  @apply text-white;
+}
+
+:root[data-theme="dark"] .filter-subtitle,
+:root[data-theme="dark"] .filter-empty-message {
+  @apply text-white/70;
+}
+
+:root[data-theme="dark"] .filter-option {
+  @apply border-white/20 bg-white/5 text-white;
+}
+
+:root[data-theme="dark"] .filter-option:hover {
+  @apply border-accent/70 bg-accent/10;
+}
+
+:root[data-theme="dark"]
+.filter-option:has(.filter-checkbox:checked) {
+  @apply border-accent bg-accent/15;
+}
+
+:root[data-theme="dark"] .filter-checkbox {
+  @apply border-white/50 bg-navy;
+}
+
+:root[data-theme="dark"] .filter-checkbox:checked {
+  @apply border-accent bg-accent;
+}
+
+:root[data-theme="dark"] .filter-checkbox::before {
+  border-color: var(--color-navy);
+}
+
+:root[data-theme="dark"] .clear-button {
+  @apply border-accent/40 bg-transparent text-accent;
+}
+
+:root[data-theme="dark"] .clear-button:hover {
+  @apply border-accent bg-accent text-navy;
+}
+
+/* Entry animation */
+@keyframes filter-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 
-  .filter-line {
-    flex-wrap: wrap;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+/* Responsive layout */
+@media (max-width: 640px) {
+  .filter-header {
+    @apply flex-wrap px-3 py-2.5;
+  }
+
+  .filter-content {
+    @apply gap-3 px-3 py-3;
+  }
+
+  .filter-heading-group {
+    @apply items-start;
+  }
+
+  .filter-option {
+    @apply px-2 py-1.5;
+  }
+}
+
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .filter-button {
+  .filter-panel,
+  .filter-option,
+  .filter-checkbox,
+  .filter-checkbox::before,
+  .clear-button,
+  .clear-button svg {
+    animation: none;
     transition: none;
+  }
+
+  .filter-option:hover,
+  .filter-option:active,
+  .clear-button:active,
+  .clear-button:hover svg {
+    transform: none;
   }
 }

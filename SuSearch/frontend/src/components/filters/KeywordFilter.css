@@ -1,0 +1,21 @@
+@reference "../../index.css";
+
+/* Keyword filter layout */
+.keyword-filter {
+  @apply w-full;
+}
+
+.keyword-options {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.keyword-options .filter-option {
+  @apply w-fit max-w-full;
+}
+
+/* Responsive layout */
+@media (max-width: 480px) {
+  .keyword-options {
+    @apply gap-1.5;
+  }
+}
