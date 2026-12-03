@@ -40,3 +40,6 @@
 :root[data-theme="dark"] .folder-icon-btn:hover {
   @apply bg-primary/50 text-white rounded-lg;
 }
+
+/* WCAG - accessibility mode */
+

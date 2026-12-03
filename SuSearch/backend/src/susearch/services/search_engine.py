@@ -1,7 +1,7 @@
 import json
 import torch
 from pathlib import Path
-from .file_handler import FileHandler
+from .meta_text_extractor import MetaTextExtractor
 from .keyword_matcher import KeywordMatcher
 from models.document import Document
 from models.chunk import Chunk
@@ -11,7 +11,7 @@ from services.vector_extractor import Vectorizer
 class SearchEngine:
     def __init__(self, data_extractor, database):
         self._data_extractor = data_extractor
-        self._file_handler = FileHandler()
+        self._file_handler = MetaTextExtractor()
         self._database = database
 
     def process_text(self, text: str, source_name: str, file_path: Path | None = None) -> Document:
@@ -156,14 +156,17 @@ class SearchEngine:
             if effective_query_ner and has_doc_ner:
                 ner_score, matched_ner = matcher.score_ner_chunks(effective_query_ner, doc_ner_chunks)
                 total_score = round(
-                    (0.55 * cos_score) + (0.30 * keyword_score) + (0.15 * ner_score), 4,
+                    (0.40 * cos_score) + (0.40 * keyword_score) + (0.20 * ner_score), 4,
                 )
 
             else:
                 ner_score, matched_ner = 0.0, []
                 total_score = round(
-                    (0.55 * cos_score) + (0.45 * keyword_score), 4,
+                    (0.45 * cos_score) + (0.55 * keyword_score), 4,
                 )
+
+            if total_score < 0.45:
+                continue
 
             ranked_results.append({
                 "doc_id": doc_row["id"],
