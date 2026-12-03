@@ -22,6 +22,7 @@ class Chunk:
             #f"text: {self.text}, \n"
             f"id: {self.id}, \n"
             f"source: {self.source}, \n"
+            f"keywords: null, \n"
             f"ner: {formatted_ner}, \n"
             # f"vector: {self.vector}" # Enable if you want to print ALOT of numbers
         )
