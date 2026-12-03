@@ -18,17 +18,10 @@ class Chunk:
             for entity in ner_items
         ]
 
-        keyword_items = getattr(self, "keywords", []) 
-        formatted_keywords = [
-            f"{keyword['keyword']} ({keyword['score']:.4f}) "
-            for keyword in keyword_items
-        ]
-
         return (
             #f"text: {self.text}, \n"
             f"id: {self.id}, \n"
             f"source: {self.source}, \n"
-            f"keywords: {formatted_keywords}, \n"
             f"ner: {formatted_ner}, \n"
             # f"vector: {self.vector}" # Enable if you want to print ALOT of numbers
         )

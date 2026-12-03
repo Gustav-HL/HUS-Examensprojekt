@@ -2,7 +2,6 @@ import sqlite3
 from pathlib import Path
 import json
 from array import array
-from models.document import Document
 from models.chunk import Chunk
 
 
