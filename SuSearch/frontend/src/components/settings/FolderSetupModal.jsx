@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import FolderSelector from './FolderSelector';
+import { ContrastToggle } from '../layout/ThemeToggle';
 import './FolderSetupModal.css';
 
 /**
@@ -12,7 +13,9 @@ export default function FolderSetupModal({
     onClose,
     isScanning,
     folderError,
-    isPreviewMode
+    isPreviewMode,
+    isHighContrast,
+    onToggleContrast
 }) {
     const modalRef = useRef(null);
 
@@ -67,6 +70,12 @@ export default function FolderSetupModal({
                 aria-labelledby="folder-modal-title"
                 aria-describedby="folder-modal-description"
             >
+                <div className="folder-modal-accessibility">
+                    <ContrastToggle
+                        isHighContrast={isHighContrast}
+                        onToggleContrast={onToggleContrast}
+                    />
+                </div>
                 <h2 id="folder-modal-title">
                     {selectedFolder
                         ? 'Hantera projektmapp'
