@@ -167,11 +167,15 @@ class SearchEngine:
 
             if total_score < 0.45:
                 continue
+            
+            metadata = doc_row.get("metadata") or {}
 
             ranked_results.append({
                 "doc_id": doc_row["id"],
                 "title": doc_row["name"],
                 "file_path": doc_row["path"],
+                "creation_date": metadata.get("creation_date"),
+                "author": metadata.get("author"),
                 "score": total_score,
                 "keyword_score": keyword_score,
                 "ner_score": ner_score,
