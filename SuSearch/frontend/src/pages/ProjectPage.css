@@ -232,7 +232,7 @@
 
 /* WCAG - accessibility mode */
 :root[data-contrast="high"] .project-page {
-    @apply bg-navy text-yellow-300 text-xl;
+    @apply bg-navy text-yellow-300 text-2xl;
 }
 
 :root[data-contrast="high"] .project-main div > p {
@@ -270,4 +270,25 @@
 
 :root[data-contrast="high"] .project-main h2 {
     @apply text-yellow-300 text-2xl font-bold;
+}
+
+:root[data-contrast="high"] .related-projects h2 {
+    @apply text-yellow-300 text-2xl font-bold;
+}
+
+:root[data-contrast="high"] .related-project-card {
+    @apply bg-navy border border-yellow-300;
+}
+
+:root[data-contrast="high"] .related-project-card h3 {
+    @apply text-yellow-300 text-xl font-bold;
+}
+
+:root[data-contrast="high"] .related-project-card p {
+    @apply text-yellow-300 text-xl leading-relaxed;
+}
+
+:root[data-contrast="high"] .related-project-card button {
+    @apply bg-navy text-yellow-300 text-xl font-semibold
+           border border-yellow-300;
 }
