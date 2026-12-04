@@ -7,6 +7,7 @@ import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
+import FolderToggle from './components/layout/FolderToggle';
 import { use } from 'react';
 
 
@@ -203,10 +204,12 @@ export default function App() {
             isHighContrast={isHighContrast}
             onToggleContrast={handleToggleContrast}
       />
-      </>
-      }
-      />
-
+      <FolderToggle
+                onToggleFolder={() => setShowFolderModal(true)}
+            />
+        </>
+    }
+/>
       {/* Preserve search state when navigating between pages. */}
       <div hidden={selectedProject !== null}>
 
@@ -219,10 +222,7 @@ export default function App() {
           onSearch={handleSearch}
           onSelectProject={handleSelectProject}
         />
-        <FolderSelector
-          selectedFolder={selectedFolder}
-          onSelectFolder={() => setShowFolderModal(true)}
-        />
+        
       </div>
 
       {/* Display the selected project. */}
