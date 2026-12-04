@@ -24,7 +24,7 @@ export default function FilterPanel({
   return (
     
     <section
-      className="filter-panel"
+      className={`filter-panel ${helpMode ? 'overflow-visible!' : ''}`}
       aria-labelledby="filter-heading"
     >
       <div className="filter-header">
@@ -92,7 +92,14 @@ export default function FilterPanel({
           selectedDocumentTypes={selectedDocumentTypes}
           options={documentTypeOptions}
           onChange={onDocumentTypeChange}
+          
         />
+        {/* Displays contextual help for the filtering options. */}
+        {helpMode && (
+            <HelpBox id="help-filter" position="bottom">
+                {searchHelpTexts.filter}
+            </HelpBox>
+        )}
       </div>
 
       <ActiveFilters

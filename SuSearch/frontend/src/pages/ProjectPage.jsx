@@ -3,6 +3,7 @@ import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import { projectHelpTexts } from '../components/help/HelpTexts';
 import HelpBox from '../components/help/HelpBox';
+import { useState, useLayoutEffect } from 'react';
 import './ProjectPage.css';
 /**
  * Displays information about the selected project
@@ -31,6 +32,44 @@ export default function ProjectPage({
     const helpTextHighlight = helpMode
         ? `${helpHighlight} w-fit bg-background! dark:bg-navy!`
         : '';
+    // Stores the connector coordinates between the archive button and help box.
+const [archiveConnector, setArchiveConnector] = useState(null);
+
+// Updates the connector when contextual help is active.
+useLayoutEffect(() => {
+    if (!helpMode || !project) {
+        setArchiveConnector(null);
+        return;
+    }
+
+    const updateConnector = () => {
+        const archive = document.getElementById('help-archive-target');
+        const helpBox = document.getElementById('help-back');
+
+        if (!archive || !helpBox) return;
+        // Retrieves the size and position of both elements
+        // relative to the viewport.
+        const archiveRect = archive.getBoundingClientRect();
+        const boxRect = helpBox.getBoundingClientRect();
+
+             setArchiveConnector({
+            x1: archiveRect.left + archiveRect.width / 2,
+            y1: archiveRect.bottom,
+            x2: boxRect.left + boxRect.width / 2,
+            y2: boxRect.top
+        });
+    };
+    updateConnector();
+
+    window.addEventListener('resize', updateConnector);
+    window.addEventListener('scroll', updateConnector, true);
+
+    return () => {
+        window.removeEventListener('resize', updateConnector);
+        window.removeEventListener('scroll', updateConnector, true);
+    };
+    // Recalculates the connector when help mode or the selected project changes.
+}, [helpMode, project]);
 
     if (!project) {
         return (
@@ -58,7 +97,22 @@ export default function ProjectPage({
                     onClick={onCloseHelp}
                 />
             )}
-
+            {/* Connects the archive button to the shared navigation help box. */}
+            {helpMode && archiveConnector && (
+                <svg
+                    className="fixed inset-0 z-50 h-full w-full pointer-events-none"
+                    aria-hidden="true"
+                >
+                    <line
+                        x1={archiveConnector.x1}
+                        y1={archiveConnector.y1}
+                        x2={archiveConnector.x2}
+                        y2={archiveConnector.y2}
+                        stroke="white"
+                        strokeWidth="2"
+                    />
+                </svg>
+            )}
             <div className="project-page-container">
 
                 {/* Displays contextual help for the back button. */}
@@ -73,7 +127,7 @@ export default function ProjectPage({
                     </button>
 
                     {helpMode && (
-                        <HelpBox id="help-back" position="bottom">
+                        <HelpBox id="help-back" position="right">
                             {projectHelpTexts.back}
                         </HelpBox>
                     )}

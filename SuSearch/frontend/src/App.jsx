@@ -158,7 +158,9 @@ const handleCloseHelp = () => {
           variant={selectedProject ? 'project' : 'search'}
           projectTitle={selectedProject?.title}
           onNavigate={handleBack}
+          helpMode={helpMode}
           themeToggle={
+            
             <>
               <ThemeToggle
                 theme={theme}
@@ -197,6 +199,7 @@ const handleCloseHelp = () => {
         <FolderSelector
           selectedFolder={selectedFolder}
           onSelectFolder={handleSelectFolder}
+          helpMode={helpMode}
         />
       </div>
 

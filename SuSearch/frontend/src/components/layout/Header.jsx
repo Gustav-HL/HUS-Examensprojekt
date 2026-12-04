@@ -11,13 +11,15 @@ import './Header.css';
  * @param {Function} [props.onNavigate] - Navigates back to search.
  * @param {React.ReactNode} [props.themeToggle] - Theme toggle.
  * @param {React.ReactNode} [props.helpToggle] - Contextual help toggle.
+ * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  */
 export default function Header({
   variant = 'search',
   projectTitle = '',
   onNavigate,
   themeToggle,
-  helpToggle
+  helpToggle,
+  helpMode = false
 }) {
   const isProjectPage = variant === 'project';
 
@@ -64,13 +66,19 @@ export default function Header({
         {isProjectPage && (
           <nav className="app-header__nav" aria-label="Brödsmulnavigering">
             <button
+              id="help-archive-target"
               type="button"
-              className="app-header__nav-link"
+              className={`app-header__nav-link ${
+                helpMode
+                  ? 'relative z-50 rounded-lg shadow-[0_0_8pt_#fff] bg-background! dark:bg-navy!'
+                  : ''
+              }`}
               onClick={() => onNavigate?.('search')}
               disabled={!onNavigate}
+              aria-describedby={helpMode ? 'help-back' : undefined}
             >
               Arkiv
-            </button>
+          </button>
             <span className="app-header__separator" aria-hidden="true">/</span>
             <span
               className="app-header__project-title"

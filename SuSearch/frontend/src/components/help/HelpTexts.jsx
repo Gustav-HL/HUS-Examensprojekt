@@ -4,65 +4,69 @@
 
 export const searchHelpTexts = {
   searchInput:
-    'Här kan du söka med enstaka ord eller beskriva det med hela meningar.',
+    'searchInput Här kan du söka med enstaka ord eller beskriva det med hela meningar.',
 
   searchButton:
-    'Klicka på Sök för att hitta material som matchar din text',
+    'searchButton Klicka på Sök för att hitta material som matchar din text',
 
   document:
-    'Välj ett dokument som sökunderlag',
+    'document Välj ett dokument som sökunderlag',
 
   keywords:
     'keywords SOMETHING',
 
   documentType:
-    'När du laddar upp ett dokument så startar sökning automatiskt',
+    'documentType När du laddar upp ett dokument så startar sökning automatiskt',
 
   reset:
-    'Ta bort alla valda filter',
+    'reset Ta bort alla valda filter',
+
+    filter: 'filter Du kan begränsa dina sökresultat genom att välja relevanta nyckelord och dokumenttyper Du kan också ha flera filter aktiva samtidigt',
 
   theme:
-    'Växla mellan ljust och mörkt läge',
+    'theme Växla mellan ljust och mörkt läge',
 
-  contrast: 'Växla mellan standardläge och högkontrastläge.',
+  contrast: 'contrast Växla mellan standardläge och högkontrastläge.',
 
-  selectedDocument: 'Här visas dokumentet som används som sökunderlag',
+  selectedDocument: 'selectedDocumentHär visas dokumentet som används som sökunderlag',
 
   close:
     'close SOMETHING',
 
   viewProject:
-    'viewProject SOMETHING',
+    'viewProject TBC',
+
+  folder: 'Välj eller ändra den projektmapp som används som underlag för sökningen.',
 };
 
 export const projectHelpTexts = {
   back:
-    'Gå tillbaka till sökresultaten för att undersöka andra träffar.',
+    'backGå tillbaka till sökresultaten för att undersöka andra träffar.',
 
   about:
-    'Här visas text från dokumentet',
+    'about Här visas text från dokumentet',
 
   facts:
-     'Här visas tillgängli metadata om dokumentet',
+     'facts TBC ',
 
   organization:
-    'organization SOMETHING',
+    'organization TBC',
 
   location:
-    'location SOMETHING',
+    'location TBC',
 
   status:
-    'status SOMETHING',
+    'status TBC',
 
   period:
-    'period SOMETHING',
+    'period TBC',
 
   area:
-    'Här visas uppgiften om vilket område träffen hör till, om den finns tillgänglig',
+    'area TBC',
 
   partners:
-    'Här visas uppgifter om samarbetspartner, om de finns tillgängliga',
+    'partners TBC ',
 
   relatedProjects:
-    'Här visas relaterade träffar, om det finns några. Öppna en träff för att undersöka innehållet',
+    'relatedProjects Här visas relaterade träffar, om det finns några. Öppna en träff för att undersöka innehållet',
 };
