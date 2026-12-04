@@ -76,7 +76,7 @@ export default function ProjectPage({
                     projects={relatedProjects}
                     onSelectProject={onSelectProject}
                 />
-
+                
             </div>
         </main>
     );

@@ -251,6 +251,85 @@
   }
 }
 
+
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .filter-panel {
+  @apply border-accent/25 bg-navy text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .filter-header {
+  @apply border-accent/20 bg-primary/20;
+}
+
+:root[data-contrast="high"] .filter-title,
+:root[data-contrast="high"] .filter-group-title {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .filter-subtitle,
+:root[data-contrast="high"] .filter-empty-message {
+  @apply text-yellow-300 text-lg;
+}
+
+:root[data-contrast="high"] .filter-icon-container {
+  @apply h-10 w-10;
+}
+
+:root[data-contrast="high"] .filter-icon {
+  @apply h-6 w-6;
+}
+
+:root[data-contrast="high"] .filter-option {
+  @apply border-white/20 bg-white/5 text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .filter-option:hover {
+  @apply border-accent/70 bg-accent/10;
+}
+
+:root[data-contrast="high"]
+.filter-option:has(.filter-checkbox:checked) {
+  @apply border-primary  bg-accent/15;
+}
+
+:root[data-contrast="high"] .filter-checkbox {
+  @apply border-white/50 bg-navy;
+}
+
+:root[data-contrast="high"] .filter-checkbox:checked {
+  @apply border-accent bg-accent;
+}
+
+:root[data-contrast="high"] .filter-checkbox::before {
+  border-color: var(--color-navy);
+}
+
+:root[data-contrast="high"] .clear-button {
+  @apply border-transparent bg-primary text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .clear-button:hover {
+  @apply border-transparent bg-navy/80 text-yellow-300;
+}
+
+:root[data-contrast="high"] .active-filter-tag {
+  @apply border-transparent bg-primary text-yellow-300 text-lg;
+}
+
+:root[data-contrast="high"] .active-filter-tag:hover {
+  @apply border-transparent bg-navy/80 text-yellow-300;
+}
+
+:root[data-contrast="high"] .active-filter-count {
+  @apply text-lg text-yellow-300 text-lg;
+}
+
+:root[data-contrast="high"] .document-type-icon {
+  @apply text-yellow-300;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   .filter-panel,
