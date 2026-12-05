@@ -73,6 +73,7 @@ class LocalDataStorage:
         document_data = document_data or document.serialize_object_data()
 
         keywords = document_data["keywords"]
+        preview_text = document_data["preview_text"]
         metadata = document_data.get("metadata") or {}
         file_path = Path(document_data["path"])
 
@@ -100,9 +101,10 @@ class LocalDataStorage:
                     creator,
                     creation_date,
                     modification_date,
-                    keywords
+                    keywords, 
+                    preview_text
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     document_data["id"],
@@ -114,6 +116,7 @@ class LocalDataStorage:
                     metadata.get("creation_date"),
                     metadata.get("modification_date"),
                     keywords_json,
+                    preview_text,
                 ),
             )
             if should_close:
@@ -271,6 +274,7 @@ class LocalDataStorage:
                     "name": Path(document_data["file_path"]).name,
                     "path": document_data["file_path"],
                     "keywords": json.loads(document_data["keywords"]),
+                    "preview_text": document_data["preview_text"],
                     "metadata": {
                         "doc_title": document_data["title"],
                         "file_type": document_data["file_type"],

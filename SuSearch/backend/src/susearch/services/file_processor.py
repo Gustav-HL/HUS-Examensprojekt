@@ -48,11 +48,12 @@ class FileProcessor:
                     self.status_report(f"Done with {name}")
                 
             except Exception as e:
-                print(f"Error processing file: {e}")
+                print(f"Error processing file {name}: {e}")
 
     def process_document(self, name: str, folder: str ):
         raw_text = self.meta_text_extractor.extract_text(folder)
         metadata = self.meta_text_extractor.extract_metadata(folder)
+        preview_text = self.meta_text_extractor.extract_preview(raw_text)
         keyword_extractor = self.data_extractor._keyword_extractor
         extract_yake = keyword_extractor.get_yake([raw_text])
         full_extract_yake = extract_yake[0] if extract_yake else []
@@ -61,6 +62,7 @@ class FileProcessor:
             name = name,
             path = folder,
             raw_text = raw_text,
+            preview_text = preview_text,
             keywords = full_extract_yake,
             metadata = metadata
         )

@@ -24,6 +24,7 @@ pip install -r requirements.txt
 pip install fonttools
 pip install langchain-text-splitters yake
 pip install transformers torch
+pip install sumy nltk
 ```
 
 
