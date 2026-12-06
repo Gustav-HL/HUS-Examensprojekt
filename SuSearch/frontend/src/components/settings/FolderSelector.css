@@ -10,7 +10,7 @@
     @apply mb-2 text-lg font-semibold;
 }
 
-.folder-selector p {
+.folder-selector > p {
     @apply mb-3 break-all text-sm;
 }
 
