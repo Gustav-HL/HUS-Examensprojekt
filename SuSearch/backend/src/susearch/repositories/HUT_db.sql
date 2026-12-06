@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS "Documents" (
     "creation_date" TEXT,
     "modification_date" TEXT,
     "keywords" TEXT,
+	"preview_text" TEXT,
     PRIMARY KEY("doc_id")
 );
 CREATE TABLE IF NOT EXISTS "Chunks" (

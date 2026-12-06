@@ -18,6 +18,7 @@ export default function ProjectPage({
     onBack,
     onSelectProject
 }) {
+    console.log(project)
     if (!project) {
         return (
             <main className="project-page">

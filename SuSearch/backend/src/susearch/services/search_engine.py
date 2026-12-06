@@ -7,6 +7,8 @@ from models.document import Document
 from models.chunk import Chunk
 from services.cosine_similarity import cosineSimilarityCalculator
 from services.vector_extractor import Vectorizer
+from collections import Counter
+import csv
 
 class SearchEngine:
     def __init__(self, data_extractor, database):
@@ -29,11 +31,13 @@ class SearchEngine:
         yake_result = self._data_extractor._keyword_extractor.get_yake([text])
         keywords = yake_result[0] if yake_result else []
         metadata = self._file_handler.extract_metadata(file_path) if file_path else {}
+        preview_text = self._file_handler.extract_preview(text) if file_path else ""
 
         doc = Document(
             name=source_name,
             path=file_path if file_path else Path(source_name),
             raw_text=text,
+            preview_text=preview_text,
             keywords=keywords,
             metadata=metadata,
         )
@@ -89,7 +93,41 @@ class SearchEngine:
         processed_query = self.process_text(search_query, "query_text")
         print("Query Processed")
         return processed_query
+    
+    def get_all_documents(self) -> list[dict]:
+        """
+        Return all stored documents from the database with their keywords and NER
+        in the same dictionary format as search().
+        """
+        documents_from_db = self._database.get_document_data()
+        if not documents_from_db:
+            return []
 
+        ner_from_document_db = self._database.get_all_document_ner()
+
+        results = []
+        for doc_row in documents_from_db:
+            metadata = doc_row.get("metadata") or {}
+            doc_id = doc_row["id"]
+
+            results.append({
+                "doc_id": doc_id,
+                "title": doc_row["name"],
+                "file_path": doc_row["path"],
+                "creation_date": metadata.get("creation_date"),
+                "preview_text": doc_row.get("preview_text", ""),
+                "author": metadata.get("author"),
+                "score": 0.0,
+                "keyword_score": 0.0,
+                "ner_score": 0.0,
+                "cos_score": 0.0,
+                "keywords": doc_row.get("keywords") or [],
+                "entities": ner_from_document_db.get(doc_id, []),
+                "matched_keywords": [],
+                "matched_ner": [],
+            })
+
+        return results
 
     def search(self, search_query_or_document: Document, return_amount = 30):
         """
@@ -144,8 +182,40 @@ class SearchEngine:
             document_cos_scores[doc_id] = max(document_cos_scores.get(doc_id, 0.0), data["score"])
 
         print("DB docs:", len(documents_from_db), "Keyword results:", len(keyword_results))
+
+        total_docs = len(documents_from_db)
+        entity_doc_counts = Counter()
+
+        for chunks in ner_from_document_db.values():
+            all_unique_entities = {
+                (enttity.get("word") if isinstance(enttity, dict) else str(enttity)).lower().strip()
+                for chunk in chunks if chunk
+                for enttity in chunk
+            }
+            entity_doc_counts.update(all_unique_entities)
+
+        # # Write ALL entities in the database as CSV
+        # with open("ner_prevalence.csv", mode="w", newline="", encoding="utf-8-sig") as f:
+        #     writer = csv.writer(f)
+        #     writer.writerow(["entity", "doc_count", "total_docs", "prevalence_pct"])
+
+        #     for entity, count in entity_doc_counts.most_common():
+        #         prevalence_pct = round((count / total_docs) * 100, 2) if total_docs > 0 else 0.0
+        #         writer.writerow([entity, count, total_docs, prevalence_pct])
+
+            
         ranked_results = []
+        keyword_doc_counts = Counter()
         for doc_row, keyword_result in zip(documents_from_db, keyword_results):
+
+            count_keywords = [
+                (keyword.get("word") or keyword.get("keyword") or "" if isinstance(keyword, dict) else str(keyword)).lower().strip()
+                for keyword in keyword_result.get("keywords", [])
+                if keyword
+            ]
+
+            keyword_doc_counts.update(count_keywords)
+
             cos_score = document_cos_scores.get(doc_row["id"], 0.0)
             keyword_score = keyword_result["score"]
 
@@ -157,7 +227,9 @@ class SearchEngine:
             ner_score, matched_ner = 0.0, []
             # check if there is NER entities in the query and the db document
             if effective_query_ner and has_doc_ner:
-                ner_score, matched_ner = matcher.score_ner_chunks(effective_query_ner, doc_ner_chunks)
+                ner_score, matched_ner = matcher.score_ner_chunks(effective_query_ner, doc_ner_chunks, entity_doc_counts=entity_doc_counts, total_docs=total_docs)
+
+            if effective_query_ner and has_doc_ner:
                 total_score = (0.40 * cos_score) + (0.40 * keyword_score) + (0.20 * ner_score)
             
             elif keyword_score > 0:
@@ -179,6 +251,7 @@ class SearchEngine:
                 "title": doc_row["name"],
                 "file_path": doc_row["path"],
                 "creation_date": metadata.get("creation_date"),
+                "preview_text": doc_row.get("preview_text", ""),
                 "author": metadata.get("author"),
                 "score": total_score,
                 "keyword_score": keyword_score,
@@ -189,6 +262,14 @@ class SearchEngine:
                 "matched_keywords": keyword_result["matched_keywords"],
                 "matched_ner": matched_ner,
             })
+        # # Write ALL keywords in the database as CSV
+        # with open("keyword_prevalence.csv", mode="w", newline="", encoding="utf-8-sig") as f:
+        #     writer = csv.writer(f)
+        #     writer.writerow(["keyword", "doc_count", "total_docs", "prevalence_pct"])
+        #     writer.writerows(
+        #         (kw, count, total_docs, round((count / total_docs) * 100, 2) if total_docs > 0 else 0.0)
+        #         for kw, count in keyword_doc_counts.most_common()
+        #     )
 
         # sort by score from match
         ranked_results.sort(key=lambda item: item["score"], reverse=True)
