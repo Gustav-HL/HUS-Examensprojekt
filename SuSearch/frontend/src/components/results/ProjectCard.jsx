@@ -1,4 +1,6 @@
 import ProjectTags from "./ProjectTags";
+import HelpBox from '../help/HelpBox';
+import { searchHelpTexts } from '../help/HelpTexts';
 import './ProjectCard.css';
 /**
  * Displays a project card with its title, description,
@@ -38,20 +40,20 @@ function ProjectCard({
 ].map((match) => match.query_keyword);
 
     return (
-        <article className="project-card">
-            {project.area && (
-                <p className="project-card-area">
-                    {project.area}
+        <article 
+            className={`project-card ${helpHighlight}`}
+            aria-describedby={helpHighlight ? 'help-project-card' : undefined}
+            >
+                {project.area && (
+                    <p className="project-card-area">
+                        {project.area}
+                    </p>
+                )}
+                <h3>{project.title}</h3>
+                <p className="project-card-description">
+                    {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
                 </p>
-            )}
-
-            <h3>{project.title}</h3>
-
-            <p className="project-card-description">
-                {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
-            </p>
-
-            <footer className="project-card-footer">
+                <footer className="project-card-footer">
                 {project.matched_ner?.length > 0 && (
                     <div className="project-card-tags">
                         <ProjectTags tags={tags.slice(0,4)} />
@@ -61,15 +63,23 @@ function ProjectCard({
                 {project.id != null && (
                     <button
                         type="button"
-                        className={`project-card-link ${helpHighlight}`}
+                        className="project-card-link"
                         onClick={() => onSelectProject?.(project)}
                     >
                         Visa projekt
                     </button>
                 )}
             </footer>
+
+        {/* Displays contextual help for the highlighted project card. */}
+            {helpHighlight && (
+                <HelpBox id="help-project-card" position="right">
+                    {searchHelpTexts.viewProject}
+                </HelpBox>
+            )}
         </article>
     );
 }
+
 
 export default ProjectCard;

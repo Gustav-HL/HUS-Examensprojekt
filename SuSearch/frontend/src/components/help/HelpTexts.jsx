@@ -28,13 +28,13 @@ export const searchHelpTexts = {
 
   contrast: 'contrast Växla mellan standardläge och högkontrastläge.',
 
-  selectedDocument: 'selectedDocumentHär visas dokumentet som används som sökunderlag',
+  selectedDocument: 'selectedDocument Här visas dokumentet som används som sökunderlag',
 
   close:
     'close SOMETHING',
 
   viewProject:
-    'viewProject TBC',
+    'viewProject Här visas dokumentets titel, en kort textutdrag och eventuella matchande nyckelord. Klicka på kortet för att öppna nytt fönster med mer info',
 
   folder: 'Välj eller ändra den projektmapp som används som underlag för sökningen.',
 };

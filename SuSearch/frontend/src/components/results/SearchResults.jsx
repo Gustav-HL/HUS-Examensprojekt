@@ -22,12 +22,12 @@ export default function SearchResults({
   return (
     <div className="search-results">
       <div className="project-list">
-        {results.map((project) => (
+        {results.map((project, index) => (
           <ProjectCard
             key={project.id}
             project={project}
             onSelectProject={onSelectProject}
-            helpHighlight={helpHighlight}
+            helpHighlight={index === 0 ? helpHighlight : ''}
           />
         ))}
       </div>
