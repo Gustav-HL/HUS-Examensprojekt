@@ -30,7 +30,7 @@ function ProjectCard({ project, onSelectProject }) {
 
     const entities = (project.matched_ner ?? []).map((m) => m.query_keyword);
     const keywords = (project.matched_keywords ?? []).map((m) => m.query_keyword);
-    
+
     return (
         <article className="project-card">
             {project.area && (
@@ -49,28 +49,22 @@ function ProjectCard({ project, onSelectProject }) {
                    border-lightgray pt-[15px]
                    dark:border-accent/25">
                 {(entities.length > 0 || keywords.length > 0) && (
-                    <div className="project-card-tags">
+                    <div className="project-card-tags flex-1 min-w-0">
                         <ProjectTags entities={entities} keywords={keywords} />
                     </div>
                 )}
 
-    {project.matched_ner?.length > 0 && (
-        <div className="flex-1 min-w-0">
-            <ProjectTags tags={tags.slice(0, 4)} />
-        </div>
-    )}
-
-    {project.id != null && (
-        <button
-            type="button"
-            className="project-card-link shrink-0 whitespace-nowrap"
-            onClick={() => onSelectProject?.(project)}
-        >
-            Visa projekt
-        </button>
-    )}
-</footer>
-            </article>
+                {project.id != null && (
+                    <button
+                        type="button"
+                        className="project-card-link shrink-0 whitespace-nowrap"
+                        onClick={() => onSelectProject?.(project)}
+                    >
+                        Visa projekt
+                    </button>
+                )}
+            </footer>
+        </article>
     );
 }
 
