@@ -10,28 +10,27 @@ import './ProjectCard.css';
  * @param {Function} props.onSelectProject - Opens the selected project.
  */
 
-function LimitTextLength(text, maxLength = 500){
-    if (!text || text.length <= maxLength) 
+function LimitTextLength(text, maxLength = 500) {
+    if (!text || text.length <= maxLength)
         return text;
 
-    const shortText = text.split(". ").slice(3).join(". ").slice(0, maxLength);
+    const shortText = text.split(". ").join(". ").slice(0, maxLength);
     return shortText;
 }
-function LimitProjectTagLength(tags, maxLength = 100){
-    if (!tags || tags.length <= maxLength) 
-        return tags;
+// function LimitProjectTagLength(tags, maxLength = 100){
+//     if (!tags || tags.length <= maxLength) 
+//         return tags;
 
-    const shortTagsLenght = tags.split(". ").slice(3).join(". ").slice(0, maxLength);
-    return shortTagsLenght;
-}
+//     const shortTagsLenght = tags.split(". ").slice(3).join(". ").slice(0, maxLength);
+//     return shortTagsLenght;
+// }
 
 function ProjectCard({ project, onSelectProject }) {
-    
-    const tags = [
-    ...(project.matched_keywords ?? []),
-    ...(project.matched_ner ?? []), 
-].map((match) => match.query_keyword);
 
+
+    const entities = (project.matched_ner ?? []).map((m) => m.query_keyword);
+    const keywords = (project.matched_keywords ?? []).map((m) => m.query_keyword);
+    
     return (
         <article className="project-card">
             {project.area && (
@@ -47,10 +46,10 @@ function ProjectCard({ project, onSelectProject }) {
             </p>
 
             <footer className="project-card-footer">
-                {project.matched_ner?.length > 0 && (
+                {(entities.length > 0 || keywords.length > 0) && (
                     <div className="project-card-tags">
-                        <ProjectTags tags={tags.slice(0,4)} />
-              </div>
+                        <ProjectTags entities={entities} keywords={keywords} />
+                    </div>
                 )}
 
                 {project.id != null && (

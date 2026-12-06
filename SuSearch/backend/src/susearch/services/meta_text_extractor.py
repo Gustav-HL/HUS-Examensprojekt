@@ -9,7 +9,6 @@ from sumy.nlp.tokenizers import Tokenizer
 from sumy.nlp.stemmers import Stemmer
 from sumy.utils import get_stop_words
 from sumy.summarizers.lex_rank import LexRankSummarizer
-from sumy.summarizers.lsa import LsaSummarizer
 
 class MetaTextExtractor:
     def __init__(self, language = "swedish"):
@@ -84,7 +83,7 @@ class MetaTextExtractor:
         cleaned_text = re.sub(r"\s+", " ", text[:20000]).strip()
 
         parser = PlaintextParser.from_string(cleaned_text, self.tokenizer)
-        parsed_text = parser.parsed_text
+        parsed_text = parser.document
 
         if not parsed_text.sentences:
             return cleaned_text[:240]

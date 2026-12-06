@@ -132,45 +132,57 @@ export default function App() {
       delete window.onScanProgress;
     };
   }, []);
-  async function handleSearch(searchData) {
-    console.log('Sökning: ', searchData);
+
+function mapResultsToProjects(results) {
+  return Array.isArray(results)
+    ? results.map((item) => ({
+        ...item,
+        id: item.id ?? item.doc_id,
+        description: item.description ?? item.preview_text ?? '',
+      }))
+    : [];
+}
+
+async function handleSearch(searchData) {
+  console.log('Sökning: ', searchData);
+  setIsLoading(true);
+
+  try {
+    let results = null;
+
+    if (searchData.document) {
+      const base64data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(searchData.document);
+      });
+
+      results = await window.pywebview.api.search_by_document({
+        name: searchData.document.name,
+        data: base64data,
+      });
+    } else if (searchData.query) {
+      results = await window.pywebview.api.search_text(searchData.query);
+    }
+
+    setSearchResults(mapResultsToProjects(results));
+  } catch (error) {
+    console.error('Search failed', error);
+    setSearchResults([]);
+  } finally {
+    setIsLoading(false);
+  }
+}
+  async function handleShowAll() {
     setIsLoading(true);
 
     try {
-      let results = null;
-
-      if (searchData.document) {
-        const base64data = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(searchData.document);
-        });
-
-        results = await window.pywebview.api.search_by_document({
-          name: searchData.document.name,
-          data: base64data,
-        });
-      }
-
-      else if (searchData.query) {
-        results = await window.pywebview.api.search_text(searchData.query);
-      }
-      console.log(results);
-      const projects = Array.isArray(results)
-        ? results.map((item) => ({
-          ...item,
-          id: item.id ?? item.doc_id,
-          description: item.description ?? item.preview_text ?? ''
-        }))
-        : [];
-
-      setSearchResults(projects);
-
+      const results = await window.pywebview.api.show_all_documents();
+      setSearchResults(mapResultsToProjects(results));
     } catch (error) {
-      console.error('Search failed', error);
+      console.error('Failed to fetch all documents', error);
       setSearchResults([]);
-
     } finally {
       setIsLoading(false);
     }
@@ -227,6 +239,7 @@ export default function App() {
             results={results}
             loading={isLoading}
             onSearch={handleSearch}
+            onShowAll={handleShowAll}
             onSelectProject={handleSelectProject}
           />
           <FolderSelector

@@ -139,6 +139,11 @@ class DesktopBridge:
         
         doc.name = path.name
         return self.search_engine.search(doc)
+    def show_all_documents(self):
+        all_docs = self.search_engine.get_all_documents()
+        return all_docs
+
+
 
 def terminal_print_format(search_result):
     """
@@ -173,7 +178,7 @@ def main():
     """
     bridge = DesktopBridge()
 
-    def load_backend():
+    def load_backend(window):
         data_extractor = DataExtractor()
         file_scanner = DocumentScanner()
         database = LocalDataStorage(DB_PATH)
@@ -185,10 +190,8 @@ def main():
         bridge.search_engine = search_engine
         bridge.is_ready = True
 
-        if bridge._window:
-            bridge._window.evaluate_js("window.onBackendReady && window.onBackendReady()")
+        window.evaluate_js("window.onBackendReady && window.onBackendReady()")
 
-    threading.Thread(target=load_backend, daemon=True).start()
     window = webview.create_window(
         title="SuSearch",
         url="http://localhost:5173",
@@ -197,6 +200,8 @@ def main():
     bridge._window = window
 
     webview.start(
+        load_backend,
+        window,
         debug=True,
         private_mode=False
     )
