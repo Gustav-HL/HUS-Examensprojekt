@@ -241,7 +241,7 @@ useLayoutEffect(() => {
                     helpMode={helpMode}
                     helpHighlight={helpTextHighlight}
                 />
-
+                
             </div>
         </main>
     );

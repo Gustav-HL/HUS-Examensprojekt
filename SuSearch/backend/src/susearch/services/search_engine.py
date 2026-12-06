@@ -1,7 +1,7 @@
 import json
 import torch
 from pathlib import Path
-from .file_handler import FileHandler
+from .meta_text_extractor import MetaTextExtractor
 from .keyword_matcher import KeywordMatcher
 from models.document import Document
 from models.chunk import Chunk
@@ -11,7 +11,7 @@ from services.vector_extractor import Vectorizer
 class SearchEngine:
     def __init__(self, data_extractor, database):
         self._data_extractor = data_extractor
-        self._file_handler = FileHandler()
+        self._file_handler = MetaTextExtractor()
         self._database = database
 
     def process_text(self, text: str, source_name: str, file_path: Path | None = None) -> Document:
@@ -142,7 +142,8 @@ class SearchEngine:
         for data in cos_results.values():
             doc_id = data["doc_id"]
             document_cos_scores[doc_id] = max(document_cos_scores.get(doc_id, 0.0), data["score"])
-        
+
+        print("DB docs:", len(documents_from_db), "Keyword results:", len(keyword_results))
         ranked_results = []
         for doc_row, keyword_result in zip(documents_from_db, keyword_results):
             cos_score = document_cos_scores.get(doc_row["id"], 0.0)
@@ -152,28 +153,39 @@ class SearchEngine:
 
             has_doc_ner = any(bool(chunk) for chunk in doc_ner_chunks)
 
+            entities = []
+            ner_score, matched_ner = 0.0, []
             # check if there is NER entities in the query and the db document
             if effective_query_ner and has_doc_ner:
                 ner_score, matched_ner = matcher.score_ner_chunks(effective_query_ner, doc_ner_chunks)
-                total_score = round(
-                    (0.55 * cos_score) + (0.30 * keyword_score) + (0.15 * ner_score), 4,
-                )
+                total_score = (0.40 * cos_score) + (0.40 * keyword_score) + (0.20 * ner_score)
+            
+            elif keyword_score > 0:
+                total_score = (0.45 * cos_score) + (0.55 * keyword_score)
 
             else:
-                ner_score, matched_ner = 0.0, []
-                total_score = round(
-                    (0.55 * cos_score) + (0.45 * keyword_score), 4,
-                )
+                total_score = 0.60 * cos_score
+
+            total_score = round(total_score, 4)
+            print(doc_row["id"], total_score)
+
+            if total_score < 0.47:
+                continue
+
+            metadata = doc_row.get("metadata") or {}
 
             ranked_results.append({
                 "doc_id": doc_row["id"],
                 "title": doc_row["name"],
                 "file_path": doc_row["path"],
+                "creation_date": metadata.get("creation_date"),
+                "author": metadata.get("author"),
                 "score": total_score,
                 "keyword_score": keyword_score,
                 "ner_score": ner_score,
                 "cos_score": cos_score,
                 "keywords": keyword_result.get("keywords", []),
+                "entities": doc_ner_chunks,
                 "matched_keywords": keyword_result["matched_keywords"],
                 "matched_ner": matched_ner,
             })

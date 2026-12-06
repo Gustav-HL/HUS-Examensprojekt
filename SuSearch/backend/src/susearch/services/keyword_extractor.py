@@ -1,6 +1,5 @@
 from transformers import AutoModelForTokenClassification, AutoTokenizer, pipeline
 import yake
-from services.word_score import wordScorer
 
 # Words that will be excluded by YAKE in keyword generation
 STOPWORDS = {
@@ -70,7 +69,6 @@ class KeywordExtractor:
             Returns:
                 List: dictionary representing a single entity found, inside a list inside a list
         """
-        word_scorer = wordScorer()
         raw_results = self._ner(chunks, batch_size=8)
         # print(raw_results)
         results = []
@@ -92,7 +90,6 @@ class KeywordExtractor:
                         "entity_group": ent["entity_group"],
                         "word": ent["word"].strip(),
                         "score": round(float(ent["score"]), 4),
-                        "relevance_score": word_scorer.get_score(chunks, word)
                     })
 
             results.append(cleaned_entities)
@@ -109,7 +106,6 @@ class KeywordExtractor:
             Returns:
                 List: dictionary containing keyword and score(lower means better with YAKE), inside a list inside a list
         """
-        word_scorer = wordScorer()
         results = []
 
         for chunk in chunks:
@@ -118,14 +114,13 @@ class KeywordExtractor:
                 continue
             
             keywords = self._keyword_yake.extract_keywords(chunk)
-
-            results.append([
-                {
-                    "keyword": keyword.strip().lower(),
-                    "score": round(float(score), 4),
-                    "relevance_score": word_scorer.get_score(chunks, keyword),
-                }
-                for keyword, score in keywords
-            ])
+            if keywords:
+                results.append([
+                    {
+                        "keyword": keyword.strip().lower(),
+                        "score": round(float(score), 4),
+                    }
+                    for keyword, score in keywords
+                ])
         # print(results)
         return results

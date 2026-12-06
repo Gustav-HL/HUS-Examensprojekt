@@ -8,11 +8,13 @@ import { searchHelpTexts } from '../help/HelpTexts';
  * @param {Object} props - Component properties.
  * @param {string} props.selectedFolder - Currently selected folder path.
  * @param {Function} props.onSelectFolder - Handles folder selection.
+ * @param {boolean} [props.disabled=false] - Disables folder selection.
  * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  */
 export default function FolderSelector({
     selectedFolder,
     onSelectFolder,
+    disabled = false,
     helpMode = false
 }) {
 
@@ -23,17 +25,16 @@ export default function FolderSelector({
 
     return (
         <section
-            className={helpHighlight}
+            className={`folder-selector ${helpHighlight}`}
             aria-describedby={helpMode ? 'help-folder' : undefined}
-        >
+            >
             <h2>Projektmapp</h2>
-
-            <p>
-                {selectedFolder || "Ingen mapp vald."}
+            <p> {selectedFolder || "Ingen mapp vald."}
             </p>
 
-            <button type="button" onClick={onSelectFolder}>
-                {selectedFolder ? "Ändra mapp" : "Välj mapp"}
+
+            <button type="button" onClick={onSelectFolder} disabled={disabled}>
+                {selectedFolder ? "Ändra mapp" : "Välj mapp"} 
             </button>
 
             {/* Displays contextual help for the folder selector. */}

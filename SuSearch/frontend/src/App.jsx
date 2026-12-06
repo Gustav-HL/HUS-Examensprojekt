@@ -1,14 +1,14 @@
-
 import { useState, useEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
-import Test from './BackendTest';
+import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import HelpToggle from './components/layout/HelpToggle';
-
 import './App.css';
+import { use } from 'react';
+
 
 /**
  * Main application component.
@@ -35,6 +35,10 @@ export default function App() {
 
   const [isHighContrast, setHighContrast] = useState(false);
 
+  useEffect(() => {
+    document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+  }, [isHighContrast])
+
   const handleToggleContrast = () => {
     setHighContrast((prev) => !prev);
   };
@@ -45,11 +49,20 @@ export default function App() {
     return window.localStorage.getItem('selectedFolder') || '';
   });
 
+  // Allow frontend preview during development.
+  const isPreviewMode = import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get('preview') === 'true';
+
+  const [showFolderModal, setShowFolderModal] = useState(!selectedFolder && !isPreviewMode);
+  const [isScanning, setIsScanning] = useState(false);
+  const [folderError, setFolderError] = useState('');
+
   const [selectedProject, setSelectedProject] = useState(null);
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
-// Controls the contextual overlay help mode on the search page.
+  const [scanStatus, setScanStatus] = useState('');
+  // Controls the contextual overlay help mode.
 const [helpMode, setHelpMode] = useState(false);
 
 /**
@@ -85,10 +98,16 @@ const handleCloseHelp = () => {
    * Opens the folder selector through pywebview.
    */
   async function handleSelectFolder() {
-    if (!window.pywebview?.api?.select_folder) {
+    setFolderError('');
+    setScanStatus('');
+
+    if (!window.pywebview?.api?.handle_documents) {
       console.warn('Folder selection requires pywebview');
+      setFolderError('Det gick inte att öppna mappväljaren.');
       return;
     }
+
+    setIsScanning(true);
 
     try {
       const folder = await window.pywebview.api.handle_documents();
@@ -96,16 +115,42 @@ const handleCloseHelp = () => {
       if (folder) {
         setSelectedFolder(folder);
         localStorage.setItem('selectedFolder', folder);
+        setSearchResults([]);
+        setSelectedProject(null);
+        setShowFolderModal(false);
       }
     } catch (error) {
       console.error('Failed to select folder', error);
+      setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
+    } finally {
+      setIsScanning(false);
+      setScanStatus('');
     }
   }
 
-/**
- * Sends a document or text query to the backend.
- * Stores the returned search results in state.
- */
+  /**
+   * Removes the selected folder from local storage.
+   */
+  function handleRemoveFolder() {
+    setSelectedFolder('');
+    localStorage.removeItem('selectedFolder');
+    setSearchResults([]);
+    setSelectedProject(null);
+    setShowFolderModal(true);
+  }
+
+  /**
+   * Sends a document or text query to the backend.
+   * Stores the returned search results in state.
+   */
+  useEffect(() => {
+    window.onScanProgress = (msg) => {
+      setScanStatus(msg);
+    };
+    return () => {
+      delete window.onScanProgress;
+    };
+  }, []);
   async function handleSearch(searchData) {
     console.log('Sökning: ', searchData);
     setIsLoading(true);
@@ -153,78 +198,85 @@ const handleCloseHelp = () => {
   return (
     <div id="wrapper">
 
-  {/* Shared header for SearchPage and ProjectPage. */}
+      {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
+        <FolderSetupModal
+          selectedFolder={selectedFolder}
+          onSelectFolder={handleSelectFolder}
+          onRemoveFolder={handleRemoveFolder}
+          onClose={() => {
+            if ((selectedFolder || isPreviewMode) && !isScanning) {
+              setFolderError('');
+              setShowFolderModal(false);
+            }
+          }}
+          isScanning={isScanning}
+          scanStatus={scanStatus}
+          folderError={folderError}
+          isPreviewMode={isPreviewMode}
+        />
+      )}
+
+      <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
+        {/* Shared header for SearchPage and ProjectPage. */}
         <Header
           variant={selectedProject ? 'project' : 'search'}
           projectTitle={selectedProject?.title}
           onNavigate={handleBack}
           helpMode={helpMode}
           themeToggle={
-            
             <>
               <ThemeToggle
                 theme={theme}
                 onToggleTheme={handleToggleTheme}
                 helpMode={helpMode}
-              />
-
-              <HelpToggle
-                onToggleHelp={handleToggleHelp}
-                helpMode={helpMode}
-              />
-
-              <ContrastToggle
-                isHighContrast={isHighContrast}
-                onToggleContrast={handleToggleContrast}
-                helpMode={helpMode}
-              />
+                />
+                <HelpToggle
+                  onToggleHelp={handleToggleHelp}
+                  helpMode={helpMode}
+                />
+                <ContrastToggle
+                  isHighContrast={isHighContrast}
+                  onToggleContrast={handleToggleContrast}
+                  helpMode={helpMode}
+                />
             </>
           }
         />
 
-      {/* Preserve search state when navigating between pages. */}
-      <div hidden={selectedProject !== null}>
+        {/* Preserve search state when navigating between pages. */}
+        <div hidden={selectedProject !== null}>
 
-        {/* SearchPage receives the search results and loading status.
+          {/* SearchPage receives the search results and loading status.
           When the user searches or selects a project,
           it calls the corresponding function in App. */}
-        <SearchPage
-          results={results}
-          loading={isLoading}
-          onSearch={handleSearch}
-          onSelectProject={handleSelectProject}
-          helpMode={helpMode}
-          onCloseHelp={handleCloseHelp}
-        />
-        <FolderSelector
-          selectedFolder={selectedFolder}
-          onSelectFolder={handleSelectFolder}
-          helpMode={helpMode}
-        />
-      </div>
-
-      {/* Display the selected project. */}
-      {selectedProject && (
-        <ProjectPage
-          project={selectedProject}
-          onBack={handleBack}
-          onSelectProject={handleSelectProject}
-          helpMode={helpMode}
-          onCloseHelp={handleCloseHelp}
-        />
-      )}
-
-      {/* Testing the backend connection please dont change this or the child component //GHL */}
-      <button id='test-btn'
-        onClick={() => setShowTest((prev) => !prev)}>
-        {showTest ? 'Close Backend' : 'Test Backend'}
-      </button>
-      {showTest && (
-        <div id='test-box'>
-          <Test />
+          <SearchPage
+            results={results}
+            loading={isLoading}
+            onSearch={handleSearch}
+            onSelectProject={handleSelectProject}
+            helpMode={helpMode}
+            onCloseHelp={handleCloseHelp}
+          />
+          <FolderSelector
+            selectedFolder={selectedFolder}
+            onSelectFolder={() => setShowFolderModal(true)}
+            helpMode={helpMode}
+          />
         </div>
-      )}
 
+        {/* Display the selected project. */}
+        {selectedProject && (
+          <ProjectPage
+            project={selectedProject}
+            onBack={handleBack}
+            onSelectProject={handleSelectProject}
+            helpMode={helpMode}
+            onCloseHelp={handleCloseHelp}
+          />
+        )}
+
+      </div>
     </div>
   );
 }
+

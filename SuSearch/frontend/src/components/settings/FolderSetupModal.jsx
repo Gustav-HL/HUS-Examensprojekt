@@ -1,0 +1,203 @@
+import { useEffect, useRef, useState } from 'react';
+import FolderSelector from './FolderSelector';
+import './FolderSetupModal.css';
+
+/**
+ * Displays the folder setup modal and the scanning status.
+ */
+export default function FolderSetupModal({
+    selectedFolder,
+    onSelectFolder,
+    onRemoveFolder,
+    onClose,
+    isScanning,
+    scanStatus = '',
+    folderError,
+    isPreviewMode
+}) {
+    const modalRef = useRef(null);
+
+    // Move focus to the modal when it opens or scanning changes.
+    useEffect(() => {
+        modalRef.current?.focus();
+    }, [isScanning]);
+
+    /**
+     * Handles keyboard navigation inside the modal.
+     */
+    function handleKeyDown(event) {
+        if (event.key === 'Escape' && (selectedFolder || isPreviewMode) && !isScanning) {
+            onClose();
+        }
+
+        if (event.key === 'Tab') {
+            const buttons = modalRef.current.querySelectorAll(
+                'button:not(:disabled)'
+            );
+
+            if (buttons.length === 0) {
+                event.preventDefault();
+                return;
+            }
+
+            const firstButton = buttons[0];
+            const lastButton = buttons[buttons.length - 1];
+
+            if (event.shiftKey &&
+                (document.activeElement === firstButton ||
+                    document.activeElement === modalRef.current)) {
+                event.preventDefault();
+                lastButton.focus();
+            } else if (!event.shiftKey &&
+                document.activeElement === lastButton) {
+                event.preventDefault();
+                firstButton.focus();
+            }
+        }
+    }
+
+    const match = scanStatus.match(/(\d+)\/(\d+)/);
+    const progress = match ? Math.round((Number(match[1]) / Number(match[2])) * 100) : 0;
+
+    const [statusPart, namePart = ''] = scanStatus
+        ? scanStatus.split('\n')
+        : ['Skannar dokument...', ''];
+    const currenlyScannedName = namePart.replace(/^Namn:\s*/i, '');
+
+    function getLoadingMessage() {
+        if (progress === 0) {
+            return 'Förbereder skanning av mappen :)';
+        }
+        if (progress < 20) {
+            return 'Läser in dokument och extraherar all smaskig data. :P';
+        }
+        if (progress < 40) {
+            return 'Kämpar på för fullt! :/';
+        }
+        if (progress < 43) {
+            return 'Tar en kaffe paus. C[_]';
+        }
+        if (progress < 60) {
+            return 'Vilka fantastiska dokument!. (*^*)';
+        }
+        if (progress < 70) {
+            return 'Stannar hemma och läser i lugn och ro. <:o';
+        }
+        if (progress < 90) {
+            return 'Snart klar, jag lovar!. >.<';
+        }
+        if (progress < 95) {
+            return 'Sätter prickar över i:n. \u0131\u0131\\... ';
+        }
+        return 'Slutför skanningen. ^_^';
+    }
+    return (
+        <div className="folder-modal-overlay">
+            <section
+                ref={modalRef}
+                tabIndex={-1}
+                onKeyDown={handleKeyDown}
+                className="folder-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="folder-modal-title"
+                aria-describedby="folder-modal-description"
+            >
+                <h2 id="folder-modal-title" className="text-center">
+                    {selectedFolder
+                        ? 'Skanna Projektmapp'
+                        : 'Välkommen till SuSearch'}
+                </h2>
+
+                <p id="folder-modal-description" className="text-center">
+                    {selectedFolder
+                        ? `Vald mapp: ${selectedFolder}`
+                        : 'Välj en mapp som ska skannas.'}
+                </p>
+
+                {isScanning ? (
+                    <div className="folder-modal-loading" role="status">
+                        <div
+                            className="folder-modal-spinner"
+                            aria-hidden="true"
+                        />
+
+                        <div className="w-full my-2">
+                            <div className="flex items-center justify-between gap-4 mb-1.5 text-sm">
+                                <span className="font-bold whitespace-nowrap">
+                                    {statusPart}
+                                </span>
+
+                                {currenlyScannedName && (
+                                    <div className="relative group min-w-0">
+                                        <span className="block truncate opacity-80 text-right cursor-help">
+                                            {currenlyScannedName}
+                                        </span>
+
+                                        {/* Tooltip when hovering the name to read the complete title if it dosnt fit */}
+                                        <div
+                                            role="tooltip"
+                                            className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full right-0 p-1 bg-lightgray ">
+                                            {currenlyScannedName}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="w-full bg-lightgray rounded-full h-2.5 overflow-hidden">
+                                <div
+                                    className="bg-primary dark:bg-accent h-2.5 rounded-full transition-all duration-300"
+                                    style={{ width: `${progress}%` }}
+                                />
+                            </div>
+                        </div>
+                        
+                        <span className="folder-modal-loading-info">
+                            {getLoadingMessage()}
+                        </span>
+                    </div>
+                ) : (
+                    <>
+                        <FolderSelector
+                            selectedFolder={selectedFolder}
+                            onSelectFolder={onSelectFolder}
+                            disabled={isPreviewMode}
+                        />
+                        {isPreviewMode && (
+                            <p>
+                                Mappval är endast tillgängligt i desktopappen.
+                            </p>
+                        )}
+
+                        {folderError && (
+                            <p className="folder-modal-error" role="alert">
+                                {folderError}
+                            </p>
+                        )}
+
+                        {(selectedFolder || isPreviewMode) && (
+                            <div className="folder-modal-actions">
+                                {selectedFolder && onRemoveFolder && !isPreviewMode && (
+                                    <button
+                                        type="button"
+                                        className="folder-modal-remove"
+                                        onClick={onRemoveFolder}
+                                    >
+                                        Ta bort mapp
+                                    </button>
+                                )}
+
+                                <button
+                                    type="button"
+                                    onClick={onClose}
+                                >
+                                    Stäng
+                                </button>
+                            </div>
+                        )}
+                    </>
+                )}
+            </section>
+        </div>
+    );
+}

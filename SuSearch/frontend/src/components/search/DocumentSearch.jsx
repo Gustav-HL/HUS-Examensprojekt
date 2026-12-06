@@ -2,7 +2,7 @@ import HelpBox from '../help/HelpBox';
 import { searchHelpTexts } from '../help/HelpTexts';
 import './DocumentSearch.css'
 export default function DocumentSearch({ 
-    onFileChange,       // Handles the selected docu
+    onFileChange,       // Handles the selected document
     helpMode = false,   // Controls the help box visibility
     helpHighlight = ''  // Applies contextual highlight classes
  }) {
@@ -34,26 +34,27 @@ export default function DocumentSearch({
         onFileChange(selectedFile);
 
     }
-        {/* Provides a positioning reference for the help box and keeps the document selection control above the overlay. */}
+        {/* Displays the document search help box below the control
+                            when contextual help mode is active. */}
     return (
         <div className={`document-search-control relative ${helpMode ? 'z-50' : ''}`}>
            <label
-           htmlFor="documentFile"
-           className={`folder-icon-btn ${helpHighlight}`}
-           >
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    className="lucide lucide-file-text preview-icon"
-                >
-                    <path
-                        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                htmlFor="documentFile"
+                className={`folder-icon-btn ${helpHighlight}`}
+            >
+            <svg xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-file-text preview-icon"
+            >
+                <path
+                    d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
                 />
                 <path d="M14 2v5a1 1 0 0 0 1 1h5"/>
                 <path d="M10 9H8"/>
