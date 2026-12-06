@@ -34,3 +34,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* WCAG accessibility - mode */
+
+:root[data-contrast="high"] .search-results {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .search-results .project-list {
+  @apply grid-cols-2;
+}
+
+@media (max-width: 720px) {
+  :root[data-contrast="high"] .search-results .project-list {
+    @apply grid-cols-1;
+  }
+}

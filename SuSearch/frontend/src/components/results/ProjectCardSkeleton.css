@@ -77,3 +77,27 @@
     animation: none;
   }
 }
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .project-card-skeleton {
+  @apply bg-navy border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-skeleton :is(
+  .skeleton-area,
+  .skeleton-title,
+  .skeleton-line,
+  .skeleton-tags,
+  .skeleton-button
+) {
+  @apply bg-yellow-300/20;
+}
+
+:root[data-contrast="high"] .skeleton-footer {
+  @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-skeleton {
+  @apply bg-navy border-yellow-300 animate-none;
+}
