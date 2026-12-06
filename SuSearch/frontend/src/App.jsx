@@ -170,6 +170,7 @@ async function handleSearch(searchData) {
     }
 
     setSearchResults(mapResultsToProjects(results));
+    console.log('results: ', results);
   } catch (error) {
     console.error('Search failed', error);
     setSearchResults([]);
