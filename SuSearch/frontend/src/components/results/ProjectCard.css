@@ -4,7 +4,7 @@
 
 /* Project card */
 .project-card {
-  @apply flex w-full min-w-0 min-h-[240px]
+  @apply flex w-full min-w-0 min-h-[240px] h-auto
          flex-col rounded-md border border-lightgray
          bg-white p-[18px] text-navy font-ui
          transition-colors duration-[180ms];
@@ -30,19 +30,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Card footer */
-.project-card .project-card-footer {
-  @apply mt-auto flex items-center
-         justify-between gap-[14px]
-         border-t border-lightgray
-         pt-[15px];
-}
-
-/* Tags container */
-.project-card-tags {
-  @apply flex min-w-0 flex-wrap
-         items-center gap-[10px];
-}
 
 /* Navigation button */
 .project-card-link {
@@ -85,11 +72,6 @@
   @apply text-white/75;
 }
 
-/* Dark mode footer */
-:root[data-theme="dark"] .project-card .project-card-footer {
-  @apply border-accent/25;
-}
-
 /* Dark mode navigation button */
 :root[data-theme="dark"] .project-card-link {
   @apply border-accent/50
@@ -102,15 +84,6 @@
 }
 
 /* Responsive layout */
-@media (max-width: 720px) {
-  .project-card {
-    @apply min-h-0 p-4;
-  }
-
-  .project-card .project-card-footer {
-    @apply flex-wrap;
-  }
-}
 
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {

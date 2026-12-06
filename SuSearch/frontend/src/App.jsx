@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
 import FolderSetupModal from './components/settings/FolderSetupModal';
-import Test from './BackendTest';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
@@ -33,10 +32,13 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const [isHighContrast, setHighContrast] = useState(false);
+  const [isHighContrast, setHighContrast] = useState(() => {
+    return localStorage.getItem('contrast') === 'high';
+    });
 
     useEffect(() =>{
       document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+      localStorage.setItem('contrast', isHighContrast ? 'high' : 'normal');
     }, [isHighContrast] )
 
   const handleToggleContrast = () => {
@@ -49,7 +51,7 @@ export default function App() {
     return window.localStorage.getItem('selectedFolder') || '';
   });
 
-    // Allow frontend preview during development.
+  // Allow frontend preview during development.
   const isPreviewMode = import.meta.env.DEV &&
     new URLSearchParams(window.location.search).get('preview') === 'true';
 
@@ -61,7 +63,7 @@ export default function App() {
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
-
+  const [scanStatus, setScanStatus] = useState('');
   /**
    * Opens the selected project.
    */
@@ -81,6 +83,7 @@ export default function App() {
    */
   async function handleSelectFolder() {
     setFolderError('');
+    setScanStatus('');
 
     if (!window.pywebview?.api?.handle_documents) {
       console.warn('Folder selection requires pywebview');
@@ -105,9 +108,10 @@ export default function App() {
       setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
     } finally {
       setIsScanning(false);
+      setScanStatus('');
     }
   }
- 
+
   /**
    * Removes the selected folder from local storage.
    */
@@ -119,10 +123,18 @@ export default function App() {
     setShowFolderModal(true);
   }
 
-/**
- * Sends a document or text query to the backend.
- * Stores the returned search results in state.
- */
+  /**
+   * Sends a document or text query to the backend.
+   * Stores the returned search results in state.
+   */
+  useEffect(() => {
+    window.onScanProgress = (msg) => {
+      setScanStatus(msg);
+    };
+    return () => {
+      delete window.onScanProgress;
+    };
+  }, []);
   async function handleSearch(searchData) {
     console.log('Sökning: ', searchData);
     setIsLoading(true);
@@ -182,70 +194,62 @@ export default function App() {
             }
           }}
           isScanning={isScanning}
+          scanStatus={scanStatus}
           folderError={folderError}
           isPreviewMode={isPreviewMode}
+          isHighContrast={isHighContrast}
+          onToggleContrast={handleToggleContrast}
         />
       )}
-      
+
       <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
-      {/* Shared header for SearchPage and ProjectPage. */}
-      <Header
-        variant={selectedProject ? 'project' : 'search'}
-        projectTitle={selectedProject?.title}
-        onNavigate={handleBack}
-        themeToggle={
-          <>
-          <ThemeToggle
-            theme={theme}
-            onToggleTheme={handleToggleTheme}
-          />
-          <ContrastToggle
-            isHighContrast={isHighContrast}
-            onToggleContrast={handleToggleContrast}
-      />
-      </>
-      }
-      />
+        {/* Shared header for SearchPage and ProjectPage. */}
+        <Header
+          variant={selectedProject ? 'project' : 'search'}
+          projectTitle={selectedProject?.title}
+          onNavigate={handleBack}
+          themeToggle={
+            <>
+              <ThemeToggle
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+              />
+              <ContrastToggle
+                isHighContrast={isHighContrast}
+                onToggleContrast={handleToggleContrast}
+              />
+            </>
+          }
+        />
 
-      {/* Preserve search state when navigating between pages. */}
-      <div hidden={selectedProject !== null}>
+        {/* Preserve search state when navigating between pages. */}
+        <div hidden={selectedProject !== null}>
 
-        {/* SearchPage receives the search results and loading status.
+          {/* SearchPage receives the search results and loading status.
           When the user searches or selects a project,
           it calls the corresponding function in App. */}
-        <SearchPage
-          results={results}
-          loading={isLoading}
-          onSearch={handleSearch}
-          onSelectProject={handleSelectProject}
-        />
-        <FolderSelector
-          selectedFolder={selectedFolder}
-          onSelectFolder={() => setShowFolderModal(true)}
-        />
-      </div>
-
-      {/* Display the selected project. */}
-      {selectedProject && (
-        <ProjectPage
-          project={selectedProject}
-          onBack={handleBack}
-          onSelectProject={handleSelectProject}
-        />
-      )}
-
-      {/* Testing the backend connection please dont change this or the child component //GHL */}
-      <button id='test-btn'
-        onClick={() => setShowTest((prev) => !prev)}>
-        {showTest ? 'Close Backend' : 'Test Backend'}
-      </button>
-      {showTest && (
-        <div id='test-box'>
-          <Test />
+          <SearchPage
+            results={results}
+            loading={isLoading}
+            onSearch={handleSearch}
+            onSelectProject={handleSelectProject}
+          />
+          <FolderSelector
+            selectedFolder={selectedFolder}
+            onSelectFolder={() => setShowFolderModal(true)}
+          />
         </div>
-      )}
 
-     </div>
+        {/* Display the selected project. */}
+        {selectedProject && (
+          <ProjectPage
+            project={selectedProject}
+            onBack={handleBack}
+            onSelectProject={handleSelectProject}
+          />
+        )}
+
+      </div>
     </div>
   );
 }

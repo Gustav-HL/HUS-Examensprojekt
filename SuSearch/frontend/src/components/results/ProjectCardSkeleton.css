@@ -47,15 +47,7 @@
   @apply w-2/3;
 }
 
-/* Footer */
-.skeleton-footer {
-  @apply mt-auto flex items-center justify-between
-         gap-3 border-t border-lightgray pt-4;
 
-  @variant dark {
-    @apply border-accent/25;
-  }
-}
 
 .skeleton-tags {
   @apply h-6 w-1/3;

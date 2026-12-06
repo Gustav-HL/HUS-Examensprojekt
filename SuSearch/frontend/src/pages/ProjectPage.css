@@ -32,9 +32,6 @@
   grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
 }
 
-.project-main {
-  @apply min-w-0 pt-3;
-}
 
 .project-category {
   @apply mb-3 font-ui text-xs font-bold
@@ -51,23 +48,7 @@
   overflow-wrap: anywhere;
 }
 
-.project-main h2 {
-  @apply mb-3 mt-8 font-heading text-xl
-         font-semibold text-primary;
 
-  @variant dark {
-    @apply text-accent;
-  }
-}
-
-.project-main > p:not(.project-category) {
-  @apply max-w-[700px] text-base leading-8 text-navy/80;
-  overflow-wrap: anywhere;
-
-  @variant dark {
-    @apply text-white/80;
-  }
-}
 
 /* Project facts */
 .project-facts {
@@ -208,14 +189,6 @@
     @apply mb-5;
   }
 
-  .project-main h1 {
-    @apply mb-6;
-    font-size: clamp(1.8rem, 7vw, 2.4rem);
-  }
-
-  .project-main > p:not(.project-category) {
-    @apply text-sm leading-7;
-  }
 
   .project-facts {
     @apply p-5;

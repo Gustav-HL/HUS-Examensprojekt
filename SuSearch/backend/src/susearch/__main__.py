@@ -3,6 +3,7 @@ import tempfile
 import base64
 import logging
 import threading
+import json
 from pathlib import Path
 
 from services.file_scanner import DocumentScanner
@@ -20,7 +21,6 @@ BASE_DB = Path(__file__).resolve().parent
 # Create a path to the database file from repositories folder.
 DB_PATH = BASE_DB / "repositories" / "HUT_DATA.db"
 
-     
 class DesktopBridge:
     """ 
     Acts as a bridge between frontend and backend.
@@ -53,10 +53,14 @@ class DesktopBridge:
             return
         folder_res = self.file_scanner.scan_and_track(folderP)
         folderPath = Path(folder_res)
+
+        def send_status(message: str):
+            self._window.evaluate_js(f"window.onScanProgress?.({json.dumps(message)})")
+
         print("Success")
         print(folderP)
         try:
-            FileProcessor(self.data_extractor, self.file_scanner, folderPath,  self.database).process_all_documents()
+            FileProcessor(self.data_extractor, self.file_scanner, folderPath,  self.database, status_report=send_status).process_all_documents()
         except Exception as e:
             print(f"Error in process_all_documents: {e}")
             raise
@@ -72,6 +76,7 @@ class DesktopBridge:
 
         search_match, search_low = self.search_engine.search(query_doc)
         terminal_print_format(search_low)
+        terminal_print_format(search_match)
 
         return search_match
 
@@ -102,11 +107,12 @@ class DesktopBridge:
                     if not doc:
                         return []
                     doc.name = original_name
-                    doc_search, search_low = self.search_engine.search(doc)
+                    doc_search_match, search_low = self.search_engine.search(doc)
                     
                     terminal_print_format(search_low)
+                    terminal_print_format(doc_search_match)
 
-                    return doc_search
+                    return doc_search_match
                 
                 finally:
                     if tmp_path.exists():
@@ -134,12 +140,12 @@ class DesktopBridge:
         doc.name = path.name
         return self.search_engine.search(doc)
 
-def terminal_print_format(search_low):
+def terminal_print_format(search_result):
     """
     Function to format thre search results to a easely readable format.
     """
 
-    for i, item in enumerate(search_low):
+    for i, item in enumerate(search_result, start = 1):
         title = item.get("title") or "No Name"
         keyword_score = item.get("keyword_score", 0.0)
 
@@ -195,6 +201,5 @@ def main():
         private_mode=False
     )
 
-    
 if __name__ == "__main__":
     main()

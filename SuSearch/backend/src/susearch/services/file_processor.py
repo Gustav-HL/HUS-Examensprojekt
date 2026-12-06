@@ -8,17 +8,21 @@ from models.chunk import Chunk
 file_explorer_path = Path(__file__).resolve().parent.parent
 
 class FileProcessor:
-    def __init__(self, data_extractor, document_scanner, folder, database):
+    def __init__(self, data_extractor, document_scanner, folder, database, status_report=None):
         self.data_extractor = data_extractor
         self.document_scanner = document_scanner
         self.folder = folder
         self.database = database
+        self.status_report = status_report
         self.meta_text_extractor = MetaTextExtractor()
+        
         
     def process_all_documents(self):
         folder_data = self.document_scanner.fetch_data()
+        files = folder_data.get("files", {})
+        total = len(files)
 
-        for file_path, file_info in folder_data.get("files", {}).items():
+        for i, (file_path, file_info) in enumerate(files.items(), start=1):
             if not file_info['name'].endswith(('.pdf', '.docx', '.txt')) or not file_path.endswith(('.pdf', '.docx', '.txt')):
                 continue
             name = file_info["name"]
@@ -35,8 +39,13 @@ class FileProcessor:
                 if file_record.get("state") is not True:
                      print(f"Skipping {file_info['name']}")
                      continue
+                if self.status_report:
+                    self.status_report(f"Skannar fil: {i}/{total}\n{Path(file_path).name}")
 
                 self.process_document(name, file_full_path)
+
+                if self.status_report:
+                    self.status_report(f"Done with {name}")
                 
             except Exception as e:
                 print(f"Error processing file: {e}")
@@ -58,7 +67,7 @@ class FileProcessor:
 
         chunks = self.data_extractor.get_chunks(document.raw_text, name)
         extract_ner = keyword_extractor.get_ner(chunks)
-        vector_results = self.data_extractor._vectorizer.vectorize_chunks(chunks)
+        vector_results = self.data_extractor._vectorizer.vectorize_chunks(chunks, Path(document.name).stem)
 
         for index, (chunk, ner, vector) in enumerate(zip(chunks, extract_ner, vector_results), start=1):
             ultimate_chunk = Chunk(text=chunk, source=name, keywords=[],keynames=ner, vector=vector)
