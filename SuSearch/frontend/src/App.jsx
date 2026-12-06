@@ -32,11 +32,14 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const [isHighContrast, setHighContrast] = useState(false);
+  const [isHighContrast, setHighContrast] = useState(() => {
+    return localStorage.getItem('contrast') === 'high';
+    });
 
-  useEffect(() => {
-    document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
-  }, [isHighContrast])
+    useEffect(() =>{
+      document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+      localStorage.setItem('contrast', isHighContrast ? 'high' : 'normal');
+    }, [isHighContrast] )
 
   const handleToggleContrast = () => {
     setHighContrast((prev) => !prev);
@@ -206,6 +209,8 @@ async function handleSearch(searchData) {
           scanStatus={scanStatus}
           folderError={folderError}
           isPreviewMode={isPreviewMode}
+          isHighContrast={isHighContrast}
+          onToggleContrast={handleToggleContrast}
         />
       )}
 

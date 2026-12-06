@@ -45,24 +45,32 @@ function ProjectCard({ project, onSelectProject }) {
                 {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
             </p>
 
-            <footer className="project-card-footer">
+            <footer className="mt-auto shrink-0 border-t
+                   border-lightgray pt-[15px]
+                   dark:border-accent/25">
                 {(entities.length > 0 || keywords.length > 0) && (
                     <div className="project-card-tags">
                         <ProjectTags entities={entities} keywords={keywords} />
                     </div>
                 )}
 
-                {project.id != null && (
-                    <button
-                        type="button"
-                        className="project-card-link"
-                        onClick={() => onSelectProject?.(project)}
-                    >
-                        Visa projekt
-                    </button>
-                )}
-            </footer>
-        </article>
+    {project.matched_ner?.length > 0 && (
+        <div className="flex-1 min-w-0">
+            <ProjectTags tags={tags.slice(0, 4)} />
+        </div>
+    )}
+
+    {project.id != null && (
+        <button
+            type="button"
+            className="project-card-link shrink-0 whitespace-nowrap"
+            onClick={() => onSelectProject?.(project)}
+        >
+            Visa projekt
+        </button>
+    )}
+</footer>
+            </article>
     );
 }
 
