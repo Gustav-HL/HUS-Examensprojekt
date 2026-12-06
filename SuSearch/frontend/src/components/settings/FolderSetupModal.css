@@ -75,7 +75,7 @@
 }
 
 .folder-modal-loading p {
-    @apply m-0 font-medium;
+    @apply m-0 font-bold whitespace-pre-line;
 }
 
 .folder-modal-loading-info {

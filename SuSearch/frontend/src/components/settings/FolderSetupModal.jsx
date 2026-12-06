@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import FolderSelector from './FolderSelector';
 import { ContrastToggle } from '../layout/ThemeToggle';
 import './FolderSetupModal.css';
@@ -12,6 +12,7 @@ export default function FolderSetupModal({
     onRemoveFolder,
     onClose,
     isScanning,
+    scanStatus = '',
     folderError,
     isPreviewMode,
     isHighContrast,
@@ -47,7 +48,7 @@ export default function FolderSetupModal({
 
             if (event.shiftKey &&
                 (document.activeElement === firstButton ||
-                 document.activeElement === modalRef.current)) {
+                    document.activeElement === modalRef.current)) {
                 event.preventDefault();
                 lastButton.focus();
             } else if (!event.shiftKey &&
@@ -58,6 +59,41 @@ export default function FolderSetupModal({
         }
     }
 
+    const match = scanStatus.match(/(\d+)\/(\d+)/);
+    const progress = match ? Math.round((Number(match[1]) / Number(match[2])) * 100) : 0;
+
+    const [statusPart, namePart = ''] = scanStatus
+        ? scanStatus.split('\n')
+        : ['Skannar dokument...', ''];
+    const currenlyScannedName = namePart.replace(/^Namn:\s*/i, '');
+
+    function getLoadingMessage() {
+        if (progress === 0) {
+            return 'Förbereder skanning av mappen :)';
+        }
+        if (progress < 20) {
+            return 'Läser in dokument och extraherar all smaskig data. :P';
+        }
+        if (progress < 40) {
+            return 'Kämpar på för fullt! :/';
+        }
+        if (progress < 43) {
+            return 'Tar en kaffe paus. C[_]';
+        }
+        if (progress < 60) {
+            return 'Vilka fantastiska dokument!. (*^*)';
+        }
+        if (progress < 70) {
+            return 'Stannar hemma och läser i lugn och ro. <:o';
+        }
+        if (progress < 90) {
+            return 'Snart klar, jag lovar!. >.<';
+        }
+        if (progress < 95) {
+            return 'Sätter prickar över i:n. \u0131\u0131\\... ';
+        }
+        return 'Slutför skanningen. ^_^';
+    }
     return (
         <div className="folder-modal-overlay">
             <section
@@ -76,14 +112,16 @@ export default function FolderSetupModal({
                         onToggleContrast={onToggleContrast}
                     />
                 </div>
-                <h2 id="folder-modal-title">
+                <h2 id="folder-modal-title" className="text-center">
                     {selectedFolder
-                        ? 'Hantera projektmapp'
+                        ? 'Skanna Projektmapp'
                         : 'Välkommen till SuSearch'}
                 </h2>
 
-                <p id="folder-modal-description">
-                    Välj en mapp som ska skannas.
+                <p id="folder-modal-description" className="text-center">
+                    {selectedFolder
+                        ? `Vald mapp: ${selectedFolder}`
+                        : 'Välj en mapp som ska skannas.'}
                 </p>
 
                 {isScanning ? (
@@ -92,11 +130,39 @@ export default function FolderSetupModal({
                             className="folder-modal-spinner"
                             aria-hidden="true"
                         />
-                        <p>Skannar dokument...</p>
 
+                        <div className="w-full my-2">
+                            <div className="flex items-center justify-between gap-4 mb-1.5 text-sm">
+                                <span className="font-bold whitespace-nowrap">
+                                    {statusPart}
+                                </span>
+
+                                {currenlyScannedName && (
+                                    <div className="relative group min-w-0">
+                                        <span className="block truncate opacity-80 text-right cursor-help">
+                                            {currenlyScannedName}
+                                        </span>
+
+                                        {/* Tooltip when hovering the name to read the complete title if it dosnt fit */}
+                                        <div
+                                            role="tooltip"
+                                            className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full right-0 p-1 bg-lightgray ">
+                                            {currenlyScannedName}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="w-full bg-lightgray rounded-full h-2.5 overflow-hidden">
+                                <div
+                                    className="bg-primary dark:bg-accent h-2.5 rounded-full transition-all duration-300"
+                                    style={{ width: `${progress}%` }}
+                                />
+                            </div>
+                        </div>
+                        
                         <span className="folder-modal-loading-info">
-                            Det kan ta en stund beroende på
-                            antalet dokument i mappen.
+                            {getLoadingMessage()}
                         </span>
                     </div>
                 ) : (
