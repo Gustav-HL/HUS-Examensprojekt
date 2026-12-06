@@ -18,7 +18,21 @@ STOPWORDS = {
     "vill", "dig", "jag", "vara", "finns", "gick", "varit", "namn",
     "visa", "varje", "mängder", "följas", "gärna", "kom", "tycker",
     "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång",
-
+    
+    "ingen", "inget", "användaren", "vara", "11-16 Jenny", 
+    "sådan", "sådant", "sådana", "finns", "man", "kommer", "går", 
+    "samma", "själv", "själva", "jag", "gör", "göra", "ab,ö", 
+    "många", "efter", "minska", "bakom", "allt", "enligt", "ökad", 
+    "någon", "något", "Aster kommer" "några", "ingen", "inget", "inga", 
+    "två", "Lagras elektroniskt", "sådan", "sådant", "sådana", "samma", 
+    "själv", "själva", "vilja", "csr dark", "csr light", "csr medi", 
+    "csr-färger lidl", "bildens innehållsområde", "24096-001 hållbar" 
+    "eftersom", "därför", "alltså", "både", "bland", "annat", "datum", 
+    "Användaren ansvarar", "hej", "sista", "ovan", "nedan", "följande", 
+    "entré", "användaren", "fler", "min", "mitt", "medlem frånvarande", 
+    "din", "dina", "fram", "hemsida", "ner", "osv", "fått", "blir", 
+    "tar", "skulle", 
+    
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
     "should", "can", "may", "might", "not", "but", "what", "all",
@@ -26,7 +40,12 @@ STOPWORDS = {
     "then", "there", "their", "they", "them", "these", "those", "its",
     "our", "your", "more", "most", "other", "some", "such", "only",
     "also", "very", "just", "about", "over", "after", "before", "between",
-    "you", "now",
+    
+    "you", "now", "a", "an", "of", "to", "in", "on", "at", "by",
+    "one", "use", "make", "is", "it", "as", "be", "or", "if", "south", 
+    "public", "page", "need", "needs", "specify", "please", 
+    
+    
 }
 
 class KeywordExtractor:
