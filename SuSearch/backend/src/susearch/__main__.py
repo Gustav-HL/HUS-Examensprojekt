@@ -2,7 +2,6 @@ import webview
 import tempfile
 import base64
 import logging
-import threading
 import json
 from pathlib import Path
 
@@ -140,6 +139,8 @@ class DesktopBridge:
         doc.name = path.name
         return self.search_engine.search(doc)
     def show_all_documents(self):
+        if not self.is_ready:
+            return []
         all_docs = self.search_engine.get_all_documents()
         return all_docs
 

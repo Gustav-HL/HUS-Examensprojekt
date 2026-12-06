@@ -1,4 +1,5 @@
 from difflib import SequenceMatcher
+from collections import Counter
 
 class KeywordMatcher:
     """
@@ -7,6 +8,7 @@ class KeywordMatcher:
     def __init__(self, document_list: list, fuzzy_match_limit: float = 0.85):
         self.document_list = document_list
         self.fuzzy_match_limit = fuzzy_match_limit
+        
 
     def score_keywords(self, query_keywords: list, document_keywords: list, key_name: str = "keyword"):
         """ 
@@ -61,9 +63,72 @@ class KeywordMatcher:
 
         return round(total_score / len(query_keywords), 4), matched_keywords
 
-    def score_ner_chunks(self, query_ner: list, doc_chunks_ner: list[list]):
+    def word_evaluator(self, matched_ner: list[dict], query_ner: list, entity_doc_counts: dict[str, int] | None = None, total_docs: int = 0):
+        """
+        Evaluate the matched entities based on their prevalence in the database. Regular words are less valued as they are not spesific.
+
+        Args:
+
+        Returns: 
+        """
+        best_per_query_entity = {}
+
+        #  List of prevalent words that should be low value scores
+        GENERIC_ENTITIES = {
+            "region", "kommunal", "läns", 
+        }
+
+        for match in matched_ner:
+            query_entity = match["query_keyword"].lower().strip()
+            matched_doc_entity = match["document_keyword"].lower().strip()
+
+            # Get rid of the random "s" endings on words to lower the scores for similar words ie: Skåne Skånes
+            normalized_entity = matched_doc_entity[:-1] if len(matched_doc_entity) > 4 and matched_doc_entity.endswith("s") else matched_doc_entity
+
+            score_penalty = 1.0
+
+
+            if normalized_entity in GENERIC_ENTITIES:
+                score_penalty = 0.20
+
+            elif entity_doc_counts and total_docs > 0:
+                doc_count = max(entity_doc_counts.get(matched_doc_entity, 0), entity_doc_counts.get(normalized_entity, 0))
+
+                if doc_count > 1:
+                    doc_ratio = doc_count / total_docs
+                    score_penalty = max(0.10, (1.0 - doc_ratio) ** 2)
+
+            adjusted_score = match["score"] * score_penalty
+
+            if query_entity not in best_per_query_entity or adjusted_score > best_per_query_entity[query_entity]["score"]:
+                best_per_query_entity[query_entity] = {
+                    **match,
+                    "score": round(adjusted_score, 4)
+                }
+
+        matched_ner = list(best_per_query_entity.values())
+        scores = sorted((m["score"] for m in matched_ner), reverse=True)
+
+        if len(scores) == 1:
+            ner_score = scores[0]
+        else:
+            extra_bonus = sum(scores[1:]) / max(1, len(query_ner) - 1)
+            ner_score = (0.80 * scores[0]) + (0.20 * extra_bonus)
+
+        return round(min(1.0, ner_score), 4), matched_ner
+    
+    def score_ner_chunks(self, query_ner: list, doc_chunks_ner: list[list], entity_doc_counts: dict | None = None, total_docs: int = 0):
         """
         Combine chunk NER entities for one document and score against query NER
+
+            Args:
+                query_ner(list): The ner entities from the search query
+                doc_chunks_ner(list of lists): All ner entities from the database
+                entity_doc_counts(dict): The prevalence of entities in database counted
+                total_docs(int): The number of documents in the database
+
+            Returns:
+                (touple): From wordl_evaluator() return the score and matching ner entity
         
         """
         if not query_ner or not doc_chunks_ner:
@@ -75,16 +140,11 @@ class KeywordMatcher:
 
         # Skip the first return value from score keywords as it is more relevant for keyword scoring. Might change later!
         _, matched_ner = self.score_keywords(query_ner, combine_document_ner, key_name="word")
+        if not matched_ner:
+            return 0.0, []
 
-        # Get the amount of matched entities
-        unique_hits = len({
-            item.get("matched_word") or item.get("word") or str(sorted(item.items()))
-            for item in matched_ner
-        })
-        ner_score = round(unique_hits / (unique_hits + 1), 4) if unique_hits > 0 else 0.0
-
-        return ner_score, matched_ner
-    
+        return self.word_evaluator(matched_ner=matched_ner, query_ner=query_ner, entity_doc_counts=entity_doc_counts, total_docs=total_docs)
+     
     def match(self, query_keywords: list) -> list[dict]:
         """
         Loop through the list of keywords use the score_keywords() function to find and score the matches 
