@@ -286,20 +286,25 @@
 }
 
 :root[data-contrast="high"] .filter-option:hover {
-  @apply border-accent/70 bg-accent/10;
+  @apply border-yellow-300 bg-accent/10;
 }
 
 :root[data-contrast="high"]
 .filter-option:has(.filter-checkbox:checked) {
-  @apply border-primary  bg-accent/15;
+  @apply border-yellow-300 bg-accent/15;
+}
+
+:root[data-contrast="high"]
+.filter-option:has(.filter-checkbox:focus-visible) {
+  @apply outline-yellow-300;
 }
 
 :root[data-contrast="high"] .filter-checkbox {
-  @apply border-white/50 bg-navy;
+  @apply border-yellow-300 bg-navy;
 }
 
 :root[data-contrast="high"] .filter-checkbox:checked {
-  @apply border-accent bg-accent;
+  @apply border-yellow-300 bg-yellow-300;
 }
 
 :root[data-contrast="high"] .filter-checkbox::before {
@@ -314,16 +319,8 @@
   @apply border-transparent bg-navy/80 text-yellow-300;
 }
 
-:root[data-contrast="high"] .active-filter-tag {
-  @apply border-transparent bg-primary text-yellow-300 text-lg;
-}
-
-:root[data-contrast="high"] .active-filter-tag:hover {
-  @apply border-transparent bg-navy/80 text-yellow-300;
-}
-
-:root[data-contrast="high"] .active-filter-count {
-  @apply text-lg text-yellow-300 text-lg;
+:root[data-contrast="high"] .clear-button:focus-visible {
+  @apply outline-yellow-300;
 }
 
 :root[data-contrast="high"] .document-type-icon {

@@ -148,3 +148,37 @@
     transform: none;
   }
 }
+
+/* WCAG accessibility - mode */
+:root[data-contrast="high"] .active-filters {
+  @apply bg-navy border-yellow-300;
+}
+
+:root[data-contrast="high"] .active-filter-count {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .filter-status-dot {
+    @apply bg-yellow-300/50;
+}
+
+:root[data-contrast="high"] .filter-status-dot.is-active {
+    @apply bg-yellow-300;
+}
+
+:root[data-contrast="high"] .active-filter-tag {
+  @apply bg-primary text-yellow-300 text-xl border-yellow-300;
+}
+
+:root[data-contrast="high"] .active-filter-tag:focus-visible {
+  @apply outline-yellow-300;
+}
+
+:root[data-contrast="high"] .active-filter-tag:hover {
+  @apply bg-navy/80 text-yellow-300;
+}
+
+:root[data-contrast="high"] .remove-filter-icon,
+:root[data-contrast="high"] .active-filter-tag:hover .remove-filter-icon {
+  @apply bg-transparent text-2xl h-6 w-6;
+}
