@@ -67,5 +67,4 @@ function ProjectCard({ project, onSelectProject }) {
         </article>
     );
 }
-
 export default ProjectCard;

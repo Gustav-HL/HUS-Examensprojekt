@@ -27,7 +27,6 @@ pip install transformers torch
 pip install sumy nltk
 ```
 
-
 ## Install fronend packets
 ```powershell
 npm --prefix frontend install
@@ -55,8 +54,6 @@ cd SuSearch/backend/src/susearch
 
 ### Backend Dependencies
 
-**`fastapi`** – API framework
-**`uvicorn`** – Server emulation to run FastAPI locally
 **`pydantic`** – Data validation and parsing
 **`ruff`** – Python Linter
 **`pytest`** – Testing framework
