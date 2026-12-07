@@ -85,4 +85,44 @@
 
 /* Responsive layout */
 
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card-link {
+    transition: none;
+  }
+}
 
+/* WCAG accessibility - mode */
+
+:root[data-contrast="high"] .project-card {
+  @apply bg-navy border-yellow-300 text-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-area {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .project-card h3 {
+  @apply text-yellow-300 text-2xl wrap-break-word;
+}
+
+:root[data-contrast="high"] .project-card-description {
+  @apply text-yellow-300 text-xl leading-relaxed;
+}
+
+:root[data-contrast="high"] .project-card .project-card-footer {
+  @apply border-yellow-300 flex-wrap;
+}
+
+:root[data-contrast="high"] .project-card-link {
+  @apply bg-primary text-yellow-300 text-xl border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-link:hover {
+  @apply bg-navy/80 text-yellow-300 border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-link:focus-visible {
+  @apply outline-yellow-300;
+}
