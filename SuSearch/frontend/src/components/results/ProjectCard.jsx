@@ -26,13 +26,11 @@ function LimitTextLength(text, maxLength = 500) {
 // }
 
 function ProjectCard({ project, onSelectProject }) {
-
-
     const entities = (project.matched_ner ?? []).map((m) => m.query_keyword);
     const keywords = (project.matched_keywords ?? []).map((m) => m.query_keyword);
 
     return (
-        <article className="project-card">
+        <button className="project-card" onClick={() => onSelectProject?.(project)}>
             {project.area && (
                 <p className="project-card-area">
                     {project.area}
@@ -54,17 +52,8 @@ function ProjectCard({ project, onSelectProject }) {
                     </div>
                 )}
 
-                {project.id != null && (
-                    <button
-                        type="button"
-                        className="project-card-link shrink-0 whitespace-nowrap"
-                        onClick={() => onSelectProject?.(project)}
-                    >
-                        Visa projekt
-                    </button>
-                )}
             </footer>
-        </article>
+        </button>
     );
 }
 export default ProjectCard;

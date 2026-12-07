@@ -4,10 +4,10 @@
 
 /* Project card */
 .project-card {
-  @apply flex w-full min-w-0 min-h-[240px] h-auto
+  @apply transition-all duration-[250ms] flex w-full min-w-0 min-h-[240px] h-auto
          flex-col rounded-md border border-lightgray
          bg-white p-[18px] text-navy font-ui
-         transition-colors duration-[180ms];
+         cursor-pointer hover:-translate-y-[3px] hover:shadow-md/50;
 }
 
 /* Project area */
