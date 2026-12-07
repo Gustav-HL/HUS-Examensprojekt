@@ -24,3 +24,6 @@ SuSearch/backend/src/susearch/repositories/doc_1e428502f9bf.json
 SuSearch/backend/src/susearch/repositories/HUT_DATA.db
 /SuSearch/backend/src/susearch/testdocs
 SuSearch/backend/src/susearch/documents.json
+SuSearch/backend/src/susearch/ner_prevalence.csv
+SuSearch/backend/src/susearch/keyword_prevalence.csv
+SuSearch/backend/src/susearch/services/test.pdf
