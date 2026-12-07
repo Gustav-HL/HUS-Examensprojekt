@@ -8,3 +8,9 @@
     @apply text-white/75;
   }
 }
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .result-count {
+  @apply text-yellow-300 text-xl;
+}

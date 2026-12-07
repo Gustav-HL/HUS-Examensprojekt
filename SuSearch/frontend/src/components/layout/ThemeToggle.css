@@ -42,3 +42,29 @@
     transition: none;
   }
 }
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .theme-toggle {
+  @apply h-16 w-16 bg-navy border-yellow-300;
+}
+
+:root[data-contrast="high"] .theme-toggle:hover {
+  @apply bg-primary border-yellow-300;
+}
+
+:root[data-contrast="high"] .theme-toggle:focus-visible {
+  @apply outline-yellow-300;
+}
+
+:root[data-contrast="high"] .theme-toggle__icon {
+  @apply brightness-0 invert;
+}
+
+:root[data-contrast="high"] .theme-toggle__icon {
+    @apply h-10 w-10 brightness-0 invert;
+}
+
+:root[data-contrast="high"] .theme-toggle_icon--eye {
+    @apply h-10 w-10;
+}

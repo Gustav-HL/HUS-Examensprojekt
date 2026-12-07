@@ -1,28 +1,34 @@
+
 @reference "../../index.css";
 
 .selected-document {
   @apply flex items-center gap-3
-          min-w-0 max-w-full
-          rounded-lg bg-background
-          px-3 py-1 text-navy font-ui;
+         min-w-0 max-w-full
+         rounded-lg border border-lightgray
+         bg-background px-3 py-2
+         text-navy font-ui;
 }
 
 .selected-document-icon {
-  @apply shrink-0 text-navy/60;
+  @apply shrink-0 text-secondary;
 }
 
 .selected-document-info {
-  @apply flex min-w-0 flex-col;
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.selected-document-label {
+  @apply text-xs font-medium text-navy/70;
 }
 
 .selected-document-name {
-  @apply truncate text-sm font-medium;
+  @apply block max-w-full truncate text-sm font-medium;
 }
 
 .remove-document-btn {
   @apply inline-flex shrink-0 items-center justify-center
          h-8 w-8 rounded-md
-         bg-transparent text-navy/60
+         bg-transparent text-navy/70
          cursor-pointer transition-colors;
 }
 
@@ -34,21 +40,45 @@
   @apply outline-2 outline-accent outline-offset-2;
 }
 
-.selected-document-label {
-  @apply text-xs text-navy/70;
-}
-
 /* Dark mode */
 :root[data-theme="dark"] .selected-document {
-  @apply bg-white/10 text-white;
+  @apply border-white/20 bg-white/10 text-white;
 }
 
 :root[data-theme="dark"] .selected-document-icon,
 :root[data-theme="dark"] .selected-document-label,
 :root[data-theme="dark"] .remove-document-btn {
-  @apply text-white/70;
+  @apply text-white/80;
 }
 
 :root[data-theme="dark"] .remove-document-btn:hover {
   @apply bg-white/10 text-white;
+}
+
+/* Accessibility mode */
+:root[data-contrast="high"] .selected-document {
+  @apply border-yellow-300 bg-navy
+         text-yellow-300;
+}
+
+:root[data-contrast="high"] .selected-document-name {
+  @apply text-lg;
+}
+
+:root[data-contrast="high"] .selected-document-label {
+  @apply text-base;
+}
+
+:root[data-contrast="high"] .selected-document-icon,
+:root[data-contrast="high"] .selected-document-label,
+:root[data-contrast="high"] .remove-document-btn {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .remove-document-btn:hover {
+  @apply bg-white/10 text-yellow-300;
+}
+
+:root[data-contrast="high"] .remove-document-btn:focus-visible {
+  @apply outline-yellow-300;
 }

@@ -27,3 +27,29 @@
 .folder-selector button:disabled {
     @apply cursor-not-allowed opacity-50;
 }
+/* WCAG */
+
+:root[data-contrast="high"] .folder-selector {
+    @apply bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-selector h2 {
+    @apply text-2xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-selector p {
+    @apply text-xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-selector button {
+    @apply min-h-12 border border-yellow-300;
+    @apply bg-primary px-6 py-3 text-xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-selector button:hover:not(:disabled) {
+    @apply bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-selector button:focus-visible {
+    @apply outline-yellow-300;
+}

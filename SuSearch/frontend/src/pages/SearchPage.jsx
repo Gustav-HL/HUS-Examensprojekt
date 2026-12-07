@@ -52,6 +52,7 @@ export default function SearchPage({
   results = [],
   loading = false,
   onSearch,
+  onShowAll,
   onSelectProject
 }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -176,7 +177,16 @@ export default function SearchPage({
   const handleRemoveDocument = () => {
     setSelectedDocument(null);
   };
+const handleShowAllClick = () => {
+  setSearchTerm('');
+  setSelectedDocument(null);
+  setHasSearched(true);
+  handleClearFilters();
 
+  if (onShowAll) {
+    onShowAll();
+  }
+};
   return (
     <main className="search-page">
       <div className="wrap">
@@ -220,16 +230,18 @@ export default function SearchPage({
                   <circle cx="11" cy="11" r="7" />
                   <path d="m16 16 4 4" />
                 </svg>
-
                 {loading ? 'Söker...' : 'Sök'}
               </button>
+              
             </form>
-
+            
             <div className="selected-doc-container">
               <div className="folder-choice-wrapper">
                 <DocumentSearch onFileChange={handleDocumentSearch} />
               </div>
-
+             <button type="button" onClick={handleShowAllClick} disabled={loading}>
+                Visa alla dokument
+              </button>
               {selectedDocument && (
                 <DisplaySelectedDocumentTitle
                   file={selectedDocument}
@@ -258,16 +270,13 @@ export default function SearchPage({
           className="results-section"
           aria-labelledby="results-heading"
         >
-          <h2 id="results-heading">
-            Sökresultat
-          </h2>
-
           {!loading && hasSearched && (
             <ResultCount count={filteredResults.length} />
           )}
 
           {loading ? (
             <div role="status">
+
               <span className="sr-only">
                 Söker efter projekt...
               </span>
@@ -289,7 +298,7 @@ export default function SearchPage({
             <p role="status">
               {hasSearched
                 ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
-                : 'Sök efter projekt för att se resultat.'}
+                : ' '}
             </p>
           )}
         </section>

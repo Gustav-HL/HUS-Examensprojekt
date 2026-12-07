@@ -1,32 +1,57 @@
 /**
- * Displays the main information about a selected project.
- * Shows the project's area, title and description.
- * 
- * @param {Object} props - Component properties
- * @param {Object} props.object - The project to display.
+ * Displays the main information about a selected project,
+ * including its area, title and description.
+ *
+ * @param {Object} props - Component properties.
+ * @param {Object} props.project - The project to display.
  */
-
 export default function ProjectInformation({ project }) {
     if (!project) {
         return null;
     }
 
     return (
-        <section className="project-main">
+        <section className="min-w-0 space-y-6">
+
+            {/* Project area or theme. */}
             {project.area && (
-                <p className="project-category">{project.area}</p>
+                <p className="
+                    font-ui text-xs font-bold uppercase
+                    tracking-wider text-secondary
+                    wrap-anywhere dark:text-accent
+                ">
+                    {project.area}
+                </p>
             )}
 
-            <h1>{project.title || 'Namnlöst projekt'}</h1>
+            {/* Responsive project title. */}
+            <h1 className="
+                font-heading text-3xl font-bold leading-tight
+                text-primary wrap-anywhere
+                sm:text-4xl md:text-5xl
+                dark:text-accent
+            ">
+                {project.title || 'Namnlöst projekt'}
+            </h1>
 
-            <div>
-                <h2>Om projektet</h2>
+            {/* Project description. */}
+            <div className="space-y-3">
+                <h2 className="
+                    font-heading text-2xl font-bold
+                    text-primary dark:text-accent
+                ">
+                    Om projektet
+                </h2>
 
-                <p>
-                    {project.description ||
-                    'Ingen tillgänglig beskrivning'}
+                <p className="
+                    max-w-3xl font-body text-base leading-relaxed
+                    text-navy wrap-anywhere
+                    dark:text-white/85
+                ">
+                    {project.description || 'Ingen tillgänglig beskrivning'}
                 </p>
             </div>
+
         </section>
     );
 }

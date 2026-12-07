@@ -23,16 +23,18 @@ STOPWORDS = {
     "sådan", "sådant", "sådana", "finns", "man", "kommer", "går", 
     "samma", "själv", "själva", "jag", "gör", "göra", "ab,ö", 
     "många", "efter", "minska", "bakom", "allt", "enligt", "ökad", 
-    "någon", "något", "Aster kommer" "några", "ingen", "inget", "inga", 
+    "någon", "något", "Aster kommer", "några", "ingen", "inget", "inga", 
     "två", "Lagras elektroniskt", "sådan", "sådant", "sådana", "samma", 
     "själv", "själva", "vilja", "csr dark", "csr light", "csr medi", 
-    "csr-färger lidl", "bildens innehållsområde", "24096-001 hållbar" 
+    "csr-färger lidl", "bildens innehållsområde", "24096-001 hållbar",  
     "eftersom", "därför", "alltså", "både", "bland", "annat", "datum", 
     "Användaren ansvarar", "hej", "sista", "ovan", "nedan", "följande", 
     "entré", "användaren", "fler", "min", "mitt", "medlem frånvarande", 
     "din", "dina", "fram", "hemsida", "ner", "osv", "fått", "blir", 
-    "tar", "skulle", 
-    
+    "tar", "skulle", "senare", "projektnamn", "projektägare", "eftersom", 
+    "antalet", "blir", "kunna", "sätt", "exempel", "skulle", "använda", 
+    "använder", 
+
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
     "should", "can", "may", "might", "not", "but", "what", "all",
@@ -86,7 +88,7 @@ class KeywordExtractor:
         raw_results = self._ner(chunks, batch_size=8)
         # print(raw_results)
         results = []
-        ALLOWED_TYPES = {"ORG", "PER", "LOC"}
+        ALLOWED_TYPES = {"ORG", "PER", "LOC", "EVN", "OBJ"}
 
         for chunk_entities in raw_results:
             cleaned_entities = []
@@ -94,7 +96,7 @@ class KeywordExtractor:
 
             for ent in chunk_entities:
                 word = ent.get("word", "").strip()
-                if ent["entity_group"] not in ALLOWED_TYPES:
+                if (ent["entity_group"] not in ALLOWED_TYPES or word.startswith("##") or len(word) <= 2):
                     continue
 
                 dedup_key = word.lower()

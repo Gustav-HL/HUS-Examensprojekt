@@ -87,3 +87,80 @@
     @apply rounded-lg bg-red-50 p-3 text-sm text-red-700;
     @apply dark:bg-red-950/30 dark:text-red-300;
 }
+/* Accessibility toggle */
+.folder-modal-accessibility {
+    @apply mb-4 flex justify-end;
+}
+
+.folder-modal-accessibility .theme-toggle {
+    @apply h-11 w-11 rounded-full border border-lightgray bg-background p-0;
+    @apply dark:border-accent/40 dark:bg-white/10;
+}
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .folder-modal {
+    @apply max-w-2xl bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal h2 {
+    @apply text-3xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal p {
+    @apply text-xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal section {
+    @apply border-yellow-300 p-6;
+}
+
+:root[data-contrast="high"] .folder-modal section h2 {
+    @apply text-2xl;
+}
+
+:root[data-contrast="high"] .folder-modal button {
+    @apply min-h-12 bg-primary px-6 py-3 text-xl text-yellow-300;
+    @apply border border-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal button:hover:not(:disabled) {
+    @apply bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal button:focus-visible {
+    @apply outline-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal-actions .folder-modal-remove {
+    @apply bg-transparent text-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal-accessibility .theme-toggle {
+    @apply h-14 w-14 rounded-full bg-navy p-0;
+}
+
+:root[data-contrast="high"] .folder-modal-accessibility .theme-toggle__icon {
+    @apply invert;
+}
+
+:root[data-contrast="high"] .folder-modal-spinner {
+    @apply h-14 w-14 border-lightgray border-t-yellow-300;
+}
+
+:root[data-contrast="high"] .folder-modal-loading-info {
+    @apply text-xl text-yellow-300 opacity-100;
+}
+
+:root[data-contrast="high"] .folder-modal-error {
+    @apply border border-yellow-300 bg-navy text-yellow-300;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folder-modal-spinner {
+        @apply animate-none;
+    }
+
+    .folder-modal button {
+        transition: none;
+    }
+}

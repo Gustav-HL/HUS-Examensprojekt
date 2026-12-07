@@ -18,6 +18,7 @@ export default function ProjectPage({
     onBack,
     onSelectProject
 }) {
+    console.log(project)
     if (!project) {
         return (
             <main className="project-page">
@@ -29,6 +30,8 @@ export default function ProjectPage({
     // Get related projects from project data.
     const relatedProjects =
         project.related_projects ?? project.relatedProjects ?? [];
+    const docId = project.doc_id ?? project.id;
+
 
     return (
         <main className="project-page">
@@ -45,30 +48,47 @@ export default function ProjectPage({
                 <div className="project-page-layout">
 
                     <ProjectInformation project={project} />
+                    <div>
+                        <aside className="project-facts">
+                            <h2>Projektfakta</h2>
 
-                    <aside className="project-facts">
-                        <h2>Projektfakta</h2>
+                            <p>
+                                <strong>Organisation:</strong>{' '}
+                                {project.organization || '-'}
+                            </p>
 
-                        <p>
-                            <strong>Organisation:</strong>{' '}
-                            {project.organization || '-'}
-                        </p>
+                            <p>
+                                <strong>Plats:</strong>{' '}
+                                {project.location || '-'}
+                            </p>
 
-                        <p>
-                            <strong>Plats:</strong>{' '}
-                            {project.location || '-'}
-                        </p>
+                            <p>
+                                <strong>Status:</strong>{' '}
+                                {project.status || '-'}
+                            </p>
 
-                        <p>
-                            <strong>Status:</strong>{' '}
-                            {project.status || '-'}
-                        </p>
+                            {/* Display additional project facts */}
+                            <ProjectFactCards project={project} />
 
-                        {/* Display additional project facts */}
-                        <ProjectFactCards project={project} />
+                        </aside>
+                        <div className="file-and-folder-button">
+                            <button
+                                type="button"
+                                className="project-file-path"
+                                onClick={() => window.pywebview.api.get_file_path(docId)}
+                            >
+                                Öppna Dokument
+                            </button>
 
-                    </aside>
-
+                            <button
+                                type="button"
+                                className="project-file-path"
+                                onClick={() => window.pywebview.api.open_folder(docId)}
+                            >
+                                Öppna Folder
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Display related projects */}
@@ -76,7 +96,7 @@ export default function ProjectPage({
                     projects={relatedProjects}
                     onSelectProject={onSelectProject}
                 />
-                
+
             </div>
         </main>
     );

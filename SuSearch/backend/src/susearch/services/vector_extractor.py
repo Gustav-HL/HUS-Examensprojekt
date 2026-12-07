@@ -62,6 +62,12 @@ class Vectorizer:
 
         return torch.stack(embeddings)
 
-    def vectorize_chunks(self, chunks: list) -> torch.Tensor:
-        texts = [c if isinstance(c, str) else c.text for c in chunks]
+    def vectorize_chunks(self, chunks: list, doc_title: str = "") -> torch.Tensor:
+        texts = []
+        for c in chunks:
+            raw_text = c if isinstance(c, str) else c.text
+            if doc_title:
+                texts.append(f"Dokument: {doc_title}\n{raw_text}")
+            else:
+                texts.append(raw_text)
         return self.vectorize(texts)
