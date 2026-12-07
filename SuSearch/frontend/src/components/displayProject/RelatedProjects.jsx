@@ -59,7 +59,7 @@ export default function RelatedProjects({
               <h3>{project.title || 'Namnlöst projekt'}</h3>
 
               <p>
-                {project.description ||
+                {project.preview_text ||
                   'Ingen beskrivning tillgänglig.'}
               </p>
 

@@ -82,6 +82,8 @@ useLayoutEffect(() => {
     // Get related projects from project data.
     const relatedProjects =
         project.related_projects ?? project.relatedProjects ?? [];
+    const docId = project.doc_id ?? project.id;
+
 
     return (
         <main className="project-page">
@@ -115,24 +117,23 @@ useLayoutEffect(() => {
             )}
             <div className="project-page-container">
 
-                {/* Displays contextual help for the back button. */}
-                <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
-                    <button
-                        type="button"
-                        className={`project-back-button ${helpTextHighlight}`}
-                        onClick={onBack}
-                        aria-describedby={helpMode ? 'help-back' : undefined}
-                    >
-                        ← Tillbaka till sökresultat
-                    </button>
+            {/* Displays contextual help for the back button. */}
+<div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
+    <button
+        type="button"
+        className={`project-back-button ${helpTextHighlight}`}
+        onClick={onBack}
+        aria-describedby={helpMode ? 'help-back' : undefined}
+    >
+        ← Tillbaka till sökresultat
+    </button>
 
-                    {helpMode && (
-                        <HelpBox id="help-back" position="right">
-                            {projectHelpTexts.back}
-                        </HelpBox>
-                    )}
-                </div>
-
+    {helpMode && (
+        <HelpBox id="help-back" position="right">
+            {projectHelpTexts.back}
+        </HelpBox>
+    )}
+</div>
     <div className="project-page-layout">
 
                     {/* Passes contextual help state and highlight classes
@@ -145,8 +146,29 @@ useLayoutEffect(() => {
 
                     {/* Highlights individual project fact headings and labels
                         while keeping their corresponding values dimmed. */}
-                        <aside className="project-facts">
+                        <div>
+    <aside className="project-facts">
+    </aside>
 
+    {/* Opens the source document or its containing folder. */}
+    <div className="file-and-folder-button">
+        <button
+            type="button"
+            className="project-file-path"
+            onClick={() => window.pywebview.api.get_file_path(docId)}
+        >
+            Öppna Dokument
+        </button>
+
+        <button
+            type="button"
+            className="project-file-path"
+            onClick={() => window.pywebview.api.open_folder(docId)}
+        >
+            Öppna Folder
+        </button>
+    </div>
+</div>
                             {/* Displays contextual help for the project facts heading. */}
                             <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
                                 <h2
@@ -241,7 +263,7 @@ useLayoutEffect(() => {
                     helpMode={helpMode}
                     helpHighlight={helpTextHighlight}
                 />
-                
+
             </div>
         </main>
     );

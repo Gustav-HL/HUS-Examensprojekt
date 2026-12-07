@@ -1,15 +1,14 @@
 import HelpBox from '../help/HelpBox';
 
 /**
- * Displays the main information about a selected project.
- * Shows the project's area, title and description.
+ * Displays the main information about a selected project,
+ * including its area, title and description.
  *
  * @param {Object} props - Component properties.
  * @param {Object} props.project - The project to display.
  * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
  */
-
 export default function ProjectInformation({
     project,
     helpMode = false,
@@ -20,17 +19,38 @@ export default function ProjectInformation({
     }
 
     return (
-        <section className="project-main">
+        <section className="min-w-0 space-y-6">
+
+            {/* Project area or theme. */}
             {project.area && (
-                <p className="project-category">{project.area}</p>
+                <p className="
+                    font-ui text-xs font-bold uppercase
+                    tracking-wider text-secondary
+                    wrap-anywhere dark:text-accent
+                ">
+                    {project.area}
+                </p>
             )}
 
-            <h1>{project.title || 'Namnlöst projekt'}</h1>
+            {/* Responsive project title. */}
+            <h1 className="
+                font-heading text-3xl font-bold leading-tight
+                text-primary wrap-anywhere
+                sm:text-4xl md:text-5xl
+                dark:text-accent
+            ">
+                {project.title || 'Namnlöst projekt'}
+            </h1>
 
-            <div>
+            {/* Project description with contextual help. */}
+            <div className="space-y-3">
                 <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
                     <h2
-                        className={helpHighlight}
+                        className={`
+                            font-heading text-2xl font-bold
+                            text-primary dark:text-accent
+                            ${helpHighlight}
+                        `}
                         aria-describedby={helpMode ? 'help-about' : undefined}
                     >
                         Om projektet
@@ -47,11 +67,15 @@ export default function ProjectInformation({
                     )}
                 </div>
 
-                <p>
-                    {project.description ||
-                        'Ingen tillgänglig beskrivning'}
+                <p className="
+                    max-w-3xl font-body text-base leading-relaxed
+                    text-navy wrap-anywhere
+                    dark:text-white/85
+                ">
+                    {project.description || 'Ingen tillgänglig beskrivning'}
                 </p>
             </div>
+
         </section>
     );
 }

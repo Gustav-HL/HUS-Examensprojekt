@@ -51,17 +51,17 @@ function getDocumentType(project) {
  * @param {Function} props.onSelectProject - Opens the selected project.
  * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  * @param {Function} props.onCloseHelp - Closes contextual help mode.
+ * @param {Function} props.onShowAll - Displays all available documents.
  * 
  */
 export default function SearchPage({
   results = [],
   loading = false,
   onSearch,
+  onShowAll,
   onSelectProject,
-  helpMode = false,   // Controls the visibility of help boxes.
+  helpMode = false,
   onCloseHelp
-  
-  
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
@@ -188,7 +188,19 @@ export default function SearchPage({
   const handleRemoveDocument = () => {
     setSelectedDocument(null);
   };
+/**
+ * Clears the current search and filters and displays all documents.
+ */
+const handleShowAllClick = () => {
+  setSearchTerm('');
+  setSelectedDocument(null);
+  setHasSearched(true);
+  handleClearFilters();
 
+  if (onShowAll) {
+    onShowAll();
+  }
+};
   return (
     <main className="search-page">
        {/* Contextual help overlay.
@@ -249,25 +261,32 @@ export default function SearchPage({
                   <circle cx="11" cy="11" r="7" />
                   <path d="m16 16 4 4" />
                 </svg>
-
                 {loading ? 'Söker...' : 'Sök'}
               </button>
-              {helpMode && (
+                            {helpMode && (
                 <HelpBox id="help-searchButton" position="top">
                   {searchHelpTexts.searchButton}
                 </HelpBox>
-                  )}
+              )}
             </div>
             </form>
-
+            
             <div className="selected-doc-container">
-              <div className= "folder-choice-wrapper">
-              <DocumentSearch 
-              onFileChange={handleDocumentSearch}
-              helpMode={helpMode}
-              helpHighlight={helpHighlight}
-              />
-             </div>
+              <div className="folder-choice-wrapper">
+  <DocumentSearch
+    onFileChange={handleDocumentSearch}
+    helpMode={helpMode}
+    helpHighlight={helpHighlight}
+  />
+</div>
+
+<button
+  type="button"
+  onClick={handleShowAllClick}
+  disabled={loading}
+>
+  Visa alla dokument
+</button>
               
 
               {selectedDocument && (
@@ -303,16 +322,13 @@ export default function SearchPage({
           className="results-section"
           aria-labelledby="results-heading"
         >
-          <h2 id="results-heading">
-            Sökresultat
-          </h2>
-
           {!loading && hasSearched && (
             <ResultCount count={filteredResults.length} />
           )}
 
           {loading ? (
             <div role="status">
+
               <span className="sr-only">
                 Söker efter projekt...
               </span>
@@ -335,7 +351,7 @@ export default function SearchPage({
             <p role="status">
               {hasSearched
                 ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
-                : 'Sök efter projekt för att se resultat.'}
+                : ' '}
             </p>
           )}
         </section>

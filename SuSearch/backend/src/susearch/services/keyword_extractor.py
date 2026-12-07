@@ -18,11 +18,13 @@ STOPWORDS = {
     "vill", "dig", "jag", "vara", "finns", "gick", "varit", "namn",
     "visa", "varje", "mängder", "följas", "gärna", "kom", "tycker",
     "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång", "arbeta", 
-    
+
     "många", "finns", "man", "kommer", "går", "många", "Användaren ansvarar",
     "11-16 Jenny", "efter", "minska", "Lagras elektroniskt", "Aster kommer",
     "entre", "vara", "bakom", "medlem frånvarande", "jag", "gör", "göra", "ab,ö",
-    "allt"
+    "allt", "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång",
+    "senare", "projektnamn", "projektägare", "eftersom", "antalet",
+    "blir", "kunna", "sätt", "exempel", "skulle", "använda", "använder", 
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
@@ -72,7 +74,7 @@ class KeywordExtractor:
         raw_results = self._ner(chunks, batch_size=8)
         # print(raw_results)
         results = []
-        ALLOWED_TYPES = {"ORG", "PER", "LOC"}
+        ALLOWED_TYPES = {"ORG", "PER", "LOC", "EVN", "OBJ"}
 
         for chunk_entities in raw_results:
             cleaned_entities = []
@@ -80,7 +82,7 @@ class KeywordExtractor:
 
             for ent in chunk_entities:
                 word = ent.get("word", "").strip()
-                if ent["entity_group"] not in ALLOWED_TYPES:
+                if (ent["entity_group"] not in ALLOWED_TYPES or word.startswith("##") or len(word) <= 2):
                     continue
 
                 dedup_key = word.lower()
