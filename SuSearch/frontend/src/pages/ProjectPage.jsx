@@ -5,6 +5,7 @@ import { projectHelpTexts } from '../components/help/HelpTexts';
 import HelpBox from '../components/help/HelpBox';
 import { useState, useLayoutEffect } from 'react';
 import './ProjectPage.css';
+
 /**
  * Displays information about the selected project
  * and its related projects.
@@ -32,44 +33,48 @@ export default function ProjectPage({
     const helpTextHighlight = helpMode
         ? `${helpHighlight} w-fit bg-background! dark:bg-navy!`
         : '';
+
     // Stores the connector coordinates between the archive button and help box.
-const [archiveConnector, setArchiveConnector] = useState(null);
+    const [archiveConnector, setArchiveConnector] = useState(null);
 
-// Updates the connector when contextual help is active.
-useLayoutEffect(() => {
-    if (!helpMode || !project) {
-        setArchiveConnector(null);
-        return;
-    }
+    // Updates the connector when contextual help is active.
+    useLayoutEffect(() => {
+        if (!helpMode || !project) {
+            setArchiveConnector(null);
+            return;
+        }
 
-    const updateConnector = () => {
-        const archive = document.getElementById('help-archive-target');
-        const helpBox = document.getElementById('help-back');
+        const updateConnector = () => {
+            const archive = document.getElementById('help-archive-target');
+            const helpBox = document.getElementById('help-back');
 
-        if (!archive || !helpBox) return;
-        // Retrieves the size and position of both elements
-        // relative to the viewport.
-        const archiveRect = archive.getBoundingClientRect();
-        const boxRect = helpBox.getBoundingClientRect();
+            if (!archive || !helpBox) return;
 
-             setArchiveConnector({
-            x1: archiveRect.left + archiveRect.width / 2,
-            y1: archiveRect.bottom,
-            x2: boxRect.left + boxRect.width / 2,
-            y2: boxRect.top
-        });
-    };
-    updateConnector();
+            // Retrieves the size and position of both elements
+            // relative to the viewport.
+            const archiveRect = archive.getBoundingClientRect();
+            const boxRect = helpBox.getBoundingClientRect();
 
-    window.addEventListener('resize', updateConnector);
-    window.addEventListener('scroll', updateConnector, true);
+            setArchiveConnector({
+                x1: archiveRect.left + archiveRect.width / 2,
+                y1: archiveRect.bottom,
+                x2: boxRect.left + boxRect.width / 2,
+                y2: boxRect.top
+            });
+        };
 
-    return () => {
-        window.removeEventListener('resize', updateConnector);
-        window.removeEventListener('scroll', updateConnector, true);
-    };
-    // Recalculates the connector when help mode or the selected project changes.
-}, [helpMode, project]);
+        updateConnector();
+
+        window.addEventListener('resize', updateConnector);
+        window.addEventListener('scroll', updateConnector, true);
+
+        return () => {
+            window.removeEventListener('resize', updateConnector);
+            window.removeEventListener('scroll', updateConnector, true);
+        };
+
+        // Recalculates the connector when help mode or the selected project changes.
+    }, [helpMode, project]);
 
     if (!project) {
         return (
@@ -82,8 +87,9 @@ useLayoutEffect(() => {
     // Get related projects from project data.
     const relatedProjects =
         project.related_projects ?? project.relatedProjects ?? [];
-    const docId = project.doc_id ?? project.id;
 
+    // Retrieves the document identifier used by the backend.
+    const docId = project.doc_id ?? project.id;
 
     return (
         <main className="project-page">
@@ -99,6 +105,7 @@ useLayoutEffect(() => {
                     onClick={onCloseHelp}
                 />
             )}
+
             {/* Connects the archive button to the shared navigation help box. */}
             {helpMode && archiveConnector && (
                 <svg
@@ -115,26 +122,28 @@ useLayoutEffect(() => {
                     />
                 </svg>
             )}
+
             <div className="project-page-container">
 
-            {/* Displays contextual help for the back button. */}
-<div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
-    <button
-        type="button"
-        className={`project-back-button ${helpTextHighlight}`}
-        onClick={onBack}
-        aria-describedby={helpMode ? 'help-back' : undefined}
-    >
-        ← Tillbaka till sökresultat
-    </button>
+                {/* Displays contextual help for the back button. */}
+                <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
+                    <button
+                        type="button"
+                        className={`project-back-button ${helpTextHighlight}`}
+                        onClick={onBack}
+                        aria-describedby={helpMode ? 'help-back' : undefined}
+                    >
+                        ← Tillbaka till sökresultat
+                    </button>
 
-    {helpMode && (
-        <HelpBox id="help-back" position="right">
-            {projectHelpTexts.back}
-        </HelpBox>
-    )}
-</div>
-    <div className="project-page-layout">
+                    {helpMode && (
+                        <HelpBox id="help-back" position="right">
+                            {projectHelpTexts.back}
+                        </HelpBox>
+                    )}
+                </div>
+
+                <div className="project-page-layout">
 
                     {/* Passes contextual help state and highlight classes
                         to the project information component. */}
@@ -144,31 +153,11 @@ useLayoutEffect(() => {
                         helpHighlight={helpTextHighlight}
                     />
 
-                    {/* Highlights individual project fact headings and labels
-                        while keeping their corresponding values dimmed. */}
-                        <div>
-    <aside className="project-facts">
-    </aside>
+                    <div>
+                        {/* Highlights individual project fact headings and labels
+                            while keeping their corresponding values dimmed. */}
+                        <aside className="project-facts">
 
-    {/* Opens the source document or its containing folder. */}
-    <div className="file-and-folder-button">
-        <button
-            type="button"
-            className="project-file-path"
-            onClick={() => window.pywebview.api.get_file_path(docId)}
-        >
-            Öppna Dokument
-        </button>
-
-        <button
-            type="button"
-            className="project-file-path"
-            onClick={() => window.pywebview.api.open_folder(docId)}
-        >
-            Öppna Folder
-        </button>
-    </div>
-</div>
                             {/* Displays contextual help for the project facts heading. */}
                             <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
                                 <h2
@@ -185,74 +174,96 @@ useLayoutEffect(() => {
                                 )}
                             </div>
 
-                        {/* Organisation label with contextual help. */}
-                        <p>
-    {/* Displays contextual help for the organization label. */}
-    <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
-        <strong
-            className={helpTextHighlight}
-            aria-describedby={helpMode ? 'help-organization' : undefined}
-        >
-            Organisation:
-        </strong>
+                            {/* Organisation label with contextual help. */}
+                            <p>
+                                <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
+                                    <strong
+                                        className={helpTextHighlight}
+                                        aria-describedby={helpMode ? 'help-organization' : undefined}
+                                    >
+                                        Organisation:
+                                    </strong>
 
-        {helpMode && (
-            <HelpBox id="help-organization" position="left">
-                {projectHelpTexts.organization}
-            </HelpBox>
-        )}
-    </span>
-    {' '}
-    {project.organization || '-'}
-</p>
+                                    {helpMode && (
+                                        <HelpBox id="help-organization" position="left">
+                                            {projectHelpTexts.organization}
+                                        </HelpBox>
+                                    )}
+                                </span>
+                                {' '}
+                                {project.organization || '-'}
+                            </p>
 
-                        {/* Location label with contextual help. */}
-                        <p>
-                            <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
-                                <strong
-                                    className={helpTextHighlight}
-                                    aria-describedby={helpMode ? 'help-location' : undefined}
-                                >
-                                    Plats:
-                                </strong>
+                            {/* Location label with contextual help. */}
+                            <p>
+                                <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
+                                    <strong
+                                        className={helpTextHighlight}
+                                        aria-describedby={helpMode ? 'help-location' : undefined}
+                                    >
+                                        Plats:
+                                    </strong>
 
-                                {helpMode && (
-                                    <HelpBox id="help-location" position="right">
-                                        {projectHelpTexts.location}
-                                    </HelpBox>
-                                )}
-                            </span>
-                            {' '}{project.location || '-'}
-                        </p>
+                                    {helpMode && (
+                                        <HelpBox id="help-location" position="right">
+                                            {projectHelpTexts.location}
+                                        </HelpBox>
+                                    )}
+                                </span>
+                                {' '}
+                                {project.location || '-'}
+                            </p>
 
-                        {/* Status label with contextual help. */}
-                        <p>
-                            <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
-                                <strong
-                                    className={helpTextHighlight}
-                                    aria-describedby={helpMode ? 'help-status' : undefined}
-                                >
-                                    Status:
-                                </strong>
+                            {/* Status label with contextual help. */}
+                            <p>
+                                <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
+                                    <strong
+                                        className={helpTextHighlight}
+                                        aria-describedby={helpMode ? 'help-status' : undefined}
+                                    >
+                                        Status:
+                                    </strong>
 
-                                {helpMode && (
-                                    <HelpBox id="help-status" position="left">
-                                        {projectHelpTexts.status}
-                                    </HelpBox>
-                                )}
-                            </span>
-                            {' '}{project.status || '-'}
-                        </p>
+                                    {helpMode && (
+                                        <HelpBox id="help-status" position="left">
+                                            {projectHelpTexts.status}
+                                        </HelpBox>
+                                    )}
+                                </span>
+                                {' '}
+                                {project.status || '-'}
+                            </p>
 
-                        {/* Displays additional project facts and passes
-                            contextual help properties to the fact cards. */}
-                        <ProjectFactCards
-                            project={project}
-                            helpMode={helpMode}
-                            helpHighlight={helpTextHighlight}
-                        />
+                            {/* Displays additional project facts and passes
+                                contextual help properties to the fact cards. */}
+                            <ProjectFactCards
+                                project={project}
+                                helpMode={helpMode}
+                                helpHighlight={helpTextHighlight}
+                            />
 
-                    </aside>
+                        </aside>
+
+                        {/* Opens the source document or its containing folder. */}
+                        <div className="file-and-folder-button">
+                            <button
+                                type="button"
+                                className="project-file-path"
+                                onClick={() => window.pywebview.api.get_file_path(docId)}
+                            >
+                                Öppna Dokument
+                            </button>
+
+                            <button
+                                type="button"
+                                className="project-file-path"
+                                onClick={() => window.pywebview.api.open_folder(docId)}
+                            >
+                                Öppna Folder
+                            </button>
+                        </div>
+                    </div>
+
                 </div>
 
                 {/* Displays related projects and passes contextual
