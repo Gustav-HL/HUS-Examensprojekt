@@ -3,6 +3,7 @@ import tempfile
 import base64
 import logging
 import json
+import os
 from pathlib import Path
 
 from services.file_scanner import DocumentScanner
@@ -31,6 +32,24 @@ class DesktopBridge:
         self.database = None
         self._window = None
         self.is_ready = False
+
+    def get_file_path(self, doc_id):
+        db_file_path = self.database.file_docid(doc_id)
+        print(db_file_path)
+        if db_file_path:
+            os.startfile(db_file_path)
+            return Path(db_file_path).as_uri()
+        return None
+
+    def open_folder(self, doc_id):
+        db_folder_path = self.database.file_docid(doc_id)
+        print(db_folder_path)
+
+        openFolder = Path(db_folder_path).parent
+        if openFolder.exists():
+            os.startfile(str(openFolder))
+        return str(openFolder)
+    
 
     def check_load_ready(self):
         return self.is_ready

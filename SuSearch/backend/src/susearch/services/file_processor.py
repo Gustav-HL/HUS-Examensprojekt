@@ -65,6 +65,7 @@ class FileProcessor:
             preview_text = preview_text,
             keywords = full_extract_yake,
             metadata = metadata
+            # state = state
         )
 
         chunks = self.data_extractor.get_chunks(document.raw_text, name)

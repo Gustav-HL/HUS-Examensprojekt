@@ -8,7 +8,7 @@ from models.chunk import Chunk
 # Get the directory containing this database file.
 BASE_DB = Path(__file__).resolve().parent
 # Path to the default database file in the repositories folder.
-DEFAULT_DB_PATH = BASE_DB / "HUT.db"
+DEFAULT_DB_PATH = BASE_DB / "HUT_DATA.db"
 # Path to the SQL schema file
 DB_SCHEMA_PATH = BASE_DB / "HUT_db.sql"
 
@@ -539,3 +539,14 @@ class LocalDataStorage:
         finally:
             if should_close:
                 conn.close()
+
+    def file_docid(self, doc_id):
+        with sqlite3.connect(self.DB_PATH) as conn:
+            conn.row_factory = sqlite3.Row
+            cursor = conn.cursor()
+            cursor.execute(
+                "SELECT file_path FROM Documents WHERE doc_id = ?",
+                (doc_id,),
+            )
+            row = cursor.fetchone()
+            return row["file_path"] if row else None
