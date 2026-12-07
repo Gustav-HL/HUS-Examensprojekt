@@ -21,7 +21,7 @@ STOPWORDS = {
     
     "ingen", "inget", "användaren", "vara", "11-16 Jenny", 
     "sådan", "sådant", "sådana", "finns", "man", "kommer", "går", 
-    "samma", "själv", "själva", "jag", "gör", "göra", "ab,ö", 
+    "samma", "själv", "själva", "jag", "gör", "göra", "ab" ,"ö", 
     "många", "efter", "minska", "bakom", "allt", "enligt", "ökad", 
     "någon", "något", "Aster kommer", "några", "ingen", "inget", "inga", 
     "två", "Lagras elektroniskt", "sådan", "sådant", "sådana", "samma", 
