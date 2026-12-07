@@ -139,6 +139,7 @@ class SearchEngine:
             Returns:
                 Dict: A dictionary with the resulting matchning words or entities with scores based on matches
         """
+
         if not search_query_or_document:
             return []
 
@@ -203,7 +204,7 @@ class SearchEngine:
         #         prevalence_pct = round((count / total_docs) * 100, 2) if total_docs > 0 else 0.0
         #         writer.writerow([entity, count, total_docs, prevalence_pct])
 
-            
+        all_scores = []        
         ranked_results = []
         keyword_doc_counts = Counter()
         for doc_row, keyword_result in zip(documents_from_db, keyword_results):
@@ -241,7 +242,11 @@ class SearchEngine:
             total_score = round(total_score, 4)
             print(doc_row["id"], total_score)
 
-            if total_score < 0.47:
+            all_scores.append((doc_row["id"], total_score))
+            for doc_id, score in sorted(all_scores, key=lambda x: x[1], reverse=True):
+                print(doc_id, score)
+
+            if total_score < 0.45:
                 continue
 
             metadata = doc_row.get("metadata") or {}
@@ -273,13 +278,13 @@ class SearchEngine:
 
         # sort by score from match
         ranked_results.sort(key=lambda item: item["score"], reverse=True)
-        top_results = ranked_results[:return_amount]
+        # top_results = ranked_results[]
         bottom_results = ranked_results[-5:][::-1]
 
-        matched_doc_ids = [item["doc_id"] for item in top_results]
-        first_chunk_text = self._database.get_first_chunk_texts(matched_doc_ids)
+        # matched_doc_ids = [item["doc_id"] for item in top_results]
+        # first_chunk_text = self._database.get_first_chunk_texts(matched_doc_ids)
 
-        for item in top_results:
-            item["preview_text"] = first_chunk_text.get(item["doc_id"], "")
+        # for item in top_results:
+        #     item["preview_text"] = first_chunk_text.get(item["doc_id"], "")
 
-        return top_results, bottom_results
+        return ranked_results, bottom_results
