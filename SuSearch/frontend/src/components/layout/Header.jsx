@@ -66,7 +66,7 @@ export default function Header({
               onClick={() => onNavigate?.('search')}
               disabled={!onNavigate}
             >
-              Arkiv
+              Startsida
             </button>
             <span className="app-header__separator" aria-hidden="true">/</span>
             <span

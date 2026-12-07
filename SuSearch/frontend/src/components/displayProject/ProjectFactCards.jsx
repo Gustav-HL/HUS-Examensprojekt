@@ -1,17 +1,16 @@
-
 import './ProjectFactCards.css';
+
 /**
- * Displays reusable fact cards with key project information.
+ * Displays reusable fact cards with document information.
  * Handles missing information and supports multiple values.
  *
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Project data to display.
  */
-
 export default function ProjectFactCards({ project = {} }) {
 
   /**
-   * Formats project information for display.
+   * Formats document information for display.
    * Returns a fallback when information is missing.
    */
   const formatValue = (value) => {
@@ -25,33 +24,66 @@ export default function ProjectFactCards({ project = {} }) {
         : 'Information saknas';
     }
 
-    if (value === null || value === undefined || value === '') {
+    if (value == null || String(value).trim() === '') {
       return 'Information saknas';
     }
 
     return String(value);
   };
 
-  // Project facts to display.
+  /**
+   * Extracts unique entity names from document chunks.
+   */
+  const formatEntities = (entities = []) => {
+    if (!Array.isArray(entities)) {
+      return [];
+    }
+
+    return [...new Set(
+      entities
+        .flat()
+        .map((entity) =>
+          typeof entity === 'string' ? entity : entity?.word
+        )
+        .filter((word) => typeof word === 'string')
+        .map((word) => word.trim())
+        .filter(Boolean)
+    )];
+  };
+
+  /**
+   * Extracts the creation year from document metadata.
+   */
+  const formatYear = (date) => {
+    if (!date) {
+      return null;
+    }
+
+    const match = String(date).match(/^\d{4}/);
+
+    return match ? match[0] : null;
+  };
+
+  // Document facts to display.
   const facts = [
     {
-      label: 'Tidsperiod',
-      value: project.period ?? project.duration
+      label: 'Dokumentets författare',
+      value: project.author
     },
     {
-      label: 'Område',
-      value: project.area ?? project.areas
+      label: 'Identifierade entiteter',
+      value: formatEntities(project.entities)
     },
     {
-      label: 'Samarbetspartners',
-      value: project.partners ?? project.collaborationPartners
+      label: 'Dokumentets skapelseår',
+      value: formatYear(project.creation_date)
     }
   ];
 
   return (
     <section
       className="project-fact-cards"
-      aria-label="Projektfakta"
+      aria-label="Dokumentinformation"
     >
       {facts.map((fact) => (
         <div

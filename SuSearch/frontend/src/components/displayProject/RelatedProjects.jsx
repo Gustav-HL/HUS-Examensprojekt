@@ -20,10 +20,10 @@ export default function RelatedProjects({
       className="related-projects"
       aria-label="Relaterade projekt"
     >
-      <h2>Relaterade projekt</h2>
+      <h2>Relaterade dokument</h2>
 
       {relatedProjects.length === 0 ? (
-        <p>Inga relaterade projekt hittades.</p>
+        <p>Inga relaterade dokument hittades.</p>
       ) : (
         <div className="related-project-list">
           {relatedProjects.map((project, index) => (

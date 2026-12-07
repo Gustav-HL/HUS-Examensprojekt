@@ -50,22 +50,8 @@ export default function ProjectPage({
                     <ProjectInformation project={project} />
                     <div>
                         <aside className="project-facts">
-                            <h2>Projektfakta</h2>
+                            <h2>Faktaruta</h2>
 
-                            <p>
-                                <strong>Organisation:</strong>{' '}
-                                {project.organization || '-'}
-                            </p>
-
-                            <p>
-                                <strong>Plats:</strong>{' '}
-                                {project.location || '-'}
-                            </p>
-
-                            <p>
-                                <strong>Status:</strong>{' '}
-                                {project.status || '-'}
-                            </p>
 
                             {/* Display additional project facts */}
                             <ProjectFactCards project={project} />
