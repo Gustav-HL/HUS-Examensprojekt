@@ -19,7 +19,7 @@ STOPWORDS = {
     "visa", "varje", "mängder", "följas", "gärna", "kom", "tycker",
     "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång",
     "senare", "projektnamn", "projektägare", "eftersom", "antalet",
-    "blir", 
+    "blir", "kunna", "sätt", "exempel", "skulle", "använda", "använder"
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",

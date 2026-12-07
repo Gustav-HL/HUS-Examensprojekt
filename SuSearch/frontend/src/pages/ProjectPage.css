@@ -26,6 +26,17 @@
   }
 }
 
+.project-file-path {
+  @apply inline-flex items-center
+  ml-2 h-[40px] cursor-pointer
+  mx-auto max-w-[1140px] px-6 pt-6 pb-6
+  rounded-lg border-0 bg-secondary
+  px-5 text-sm font-semibold text-white
+  transition-colors
+  mt-2;
+  
+}
+
 /* Layout */
 .project-page-layout {
   @apply grid items-start gap-8;
