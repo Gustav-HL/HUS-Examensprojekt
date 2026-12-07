@@ -25,6 +25,11 @@ class FileProcessor:
         for i, (file_path, file_info) in enumerate(files.items(), start=1):
             if not file_info['name'].endswith(('.pdf', '.docx', '.txt')) or not file_path.endswith(('.pdf', '.docx', '.txt')):
                 continue
+
+            if file_info['name'].startswith(('.', '_')):
+                print(f"\nIgnore {file_info['name']}")
+                continue
+            
             name = file_info["name"]
             file_full_path = self.folder / file_path
             
