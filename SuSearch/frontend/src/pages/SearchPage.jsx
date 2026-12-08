@@ -201,13 +201,14 @@ const handleShowAllClick = () => {
 
          <header className="search-header">
   <h1 id="search-heading" className="search-title">
-    SuSearch
+    Sök efter projekt
   </h1>
 
   <p className="search-subtitle">
     Hitta Det Vi Redan Vet
   </p>
 </header>
+
           <section
             className="search-section"
             aria-labelledby="search-heading"
@@ -269,7 +270,23 @@ const handleShowAllClick = () => {
                 />
               </div>
             )}
+            
           </section>
+          {/* Decorative transition between banner and results. */}
+<svg
+  className="search-banner-wave"
+  viewBox="0 0 1440 80"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M0 30 C360 -40 480 100 800 45
+       C1100 -10 1250 10 1440 40
+       L1440 80 L0 80 Z"
+    fill="currentColor"
+  />
+</svg>
         </div>
 
         <section

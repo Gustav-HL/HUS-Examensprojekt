@@ -13,14 +13,51 @@
          font-ui text-navy;
 }
 
+/* Hero banner with decorative organic background shapes. */
 .searchBanner {
-  @apply mx-auto flex min-h-[40vh] w-full
+  @apply relative isolate overflow-hidden
+         mx-auto flex min-h-[40vh] w-full
          flex-col items-center justify-start
-         gap-6 bg-darkgreen/30 py-12
+         gap-6 bg-darkgreen/30
+         pt-12 pb-20
          px-4 sm:px-6 lg:px-8
          font-ui text-navy;
 }
+/* Decorative wave at the bottom of the banner. */
+.search-banner-wave {
+  @apply absolute bottom-0 left-0
+         h-[40px] w-full text-background
+         pointer-events-none;
+}
+/* Decorative shape in the upper-left corner. */
+.searchBanner::before {
+  content: "";
 
+  @apply absolute -z-10 pointer-events-none
+         bg-darkgreen/30;
+
+  width: 65%;
+  height: 110%;
+  top: -65%;
+  left: -24%;
+  border-radius: 40% 60% 65% 35%;
+  transform: rotate(-15deg);
+}
+
+/* Decorative shape in the lower-right corner. */
+.searchBanner::after {
+  content: "";
+
+  @apply absolute -z-10 pointer-events-none
+         bg-secondary/20;
+
+  width: 60%;
+  height: 110%;
+  bottom: -60%;
+  right: -25%;
+  border-radius: 60% 40% 35% 65%;
+  transform: rotate(-20deg);
+}
 /* Shared section widths */
 .search-section,
 .filter-section,
@@ -302,4 +339,20 @@ leading-[1.35] tracking-[0.2px] text-shadow-navy;
 
 :root[data-contrast="high"] .headline-selector label {
   @apply text-yellow-300 text-xl;
+}
+:root[data-theme="dark"] .searchBanner::before {
+  @apply bg-darkgreen/20;
+}
+
+:root[data-theme="dark"] .searchBanner::after {
+  @apply bg-secondary/10;
+}
+
+:root[data-theme="dark"] .search-banner-wave {
+  @apply text-navy;
+}
+:root[data-contrast="high"] .searchBanner::before,
+:root[data-contrast="high"] .searchBanner::after,
+:root[data-contrast="high"] .search-banner-wave {
+  @apply hidden;
 }

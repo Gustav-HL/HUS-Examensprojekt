@@ -1,17 +1,24 @@
+import { useState } from 'react';
 import './ProjectFactCards.css';
 
 /**
  * Displays reusable fact cards with document information.
- * Handles missing information and supports multiple values.
+ * Handles missing information and supports expandable entity lists.
  *
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Project data to display.
  */
 export default function ProjectFactCards({ project = {} }) {
 
+  const [showAllEntities, setShowAllEntities] = useState(false);
+  const entityLimit = 10;
+
   /**
    * Formats document information for display.
    * Returns a fallback when information is missing.
+   *
+   * @param {*} value - Document information to format.
+   * @returns {string} Formatted document information.
    */
   const formatValue = (value) => {
     if (Array.isArray(value)) {
@@ -33,6 +40,10 @@ export default function ProjectFactCards({ project = {} }) {
 
   /**
    * Extracts unique entity names from document chunks.
+   * Removes empty values and duplicate entity names.
+   *
+   * @param {Array} entities - Identified document entities.
+   * @returns {Array<string>} Unique entity names.
    */
   const formatEntities = (entities = []) => {
     if (!Array.isArray(entities)) {
@@ -53,6 +64,9 @@ export default function ProjectFactCards({ project = {} }) {
 
   /**
    * Extracts the creation year from document metadata.
+   *
+   * @param {string} date - Document creation date.
+   * @returns {string|null} Creation year or null.
    */
   const formatYear = (date) => {
     if (!date) {
@@ -64,6 +78,13 @@ export default function ProjectFactCards({ project = {} }) {
     return match ? match[0] : null;
   };
 
+  // Extract unique entities and limit the initial display.
+  const entities = formatEntities(project.entities);
+
+  const visibleEntities = showAllEntities
+    ? entities
+    : entities.slice(0, entityLimit);
+
   // Document facts to display.
   const facts = [
     {
@@ -72,7 +93,8 @@ export default function ProjectFactCards({ project = {} }) {
     },
     {
       label: 'Identifierade entiteter',
-      value: formatEntities(project.entities)
+      value: visibleEntities,
+      expandable: entities.length > entityLimit
     },
     {
       label: 'Dokumentets skapelseår',
@@ -94,9 +116,29 @@ export default function ProjectFactCards({ project = {} }) {
             {fact.label}
           </h3>
 
-          <p className="project-fact-value">
+          <p
+            className="project-fact-value"
+            id={fact.expandable ? 'project-entities' : undefined}
+          >
             {formatValue(fact.value)}
+            {fact.expandable && !showAllEntities && '...'}
           </p>
+
+          {fact.expandable && (
+            <button
+              type="button"
+              className="entity-toggle"
+              aria-expanded={showAllEntities}
+              aria-controls="project-entities"
+              onClick={() =>
+                setShowAllEntities((previous) => !previous)
+              }
+            >
+              {showAllEntities
+                ? 'Visa färre'
+                : `Visa alla (${entities.length})`}
+            </button>
+          )}
         </div>
       ))}
     </section>

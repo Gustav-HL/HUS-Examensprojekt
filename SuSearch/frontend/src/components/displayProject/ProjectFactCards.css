@@ -36,3 +36,29 @@
 :root[data-contrast="high"] .project-fact-label {
   @apply text-yellow-300 text-xl font-bold;
 }
+/* Expand and collapse the document entity list. */
+.entity-toggle {
+  @apply mt-2 min-h-[44px] cursor-pointer
+         rounded-lg border border-primary
+         px-3 py-2 font-ui text-sm
+         font-semibold text-primary
+         hover:bg-primary hover:text-white
+         focus-visible:outline-2
+         focus-visible:outline-offset-4
+         focus-visible:outline-primary;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .entity-toggle {
+  @apply border-accent text-accent
+         hover:bg-accent hover:text-navy
+         focus-visible:outline-white;
+}
+
+/* High contrast accessibility mode */
+:root[data-contrast="high"] .entity-toggle {
+  @apply border-yellow-300 bg-navy
+         text-yellow-300 text-xl
+         hover:bg-yellow-300 hover:text-navy
+         focus-visible:outline-yellow-300;
+}
