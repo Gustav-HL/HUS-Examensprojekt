@@ -4,7 +4,7 @@
 
 /* Project card */
 .project-card {
-  @apply transition-all duration-[250ms] flex w-full min-w-0 min-h-[240px] h-auto
+  @apply transition-all duration-[250ms] flex w-full md:only:max-w-[50%] min-w-0 min-h-[240px] h-auto
          flex-col rounded-md border border-lightgray
          bg-white p-[18px] text-navy font-ui
          cursor-pointer hover:-translate-y-[3px] hover:shadow-md/50;

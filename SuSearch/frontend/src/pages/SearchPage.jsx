@@ -177,16 +177,16 @@ export default function SearchPage({
   const handleRemoveDocument = () => {
     setSelectedDocument(null);
   };
-const handleShowAllClick = () => {
-  setSearchTerm('');
-  setSelectedDocument(null);
-  setHasSearched(true);
-  handleClearFilters();
+  const handleShowAllClick = () => {
+    setSearchTerm('');
+    setSelectedDocument(null);
+    setHasSearched(true);
+    handleClearFilters();
 
-  if (onShowAll) {
-    onShowAll();
-  }
-};
+    if (onShowAll) {
+      onShowAll();
+    }
+  };
   return (
     <main className="search-page">
       <div className="wrap">
@@ -232,14 +232,14 @@ const handleShowAllClick = () => {
                 </svg>
                 {loading ? 'Söker...' : 'Sök'}
               </button>
-              
+
             </form>
-            
+
             <div className="selected-doc-container">
               <div className="folder-choice-wrapper">
                 <DocumentSearch onFileChange={handleDocumentSearch} />
               </div>
-             <button type="button" onClick={handleShowAllClick} disabled={loading}>
+              <button type="button" onClick={handleShowAllClick} disabled={loading}>
                 Visa alla dokument
               </button>
               {selectedDocument && (
@@ -263,6 +263,9 @@ const handleShowAllClick = () => {
                 />
               </div>
             )}
+            {!loading && hasSearched && (
+              <ResultCount count={filteredResults.length} />
+            )}
           </section>
         </div>
 
@@ -270,9 +273,6 @@ const handleShowAllClick = () => {
           className="results-section"
           aria-labelledby="results-heading"
         >
-          {!loading && hasSearched && (
-            <ResultCount count={filteredResults.length} />
-          )}
 
           {loading ? (
             <div role="status">
@@ -295,7 +295,7 @@ const handleShowAllClick = () => {
               onSelectProject={onSelectProject}
             />
           ) : (
-            <p role="status">
+            <p role="status" className="mt-12 w-full px-2 font-bold text-center sm:px-6">
               {hasSearched
                 ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
                 : ' '}
