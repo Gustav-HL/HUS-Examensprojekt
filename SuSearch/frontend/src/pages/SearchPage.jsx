@@ -239,7 +239,7 @@ export default function SearchPage({
               <div className="folder-choice-wrapper">
                 <DocumentSearch onFileChange={handleDocumentSearch} />
               </div>
-              <button type="button" onClick={handleShowAllClick} disabled={loading}>
+              <button className="search-submit-btn" type="button" onClick={handleShowAllClick} disabled={loading}>
                 Visa alla dokument
               </button>
               {selectedDocument && (

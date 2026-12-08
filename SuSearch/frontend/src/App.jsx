@@ -280,6 +280,7 @@ export default function App() {
             results={results}
             loading={isLoading}
             onSearch={handleSearch}
+            onShowAll={handleShowAll}
             onSelectProject={handleSelectProject}
           />
 

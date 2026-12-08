@@ -30,7 +30,7 @@
 /* Search section */
 .search-section {
   @apply flex flex-col items-center
-         rounded-lg bg-white;
+         rounded-lg bg-white shadow-md;
 }
 
 .search-header {
@@ -83,11 +83,12 @@
          ml-2 h-[40px] cursor-pointer
          rounded-lg border-0 bg-secondary
          px-5 text-sm font-semibold text-white
-         transition-colors;
+         shadow-md transform-gpu
+         transition-all duration-200 ease-out;
 }
 
 .search-submit-btn:hover {
-  @apply bg-primary;
+  @apply bg-primary -translate-y-[3px] shadow-md/50;
 }
 
 .search-submit-btn:disabled {
