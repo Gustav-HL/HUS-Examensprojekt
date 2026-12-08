@@ -57,21 +57,33 @@ export default function ProjectPage({
                             <ProjectFactCards project={project} />
 
                         </aside>
-                        <div className="file-and-folder-button">
+                        <div className="file-and-folder-button grid grid-cols-2 gap-3">
                             <button
                                 type="button"
-                                className="project-file-path"
+                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
                                 onClick={() => window.pywebview.api.get_file_path(docId)}
                             >
-                                Öppna Dokument
+                                <img
+                                    src="/images/file.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="h-6 w-6 shrink-0 object-contain brightness-0 invert"
+                                />
+                                <span>Öppna Dokument</span>
                             </button>
 
                             <button
                                 type="button"
-                                className="project-file-path"
+                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
                                 onClick={() => window.pywebview.api.open_folder(docId)}
                             >
-                                Öppna Folder
+                                <img
+                                    src="/images/folder.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
+                                />
+                                <span>Öppna Folder</span>
                             </button>
                         </div>
                     </div>

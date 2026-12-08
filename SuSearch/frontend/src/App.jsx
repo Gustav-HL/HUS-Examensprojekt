@@ -6,6 +6,7 @@ import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
+import FolderToggle from './components/layout/FolderToggle';
 import { use } from 'react';
 
 
@@ -216,43 +217,42 @@ async function handleSearch(searchData) {
       )}
 
       <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
-        {/* Shared header for SearchPage and ProjectPage. */}
-        <Header
-          variant={selectedProject ? 'project' : 'search'}
-          projectTitle={selectedProject?.title}
-          onNavigate={handleBack}
-          themeToggle={
-            <>
-              <ThemeToggle
-                theme={theme}
-                onToggleTheme={handleToggleTheme}
-              />
-              <ContrastToggle
-                isHighContrast={isHighContrast}
-                onToggleContrast={handleToggleContrast}
-              />
-            </>
-          }
-        />
+      {/* Shared header for SearchPage and ProjectPage. */}
+      <Header
+        variant={selectedProject ? 'project' : 'search'}
+        projectTitle={selectedProject?.title}
+        onNavigate={handleBack}
+        themeToggle={
+          <>
+          <ThemeToggle
+            theme={theme}
+            onToggleTheme={handleToggleTheme}
+          />
+          <ContrastToggle
+            isHighContrast={isHighContrast}
+            onToggleContrast={handleToggleContrast}
+          />
+          <FolderToggle
+            onToggleFolder={() => setShowFolderModal(true)}
+          />
+        </>
+      }
+    />
 
-        {/* Preserve search state when navigating between pages. */}
-        <div hidden={selectedProject !== null}>
+      {/* Preserve search state when navigating between pages. */}
+      <div hidden={selectedProject !== null}>
 
           {/* SearchPage receives the search results and loading status.
           When the user searches or selects a project,
           it calls the corresponding function in App. */}
-          <SearchPage
-            results={results}
-            loading={isLoading}
-            onSearch={handleSearch}
-            onShowAll={handleShowAll}
-            onSelectProject={handleSelectProject}
-          />
-          <FolderSelector
-            selectedFolder={selectedFolder}
-            onSelectFolder={() => setShowFolderModal(true)}
-          />
-        </div>
+        <SearchPage
+          results={results}
+          loading={isLoading}
+          onSearch={handleSearch}
+          onSelectProject={handleSelectProject}
+        />
+    
+      </div>
 
         {/* Display the selected project. */}
         {selectedProject && (

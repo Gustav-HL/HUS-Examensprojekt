@@ -157,6 +157,7 @@ class DesktopBridge:
         
         doc.name = path.name
         return self.search_engine.search(doc)
+    
     def show_all_documents(self):
         if not self.is_ready:
             return []
@@ -215,7 +216,8 @@ def main():
     window = webview.create_window(
         title="SuSearch",
         url="http://localhost:5173",
-        js_api=bridge
+        js_api=bridge,
+        text_select=True,
     )
     bridge._window = window
 

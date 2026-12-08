@@ -10,10 +10,10 @@
 
 .folder-icon-btn {
   @apply inline-flex items-center justify-center
-  gap-2 h-11 px-4 rounded-lg
-  bg-secondary text-white
-  font-ui font-semibold cursor-pointer
-  transition-colors;
+         gap-2 h-11 px-4 rounded-lg
+         bg-secondary text-white
+         font-ui text-sm font-semibold cursor-pointer
+         transition-colors;
 }
 
 .folder-icon-btn:hover {
