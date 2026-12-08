@@ -11,7 +11,14 @@ import SearchResults from '../components/results/SearchResults';
 import ProjectCardSkeleton from '../components/results/ProjectCardSkeleton';
 
 import './SearchPage.css';
+/* Alternative headlines for design evaluation. */
+const headlines = {
+    default: 'Sök efter projekt',
+    brand: 'SuSearch',
+    knowledge: 'Hitta det vi redan vet',
+};
 
+const activeHeadline = headlines.default;
 /**
  * Extracts unique keywords from a project.
  */
@@ -192,16 +199,15 @@ const handleShowAllClick = () => {
       <div className="wrap">
         <div className="searchBanner">
 
-          <header className="search-header">
-            <h1 id="search-heading" className="search-title">
-              Sök efter projekt
-            </h1>
+         <header className="search-header">
+  <h1 id="search-heading" className="search-title">
+    SuSearch
+  </h1>
 
-            <p className="search-subtitle">
-              Hitta information, metoder och erfarenheter från tidigare projekt.
-            </p>
-          </header>
-
+  <p className="search-subtitle">
+    Hitta Det Vi Redan Vet
+  </p>
+</header>
           <section
             className="search-section"
             aria-labelledby="search-heading"

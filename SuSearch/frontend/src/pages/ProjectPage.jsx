@@ -57,10 +57,10 @@ export default function ProjectPage({
                             <ProjectFactCards project={project} />
 
                         </aside>
-                        <div className="file-and-folder-button grid grid-cols-2 gap-3">
+                        <div className="file-and-folder-button">
                             <button
                                 type="button"
-                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
+                                className="project-file-path"
                                 onClick={() => window.pywebview.api.get_file_path(docId)}
                             >
                                 <img
@@ -74,7 +74,7 @@ export default function ProjectPage({
 
                             <button
                                 type="button"
-                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
+                                className="project-file-path"
                                 onClick={() => window.pywebview.api.open_folder(docId)}
                             >
                                 <img

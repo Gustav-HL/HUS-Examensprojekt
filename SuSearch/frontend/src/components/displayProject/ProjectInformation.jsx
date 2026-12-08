@@ -11,7 +11,7 @@ export default function ProjectInformation({ project }) {
     }
 
     return (
-        <section className="min-w-0 space-y-6">
+        <section className="project-main min-w-0 space-y-6">
 
             {/* Project area or theme. */}
             {project.area && (
