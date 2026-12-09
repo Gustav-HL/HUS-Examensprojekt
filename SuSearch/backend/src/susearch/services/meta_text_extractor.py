@@ -78,7 +78,7 @@ class MetaTextExtractor:
 
 
     
-    def extract_preview(self, text: str, max_chars: int = 480):
+    def extract_preview(self, text: str, max_chars: int = 580):
         """
         Extract a preview text using sumy module. 
         The sentences has to go though several checks so that poor quality text should not be able to be shown.
