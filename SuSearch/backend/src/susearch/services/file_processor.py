@@ -65,16 +65,16 @@ class FileProcessor:
 
         try:
             rel_path = Path(folder).resolve().relative_to(Path(self.folder).resolve())
-            folder_parts = list(rel_path.parent.parts)
+            folder_elements = list(rel_path.parent.parts)
         except ValueError:
-            folder_parts = []
+            folder_elements = []
 
-        print(folder_parts)
+        print(folder_elements)
 
         document = Document(
             name = name,
             path = folder,
-            folder_parts = folder_parts,
+            folder_elements = folder_elements,
             raw_text = raw_text,
             preview_text = preview_text,
             keywords = full_extract_yake,

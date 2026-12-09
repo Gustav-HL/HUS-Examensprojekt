@@ -75,25 +75,95 @@ class MetaTextExtractor:
             raise ValueError(f"'{suffix}' is not supported :(")
         
         return data
+
+
     
-    def extract_preview(self, text: str):
+    def extract_preview(self, text: str, max_chars: int = 480):
+        """
+        Extract a preview text using sumy module. 
+        The sentences has to go though several checks so that poor quality text should not be able to be shown.
+
+            Args:
+                text(str): A raw text extracted from a document
+                max_chars(int): A limiter for how many characters the sumary text can be
+        """
         if not text or not text.strip():
             return ""
 
-        cleaned_text = re.sub(r"\s+", " ", text[:20000]).strip()
+        cleaned_text = re.sub(r"\n{2,}", ". ", text[:20000])
+        cleaned_text = re.sub(r"\s+", " ", cleaned_text).strip()
 
         parser = PlaintextParser.from_string(cleaned_text, self.tokenizer)
         parsed_text = parser.document
 
         if not parsed_text.sentences:
-            return cleaned_text[:240]
+            return cleaned_text[:max_chars]
 
         summarizer = LexRankSummarizer(self.stemmer)
         summarizer.stop_words = self.stop_words
 
-        summary_sentences = summarizer(parsed_text, sentences_count=3)
+        # Summarize the text and return 8 sentences
+        summary_sentences = summarizer(parsed_text, sentences_count=8)
 
-        preview = " ".join(str(s) for s in summary_sentences).strip()
-        # print(preview)
+        return self.check_sentence(summary_sentences, max_chars) or cleaned_text[:max_chars]
 
-        return preview if preview else cleaned_text[:240]
+    def check_sentence(self, summary_sentences, max_chars):
+        # FIlter out poor start phrases 
+        junk_phrases = (
+            "do not use regular images",
+            "note: footer",
+            "bildhantering ibland när en ny bild",
+            "den ligger också på hut skånes",
+            "page 6 of 13",
+        )
+
+        acceptable_sentences = []
+        seen_words = []
+
+        for sentence in summary_sentences:
+            str_sentence = str(sentence).strip()
+            lowercase_sentence = str_sentence.lower()
+
+            # Skip sentences if junk phrases are in that sentence
+            if any(phrase in lowercase_sentence for phrase in junk_phrases):
+                continue
+
+            filtered_words = set(re.findall(r"\w{3,}", lowercase_sentence))
+
+            # Check Duplicates
+            if filtered_words and any(len(filtered_words & previous) / len(filtered_words | previous) > 0.45 for previous in seen_words):
+                continue
+
+            # Check if a sentence starts with emails or websites
+            if str_sentence.count("@") >= 2 or "http" in lowercase_sentence:
+                continue
+
+            # Check if the sentence is to short or long
+            if not (40 <= len(str_sentence) <= 280):
+                continue
+
+            # Check if the sentence is mainly letters and not random characters or numbers
+            if sum(character.isalpha() for character in str_sentence) / len(str_sentence) <= 0.78:
+                continue
+
+            # Only append a sentence when it has passed all checks
+            acceptable_sentences.append(str_sentence)
+            seen_words.append(filtered_words)
+
+            # When there are 4 acceptable sentences exit the loop
+            if len(acceptable_sentences) == 4:
+                break
+
+        if acceptable_sentences:
+            preview = " ".join(acceptable_sentences).strip()
+
+        elif summary_sentences:
+            preview = str(summary_sentences[0]).strip()
+
+        else:
+            preview = ""
+
+        if len(preview) > max_chars:
+            return preview[:max_chars].rsplit(" ", 1)[0]
+        
+        return preview

@@ -76,11 +76,11 @@ class LocalDataStorage:
         preview_text = document_data["preview_text"]
         metadata = document_data.get("metadata") or {}
         file_path = Path(document_data["path"])
-        folder_parts = document_data["folder_parts"] or {}
+        folder_elements = document_data["folder_elements"] or {}
         # Convert the data to JSON text. 
         # ensure_ascii=False keeps Swedish characters (å, ä, ö) readable.
         keywords_json = json.dumps(keywords, ensure_ascii=False)
-        folder_parts_json = json.dumps(folder_parts, ensure_ascii=False)
+        folder_elements_json = json.dumps(folder_elements, ensure_ascii=False)
 
         should_close = conn is None
         conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
@@ -96,7 +96,7 @@ class LocalDataStorage:
                     doc_id,
                     title,
                     file_path,
-                    folder_parts,
+                    folder_elements,
                     file_type,
                     author,
                     creator,
@@ -111,7 +111,7 @@ class LocalDataStorage:
                     document_data["id"],
                     file_path.name,
                     document_data["path"],
-                    folder_parts_json,
+                    folder_elements_json,
                     Path(document_data["path"]).suffix,
                     metadata.get("author"),
                     metadata.get("creator"),
