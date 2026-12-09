@@ -63,9 +63,18 @@ class FileProcessor:
         extract_yake = keyword_extractor.get_yake([raw_text])
         full_extract_yake = extract_yake[0] if extract_yake else []
 
+        try:
+            rel_path = Path(folder).resolve().relative_to(Path(self.folder).resolve())
+            folder_parts = list(rel_path.parent.parts)
+        except ValueError:
+            folder_parts = []
+
+        print(folder_parts)
+
         document = Document(
             name = name,
             path = folder,
+            folder_parts = folder_parts,
             raw_text = raw_text,
             preview_text = preview_text,
             keywords = full_extract_yake,

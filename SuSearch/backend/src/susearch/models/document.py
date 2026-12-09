@@ -5,9 +5,10 @@ import json
 
 
 class Document:
-    def __init__(self, name: str, path: Path, raw_text: str, preview_text: str = "", keywords=None, metadata: dict = None,):
+    def __init__(self, name: str, path: Path, folder_parts: list, raw_text: str, preview_text: str = "", keywords=None, metadata: dict = None,):
         self.name = name
         self.path = Path(path)
+        self.folder_parts = folder_parts
         self.raw_text = raw_text
         self.preview_text = preview_text
         self.keywords = keywords 
@@ -66,6 +67,7 @@ class Document:
             "id": self.id,
             "name": self.name,
             "path": str(self.path),
+            "folder_parts": self.folder_parts,
             "raw_text": self.raw_text,
             "preview_text": self.preview_text,
             "keywords": self.keywords,

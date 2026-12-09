@@ -154,6 +154,16 @@ class SearchEngine:
             for row in documents_from_db
         ]
 
+        db_title_list = [
+            title.get("name") or []
+            for title in documents_from_db
+        ]
+
+        db_date_list = [
+            date.get("creation_date") or []
+            for date in documents_from_db
+        ]
+
         query_ner = [
             entity
             for chunk in getattr(search_query_or_document, "chunks", [])
