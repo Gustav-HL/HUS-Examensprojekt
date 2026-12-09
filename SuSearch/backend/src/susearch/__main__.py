@@ -164,8 +164,23 @@ class DesktopBridge:
         all_docs = self.search_engine.get_all_documents()
         return all_docs
 
+    def reset_database(self):
+        if self._window:
+            confirmed = self._window.create_confirmation_dialog(
+                "Återställ databas",
+                "Är du säker på att du vill all data och börja om från början? Detta kommer nollstålla programmet till sitt ursprungstillstånd."
+            )
+            if not confirmed:
+                return {"status": "cancelled"}
 
+        deleted = self.database.reset_database()
+        if deleted:
+            if self._window:
+                self._window.create_alert_dialog("Klart", "Databasen har återställts.")
+            return {"status": "deleted", "message": "Databasen har återställts."}
+        return {"status": "error", "message": "Kunde inte radera databasfilen."}
 
+    
 def terminal_print_format(search_result):
     """
     Function to format thre search results to a easely readable format.

@@ -550,3 +550,15 @@ class LocalDataStorage:
             )
             row = cursor.fetchone()
             return row["file_path"] if row else None
+
+    def reset_database(self) -> bool:
+        try:
+            db_path = Path(self.DB_PATH)
+            if db_path.exists():
+                db_path.unlink()
+
+            self.create_tables()
+            return True
+        except Exception as e:
+            print(f"Error: {e}")
+            return False

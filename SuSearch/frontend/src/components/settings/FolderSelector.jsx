@@ -14,15 +14,18 @@ export default function FolderSelector({
 }) {
     return (
         <section className="
+            flex flex-col items-center text-center
             bg-background px-6 py-5 text-navy
             dark:bg-navy dark:text-background
         ">
             <h2 className="mb-2 text-lg font-semibold">
-                Projektmapp
+                Projektmapp:
             </h2>
 
-            <p className="mb-3 break-all text-sm">
-                {selectedFolder || "Ingen mapp vald."}
+            <p className="mb-3 break-words text-sm">
+                {selectedFolder
+                    ? `Vald mapp: ${selectedFolder}. Du kan när som helst byta mapp för att skanna om.`
+                    : "Du måste välja en mapp som skannas innan du kan använda programmet."}
             </p>
 
             <button
@@ -30,6 +33,7 @@ export default function FolderSelector({
                 onClick={onSelectFolder}
                 disabled={disabled}
                 className="
+                    inline-flex items-center gap-2
                     rounded-lg bg-primary px-4 py-2 text-white
                     transition-colors hover:bg-primary/80
                     focus-visible:outline-2
@@ -40,7 +44,13 @@ export default function FolderSelector({
                     disabled:opacity-50
                 "
             >
-                {selectedFolder ? "Ändra mapp" : "Välj mapp"}
+                <img
+                    src="/images/read.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 object-contain brightness-0 invert"
+                />
+                <span>{selectedFolder ? "Ändra mapp" : "Välj mapp och skanna"}</span>
             </button>
         </section>
     );
