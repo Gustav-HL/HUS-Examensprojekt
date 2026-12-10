@@ -31,9 +31,12 @@
   @apply border border-yellow-300 bg-navy text-yellow-300;
 }
 
-:root[data-contrast="high"] .result-count-title,
+:root[data-contrast="high"] .result-count-title {
+  @apply text-3xl font-bold text-yellow-300;
+}
+
 :root[data-contrast="high"] .result-count-number {
-  @apply text-xl text-yellow-300;
+  @apply text-2xl font-semibold text-yellow-300;
 }
 
 /* Responsive layout */

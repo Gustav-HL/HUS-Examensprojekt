@@ -13,18 +13,7 @@ export default function ProjectInformation({ project }) {
     return (
        <section className="project-main min-w-0 space-y-6">
 
-            {/* Project area or theme. */}
-            {project.area && (
-                <p className="
-                    font-ui text-xs font-bold uppercase
-                    tracking-wider text-secondary
-                    wrap-anywhere dark:text-accent
-                ">
-                    {project.area}
-                </p>
-            )}
-
-            {/* Responsive project title. */}
+            {/* Responsive dokument title. */}
             <h1 className="
                 font-heading text-3xl font-bold leading-tight
                 text-primary wrap-anywhere

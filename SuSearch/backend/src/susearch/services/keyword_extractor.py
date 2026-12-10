@@ -38,7 +38,7 @@ STOPWORDS = {
     "foto", "kompensations", "deltagare", "deltagarna", "deltagarnas", 
     "fem", "foto", "kompensations", "fanns", "finnas", "layout",
     "28-29 maj", "beslutsdatum 2022-01076", "bilaga", "bilagor", 
-    "bilagan", "bilagorna",
+    "bilagan", "bilagorna", "232100-0255 läs", 
 
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
