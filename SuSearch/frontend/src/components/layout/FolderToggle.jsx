@@ -25,7 +25,7 @@ export default function FolderToggle({ onToggleFolder }) {
                 dark:focus-visible:outline-accent
             "
         >
-            Vald mapp
+            Ändra mapp
         </button>
     );
 }

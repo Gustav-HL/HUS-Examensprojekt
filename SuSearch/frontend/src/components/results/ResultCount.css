@@ -1,16 +1,44 @@
-
 @reference "../../index.css";
 
-.result-count {
-  @apply font-ui text-sm font-bold text-navy/70;
-
-  @variant dark {
-    @apply text-white/75;
-  }
+.result-count-box {
+  @apply mt-6 mb-2 flex w-full max-w-[1150px]
+         flex-wrap items-center justify-between gap-3
+         rounded-lg bg-white px-6 py-4
+         text-navy shadow-md;
 }
 
-/* WCAG - accessibility mode */
+.result-count-title {
+  @apply m-0 font-heading text-2xl font-semibold;
+}
 
-:root[data-contrast="high"] .result-count {
-  @apply text-yellow-300 text-xl;
+.result-count-number {
+  @apply font-ui text-sm font-semibold;
+}
+.result-count-message {
+  @apply m-0 w-full font-ui text-sm font-bold;
+}
+
+:root[data-contrast="high"] .result-count-message {
+  @apply text-xl text-yellow-300;
+}
+/* Dark mode */
+:root[data-theme="dark"] .result-count-box {
+  @apply bg-white/10 text-white;
+}
+
+/* High contrast mode */
+:root[data-contrast="high"] .result-count-box {
+  @apply border border-yellow-300 bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .result-count-title,
+:root[data-contrast="high"] .result-count-number {
+  @apply text-xl text-yellow-300;
+}
+
+/* Responsive layout */
+@media (max-width: 640px) {
+  .result-count-box {
+    @apply flex-col items-start gap-2 px-4 py-3;
+  }
 }

@@ -34,17 +34,11 @@ export default function ProjectFactCards({ project = {} }) {
 
   // Project facts to display.
   const facts = [
-    {
-      label: 'Tidsperiod',
-      value: project.period ?? project.duration
+    {label: 'Författare',
     },
-    {
-      label: 'Område',
-      value: project.area ?? project.areas
+    {label: 'Entiteter,Samarbetspartners',
     },
-    {
-      label: 'Samarbetspartners',
-      value: project.partners ?? project.collaborationPartners
+    {label: 'Årtal',
     }
   ];
 

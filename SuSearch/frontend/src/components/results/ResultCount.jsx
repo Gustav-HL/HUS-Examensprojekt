@@ -1,18 +1,30 @@
 import './ResultCount.css';
+
 /**
- * Visar hur många projekt som hittades vid en sökning.
- *
- * @param {Object} props - Komponentens egenskaper.
- * @param {number} props.count - Antal hittade projekt.
+ * Displays the search status and number of matching documents.
  */
-export default function ResultCount({ count = 0 }) {
+export default function ResultCount({ count = 0, loading = false }) {
   return (
-    <div className="w-full self-start ml-2 p-2 pb-5 text-left">
-      <h3 className="result-count" role="status">
-        {count === 1
-          ? '1 projekt hittades'
-          : `${count} projekt hittades:`}
-      </h3>
+    <div className="result-count-box" role="status" aria-atomic="true">
+      <h2 className="result-count-title">
+        {loading
+          ? 'Letar HUT...'
+          : count > 0
+            ? 'Hittad HUT!'
+            : 'Inga dokument hittades'}
+      </h2>
+
+      {!loading && (
+        <span className="result-count-number">
+          {count} {count === 1 ? 'sökträff' : 'sökträffar'}
+        </span>
+      )}
+
+      {!loading && count === 0 && (
+        <p className="result-count-message">
+          Försök med andra sökord eller filter.
+        </p>
+      )}
     </div>
   );
 }

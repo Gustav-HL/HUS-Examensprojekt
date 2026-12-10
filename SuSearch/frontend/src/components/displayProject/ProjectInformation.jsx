@@ -34,13 +34,13 @@ export default function ProjectInformation({ project }) {
                 {project.title || 'Namnlöst projekt'}
             </h1>
 
-            {/* Project description. */}
+            {/* dokument description. */}
             <div className="space-y-3">
                 <h2 className="
                     font-heading text-2xl font-bold
                     text-primary dark:text-accent
                 ">
-                    Om projektet
+                    Utdrag från dokument
                 </h2>
 
                 <p className="

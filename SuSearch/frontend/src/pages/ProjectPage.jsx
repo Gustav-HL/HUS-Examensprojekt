@@ -22,7 +22,7 @@ export default function ProjectPage({
     if (!project) {
         return (
             <main className="project-page">
-                <p>Inget projekt har valts.</p>
+                <p>Inget dokument har valts.</p>
             </main>
         );
     }
@@ -50,27 +50,11 @@ export default function ProjectPage({
                     <ProjectInformation project={project} />
                     <div>
                         <aside className="project-facts">
-                            <h2>Projektfakta</h2>
-
-                            <p>
-                                <strong>Organisation:</strong>{' '}
-                                {project.organization || '-'}
-                            </p>
-
-                            <p>
-                                <strong>Plats:</strong>{' '}
-                                {project.location || '-'}
-                            </p>
-
-                            <p>
-                                <strong>Status:</strong>{' '}
-                                {project.status || '-'}
-                            </p>
-
-                            {/* Display additional project facts */}
+                            <h2>Faktaruta</h2>
+                            {/* Display project facts */}
                             <ProjectFactCards project={project} />
+                            </aside>
 
-                        </aside>
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
                             <button
                                 type="button"

@@ -19,13 +19,14 @@ export default function FolderSelector({
             dark:bg-navy dark:text-background
         ">
             <h2 className="mb-2 text-lg font-semibold">
-                Projektmapp:
+                    {selectedFolder ? "Aktuell sökmapp" : "Välj sökmapp"}
+
             </h2>
 
             <p className="mb-3 break-words text-sm">
                 {selectedFolder
-                    ? `Vald mapp: ${selectedFolder}. Du kan när som helst byta mapp för att skanna om.`
-                    : "Du måste välja en mapp som skannas innan du kan använda programmet."}
+                   ? "Du kan när som helst byta sökmapp för att söka bland andra dokument."
+                   : "Välj en mapp med dokument som du vill kunna söka i."}
             </p>
 
             <button
@@ -50,7 +51,9 @@ export default function FolderSelector({
                     aria-hidden="true"
                     className="h-5 w-5 shrink-0 object-contain brightness-0 invert"
                 />
-                <span>{selectedFolder ? "Ändra mapp" : "Välj mapp och skanna"}</span>
+                <span>
+                    {selectedFolder ? "Byt sökmapp" : "Välj sökmapp"}
+                    </span>
             </button>
         </section>
     );
