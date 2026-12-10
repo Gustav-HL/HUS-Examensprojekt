@@ -36,9 +36,9 @@ STOPWORDS = {
     "antalet", "blir", "kunna", "sätt", "exempel", "skulle", "använda", 
     "använder", "dela", "inkl", "sek", "moms", "malmö Anna", "era svar",
     "foto", "kompensations", "deltagare", "deltagarna", "deltagarnas", 
-    "familj", "familjer",  "familjerna", "fem", "foto", "kompensations", 
-    "28-29 maj", "beslutsdatum 2022-01076", "fanns", "finnas", "layout",
-    "bilaga", "bilagor", "bilagan", "bilagorna",
+    "fem", "foto", "kompensations", "fanns", "finnas", "layout",
+    "28-29 maj", "beslutsdatum 2022-01076", "bilaga", "bilagor", 
+    "bilagan", "bilagorna",
 
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
