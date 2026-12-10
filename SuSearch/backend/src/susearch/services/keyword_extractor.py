@@ -35,7 +35,7 @@ STOPWORDS = {
     "tar", "skulle", "senare", "projektnamn", "projektägare", "eftersom", 
     "antalet", "blir", "kunna", "sätt", "exempel", "skulle", "använda", 
     "använder", "dela", "inkl", "sek", "moms", "malmö Anna", "era svar",
-    "foto",
+    "foto", "kompensations"
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
