@@ -35,7 +35,9 @@ STOPWORDS = {
     "tar", "skulle", "senare", "projektnamn", "projektägare", "eftersom", 
     "antalet", "blir", "kunna", "sätt", "exempel", "skulle", "använda", 
     "använder", "dela", "inkl", "sek", "moms", "malmö Anna", "era svar",
-    "foto", "kompensations"
+    "foto", "kompensations", "deltagare", "deltagarna", "deltagarnas", 
+    "familj", "familjer",  "familjerna", "fem", "foto", "kompensations", 
+    "28-29 maj", "beslutsdatum 2022-01076", 
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
