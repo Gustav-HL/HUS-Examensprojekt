@@ -36,7 +36,7 @@ class SearchEngine:
         doc = Document(
             name=source_name,
             path=file_path if file_path else Path(source_name),
-            folder_elements = [],
+            folder_elements=[],
             raw_text=text,
             preview_text=preview_text,
             keywords=keywords,
