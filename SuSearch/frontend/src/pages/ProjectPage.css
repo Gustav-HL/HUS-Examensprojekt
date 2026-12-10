@@ -61,7 +61,7 @@
 
 
 
-/* Project facts */
+/* Fact card */
 .project-facts {
   @apply min-w-0 rounded-2xl border
          border-secondary/15 bg-[#EAF5F3] p-6;
@@ -218,11 +218,17 @@
 :root[data-contrast="high"] .project-page {
     @apply bg-navy text-yellow-300 text-2xl;
 }
-
-:root[data-contrast="high"] .project-main div > p {
-    @apply leading-relaxed;
+:root[data-contrast="high"] .project-main p {
+    @apply text-yellow-300 text-xl leading-relaxed;
 }
 
+:root[data-contrast="high"] .project-main h1 {
+    @apply text-yellow-300 text-3xl wrap-break-word;
+}
+
+:root[data-contrast="high"] .project-main h2 {
+    @apply text-yellow-300 text-2xl font-bold;
+}
 :root[data-contrast="high"] .project-page-container {
     @apply bg-navy;
 }
@@ -248,14 +254,6 @@
     @apply text-yellow-300 font-bold;
 }
 
-:root[data-contrast="high"] .project-main h1 {
-    @apply text-yellow-300 text-3xl wrap-break-word;
-}
-
-:root[data-contrast="high"] .project-main h2 {
-    @apply text-yellow-300 text-2xl font-bold;
-}
-
 :root[data-contrast="high"] .related-projects h2 {
     @apply text-yellow-300 text-2xl font-bold;
 }
@@ -275,4 +273,19 @@
 :root[data-contrast="high"] .related-project-card button {
     @apply bg-navy text-yellow-300 text-xl font-semibold
            border border-yellow-300;
+}
+/* High contrast document and folder buttons */
+:root[data-contrast="high"] .project-file-path {
+  @apply border border-yellow-300 bg-navy
+         text-yellow-300 text-xl font-semibold
+         h-auto min-h-[44px] py-2 whitespace-normal;
+}
+
+:root[data-contrast="high"] .project-file-path:hover {
+  @apply bg-yellow-300 text-navy;
+}
+
+:root[data-contrast="high"] .project-file-path:focus-visible,
+:root[data-contrast="high"] .project-back-button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-yellow-300;
 }
