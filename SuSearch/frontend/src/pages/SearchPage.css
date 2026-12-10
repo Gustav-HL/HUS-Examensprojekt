@@ -106,7 +106,7 @@
 }
 
 .results-section {
-  @apply mt-6 rounded-lg shadow-md;
+  @apply mt-6 rounded-lg ;
 }
 
 .results-section h2 {
@@ -165,13 +165,7 @@
 :root[data-theme="dark"] .results-section {
   @apply text-white;
 }
-/* Shared section widths */
-.search-section,
-.filter-section,
-.result-count-box,
-.results-section {
-  @apply w-full max-w-[1150px] min-w-0;
-}
+
 /* Responsive layout */
 @media (max-width: 640px) {
   .wrap {
