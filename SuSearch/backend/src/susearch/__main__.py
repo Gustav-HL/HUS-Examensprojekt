@@ -209,16 +209,14 @@ class DesktopBridge:
         if self._window:
             confirmed = self._window.create_confirmation_dialog(
                 "Återställ databas",
-                "Är du säker på att du vill all data och börja om från början? Detta kommer nollstålla programmet till sitt ursprungstillstånd."
+                "Är du säker på att du vill radera all data och börja om från början? Detta kommer nollställa programmet till sitt ursprungstillstånd."
             )
             if not confirmed:
                 return {"status": "cancelled"}
 
         deleted = self.database.reset_database()
         if deleted:
-            if self._window:
-                self._window.create_alert_dialog("Klart", "Databasen har återställts.")
-            return {"status": "deleted", "message": "Databasen har återställts."}
+            return {"status": "success", "message": "Databasen har återställts."}
         return {"status": "error", "message": "Kunde inte radera databasfilen."}
 
     

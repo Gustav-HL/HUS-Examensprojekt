@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS "Documents" (
     "doc_id" TEXT,
     "title"  TEXT,
     "file_path"  TEXT,
+	"folder_elements" TEXT DEFAULT '[]',
     "file_type"  TEXT,
     "author"  TEXT,
     "creator"   TEXT,

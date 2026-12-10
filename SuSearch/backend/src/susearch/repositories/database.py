@@ -76,11 +76,11 @@ class LocalDataStorage:
         preview_text = document_data["preview_text"]
         metadata = document_data.get("metadata") or {}
         file_path = Path(document_data["path"])
-
+        folder_elements = document_data["folder_elements"] or {}
         # Convert the data to JSON text. 
         # ensure_ascii=False keeps Swedish characters (å, ä, ö) readable.
         keywords_json = json.dumps(keywords, ensure_ascii=False)
-
+        folder_elements_json = json.dumps(folder_elements, ensure_ascii=False)
 
         should_close = conn is None
         conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
@@ -96,6 +96,7 @@ class LocalDataStorage:
                     doc_id,
                     title,
                     file_path,
+                    folder_elements,
                     file_type,
                     author,
                     creator,
@@ -104,12 +105,13 @@ class LocalDataStorage:
                     keywords, 
                     preview_text
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     document_data["id"],
                     file_path.name,
                     document_data["path"],
+                    folder_elements_json,
                     Path(document_data["path"]).suffix,
                     metadata.get("author"),
                     metadata.get("creator"),
@@ -553,6 +555,9 @@ class LocalDataStorage:
 
     def reset_database(self) -> bool:
         try:
+            if hasattr(self, "conn") and self.conn:
+                self.conn.close()
+
             db_path = Path(self.DB_PATH)
             if db_path.exists():
                 db_path.unlink()
@@ -560,5 +565,5 @@ class LocalDataStorage:
             self.create_tables()
             return True
         except Exception as e:
-            print(f"Error: {e}")
+            print(f"Error i reset_database: {e}")
             return False
