@@ -266,19 +266,18 @@ export default function SearchPage({
           </section>
         </div>
 
-        {/* Search status and result count */}
-        {(hasSearched || loading) && (
-          <ResultCount
-            count={filteredResults.length}
-            loading={loading}
-          />
-        )}
-
-        {/* Search results */}
+                {/* Search results and status */}
         <section
           className="results-section"
           aria-label="Sökresultat"
         >
+          {(hasSearched || loading) && (
+            <ResultCount
+              count={filteredResults.length}
+              loading={loading}
+            />
+          )}
+
           {loading ? (
             <div className="search-results" aria-hidden="true">
               <div className="project-list">
@@ -292,7 +291,7 @@ export default function SearchPage({
               results={filteredResults}
               onSelectProject={onSelectProject}
             />
-) : null}
+          ) : null}
         </section>
 
       </div>

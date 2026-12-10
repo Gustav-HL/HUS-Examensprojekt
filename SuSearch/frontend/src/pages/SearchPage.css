@@ -106,7 +106,7 @@
 }
 
 .results-section {
-  @apply mt-2;
+  @apply mt-6 rounded-lg shadow-md;
 }
 
 .results-section h2 {
