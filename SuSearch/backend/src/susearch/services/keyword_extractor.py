@@ -18,9 +18,10 @@ STOPWORDS = {
     "vill", "dig", "jag", "vara", "finns", "gick", "varit", "namn",
     "visa", "varje", "mängder", "följas", "gärna", "kom", "tycker",
     "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång", "båda", 
+    "varför", "Flera", "kanske", "vissa", "tror", "aäaä", "tfn"
     
     
-    "ingen", "inget", "användaren", "vara", "11-16 Jenny", 
+    "ingen", "inget", "användaren", "vara", "11-16 Jenny", "bör", 
     "sådan", "sådant", "sådana", "finns", "man", "kommer", "går", 
     "samma", "själv", "själva", "jag", "gör", "göra", "ab" ,"ö", 
     "många", "efter", "minska", "bakom", "allt", "enligt", "ökad", 
@@ -38,8 +39,8 @@ STOPWORDS = {
     "foto", "kompensations", "deltagare", "deltagarna", "deltagarnas", 
     "fem", "foto", "kompensations", "fanns", "finnas", "layout",
     "28-29 maj", "beslutsdatum 2022-01076", "bilaga", "bilagor", 
-    "bilagan", "bilagorna", "232100-0255 läs", 
-
+    "bilagan", "bilagorna", "232100-0255 läs", "fax", 
+a
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
@@ -48,6 +49,7 @@ STOPWORDS = {
     "then", "there", "their", "they", "them", "these", "those", "its",
     "our", "your", "more", "most", "other", "some", "such", "only",
     "also", "very", "just", "about", "over", "after", "before", "between",
+    "eur", 
     
     "you", "now", "a", "an", "of", "to", "in", "on", "at", "by", "day", 
     "one", "use", "make", "is", "it", "as", "be", "or", "if", "south", 
