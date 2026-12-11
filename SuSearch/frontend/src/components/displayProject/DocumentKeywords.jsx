@@ -1,6 +1,5 @@
-
 /**
- * Displays projects related to the selected project.
+ * Displays related projects as clickable tags.
  * Allows users to open a related project.
  *
  * @param {Object} props - Component properties.
@@ -18,38 +17,26 @@ export default function RelatedProjects({
   return (
     <section
       className="related-projects"
-      aria-label="Relaterade projekt"
+      aria-labelledby="related-projects-title"
     >
-      <h2>Relaterade projekt</h2>
+      <h2 id="related-projects-title">
+        Relaterade projekt
+      </h2>
 
       {relatedProjects.length === 0 ? (
         <p>Inga relaterade projekt hittades.</p>
       ) : (
         <div className="related-project-list">
           {relatedProjects.map((project, index) => (
-            <article
-              className="related-project-card"
+            <button
+              className="related-project-tag"
               key={project.id ?? index}
+              type="button"
+              onClick={() => onSelectProject?.(project)}
+              disabled={!onSelectProject}
             >
-              {project.area && (
-                <p>{project.area}</p>
-              )}
-
-              <h3>{project.title || 'Namnlöst projekt'}</h3>
-
-              <p>
-                {project.preview_text ||
-                  'Ingen beskrivning tillgänglig.'}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => onSelectProject?.(project)}
-                disabled={!onSelectProject}
-              >
-                Visa projekt
-              </button>
-            </article>
+              {project.title || 'Namnlöst projekt'}
+            </button>
           ))}
         </div>
       )}
