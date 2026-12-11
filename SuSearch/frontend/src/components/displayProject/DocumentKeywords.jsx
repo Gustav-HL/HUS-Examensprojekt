@@ -1,45 +1,26 @@
 /**
- * Displays related projects as clickable tags.
- * Allows users to open a related project.
+ * Displays extracted document keywords and keywords
+ * matching the current search query.
  *
  * @param {Object} props - Component properties.
- * @param {Array} props.projects - List of related projects.
- * @param {Function} props.onSelectProject - Opens a related project.
+ * @param {Object} props.project - Selected document.
  */
-export default function RelatedProjects({
-  projects = [],
-  onSelectProject
-}) {
-  const relatedProjects = Array.isArray(projects)
-    ? projects.filter((project) => project && typeof project === 'object')
-    : [];
+export default function DocumentKeywords({ project }) {
 
-  return (
-    <section
-      className="related-projects"
-      aria-labelledby="related-projects-title"
-    >
-      <h2 id="related-projects-title">
-        Relaterade projekt
-      </h2>
+    // Extracted document keywords.
+    const keywords = [
+        ...new Set(
+            (project?.keywords ?? [])
+                .map((item) => item.keyword)
+                .filter(Boolean)
+        )
+    ];
 
-      {relatedProjects.length === 0 ? (
-        <p>Inga relaterade projekt hittades.</p>
-      ) : (
-        <div className="related-project-list">
-          {relatedProjects.map((project, index) => (
-            <button
-              className="related-project-tag"
-              key={project.id ?? index}
-              type="button"
-              onClick={() => onSelectProject?.(project)}
-              disabled={!onSelectProject}
-            >
-              {project.title || 'Namnlöst projekt'}
-            </button>
-          ))}
-        </div>
-      )}
-    </section>
-  );
-}
+    // Keywords matching the current search.
+    const matchedKeywords = [
+        ...new Set(
+            (project?.matched_keywords ?? [])
+                .map((item) => item.document_keyword)
+                .filter(Boolean)
+        )
+    ];

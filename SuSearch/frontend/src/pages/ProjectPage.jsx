@@ -1,5 +1,4 @@
-
-import RelatedProjects from '../components/displayProject/RelatedProjects';
+import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
@@ -11,14 +10,10 @@ import './ProjectPage.css';
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Selected project.
  * @param {Function} props.onBack - Returns to search results.
- * @param {Function} props.onSelectProject - Opens a related project.
  */
-export default function ProjectPage({
-    project,
-    onBack,
-    onSelectProject
-}) {
-    console.log(project)
+export default function ProjectPage({ 
+    project, 
+    onBack }) {
     if (!project) {
         return (
             <main className="project-page">
@@ -26,12 +21,8 @@ export default function ProjectPage({
             </main>
         );
     }
-
-    // Get related projects from project data.
-    const relatedProjects =
-        project.related_projects ?? project.relatedProjects ?? [];
-    const docId = project.doc_id ?? project.id;
-
+{/* Display extracted and matched document keywords */}
+<DocumentKeywords project={project} />
 
     return (
         <main className="project-page">
@@ -46,6 +37,7 @@ export default function ProjectPage({
                 </button>
 
                 <div className="project-page-layout">
+
 
                     <ProjectInformation project={project} />
                     <div>
@@ -71,12 +63,12 @@ export default function ProjectPage({
                             <ProjectFactCards project={project} />
 
                         </aside>
+
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
                             <button
                                 type="button"
                                 className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
-                                onClick={() => window.pywebview.api.get_file_path(docId)}
-                            >
+                                onClick={() => window.pywebview.api.get_file_path(docId)}>
                                 <img
                                     src="/images/file.svg"
                                     alt=""
@@ -103,11 +95,8 @@ export default function ProjectPage({
                     </div>
                 </div>
 
-                {/* Display related projects */}
-                <RelatedProjects
-                    projects={relatedProjects}
-                    onSelectProject={onSelectProject}
-                />
+                {/* Display matched document keywords */}
+                <DocumentKeywords project={project} />
 
             </div>
         </main>
