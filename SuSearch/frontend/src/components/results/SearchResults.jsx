@@ -1,4 +1,3 @@
-
 import ProjectCard from './ProjectCard';
 import './SearchResults.css';
 
@@ -11,6 +10,7 @@ import './SearchResults.css';
  */
 export default function SearchResults({
   results = [],
+  searchWords = [],
   onSelectProject
 }) {
   if (results.length === 0) {
@@ -24,6 +24,7 @@ export default function SearchResults({
           <ProjectCard
             key={project.id}
             project={project}
+            searchWords={searchWords}
             onSelectProject={onSelectProject}
           />
         ))}
