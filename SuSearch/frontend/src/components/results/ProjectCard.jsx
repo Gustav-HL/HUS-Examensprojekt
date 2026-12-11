@@ -26,6 +26,9 @@ function LimitTextLength(text, maxLength = 500) {
 // }
 
 function ProjectCard({ project, onSelectProject }) {
+    const year = project.creation_date
+        ? new Date(project.creation_date).getFullYear()
+        : null;
     const entities = (project.matched_ner ?? []).map((m) => m.query_keyword);
     const keywords = (project.matched_keywords ?? []).map((m) => m.query_keyword);
 
@@ -38,6 +41,9 @@ function ProjectCard({ project, onSelectProject }) {
             )}
 
             <h3>{project.title}</h3>
+            <p className="text-sm">
+              {year || 'Årtal saknas'}
+            </p>
 
             <p className="project-card-description">
                 {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
