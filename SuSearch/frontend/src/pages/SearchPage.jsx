@@ -194,11 +194,11 @@ export default function SearchPage({
 
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
-              Sök efter projekt
+              SuSearch
             </h1>
 
             <p className="search-subtitle">
-              Hitta information, metoder och erfarenheter från tidigare projekt.
+              Hitta Det Vi Redan Vet
             </p>
           </header>
 
