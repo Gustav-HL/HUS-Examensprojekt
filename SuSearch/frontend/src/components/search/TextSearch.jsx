@@ -2,6 +2,13 @@
 import './TextSearch.css';
 
 export default function TextSearch({ value, onChange, loading = false }) {
+    const handleKeyDown = (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            event.currentTarget.form?.requestSubmit();
+        }
+    };
+
     return (
             <textarea
                 id="searchText"
@@ -11,6 +18,7 @@ export default function TextSearch({ value, onChange, loading = false }) {
                 aria-label="Sök efter projektdokument"
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
+                onKeyDown={handleKeyDown}
             />
       
     );
