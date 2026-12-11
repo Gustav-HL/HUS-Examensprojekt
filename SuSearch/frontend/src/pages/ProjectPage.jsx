@@ -95,12 +95,12 @@ export default function ProjectPage({
                             <h2>Faktaruta</h2>
 
                             <p>
-                                <strong>Author:</strong>{' '}
+                                <strong>Författare:</strong>{' '}
                                 {project.author || '-'}
                             </p>
 
                             <p>
-                                <strong>Creation date:</strong>{' '}
+                                <strong>Skapad:</strong>{' '}
                                 {getDate(project) ?? '-'}
                             </p>
 
