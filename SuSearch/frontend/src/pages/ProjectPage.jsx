@@ -64,9 +64,7 @@ export default function ProjectPage({
             .sort((a, b) => b.count - a.count)
     }
 
-    // Get related projects from project data.
-    const relatedProjects =
-        project.related_projects ?? project.relatedProjects ?? [];
+
     const docId = project.doc_id ?? project.id;
 
 

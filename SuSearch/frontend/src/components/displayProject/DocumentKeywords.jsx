@@ -19,3 +19,41 @@ export default function DocumentKeywords({ project }) {
       .filter(Boolean)
   )];
 
+   <section className="document-keywords">
+     <h2>Nyckelord</h2>
+
+
+     <div className="keyword-section">
+       <h3>Matchande nyckelord</h3>
+
+
+       {matchedKeywords.length > 0 ? (
+         <ul className="document-keyword-list">
+           {matchedKeywords.map((keyword) => (
+             <li key={keyword}>{keyword}</li>
+           ))}
+         </ul>
+       ) : (
+         <p>Inga matchande nyckelord.</p>
+       )}
+     </div>
+
+
+     <div className="keyword-section">
+       <h3>Extraherade nyckelord</h3>
+
+
+       {keywords.length > 0 ? (
+         <ul className="document-keyword-list">
+           {keywords.map((keyword) => (
+             <li key={keyword}>{keyword}</li>
+           ))}
+         </ul>
+       ) : (
+         <p>Inga extraherade nyckelord.</p>
+       )}
+     </div>
+   </section>
+ );
+}
+
