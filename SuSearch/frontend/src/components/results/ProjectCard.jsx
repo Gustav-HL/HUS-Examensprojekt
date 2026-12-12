@@ -26,6 +26,11 @@ function LimitTextLength(text, maxLength = 500) {
 // }
 
 function ProjectCard({ project, onSelectProject, searchWords = [] }) {
+
+    const year = project.creation_date
+        ? new Date(project.creation_date).getFullYear()
+        : null;
+        
     const entities = [...new Set(
         (project.matched_ner ?? [])
             .map((item) => item.document_keyword)
