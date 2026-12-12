@@ -13,9 +13,21 @@
 }
 
 /* Layout */
+/* Layout */
 .project-page-layout {
- @apply grid items-start gap-8;
- grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+  @apply grid items-stretch gap-8;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+}
+
+/* Left column */
+.project-left-column {
+  @apply flex min-w-0 flex-col gap-8;
+}
+
+/* Anchor document keywords to the bottom of the left column */
+.project-left-column .document-keywords {
+  @apply mt-auto;
+
 }
 
 /* ============= Nav and file buttons ============= */
@@ -141,16 +153,14 @@
 }
 
 .document-keyword-list li {
-  @apply rounded-full border border-secondary/15
-         ring-1 ring-inset ring-navy/10
-         bg-accent/15 px-3 py-1.5
-         text-sm font-medium text-navy
+  @apply rounded border border-[#a4def5]
+         bg-[#c2e9f5] px-1.5 py-0.5
+         text-xs font-medium text-navy
          wrap-anywhere;
 
- @variant dark {
-  @apply border-accent/25 bg-accent/15 ring-accent/10 text-white;
-   
- }
+  @variant dark {
+    @apply border-accent/25 bg-accent/15 text-white;
+  }
 }
 
 .keyword-section h3 {
@@ -174,6 +184,7 @@
 
  .project-page-layout {
    @apply grid-cols-1 gap-7;
+   
  }
 
  .project-main {

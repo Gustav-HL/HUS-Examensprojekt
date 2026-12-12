@@ -68,7 +68,7 @@ export default function ProjectPage({
     const docId = project.doc_id ?? project.id;
 
 
-    return (
+      return (
         <main className="project-page">
             <div className="project-page-container">
 
@@ -82,8 +82,16 @@ export default function ProjectPage({
 
                 <div className="project-page-layout">
 
+                    {/* Left column: project information and document keywords */}
+                    <div className="project-left-column">
 
-                    <ProjectInformation project={project} />
+                        <ProjectInformation project={project} />
+
+                        <DocumentKeywords project={project} />
+
+                    </div>
+
+                    {/* Right column: project facts and file actions */}
                     <div>
                         <aside className="project-facts">
                             <h2>Projektfakta</h2>
@@ -117,7 +125,8 @@ export default function ProjectPage({
                             <button
                                 type="button"
                                 className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
-                                onClick={() => window.pywebview.api.get_file_path(docId)}>
+                                onClick={() => window.pywebview.api.get_file_path(docId)}
+                            >
                                 <img
                                     src="/images/file.svg"
                                     alt=""
@@ -143,10 +152,6 @@ export default function ProjectPage({
                         </div>
                     </div>
                 </div>
-
-                {/* Display matched document keywords */}
-                <DocumentKeywords project={project} />
-
             </div>
         </main>
     );
