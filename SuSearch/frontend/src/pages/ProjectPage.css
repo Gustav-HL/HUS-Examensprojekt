@@ -141,6 +141,7 @@
 
 .document-keyword-list li {
  @apply rounded-full border border-secondary/25
+        ring-1 ring-inset ring-navy/20
         bg-white px-3 py-1.5
         text-sm font-medium text-navy
         wrap-anywhere;
@@ -150,6 +151,14 @@
  }
 }
 
+.keyword-section h3 {
+  @apply font-heading text-lg font-semibold text-navy
+         cursor-help w-fit;
+
+  @variant dark {
+    @apply text-white;
+  }
+}
 /* ============= Responsive layout  ============= */
 @media (max-width: 600px) {
  .document-keywords {

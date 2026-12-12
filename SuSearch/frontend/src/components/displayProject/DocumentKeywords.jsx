@@ -18,38 +18,39 @@ export default function DocumentKeywords({ project }) {
       .map((item) => item.document_keyword)
       .filter(Boolean)
   )];
+
     return (
     <section className="document-keywords">
-        <h2>Taggar</h2>
+        <h2>Dokumentets taggar</h2>
+        {/* Display the matching keyword section only when matches exist. */}
+      {matchedKeywords.length > 0 && (
         <div className="keyword-section">
-        <h3>Matchande Taggar</h3>
-            <p>Matchande nyckelord</p>
-            
-            {matchedKeywords.length > 0 ? (
-                <ul className="document-keyword-list">
-                    {matchedKeywords.map((keyword) => (
-                        <li key={keyword}>{keyword}</li>
-                        ))}
-                        </ul>
-                        ) : (
-                        <p>Inga matchande taggar.</p>
-                        )}
-                        </div>
-                        <div className="keyword-section">
-                            <h3>Taggar</h3>
-                            <p>Extraherade nyckelord</p>
-                            
-                            {keywords.length > 0 ? (
-                                <ul className="document-keyword-list">
-                                    {keywords.map((keyword) => (
-                                <li key={keyword}>{keyword}</li>
-                            ))}
-                            </ul>
-                        ) : (
-                            <p>Inga extraherade taggar.</p>
-                        )}
-                        </div>
-                    </section>
-                    );
-        }
+            <h3 title="Nyckelord i dokumentet som matchar din sökning.">
+                Matchar din sökning
+                </h3>
 
+          <ul className="document-keyword-list">
+            {matchedKeywords.map((keyword) => (
+              <li key={keyword}>{keyword}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+       {/* Display automatically extracted document keywords. */}
+      <div className="keyword-section">
+        <h3 title="Nyckelord som automatiskt har identifierats i dokumentets innehåll.">
+            Identifierade taggar
+            </h3>
+        {keywords.length > 0 ? (
+          <ul className="document-keyword-list">
+            {keywords.map((keyword) => (
+              <li key={keyword}>{keyword}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>Inga extraherade taggar.</p>
+        )}
+      </div>
+    </section>
+  );
+}
