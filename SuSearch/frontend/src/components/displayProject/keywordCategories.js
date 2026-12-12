@@ -5,7 +5,8 @@
  */
 export const keywordCategories = {
     activities: {
-    color: "var(--color-primary)",
+    color: "var(--color-category-activities)",
+    textColor: "black",
     label: "Aktiviteter och insatser",
     patterns: [
         // Workshops, seminars and conferences
@@ -141,7 +142,8 @@ export const keywordCategories = {
 
 
     methods: {
-    color: "var(--color-secondary)",
+    color: "var(--color-category-methods)",
+    textColor: "white",
     label: "Metoder och arbetssätt",
     patterns: [
         // Strategic planning and systems approaches
@@ -253,7 +255,8 @@ export const keywordCategories = {
 },
 
 food: {
-    color: "var(--color-orange)",
+    color: "var(--color-category-food)",
+    textColor: "black",
     label: "Livsmedel",
     patterns: [
         // Food and food systems
@@ -306,7 +309,8 @@ food: {
 
 
 ecosystems: {
-    color: "var(--color-green)",
+    color: "var(--color-category-ecosystems)",
+    textColor: "black",
     label: "Ekosystem",
     patterns: [
         // Ecosystems and biodiversity
@@ -414,7 +418,8 @@ ecosystems: {
     ]
 },
 circularity: {
-    color: "var(--color-accent)",
+    color: "var(--color-category-circularity)",
+    textColor: "black",
     label: "Cirkularitet",
     patterns: [
         // Circular economy and transition
@@ -493,7 +498,8 @@ circularity: {
 
  
 resources: {
-    color: "var(--color-navy)",
+    color: "var(--color-category-resources)",
+    textColor: "black",
     label: "Material och verktyg",
     patterns: [
         // Reports and publications
@@ -588,7 +594,8 @@ resources: {
 },
 
 sustainableDevelopment: {
-    color: "var(--color-darkgreen)",
+    color: "var(--color-category-sustainability)",
+    textColor: "black",
     label: "Hållbar utveckling",
     patterns: [
         // General sustainability
@@ -634,7 +641,8 @@ sustainableDevelopment: {
 },
 
 organizations: {
-    color: "var(--color-primary)",
+    color: "var(--color-category-organizations)",
+    textColor: "white",
     label: "Organisationer",
     patterns: [
         // Public authorities and regional organizations
@@ -693,7 +701,8 @@ organizations: {
 },
 
 climate: {
-    color: "var(--color-lime)",
+    color: "var(--color-category-climate)",
+    textColor: "white",
     label: "Klimat",
     patterns: [
         // Climate impact and transition
@@ -737,7 +746,8 @@ climate: {
 
 
 projects: {
-    color: "var(--color-plum)",
+    color: "var(--color-category-projects)",
+    textColor: "black",
     label: "Projekt",
     patterns: [
         /prepalliance/,
@@ -792,7 +802,8 @@ projects: {
     ]
 },
 networks: {
-    color: "var(--color-yellow)",
+    color: "var(--color-category-networks)",
+    textColor: "black",
     label: "Nätverk",
     patterns: [
         /cradlenet syd/,
@@ -820,7 +831,8 @@ networks: {
     ]
 },
 procurement: {
-    color: "var(--color-navy)",
+    color: "var(--color-category-procurement)",
+    textColor: "white",
     label: "Upphandling",
     patterns: [
         // Procurement
@@ -882,7 +894,8 @@ procurement: {
 
 
 targetGroups: {
-    color: "var(--color-secondary)",
+    color: "var(--color-category-target-groups)",
+    textColor: "black",
     label: "Aktörer och målgrupper",
     patterns: [
         /kommunekolog/,
@@ -1029,7 +1042,8 @@ targetGroups: {
 },
 
 persons: {
-    color: "var(--color-plum)",
+    color: "var(--color-category-persons)",
+    textColor: "black",
     label: "Personer",
     patterns: [
         /lisa pedersen/,
@@ -1197,7 +1211,8 @@ persons: {
 },
 
   competencies: {
-    color: "var(--color-orange)",
+    color: "var(--color-category-competencies)",
+    textColor: "white",
     label: "Kunskap och kompetens",
     patterns: [
         // Knowledge and understanding
@@ -1232,7 +1247,8 @@ persons: {
 },
 
     other: {
-        color: "var(--color-lightgray)",
+        color: "var(--color-category-other)",
+        textColor: "black",
         label: "Övriga taggar",
         patterns: []
     }

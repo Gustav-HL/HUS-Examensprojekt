@@ -23,6 +23,26 @@
   --font-heading: "Source Serif 4",     serif;
   --font-body: "Albert Sans",           sans-serif;
   --font-ui: "Roboto",                  sans-serif;
+  
+}
+/* Keyword category colors inspired by the UN Sustainable Development Goals */
+@theme static {
+  --color-category-activities: var(--color-orange-500);
+  --color-category-methods: var(--color-sky-700);
+  --color-category-food: var(--color-yellow-500);
+  --color-category-ecosystems: var(--color-lime-600);
+  --color-category-circularity: var(--color-yellow-600);
+  --color-category-resources: var(--color-amber-500);
+  --color-category-sustainability: var(--color-green-600);
+  --color-category-organizations: var(--color-blue-900);
+  --color-category-climate: var(--color-green-800);
+  --color-category-projects: var(--color-yellow-400);
+  --color-category-networks: var(--color-cyan-600);
+  --color-category-procurement: var(--color-rose-800);
+  --color-category-target-groups: var(--color-pink-600);
+  --color-category-persons: var(--color-red-500);
+  --color-category-competencies: var(--color-red-700);
+  --color-category-other: var(--color-gray-300);
 }
 
 

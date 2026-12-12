@@ -109,19 +109,31 @@ export default function DocumentKeywords({ project }) {
           </div>
         )}
 
-        {/* Display keywords belonging to the selected category. */}
+        {/* Display colour-coded keywords belonging to the selected category. */}
         {filteredKeywords.length > 0 ? (
           <ul className="document-keyword-list">
-            {filteredKeywords.map(({ keyword, categories }) => (
-              <li
-                key={keyword}
-                title={categories
-                  .map((category) => keywordCategories[category].label)
-                  .join(', ')}
-              >
-                {keyword}
-              </li>
-            ))}
+            {filteredKeywords.map(({ keyword, categories }) => {
+              // Use the selected category or the first matching category.
+              const category = selectedCategory === 'all'
+                ? categories[0]
+                : selectedCategory;
+
+              return (
+                <li
+                  key={keyword}
+                  style={{
+                    '--keyword-color':
+                      keywordCategories[category]?.color ??
+                      'var(--color-lightgray)'
+                  }}
+                  title={categories
+                    .map((category) => keywordCategories[category].label)
+                    .join(', ')}
+                >
+                  {keyword}
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <p>Inga taggar att visa.</p>
