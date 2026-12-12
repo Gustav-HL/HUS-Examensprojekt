@@ -27,6 +27,7 @@ class KeywordMatcher:
         # only use the first 10 characters of the date to remove the timestamp parts
         year_month_day = date_from_db[:10]
 
+        # If a matching date is found return True, skip the looping.
         if year_month_day and query == year_month_day:
             return True
 
@@ -35,14 +36,14 @@ class KeywordMatcher:
 
         meta_match_list = [
             name,
-            Path(name).stem,  # Already lowercase
+            Path(name).stem,
             author,
         ]
-
+        
         for metadata in meta_match_list:
             if not metadata:
                 continue
-
+            # Using 85% Fuzzy match so misspellings or small alterations are valid  
             if SequenceMatcher(None, query, metadata).ratio() >= self.fuzzy_match_limit:
                 return True
 
