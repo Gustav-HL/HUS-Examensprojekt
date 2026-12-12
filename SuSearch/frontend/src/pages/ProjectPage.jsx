@@ -2,6 +2,7 @@ import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Displays information about the selected project
@@ -87,7 +88,6 @@ export default function ProjectPage({
 
                         <ProjectInformation project={project} />
 
-                        <DocumentKeywords project={project} />
 
                     </div>
 
@@ -116,8 +116,6 @@ export default function ProjectPage({
                                 {getStatus(project) || '-'}
                             </p>
 
-                            {/* Display additional project facts */}
-                            <ProjectFactCards project={project} />
 
                         </aside>
 
@@ -152,6 +150,8 @@ export default function ProjectPage({
                         </div>
                     </div>
                 </div>
+                                        <DocumentKeywords project={project} />
+
             </div>
         </main>
     );

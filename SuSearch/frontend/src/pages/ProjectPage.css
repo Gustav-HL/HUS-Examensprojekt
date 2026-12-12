@@ -23,10 +23,12 @@
   @apply flex min-w-0 flex-col gap-8;
 }
 
-/* Anchor document keywords to the bottom of the left column */
-.project-left-column .document-keywords {
-  @apply mt-auto;
 
+
+/* Expand document keywords across both columns */
+.document-keywords-full-width {
+  @apply min-w-0;
+  grid-column: 1 / -1;
 }
 
 /* ============= Nav and file buttons ============= */
@@ -100,35 +102,33 @@
 
 /* ============= Document keywords ============= */
 .document-keywords {
- @apply mt-8 w-full min-w-0 rounded-2xl
-         border border-secondary/15
-         bg-white p-6;
+  @apply col-span-full mt-8 w-full min-w-0 rounded-2xl
+         border border-secondary/15 bg-white p-6;
+
 
 
  @variant dark {
    @apply border-accent/25 bg-[#203E59];
  }
 }
+/* ============= Document keywords ============= */
+.document-keywords {
+  @apply w-full min-w-0 rounded-2xl
+         border border-secondary/15
+         bg-white p-6;
+
+  @variant dark {
+    @apply border-accent/25 bg-[#203E59];
+  }
+}
 
 .document-keywords h2 {
- @apply mb-5 font-heading text-2xl
-        font-semibold text-primary;
+  @apply mb-5 font-heading text-2xl
+         font-semibold text-primary;
 
- @variant dark {
-   @apply text-white;
- }
-}
-
-.keyword-section {
- @apply space-y-3;
-}
-
-.keyword-section + .keyword-section {
-  @apply mt-3 border-t border-primary/10 pt-3;
-
- @variant dark {
-   @apply border-white/20;
- }
+  @variant dark {
+    @apply text-white;
+  }
 }
 
 .keyword-section h3 {
@@ -146,6 +146,7 @@
    @apply text-white/80;
  }
 }
+
 /* tags */
 .document-keyword-list {
  @apply flex flex-wrap gap-2;
