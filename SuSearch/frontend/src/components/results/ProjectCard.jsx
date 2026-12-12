@@ -52,6 +52,9 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
             )}
 
             <h3>{project.title}</h3>
+            <p className="text-sm">
+              Skapat år: {year || 'Årtal saknas'}
+            </p>
 
             <p className="project-card-description">
                 {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
