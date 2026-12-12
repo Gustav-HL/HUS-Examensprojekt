@@ -1,25 +1,63 @@
 from difflib import SequenceMatcher
-from collections import Counter
+from pathlib import Path
 
 class KeywordMatcher:
     """
-    Checks keyword matching by checking string character overlap/similarity of search query and stored database documents
+    Checks keyword matching by checking string character overlap/similarity of search query and stored database documents.
     """
     def __init__(self, document_list: list, fuzzy_match_limit: float = 0.85):
         self.document_list = document_list
         self.fuzzy_match_limit = fuzzy_match_limit
         
+    def metadata_match(self, query_text, doc_row):
+        """
+        Check matches of certain sepsific datafields: Title, date and Author.
 
+            Args:
+                query_text(str): the user written search query, only a search query never a document.
+                doc_row(dict): data from a document
+            Returns:
+                bool: True if a match found else False.
+        """
+
+        query = query_text.strip().lower()
+        metadata = doc_row.get("metadata") or {}
+        date_from_db = str(metadata.get("creation_date") or "")
+
+        # only use the first 10 characters of the date to remove the timestamp parts
+        year_month_day = date_from_db[:10]
+
+        if year_month_day and query == year_month_day:
+            return True
+
+        name = (doc_row.get("name") or "").lower()
+        author = (metadata.get("author") or "").lower()
+
+        meta_match_list = [
+            name,
+            Path(name).stem,  # Already lowercase
+            author,
+        ]
+
+        for metadata in meta_match_list:
+            if not metadata:
+                continue
+
+            if SequenceMatcher(None, query, metadata).ratio() >= self.fuzzy_match_limit:
+                return True
+
+        return False
+    
     def score_keywords(self, query_keywords: list, document_keywords: list, key_name: str = "keyword"):
         """ 
         Loop through keywords from query and documents check for perfect matches, it not a perfect match check the ratio of matching characters.
 
             Args:
-                query_keywords (list): The search query keywords
-                document_keywords (list): The document keywords
+                query_keywords (list): The search query keywords.
+                document_keywords (list): The document keywords.
             Returns:
-                float: average score from keywords matching
-                dict: the Mached keywords and the matching score for each word
+                float: average score from keywords matching.
+                dict: the Mached keywords and the matching score for each word.
         """
         if not query_keywords or not document_keywords:
             return 0.0, []
@@ -68,8 +106,13 @@ class KeywordMatcher:
         Evaluate the matched entities based on their prevalence in the database. Regular words are less valued as they are not spesific.
 
         Args:
-
+            matched_ner(list of dicts): The matches found.
+            query_ner(list): The entities found in the search query.
+            entity_doc_counts(dict): A dictionary with all counted entities in whole database with: entity + amount of times found.
+            total_docs(int): Lengnth of document amount.
+        
         Returns: 
+            float: Returns a score formated based on the prevalence rules.
         """
         best_per_query_entity = {}
 
@@ -119,16 +162,16 @@ class KeywordMatcher:
     
     def score_ner_chunks(self, query_ner: list, doc_chunks_ner: list[list], entity_doc_counts: dict | None = None, total_docs: int = 0):
         """
-        Combine chunk NER entities for one document and score against query NER
+        Combine chunk NER entities for one document and score against query NER.
 
             Args:
-                query_ner(list): The ner entities from the search query
-                doc_chunks_ner(list of lists): All ner entities from the database
-                entity_doc_counts(dict): The prevalence of entities in database counted
-                total_docs(int): The number of documents in the database
+                query_ner(list): The ner entities from the search query.
+                doc_chunks_ner(list of lists): All ner entities from the database.
+                entity_doc_counts(dict): The prevalence of entities in database counted.
+                total_docs(int): The number of documents in the database.
 
             Returns:
-                (touple): From wordl_evaluator() return the score and matching ner entity
+                (touple): From wordl_evaluator() return the score and matching ner entity.
         
         """
         if not query_ner or not doc_chunks_ner:
@@ -147,12 +190,12 @@ class KeywordMatcher:
      
     def match(self, query_keywords: list) -> list[dict]:
         """
-        Loop through the list of keywords use the score_keywords() function to find and score the matches 
+        Loop through the list of keywords use the score_keywords() function to find and score the matches .
 
             Args:
-                query_keywords (list): The search query keywords
+                query_keywords (list): The search query keywords.
             Returns:
-                List of dicts: The resulting maches and the general match score
+                List of dicts: The resulting maches and the general match score.
         """
         results = []
 
