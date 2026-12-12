@@ -13,7 +13,6 @@
 }
 
 /* Layout */
-/* Layout */
 .project-page-layout {
   @apply grid items-stretch gap-8;
   grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
@@ -125,7 +124,7 @@
 }
 
 .keyword-section + .keyword-section {
- @apply mt-6 border-t border-primary/15 pt-5;
+  @apply mt-3 border-t border-primary/10 pt-3;
 
  @variant dark {
    @apply border-white/20;
