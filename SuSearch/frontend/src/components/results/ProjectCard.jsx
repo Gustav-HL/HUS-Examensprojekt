@@ -42,7 +42,7 @@ function ProjectCard({ project, onSelectProject }) {
 
             <h3>{project.title}</h3>
             <p className="text-sm">
-              {year || 'Årtal saknas'}
+              Skapat år: {year || 'Årtal saknas'}
             </p>
 
             <p className="project-card-description">
