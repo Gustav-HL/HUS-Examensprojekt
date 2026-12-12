@@ -1,26 +1,21 @@
 /**
- * Displays extracted document keywords and keywords
- * matching the current search query.
+ * Displays the extracted keywords and also keywords matching the search query.
  *
  * @param {Object} props - Component properties.
- * @param {Object} props.project - Selected document.
+ * @param {Object} props.project - Selected document data.
  */
+// Extract keywords and rank them by YAKE score.
 export default function DocumentKeywords({ project }) {
+  const keywords = [...new Set(
+    [...(project.keywords ?? [])]
+      .sort((a, b) => (a.score ?? Infinity) - (b.score ?? Infinity))
+      .map((item) => item.keyword)
+      .filter(Boolean)
+  )];
+ // Extract document keywords that match the search query and removes dubl and empty ones
+  const matchedKeywords = [...new Set(
+    (project.matched_keywords ?? [])
+      .map((item) => item.document_keyword)
+      .filter(Boolean)
+  )];
 
-    // Extracted document keywords.
-    const keywords = [
-        ...new Set(
-            (project?.keywords ?? [])
-                .map((item) => item.keyword)
-                .filter(Boolean)
-        )
-    ];
-
-    // Keywords matching the current search.
-    const matchedKeywords = [
-        ...new Set(
-            (project?.matched_keywords ?? [])
-                .map((item) => item.document_keyword)
-                .filter(Boolean)
-        )
-    ];
