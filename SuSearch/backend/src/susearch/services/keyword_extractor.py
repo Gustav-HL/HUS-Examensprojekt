@@ -33,7 +33,9 @@ STOPWORDS = {
     "din", "dina", "fram", "hemsida", "ner", "osv", "fått", "blir", 
     "tar", "skulle", "senare", "projektnamn", "projektägare", "eftersom", 
     "antalet", "blir", "kunna", "sätt", "exempel", "skulle", "använda", 
-    "använder", 
+    "använder",  
+    "ton", "totalt", "per", "ton per", "istället", "används", "sid",
+    "varmt välkomna", "program inledning", "minskade", "minskad", "kontakt",
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",

@@ -150,7 +150,10 @@ export default function ProjectPage({
                         </div>
                     </div>
                 </div>
-                                        <DocumentKeywords project={project} />
+                '<DocumentKeywords
+                key={docId}
+                project={project}
+                />
 
             </div>
         </main>

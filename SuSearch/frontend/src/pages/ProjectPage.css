@@ -24,13 +24,6 @@
 }
 
 
-
-/* Expand document keywords across both columns */
-.document-keywords-full-width {
-  @apply min-w-0;
-  grid-column: 1 / -1;
-}
-
 /* ============= Nav and file buttons ============= */
 .project-back-button {
  @apply mb-8 cursor-pointer rounded-md border-0
@@ -112,10 +105,10 @@
  }
 }
 /* ============= Document keywords ============= */
+
 .document-keywords {
-  @apply w-full min-w-0 rounded-2xl
-         border border-secondary/15
-         bg-white p-6;
+  @apply mt-8 w-full min-w-0 rounded-2xl
+         border border-secondary/15 bg-white p-6;
 
   @variant dark {
     @apply border-accent/25 bg-[#203E59];
@@ -131,25 +124,98 @@
   }
 }
 
-.keyword-section h3 {
- @apply font-heading text-lg font-semibold text-navy;
+/* Keyword sections */
+.keyword-section {
+  @apply space-y-3;
+}
 
- @variant dark {
-   @apply text-white;
- }
+.keyword-section + .keyword-section {
+  @apply mt-3 border-t border-primary/10 pt-3;
+
+  @variant dark {
+    @apply border-white/20;
+  }
+}
+
+.keyword-section h3 {
+  @apply font-heading text-lg font-semibold
+         text-navy cursor-help w-fit;
+
+  @variant dark {
+    @apply text-white;
+  }
 }
 
 .keyword-section p {
- @apply text-sm text-navy/70;
+  @apply text-sm text-navy/70;
 
- @variant dark {
-   @apply text-white/80;
- }
+  @variant dark {
+    @apply text-white/80;
+  }
 }
 
-/* tags */
+/* Category filters */
+.keyword-category-filters {
+  @apply flex flex-wrap gap-2 pb-3;
+}
+
+.keyword-category-filters button {
+  --category-color: var(--color-primary);
+
+  @apply cursor-pointer rounded-md border
+         px-3 py-2 font-ui text-xs font-medium
+         text-navy transition-colors
+         focus-visible:outline-2
+         focus-visible:outline-offset-2;
+
+  border-color: var(--category-color);
+  background-color: color-mix(
+    in srgb, var(--category-color) 10%, white
+  );
+  outline-color: var(--category-color);
+}
+
+.keyword-category-filters button:hover {
+  background-color: color-mix(
+    in srgb, var(--category-color) 25%, white
+  );
+}
+
+/* Selected category */
+.keyword-category-filters button[aria-pressed="true"] {
+  background-color: var(--category-color);
+  border-color: var(--category-color);
+  color: var(--category-text-color, white);
+}
+
+/* Category filters in dark mode */
+.keyword-category-filters button {
+  @variant dark {
+    @apply text-white;
+
+    background-color: color-mix(
+      in srgb, var(--category-color) 20%, var(--color-navy)
+    );
+  }
+}
+
+.keyword-category-filters button:hover {
+  @variant dark {
+    background-color: color-mix(
+      in srgb, var(--category-color) 40%, var(--color-navy)
+    );
+  }
+}
+
+.keyword-category-filters button[aria-pressed="true"] {
+  @variant dark {
+    background-color: var(--category-color);
+    color: var(--category-text-color, white);
+  }
+}
+/* Keyword tags */
 .document-keyword-list {
- @apply flex flex-wrap gap-2;
+  @apply flex flex-wrap gap-2;
 }
 
 .document-keyword-list li {
@@ -160,15 +226,6 @@
 
   @variant dark {
     @apply border-accent/25 bg-accent/15 text-white;
-  }
-}
-
-.keyword-section h3 {
-  @apply font-heading text-lg font-semibold text-navy
-         cursor-help w-fit;
-
-  @variant dark {
-    @apply text-white;
   }
 }
 /* ============= Responsive layout  ============= */
@@ -272,4 +329,16 @@
 :root[data-contrast="high"] .document-keyword-list li {
  @apply border-yellow-300 bg-navy
         text-yellow-300 text-xl;
+}
+/* Keyword category filters in high contrast mode */
+:root[data-contrast="high"] .keyword-category-filters button {
+  @apply border-yellow-300 bg-navy
+         text-yellow-300 text-xl
+         hover:bg-yellow-300 hover:text-navy
+         focus-visible:outline-yellow-300;
+}
+
+:root[data-contrast="high"] .keyword-category-filters button[aria-pressed="true"] {
+  @apply border-yellow-300 bg-yellow-300
+         text-navy font-bold;
 }
