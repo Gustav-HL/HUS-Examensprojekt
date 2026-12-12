@@ -40,6 +40,13 @@ STOPWORDS = {
     "fem", "foto", "kompensations", "fanns", "finnas", "layout",
     "28-29 maj", "beslutsdatum 2022-01076", "bilaga", "bilagor", 
     "bilagan", "bilagorna", "232100-0255 läs", "fax", 
+    "använder", "sida", "äs förordet", "yrkesroll e-post", "läs förordet", 
+    "brödtext", "måste förstå", "demand helena", "skriver angående", 
+    "11:14 del", "dmk", "liv innebär", "aldrig tidigare", "bör", "obs", 
+    "tipsar aldrig", "vet", "besök kom.com", "gate", "xxx", "läs",
+    "steg", "text", "tid", "era", "procent", "torsdag", "ton", "rad",
+    "boka datumet", "www faktura", "a-pris belopp", "rubrik",
+    "underrubrik", "avseende", "anser", "anser angående", "figur", 
 
 
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
@@ -49,7 +56,7 @@ STOPWORDS = {
     "then", "there", "their", "they", "them", "these", "those", "its",
     "our", "your", "more", "most", "other", "some", "such", "only",
     "also", "very", "just", "about", "over", "after", "before", "between",
-    "eur", 
+    "eur", "due",
     
     "you", "now", "a", "an", "of", "to", "in", "on", "at", "by", "day", 
     "one", "use", "make", "is", "it", "as", "be", "or", "if", "south", 

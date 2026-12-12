@@ -126,7 +126,7 @@ export default function ProjectPage({
                             >
                                 <img
                                     src="/images/file.svg"
-                                    alt=""
+                                    alt="öppna dokument"
                                     aria-hidden="true"
                                     className="h-6 w-6 shrink-0 object-contain brightness-0 invert"
                                 />
@@ -140,21 +140,17 @@ export default function ProjectPage({
                             >
                                 <img
                                     src="/images/folder.svg"
-                                    alt=""
+                                    alt="Visa i mapp"
                                     aria-hidden="true"
                                     className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
                                 />
-                                <span>Öppna Folder</span>
+                                <span>Visa i mapp </span>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                {/* Display related projects */}
-                <RelatedProjects
-                    projects={relatedProjects}
-                    onSelectProject={onSelectProject}
-                />
+      
 
             </div>
         </main>
