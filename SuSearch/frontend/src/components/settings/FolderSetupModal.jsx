@@ -106,18 +106,18 @@ export default function FolderSetupModal({
                 aria-labelledby="folder-modal-title"
                 aria-describedby="folder-modal-description"
             >
-                <div className="folder-modal-accessibility">
-                    <ContrastToggle
-                        isHighContrast={isHighContrast}
-                        onToggleContrast={onToggleContrast}
-                    />
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                    <div className="folder-modal-accessibility justify-self-start">
+                        <ContrastToggle
+                            isHighContrast={isHighContrast}
+                            onToggleContrast={onToggleContrast}
+                        />
+                    </div>
+                    <h2 id="folder-modal-title" className="text-center">
+                        {selectedFolder ? 'Skanna Projektmapp' : 'Välkommen till SuSearch'}
+                    </h2>
+                    <div aria-hidden="true" />
                 </div>
-                <h2 id="folder-modal-title" className="text-center">
-                    {selectedFolder
-                        ? 'Skanna Projektmapp'
-                        : 'Välkommen till SuSearch'}
-                </h2>
-
                 <p id="folder-modal-description" className="text-center">
                     {selectedFolder
                         ? `Vald mapp: ${selectedFolder}`
@@ -160,7 +160,7 @@ export default function FolderSetupModal({
                                 />
                             </div>
                         </div>
-                        
+
                         <span className="folder-modal-loading-info">
                             {getLoadingMessage()}
                         </span>

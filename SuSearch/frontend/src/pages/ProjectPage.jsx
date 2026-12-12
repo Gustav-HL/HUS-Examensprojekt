@@ -27,6 +27,48 @@ export default function ProjectPage({
         );
     }
 
+    function getDate(project) {
+        const d = project.creation_date;
+        if (!d || d === 'None') return null;
+        return d.split(' ')[0]; 
+    }
+
+    function getStatus(project) {
+        const path = String(project.file_path ?? '').toLowerCase();
+
+        if (path.includes('avslutade')) return 'Avslutat';
+        if (path.includes('pågående')) return 'Pågående';
+        return '-';
+    }
+    
+    const EXCLUDED_ORGS = ['hållbar utveckling skåne', "hut skåne"];
+
+    function getOrgs(project, minScore = 0.9) {
+        const counts = new Map();
+
+        (project.entities ?? []).flat().forEach(e => {
+            if (e.entity_group !== 'ORG' || e.score < minScore) return;
+
+            const name = e.word.trim();
+            const key = name.toLowerCase();
+
+            if (EXCLUDED_ORGS.some(ex => key.includes(ex))) return;
+
+            const prev = counts.get(key);
+            counts.set(key, { name: prev?.name ?? name, count: (prev?.count ?? 0) + 1 });
+        });
+
+        const all = [...counts.values()];
+
+        return all
+            .filter(a => !all.some(b =>
+            b !== a &&
+            b.name.length > a.name.length &&
+            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+            ))
+            .sort((a, b) => b.count - a.count)
+    }
+
     // Get related projects from project data.
     const relatedProjects =
         project.related_projects ?? project.relatedProjects ?? [];
@@ -53,18 +95,23 @@ export default function ProjectPage({
                             <h2>Projektfakta</h2>
 
                             <p>
-                                <strong>Organisation:</strong>{' '}
-                                {project.organization || '-'}
+                                <strong>Author:</strong>{' '}
+                                {project.author || '-'}
                             </p>
 
                             <p>
-                                <strong>Plats:</strong>{' '}
-                                {project.location || '-'}
+                                <strong>Creation date:</strong>{' '}
+                                {getDate(project) ?? '-'}
+                            </p>
+
+                            <p>
+                                <strong>Organisation:</strong>{' '}
+                                {getOrgs(project).map(o => o.name).join(', ') || '-'}
                             </p>
 
                             <p>
                                 <strong>Status:</strong>{' '}
-                                {project.status || '-'}
+                                {getStatus(project) || '-'}
                             </p>
 
                             {/* Display additional project facts */}

@@ -35,18 +35,16 @@ export default function App() {
 
   const [isHighContrast, setHighContrast] = useState(() => {
     return localStorage.getItem('contrast') === 'high';
-    });
+  });
 
-    useEffect(() =>{
-      document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
-      localStorage.setItem('contrast', isHighContrast ? 'high' : 'normal');
-    }, [isHighContrast] )
+  useEffect(() => {
+    document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+    localStorage.setItem('contrast', isHighContrast ? 'high' : 'normal');
+  }, [isHighContrast])
 
   const handleToggleContrast = () => {
     setHighContrast((prev) => !prev);
   };
-
-  const [showTest, setShowTest] = useState(false);
 
   const [selectedFolder, setSelectedFolder] = useState(() => {
     return window.localStorage.getItem('selectedFolder') || '';
@@ -137,48 +135,48 @@ export default function App() {
     };
   }, []);
 
-function mapResultsToProjects(results) {
-  return Array.isArray(results)
-    ? results.map((item) => ({
+  function mapResultsToProjects(results) {
+    return Array.isArray(results)
+      ? results.map((item) => ({
         ...item,
         id: item.id ?? item.doc_id,
         description: item.description ?? item.preview_text ?? '',
       }))
-    : [];
-}
-
-async function handleSearch(searchData) {
-  console.log('Sökning: ', searchData);
-  setIsLoading(true);
-
-  try {
-    let results = null;
-
-    if (searchData.document) {
-      const base64data = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(searchData.document);
-      });
-
-      results = await window.pywebview.api.search_by_document({
-        name: searchData.document.name,
-        data: base64data,
-      });
-    } else if (searchData.query) {
-      results = await window.pywebview.api.search_text(searchData.query);
-    }
-
-    setSearchResults(mapResultsToProjects(results));
-    console.log('results: ', results);
-  } catch (error) {
-    console.error('Search failed', error);
-    setSearchResults([]);
-  } finally {
-    setIsLoading(false);
+      : [];
   }
-}
+
+  async function handleSearch(searchData) {
+    console.log('Sökning: ', searchData);
+    setIsLoading(true);
+
+    try {
+      let results = null;
+
+      if (searchData.document) {
+        const base64data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(searchData.document);
+        });
+
+        results = await window.pywebview.api.search_by_document({
+          name: searchData.document.name,
+          data: base64data,
+        });
+      } else if (searchData.query) {
+        results = await window.pywebview.api.search_text(searchData.query);
+      }
+
+      setSearchResults(mapResultsToProjects(results));
+      console.log('results: ', results);
+    } catch (error) {
+      console.error('Search failed', error);
+      setSearchResults([]);
+    } finally {
+      setIsLoading(false);
+    }
+  }
   async function handleShowAll() {
     setIsLoading(true);
 
@@ -193,6 +191,24 @@ async function handleSearch(searchData) {
     }
   }
 
+  const handleResetDatabase = async () => {
+    if (isScanning) return;
+
+    const api = window.pywebview?.api;
+    if (!api?.reset_database) return;
+
+    const response = await api.reset_database();
+
+    if (response?.status === "success") {
+      setSelectedFolder('');
+      localStorage.removeItem('selectedFolder');
+      setSearchResults([]);
+      setSelectedProject(null);
+      setShowFolderModal(true);
+    } else if (response?.status === "error") {
+      setFolderError(response.message || 'Kunde inte återställa databasen.');
+    }
+  };
   return (
     <div id="wrapper">
 
@@ -201,6 +217,7 @@ async function handleSearch(searchData) {
           selectedFolder={selectedFolder}
           onSelectFolder={handleSelectFolder}
           onRemoveFolder={handleRemoveFolder}
+          onResetDatabase={handleResetDatabase}
           onClose={() => {
             if ((selectedFolder || isPreviewMode) && !isScanning) {
               setFolderError('');
@@ -217,42 +234,57 @@ async function handleSearch(searchData) {
       )}
 
       <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
-      {/* Shared header for SearchPage and ProjectPage. */}
-      <Header
-        variant={selectedProject ? 'project' : 'search'}
-        projectTitle={selectedProject?.title}
-        onNavigate={handleBack}
-        themeToggle={
-          <>
-          <ThemeToggle
-            theme={theme}
-            onToggleTheme={handleToggleTheme}
-          />
-          <ContrastToggle
-            isHighContrast={isHighContrast}
-            onToggleContrast={handleToggleContrast}
-          />
-          <FolderToggle
-            onToggleFolder={() => setShowFolderModal(true)}
-          />
-        </>
-      }
-    />
+        {/* Shared header for SearchPage and ProjectPage. */}
+        <Header
+          variant={selectedProject ? 'project' : 'search'}
+          projectTitle={selectedProject?.title}
+          onNavigate={handleBack}
+          themeToggle={
+            <>
+              <ThemeToggle
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+              />
+              <ContrastToggle
+                isHighContrast={isHighContrast}
+                onToggleContrast={handleToggleContrast}
+              />
+              <FolderToggle
+                onToggleFolder={() => setShowFolderModal(true)}
+              />
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded !bg-red-600 px-3 py-1.5 text-sm font-medium !text-white hover:!bg-red-700 disabled:opacity-50"
+                onClick={handleResetDatabase}
+                disabled={isScanning}
+              >
+                <img
+                  src="/images/trash.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 object-contain brightness-0 invert"
+                />
+                <span>Radera Data</span>
+              </button>
+            </>
+          }
+        />
 
-      {/* Preserve search state when navigating between pages. */}
-      <div hidden={selectedProject !== null}>
+        {/* Preserve search state when navigating between pages. */}
+        <div hidden={selectedProject !== null}>
 
           {/* SearchPage receives the search results and loading status.
           When the user searches or selects a project,
           it calls the corresponding function in App. */}
-        <SearchPage
-          results={results}
-          loading={isLoading}
-          onSearch={handleSearch}
-          onSelectProject={handleSelectProject}
-        />
-    
-      </div>
+          <SearchPage
+            results={results}
+            loading={isLoading}
+            onSearch={handleSearch}
+            onShowAll={handleShowAll}
+            onSelectProject={handleSelectProject}
+          />
+
+        </div>
 
         {/* Display the selected project. */}
         {selectedProject && (

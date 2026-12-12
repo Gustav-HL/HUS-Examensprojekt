@@ -4,6 +4,8 @@ import base64
 import logging
 import json
 import os
+import platform
+import subprocess
 from pathlib import Path
 
 from services.file_scanner import DocumentScanner
@@ -34,20 +36,59 @@ class DesktopBridge:
         self.is_ready = False
 
     def get_file_path(self, doc_id):
+        """
+            Checks the document's file path and open it by deafult. 
+            If no file path is found the method returns without opening a file. 
+        
+            Args: 
+                doc_id: The ID of the document.
+            
+            Raises: 
+                RuntimeError: If a file path is found but the operating system is unsupported. 
+        """
         db_file_path = self.database.file_docid(doc_id)
+        system = platform.system()
         print(db_file_path)
         if db_file_path:
-            os.startfile(db_file_path)
+            if system == "Windows":
+                os.startfile(db_file_path)
+            elif system == "Darwin":
+                subprocess.run(["open", db_file_path], check=True)
+            elif system == "Linux": 
+                subprocess.run(["xdg-open", db_file_path], check=True)
+            else:
+                raise RuntimeError(f"The program doesn't support the {system} operating system ")         
+            
             return Path(db_file_path).as_uri()
         return None
 
     def open_folder(self, doc_id):
+        """
+            Checks the document's path and opens it's folder it's saved in if it exsits.  
+                
+            Args: 
+                doc_id: The ID of the document.
+    
+            Returns:
+                str: The path to the current folder the document is saved in.    
+                    
+            Raises: 
+                RuntimeError: If a file path is found but the operating system is unsupported. 
+        """
         db_folder_path = self.database.file_docid(doc_id)
+        system = platform.system()
         print(db_folder_path)
-
         openFolder = Path(db_folder_path).parent
         if openFolder.exists():
-            os.startfile(str(openFolder))
+            if system == "Windows":
+                os.startfile(openFolder)
+            elif system == "Darwin":
+                subprocess.run(["open", str(openFolder)], check=True)
+            elif system == "Linux": 
+                subprocess.run(["xdg-open", str(openFolder)], check=True)
+            else:
+                raise RuntimeError(f"The program doesn't support the {system} operating system ")   
+
         return str(openFolder)
     
 
@@ -164,8 +205,21 @@ class DesktopBridge:
         all_docs = self.search_engine.get_all_documents()
         return all_docs
 
+    def reset_database(self):
+        if self._window:
+            confirmed = self._window.create_confirmation_dialog(
+                "Återställ databas",
+                "Är du säker på att du vill radera all data och börja om från början? Detta kommer nollställa programmet till sitt ursprungstillstånd."
+            )
+            if not confirmed:
+                return {"status": "cancelled"}
 
+        deleted = self.database.reset_database()
+        if deleted:
+            return {"status": "success", "message": "Databasen har återställts."}
+        return {"status": "error", "message": "Kunde inte radera databasfilen."}
 
+    
 def terminal_print_format(search_result):
     """
     Function to format thre search results to a easely readable format.

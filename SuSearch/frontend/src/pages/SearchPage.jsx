@@ -56,26 +56,52 @@ export default function SearchPage({
   onSelectProject
 }) {
   const [searchTerm, setSearchTerm] = useState('');
+  const [submittedSearch, setSubmittedSearch] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
   const [selectedDocumentTypes, setSelectedDocumentTypes] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  // Count keywords from the five highest ranked results.
+  const searchWords = [
+    submittedSearch.trim().toLowerCase(),
+    ...submittedSearch.toLowerCase().split(/\s+/)
+  ].filter(Boolean);
+
+  // Count keywords from the ten highest ranked results.
   const keywordCounts = new Map();
 
-  results.slice(0, 5).forEach((project) => {
-    getKeywords(project).forEach((word) => {
-      keywordCounts.set(
-        word,
-        (keywordCounts.get(word) ?? 0) + 1
-      );
+  results.slice(0, 10).forEach((project) => {
+    const seen = new Set();
+
+    (project.keywords ?? []).forEach((item) => {
+      if (typeof item.keyword !== 'string') return;
+
+      const word = item.keyword.trim().toLowerCase();
+
+      if (!word || searchWords.includes(word) || seen.has(word)) {
+        return;
+      }
+
+      seen.add(word);
+
+      const current = keywordCounts.get(word) ?? {
+        count: 0,
+        score: 0
+      };
+
+      current.count += 1;
+      current.score += Number.isFinite(item.score) ? item.score : 1;
+
+      keywordCounts.set(word, current);
     });
   });
 
-  // Select the 10 most common keywords.
+  // Rank keywords by frequency and YAKE score.
   const keywordOptions = [...keywordCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sv'))
+    .sort((a, b) =>
+      b[1].count - a[1].count ||
+      a[1].score / a[1].count - b[1].score / b[1].count
+    )
     .slice(0, 10)
     .map(([word]) => word);
 
@@ -132,6 +158,7 @@ export default function SearchPage({
       return;
     }
 
+    setSubmittedSearch(searchTerm.trim());
     setSelectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
@@ -153,6 +180,7 @@ export default function SearchPage({
 
     setSelectedDocument(file);
     setSearchTerm('');
+    setSubmittedSearch('');
     setHasSearched(true);
     handleClearFilters();
 
@@ -177,16 +205,19 @@ export default function SearchPage({
   const handleRemoveDocument = () => {
     setSelectedDocument(null);
   };
-const handleShowAllClick = () => {
-  setSearchTerm('');
-  setSelectedDocument(null);
-  setHasSearched(true);
-  handleClearFilters();
 
-  if (onShowAll) {
-    onShowAll();
-  }
-};
+  const handleShowAllClick = () => {
+    setSearchTerm('');
+    setSubmittedSearch('');
+    setSelectedDocument(null);
+    setHasSearched(true);
+    handleClearFilters();
+
+    if (onShowAll) {
+      onShowAll();
+    }
+  };
+
   return (
     <main className="search-page">
       <div className="wrap">
@@ -232,14 +263,14 @@ const handleShowAllClick = () => {
                 </svg>
                 {loading ? 'Söker...' : 'Sök'}
               </button>
-              
+
             </form>
-            
+
             <div className="selected-doc-container">
               <div className="folder-choice-wrapper">
                 <DocumentSearch onFileChange={handleDocumentSearch} />
               </div>
-             <button type="button" onClick={handleShowAllClick} disabled={loading}>
+              <button className="search-submit-btn" type="button" onClick={handleShowAllClick} disabled={loading}>
                 Visa alla dokument
               </button>
               {selectedDocument && (
@@ -263,6 +294,9 @@ const handleShowAllClick = () => {
                 />
               </div>
             )}
+            {!loading && hasSearched && (
+              <ResultCount count={filteredResults.length} />
+            )}
           </section>
         </div>
 
@@ -270,9 +304,6 @@ const handleShowAllClick = () => {
           className="results-section"
           aria-labelledby="results-heading"
         >
-          {!loading && hasSearched && (
-            <ResultCount count={filteredResults.length} />
-          )}
 
           {loading ? (
             <div role="status">
@@ -292,10 +323,11 @@ const handleShowAllClick = () => {
           ) : filteredResults.length > 0 ? (
             <SearchResults
               results={filteredResults}
+              searchWords={searchWords}
               onSelectProject={onSelectProject}
             />
           ) : (
-            <p role="status">
+            <p role="status" className="mt-12 w-full px-2 font-bold text-center sm:px-6">
               {hasSearched
                 ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
                 : ' '}
