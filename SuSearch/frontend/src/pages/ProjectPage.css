@@ -1,257 +1,253 @@
-
 @reference "../index.css";
 
-/* Page */
+/* ============= Page and layout ============= */
 .project-page {
-  @apply min-h-screen bg-background text-navy;
+ @apply min-h-screen bg-background text-navy;
 
-  @variant dark {
-    @apply bg-navy text-white;
-  }
+ @variant dark {
+   @apply bg-navy text-white;
+ }
 }
-
 .project-page-container {
-  @apply mx-auto w-full max-w-[1140px] px-6 pt-9 pb-16;
-}
-
-.project-back-button {
-  @apply mb-8 cursor-pointer rounded-md border-0
-         bg-transparent px-2 py-2 font-ui text-sm
-         font-semibold text-primary hover:underline
-         focus-visible:outline-2 focus-visible:outline-offset-2
-         focus-visible:outline-secondary;
-
-  @variant dark {
-    @apply text-accent;
-  }
-}
-
-.project-file-path {
-  @apply inline-flex items-center justify-center gap-2 h-[40px] w-full cursor-pointer
-  rounded-lg border-0 bg-secondary
-  px-5 text-sm font-semibold text-white whitespace-nowrap
-  transition-all duration-200 ease-out
-  
-  hover:-translate-y-0.5 hover:bg-primary hover:shadow-md
-  active:translate-y-0 active:shadow-sm
-  mt-2;
+ @apply mx-auto w-full max-w-[1140px] px-6 pt-9 pb-16;
 }
 
 /* Layout */
 .project-page-layout {
-  @apply grid items-start gap-8;
-  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+ @apply grid items-start gap-8;
+ grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
 }
 
+/* ============= Nav and file buttons ============= */
+.project-back-button {
+ @apply mb-8 cursor-pointer rounded-md border-0
+        bg-transparent px-2 py-2 font-ui text-sm
+        font-semibold text-primary hover:underline
+        focus-visible:outline-2 focus-visible:outline-offset-2
+        focus-visible:outline-secondary;
 
+ @variant dark {
+   @apply text-accent;
+ }
+}
+.project-file-path {
+ @apply inline-flex items-center justify-center gap-2 h-[40px] w-full cursor-pointer
+ rounded-lg border-0 bg-secondary
+ px-5 text-sm font-semibold text-white whitespace-nowrap
+ transition-all duration-200 ease-out
+  hover:-translate-y-0.5 hover:bg-primary hover:shadow-md
+ active:translate-y-0 active:shadow-sm
+ mt-2;
+}
+
+/* ============= project information ============= */
 .project-category {
-  @apply mb-3 font-ui text-xs font-bold
-         uppercase tracking-widest text-secondary;
-
-  @variant dark {
-    @apply text-accent;
-  }
+ @apply mb-3 font-ui text-xs font-bold
+        uppercase tracking-widest text-secondary;
+ @variant dark {
+   @apply text-accent;
+ }
 }
 
 .project-main h1 {
-  @apply mb-8 font-heading font-medium leading-tight;
-  font-size: clamp(2rem, 3.7vw, 3.15rem);
-  overflow-wrap: anywhere;
+ @apply mb-8 font-heading font-medium leading-tight;
+ font-size: clamp(2rem, 3.7vw, 3.15rem);
+ overflow-wrap: anywhere;
 }
 
-
-
-/* Project facts */
+/* ============= Fakta ruta ============= */
 .project-facts {
-  @apply min-w-0 rounded-2xl border
-         border-secondary/15 bg-[#EAF5F3] p-6;
-
-  @variant dark {
-    @apply border-accent/25 bg-[#203E59];
-  }
+ @apply min-w-0 rounded-2xl border
+        border-secondary/15 bg-[#EAF5F3] p-6;
+ @variant dark {
+   @apply border-accent/25 bg-[#203E59];
+ }
 }
 
 .project-facts > h2 {
-  @apply mb-5 font-heading text-2xl
-         font-semibold text-primary;
+ @apply mb-5 font-heading text-2xl
+        font-semibold text-primary;
 
-  @variant dark {
-    @apply text-white;
-  }
+ @variant dark {
+   @apply text-white;
+ }
 }
 
 .project-facts > p {
-  @apply mb-4 border-b border-primary/10
-         pb-3 text-sm leading-6;
-  overflow-wrap: anywhere;
+ @apply mb-4 border-b border-primary/10
+        pb-3 text-sm leading-6;
+ overflow-wrap: anywhere;
 
-  @variant dark {
-    @apply border-white/10;
-  }
+ @variant dark {
+   @apply border-white/10;
+ }
 }
 
 .project-facts > p strong {
-  @apply mr-2 font-semibold;
+ @apply mr-2 font-semibold;
 }
 
-/* Document keywords */
+/* ============= Document keywords ============= */
 .document-keywords {
-  @apply mt-6 w-full min-w-0 rounded-2xl
-         border border-secondary/15
-         bg-[#EAF5F3] p-6;
+ @apply mt-8 w-full min-w-0 rounded-2xl
+        border border-secondary/15
+        bg-[#EAF5F3] p-6;
 
-  @variant dark {
-    @apply border-accent/25 bg-[#203E59];
-  }
+ @variant dark {
+   @apply border-accent/25 bg-[#203E59];
+ }
 }
 
-.document-keywords > h2 {
-  @apply mb-5 font-heading text-2xl
-         font-semibold text-primary;
+.document-keywords h2 {
+ @apply mb-5 font-heading text-2xl
+        font-semibold text-primary;
 
-  @variant dark {
-    @apply text-white;
-  }
+ @variant dark {
+   @apply text-white;
+ }
 }
 
-/* Keyword sections */
-.document-keyword-section {
-  @apply space-y-3;
+.keyword-section {
+ @apply space-y-3;
 }
 
-.document-keyword-section + .document-keyword-section {
-  @apply mt-6 border-t border-primary/15 pt-5;
+.keyword-section + .keyword-section {
+ @apply mt-6 border-t border-primary/15 pt-5;
 
-  @variant dark {
-    @apply border-white/20;
-  }
+ @variant dark {
+   @apply border-white/20;
+ }
 }
 
-.document-keyword-section h3 {
-  @apply font-heading text-xl font-semibold text-navy;
+.keyword-section h3 {
+ @apply font-heading text-lg font-semibold text-navy;
 
-  @variant dark {
-    @apply text-white;
-  }
+ @variant dark {
+   @apply text-white;
+ }
 }
 
-.document-keyword-section p {
-  @apply text-sm text-navy/70;
+.keyword-section p {
+ @apply text-sm text-navy/70;
 
-  @variant dark {
-    @apply text-white/80;
-  }
+ @variant dark {
+   @apply text-white/80;
+ }
 }
 
-/* Keyword list */
 .document-keyword-list {
-  @apply flex flex-wrap gap-2;
+ @apply flex flex-wrap gap-2;
 }
 
-/* Keyword tags */
-.document-keyword-tag {
-  @apply max-w-full rounded-md
-         border border-current/30
-         bg-green-100 text-green-800
-         px-3 py-1.5 font-ui text-sm
-         whitespace-normal;
+.document-keyword-list li {
+ @apply rounded-full border border-secondary/25
+        bg-white px-3 py-1.5
+        text-sm font-medium text-navy
+        wrap-anywhere;
 
-  overflow-wrap: anywhere;
+ @variant dark {
+   @apply border-accent/40 bg-navy text-white;
+ }
 }
 
-/* Responsive */
+/* ============= Responsive layout  ============= */
+@media (max-width: 600px) {
+ .document-keywords {
+   @apply p-4;
+ }
+}
 @media (max-width: 900px) {
-  .project-page-container {
-    @apply px-5 pt-6 pb-12;
-  }
+ .project-page-container {
+   @apply px-5 pt-6 pb-12;
+ }
 
-  .project-page-layout {
-    @apply grid-cols-1 gap-7;
-  }
+ .project-page-layout {
+   @apply grid-cols-1 gap-7;
+ }
 
-  .project-main {
-    @apply pt-0;
-  }
-
+ .project-main {
+   @apply pt-0;
+ }
 }
 
 @media (max-width: 600px) {
-  .project-page-container {
-    @apply px-4 pt-5 pb-10;
-  }
+ .project-page-container {
+   @apply px-4 pt-5 pb-10;
+ }
 
-  .project-back-button {
-    @apply mb-5;
-  }
+ .project-back-button {
+   @apply mb-5;
+ }
 
-
-  .project-facts {
-    @apply p-5;
-  }
+ .project-facts {
+   @apply p-5;
+ }
 .document-keywords {
-  @apply p-4;
+ @apply p-4;
 }
 }
 
-/* WCAG - accessibility mode */
+/* ============= High contrast mode ============= */
+/* Page and layout */
 :root[data-contrast="high"] .project-page {
-    @apply bg-navy text-yellow-300 text-2xl;
-}
-
-:root[data-contrast="high"] .project-main div > p {
-    @apply leading-relaxed;
+   @apply bg-navy text-yellow-300 text-2xl;
 }
 
 :root[data-contrast="high"] .project-page-container {
-    @apply bg-navy;
+   @apply bg-navy;
 }
 
+/* Navigation */
 :root[data-contrast="high"] .project-back-button {
-    @apply bg-navy text-yellow-300 text-xl font-semibold
-           border border-yellow-300;
+   @apply bg-navy text-yellow-300 text-xl font-semibold
+          border border-yellow-300;
 }
 
-:root[data-contrast="high"] .project-facts {
-    @apply bg-navy text-yellow-300 border border-yellow-300;
+/* Project information */
+:root[data-contrast="high"] .project-main div > p {
+   @apply leading-relaxed;
 }
-
-:root[data-contrast="high"] .project-facts h2 {
-    @apply text-yellow-300 text-2xl font-bold;
-}
-
-:root[data-contrast="high"] .project-facts p {
-    @apply text-yellow-300 text-xl leading-relaxed;
-}
-
-:root[data-contrast="high"] .project-facts strong {
-    @apply text-yellow-300 font-bold;
-}
-
 :root[data-contrast="high"] .project-main h1 {
-    @apply text-yellow-300 text-3xl wrap-break-word;
+   @apply text-yellow-300 text-3xl wrap-break-word;
 }
 
 :root[data-contrast="high"] .project-main h2 {
-    @apply text-yellow-300 text-2xl font-bold;
+   @apply text-yellow-300 text-2xl font-bold;
 }
 
-:root[data-contrast="high"] .related-projects h2 {
-    @apply text-yellow-300 text-2xl font-bold;
+/* Faktaruta */
+:root[data-contrast="high"] .project-facts {
+   @apply bg-navy text-yellow-300 border border-yellow-300;
 }
 
-:root[data-contrast="high"] .related-project-card {
-    @apply bg-navy border border-yellow-300;
+:root[data-contrast="high"] .project-facts h2 {
+   @apply text-yellow-300 text-2xl font-bold;
 }
 
-:root[data-contrast="high"] .related-project-card h3 {
-    @apply text-yellow-300 text-xl font-bold;
+:root[data-contrast="high"] .project-facts p {
+   @apply text-yellow-300 text-xl leading-relaxed;
 }
 
-:root[data-contrast="high"] .related-project-card p {
-    @apply text-yellow-300 text-xl leading-relaxed;
+:root[data-contrast="high"] .project-facts strong {
+   @apply text-yellow-300 font-bold;
 }
 
-:root[data-contrast="high"] .related-project-card button {
-    @apply bg-navy text-yellow-300 text-xl font-semibold
-           border border-yellow-300;
+/* Document keywords */
+:root[data-contrast="high"] .document-keywords {
+ @apply border-yellow-300 bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keywords h2,
+:root[data-contrast="high"] .document-keywords h3,
+:root[data-contrast="high"] .document-keywords p {
+ @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .keyword-section {
+ @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keyword-list li {
+ @apply border-yellow-300 bg-navy
+        text-yellow-300 text-xl;
 }

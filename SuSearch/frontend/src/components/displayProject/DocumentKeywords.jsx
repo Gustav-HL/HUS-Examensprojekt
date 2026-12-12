@@ -18,42 +18,38 @@ export default function DocumentKeywords({ project }) {
       .map((item) => item.document_keyword)
       .filter(Boolean)
   )];
-
-   <section className="document-keywords">
-     <h2>Nyckelord</h2>
-
-
-     <div className="keyword-section">
-       <h3>Matchande nyckelord</h3>
-
-
-       {matchedKeywords.length > 0 ? (
-         <ul className="document-keyword-list">
-           {matchedKeywords.map((keyword) => (
-             <li key={keyword}>{keyword}</li>
-           ))}
-         </ul>
-       ) : (
-         <p>Inga matchande nyckelord.</p>
-       )}
-     </div>
-
-
-     <div className="keyword-section">
-       <h3>Extraherade nyckelord</h3>
-
-
-       {keywords.length > 0 ? (
-         <ul className="document-keyword-list">
-           {keywords.map((keyword) => (
-             <li key={keyword}>{keyword}</li>
-           ))}
-         </ul>
-       ) : (
-         <p>Inga extraherade nyckelord.</p>
-       )}
-     </div>
-   </section>
- );
-}
+    return (
+    <section className="document-keywords">
+        <h2>Taggar</h2>
+        <div className="keyword-section">
+        <h3>Matchande Taggar</h3>
+            <p>Matchande nyckelord</p>
+            
+            {matchedKeywords.length > 0 ? (
+                <ul className="document-keyword-list">
+                    {matchedKeywords.map((keyword) => (
+                        <li key={keyword}>{keyword}</li>
+                        ))}
+                        </ul>
+                        ) : (
+                        <p>Inga matchande taggar.</p>
+                        )}
+                        </div>
+                        <div className="keyword-section">
+                            <h3>Taggar</h3>
+                            <p>Extraherade nyckelord</p>
+                            
+                            {keywords.length > 0 ? (
+                                <ul className="document-keyword-list">
+                                    {keywords.map((keyword) => (
+                                <li key={keyword}>{keyword}</li>
+                            ))}
+                            </ul>
+                        ) : (
+                            <p>Inga extraherade taggar.</p>
+                        )}
+                        </div>
+                    </section>
+                    );
+        }
 
