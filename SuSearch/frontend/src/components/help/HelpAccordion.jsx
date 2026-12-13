@@ -1,12 +1,11 @@
 import './HelpAccordion.css';
 
 /**
- * Displays a collapsible help section containing
- * questions and answers.
+ * Displays a collapsible help section with questions and answers.
  *
- * @param {Object} props - Component properties.
- * @param {string} props.title - Help section title.
- * @param {Array} props.items - Questions and answers.
+ * @param {Object} props        - Component properties.
+ * @param {string} props.title  - Help section title.
+ * @param {Array} props.items   - Questions and answers.
  */
 export default function HelpAccordion({ title, items = [] }) {
     return (

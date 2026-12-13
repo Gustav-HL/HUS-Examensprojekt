@@ -43,30 +43,33 @@ export const projectHelpTexts = {
   back:
     'backGå tillbaka till sökresultaten för att undersöka andra träffar.',
 
-  about:
-    'about Här visas text från dokumentet',
-
-  facts:
-     'facts TBC ',
-
-  organization:
-    'organization TBC',
-
-  location:
-    'location TBC',
-
-  status:
-    'status TBC',
-
-  period:
-    'period TBC',
-
-  area:
-    'area TBC',
-
-  partners:
-    'partners TBC ',
-
-  relatedProjects:
-    'relatedProjects Här visas relaterade träffar, om det finns några. Öppna en träff för att undersöka innehållet',
+ 
+ 
 };
+/**
+ * Questions and answers for the search help accordion.
+ */
+export const searchHelpItems = [
+    {
+        question: 'Vad är SuSearch?',
+        answer: 'SuSearch är ett sökverktyg som hjälper dig att hitta och återanvända befintlig kunskap från tidigare hållbarhetsprojekt.'
+    },
+    {
+        question: 'Hur fungerar sökningen?',
+        answer: 'SuSearch använder semantisk sökning för att hitta dokument utifrån betydelse och sammanhang.'
+    },
+    {
+        question: 'Hur får jag bättre sökresultat?',
+        answer: 'Beskriv vilken information du söker med hjälp av sökord, meningar eller konkreta informationsbehov.'
+    }
+];
+
+/**
+ * Questions and answers for the project help accordion.
+ */
+export const projectHelpItems = [
+    {
+        question: 'Vad betyder dokumentets taggar?',
+        answer: 'Taggarna består av automatiskt identifierade nyckelord och fraser från dokumentets innehåll.'
+    }
+];
