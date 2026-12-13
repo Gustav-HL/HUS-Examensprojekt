@@ -1,3 +1,4 @@
+
 import './ActiveFilters.css';
 
 /**
@@ -6,15 +7,18 @@ import './ActiveFilters.css';
 export default function ActiveFilters({
   selectedKeywords = [],
   selectedActors = [],
+  selectedProjects = [],
   disabledFilters = [],
   selectedDocumentTypes = [],
   onKeywordRemove,
   onActorRemove,
+  onProjectRemove,
   onDocumentTypeRemove
 }) {
   const count =
     selectedKeywords.length +
     selectedActors.length +
+    selectedProjects.length +
     selectedDocumentTypes.length;
 
   const totalCount = count + disabledFilters.length;
@@ -73,6 +77,28 @@ export default function ActiveFilters({
             >
               <span className="active-filter-value">
                 {actor}
+              </span>
+
+              <span
+                className="remove-filter-icon"
+                aria-hidden="true"
+              >
+                ×
+              </span>
+            </button>
+          ))}
+
+          {selectedProjects.map((project) => (
+            <button
+              key={`project-${project}`}
+              className="active-filter-tag"
+              type="button"
+              onClick={() => onProjectRemove(project)}
+              title={`Ta bort projektfilter: ${project}`}
+              aria-label={`Ta bort projektfilter: ${project}`}
+            >
+              <span className="active-filter-value">
+                {project}
               </span>
 
               <span

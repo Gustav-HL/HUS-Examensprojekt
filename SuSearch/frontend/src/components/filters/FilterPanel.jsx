@@ -1,3 +1,4 @@
+
 import KeywordFilter from './KeywordFilter';
 import DocumentTypeFilter from './DocumentTypeFilter';
 import ActiveFilters from './ActiveFilters';
@@ -9,13 +10,18 @@ import './FilterPanel.css';
 export default function FilterPanel({
   selectedKeywords = [],
   selectedActors = [],
+  selectedProjects = [],
+  excludedProjects = [],
   disabledFilters = [],
   selectedDocumentTypes = [],
   keywordOptions = [],
   actorOptions = [],
+  projectOptions = [],
   documentTypeOptions = [],
   onKeywordChange,
   onActorChange,
+  onProjectChange,
+  onProjectExclude,
   onKeywordDisable,
   onActorDisable,
   onDocumentTypeChange,
@@ -117,6 +123,17 @@ export default function FilterPanel({
           onDisable={onActorDisable}
         />
 
+        {projectOptions.length > 0 && (
+          <KeywordFilter
+            title="Projekt"
+            selectedKeywords={selectedProjects}
+            disabledFilters={excludedProjects}
+            options={projectOptions}
+            onChange={onProjectChange}
+            onDisable={onProjectExclude}
+          />
+        )}
+
         <DocumentTypeFilter
           selectedDocumentTypes={selectedDocumentTypes}
           options={documentTypeOptions}
@@ -127,10 +144,15 @@ export default function FilterPanel({
       <ActiveFilters
         selectedKeywords={selectedKeywords}
         selectedActors={selectedActors}
-        disabledFilters={disabledFilters}
+        selectedProjects={selectedProjects}
+        disabledFilters={[
+          ...disabledFilters,
+          ...excludedProjects.map((project) => `Projekt: ${project}`)
+        ]}
         selectedDocumentTypes={selectedDocumentTypes}
         onKeywordRemove={onKeywordChange}
         onActorRemove={onActorChange}
+        onProjectRemove={onProjectChange}
         onDocumentTypeRemove={onDocumentTypeChange}
       />
     </section>

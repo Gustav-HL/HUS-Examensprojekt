@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 
 import TextSearch from '../components/search/TextSearch';
@@ -44,6 +45,19 @@ function getActors(project) {
 }
 
 /**
+ * Extracts the project name from the folder structure.
+ */
+function getProjectName(project) {
+  const folders = project.folder_elements;
+
+  if (!Array.isArray(folders) || folders[0] !== 'Projekt') {
+    return '';
+  }
+
+  return folders[1] ?? '';
+}
+
+/**
  * Extracts the document type from the file path.
  */
 function getDocumentType(project) {
@@ -77,6 +91,8 @@ export default function SearchPage({
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
   const [selectedActors, setSelectedActors] = useState([]);
+  const [selectedProjects, setSelectedProjects] = useState([]);
+  const [excludedProjects, setExcludedProjects] = useState([]);
   const [disabledFilters, setDisabledFilters] = useState([]);
   const [selectedDocumentTypes, setSelectedDocumentTypes] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
@@ -148,6 +164,11 @@ export default function SearchPage({
     .slice(0, 10)
     .map(([word]) => word);
 
+  // Extract available project names.
+  const projectOptions = [...new Set(
+    results.map(getProjectName).filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b, 'sv'));
+
   // Extract available document types.
   const documentTypeOptions = [...new Set(
     results.map(getDocumentType).filter(Boolean)
@@ -157,6 +178,7 @@ export default function SearchPage({
   const filteredResults = results.filter((project) => {
     const keywords = getKeywords(project);
     const actors = getActors(project);
+    const projectName = getProjectName(project);
 
     const matchesKeyword =
       selectedKeywords.length === 0 ||
@@ -170,6 +192,10 @@ export default function SearchPage({
         actors.includes(actor)
       );
 
+    const matchesProject =
+      selectedProjects.length === 0 ||
+      selectedProjects.includes(projectName);
+
     const matchesDocumentType =
       selectedDocumentTypes.length === 0 ||
       selectedDocumentTypes.includes(getDocumentType(project));
@@ -180,8 +206,10 @@ export default function SearchPage({
 
     return matchesKeyword &&
       matchesActor &&
+      matchesProject &&
       matchesDocumentType &&
-      !matchesExcludedFilter;
+      !matchesExcludedFilter &&
+      !excludedProjects.includes(projectName);
   });
 
   /**
@@ -203,6 +231,32 @@ export default function SearchPage({
       previous.includes(actor)
         ? previous.filter((item) => item !== actor)
         : [...previous, actor]
+    );
+  };
+
+  /**
+   * Selects or deselects a project.
+   */
+  const handleProjectChange = (project) => {
+    setSelectedProjects((previous) =>
+      previous.includes(project)
+        ? previous.filter((item) => item !== project)
+        : [...previous, project]
+    );
+  };
+
+  /**
+   * Excludes or restores a project.
+   */
+  const handleProjectExclude = (project) => {
+    setExcludedProjects((previous) =>
+      previous.includes(project)
+        ? previous.filter((item) => item !== project)
+        : [...previous, project]
+    );
+
+    setSelectedProjects((previous) =>
+      previous.filter((item) => item !== project)
     );
   };
 
@@ -282,6 +336,8 @@ export default function SearchPage({
   const handleClearFilters = () => {
     setSelectedKeywords([]);
     setSelectedActors([]);
+    setSelectedProjects([]);
+    setExcludedProjects([]);
     setDisabledFilters([]);
     setSelectedDocumentTypes([]);
   };
@@ -343,6 +399,7 @@ export default function SearchPage({
                   stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
+                  strokeLinejoin="round"
                   aria-hidden="true"
                 >
                   <circle cx="11" cy="11" r="7" />
@@ -375,13 +432,18 @@ export default function SearchPage({
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
                   selectedActors={selectedActors}
+                  selectedProjects={selectedProjects}
+                  excludedProjects={excludedProjects}
                   disabledFilters={disabledFilters}
                   selectedDocumentTypes={selectedDocumentTypes}
                   keywordOptions={keywordOptions}
                   actorOptions={actorOptions}
+                  projectOptions={projectOptions}
                   documentTypeOptions={documentTypeOptions}
                   onKeywordChange={handleKeywordChange}
                   onActorChange={handleActorChange}
+                  onProjectChange={handleProjectChange}
+                  onProjectExclude={handleProjectExclude}
                   onKeywordDisable={(keyword) =>
                     handleDisableFilter(keyword, setSelectedKeywords)
                   }
