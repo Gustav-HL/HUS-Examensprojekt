@@ -14,8 +14,8 @@ export default function TextSearch({ value, onChange, loading = false }) {
                 id="searchText"
                 className="text-search-input"
                 type="search"
-                placeholder="Skriv din sökning här ..."
-                aria-label="Sök efter projektdokument"
+                placeholder="Skriv ett sökord eller hela meningar..."
+                aria-label="Sök i projektdokument"
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
                 onKeyDown={handleKeyDown}

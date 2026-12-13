@@ -225,11 +225,11 @@ export default function SearchPage({
 
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
-              SuSearch
+              Hitta Det Vi Redan Vet
             </h1>
 
             <p className="search-subtitle">
-              Hitta Det Vi Redan Vet
+              Hitta erfarenheter, metoder och material från HUT Skånes tidigare arbete.
             </p>
           </header>
 
