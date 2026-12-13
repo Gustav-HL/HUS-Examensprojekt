@@ -5,25 +5,36 @@ import './ActiveFilters.css';
  */
 export default function ActiveFilters({
   selectedKeywords = [],
+  selectedActors = [],
+  disabledFilters = [],
   selectedDocumentTypes = [],
   onKeywordRemove,
+  onActorRemove,
   onDocumentTypeRemove
 }) {
   const count =
-    selectedKeywords.length + selectedDocumentTypes.length;
+    selectedKeywords.length +
+    selectedActors.length +
+    selectedDocumentTypes.length;
+
+  const totalCount = count + disabledFilters.length;
 
   return (
     <div className="active-filters">
       <div className="active-filters-header">
         <span
-          className={`filter-status-dot ${count > 0 ? 'is-active' : ''}`}
+          className={`filter-status-dot ${totalCount > 0 ? 'is-active' : ''}`}
           aria-hidden="true"
         />
 
         <span className="active-filter-count" role="status">
-          {count === 0
+          {totalCount === 0
             ? 'Inga filter valda'
-            : `${count} ${count === 1 ? 'aktivt filter' : 'aktiva filter'}`}
+            : `${totalCount} ${totalCount === 1 ? 'aktivt filter' : 'aktiva filter'}`}
+
+          {disabledFilters.length > 0 && (
+            <> · Döljer dokument som matchar: {disabledFilters.join(', ')}</>
+          )}
         </span>
       </div>
 
@@ -35,10 +46,33 @@ export default function ActiveFilters({
               className="active-filter-tag"
               type="button"
               onClick={() => onKeywordRemove(keyword)}
-              aria-label={`Ta bort nyckelord: ${keyword}`}
+              title={`Ta bort filter: ${keyword}`}
+              aria-label={`Ta bort filter: ${keyword}`}
             >
               <span className="active-filter-value">
                 {keyword}
+              </span>
+
+              <span
+                className="remove-filter-icon"
+                aria-hidden="true"
+              >
+                ×
+              </span>
+            </button>
+          ))}
+
+          {selectedActors.map((actor) => (
+            <button
+              key={`actor-${actor}`}
+              className="active-filter-tag"
+              type="button"
+              onClick={() => onActorRemove(actor)}
+              title={`Ta bort filter: ${actor}`}
+              aria-label={`Ta bort filter: ${actor}`}
+            >
+              <span className="active-filter-value">
+                {actor}
               </span>
 
               <span
@@ -56,7 +90,8 @@ export default function ActiveFilters({
               className="active-filter-tag"
               type="button"
               onClick={() => onDocumentTypeRemove(type)}
-              aria-label={`Ta bort dokumenttyp: ${type}`}
+              title={`Ta bort filter: ${type}`}
+              aria-label={`Ta bort filter: ${type}`}
             >
               <span className="active-filter-value">
                 {type}

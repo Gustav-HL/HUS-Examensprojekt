@@ -1,3 +1,4 @@
+
 @reference "../../index.css";
 
 /* Keyword filter layout */
@@ -11,6 +12,65 @@
 
 .keyword-options .filter-option {
   @apply w-fit max-w-full;
+}
+
+.keyword-label {
+  @apply flex min-w-0 flex-1 cursor-pointer items-center gap-2;
+}
+
+/* Disable and restore button */
+.disable-filter-button {
+  @apply flex h-6 w-6 shrink-0 cursor-pointer
+         items-center justify-center rounded
+         border-0 bg-transparent text-lg leading-none;
+
+  color: inherit;
+}
+
+.disable-filter-button:hover {
+  @apply bg-navy/10;
+}
+
+.disable-filter-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Disabled filters */
+.disabled-filter .filter-option-text {
+  @apply line-through opacity-60;
+}
+
+.disabled-filter .keyword-label,
+.disabled-filter .filter-checkbox {
+  @apply cursor-not-allowed;
+}
+
+.disabled-filter .filter-checkbox {
+  @apply opacity-50;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .disable-filter-button:hover {
+  @apply bg-white/15;
+}
+
+/* Accessibility mode */
+:root[data-contrast="high"] .disable-filter-button {
+  @apply h-9 w-9 text-2xl;
+}
+
+:root[data-contrast="high"] .disable-filter-button:hover {
+  @apply bg-yellow-300/15;
+}
+
+:root[data-contrast="high"] .disable-filter-button:focus-visible {
+  @apply outline-yellow-300;
+}
+
+:root[data-contrast="high"] .disabled-filter .filter-option-text,
+:root[data-contrast="high"] .disabled-filter .filter-checkbox {
+  @apply opacity-100;
 }
 
 /* Responsive layout */

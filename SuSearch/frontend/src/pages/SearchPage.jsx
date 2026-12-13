@@ -26,6 +26,24 @@ function getKeywords(project) {
 }
 
 /**
+ * Extracts people and organisations from a project.
+ */
+function getActors(project) {
+  return [...new Set(
+    (project.entities ?? [])
+      .flat()
+      .filter((entity) =>
+        entity?.entity_group === 'PER' ||
+        entity?.entity_group === 'ORG'
+      )
+      .map((entity) => entity.word)
+      .filter((word) => typeof word === 'string')
+      .map((word) => word.trim().toLowerCase())
+      .filter(Boolean)
+  )];
+}
+
+/**
  * Extracts the document type from the file path.
  */
 function getDocumentType(project) {
@@ -58,6 +76,8 @@ export default function SearchPage({
   const [searchTerm, setSearchTerm] = useState('');
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
+  const [selectedActors, setSelectedActors] = useState([]);
+  const [disabledFilters, setDisabledFilters] = useState([]);
   const [selectedDocumentTypes, setSelectedDocumentTypes] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
@@ -66,6 +86,24 @@ export default function SearchPage({
     submittedSearch.trim().toLowerCase(),
     ...submittedSearch.toLowerCase().split(/\s+/)
   ].filter(Boolean);
+
+  // Count actors from the ten highest ranked results.
+  const actorCounts = new Map();
+
+  results.slice(0, 10).forEach((project) => {
+    getActors(project).forEach((actor) => {
+      actorCounts.set(
+        actor,
+        (actorCounts.get(actor) ?? 0) + 1
+      );
+    });
+  });
+
+  const actorOptions = [...actorCounts.entries()]
+    .filter(([actor]) => !searchWords.includes(actor))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10)
+    .map(([actor]) => actor);
 
   // Count keywords from the ten highest ranked results.
   const keywordCounts = new Map();
@@ -78,7 +116,12 @@ export default function SearchPage({
 
       const word = item.keyword.trim().toLowerCase();
 
-      if (!word || searchWords.includes(word) || seen.has(word)) {
+      if (
+        !word ||
+        searchWords.includes(word) ||
+        seen.has(word) ||
+        actorCounts.has(word)
+      ) {
         return;
       }
 
@@ -110,19 +153,35 @@ export default function SearchPage({
     results.map(getDocumentType).filter(Boolean)
   )].sort();
 
-  // Match at least one selected value within each filter group.
+  // Match selected filters and remove excluded results.
   const filteredResults = results.filter((project) => {
+    const keywords = getKeywords(project);
+    const actors = getActors(project);
+
     const matchesKeyword =
       selectedKeywords.length === 0 ||
       selectedKeywords.some((keyword) =>
-        getKeywords(project).includes(keyword)
+        keywords.includes(keyword)
+      );
+
+    const matchesActor =
+      selectedActors.length === 0 ||
+      selectedActors.some((actor) =>
+        actors.includes(actor)
       );
 
     const matchesDocumentType =
       selectedDocumentTypes.length === 0 ||
       selectedDocumentTypes.includes(getDocumentType(project));
 
-    return matchesKeyword && matchesDocumentType;
+    const matchesExcludedFilter = disabledFilters.some((value) =>
+      keywords.includes(value) || actors.includes(value)
+    );
+
+    return matchesKeyword &&
+      matchesActor &&
+      matchesDocumentType &&
+      !matchesExcludedFilter;
   });
 
   /**
@@ -133,6 +192,32 @@ export default function SearchPage({
       previous.includes(keyword)
         ? previous.filter((item) => item !== keyword)
         : [...previous, keyword]
+    );
+  };
+
+  /**
+   * Selects or deselects an actor.
+   */
+  const handleActorChange = (actor) => {
+    setSelectedActors((previous) =>
+      previous.includes(actor)
+        ? previous.filter((item) => item !== actor)
+        : [...previous, actor]
+    );
+  };
+
+  /**
+   * Excludes or restores a filter.
+   */
+  const handleDisableFilter = (value, setSelected) => {
+    setDisabledFilters((previous) =>
+      previous.includes(value)
+        ? previous.filter((item) => item !== value)
+        : [...previous, value]
+    );
+
+    setSelected((previous) =>
+      previous.filter((item) => item !== value)
     );
   };
 
@@ -189,13 +274,15 @@ export default function SearchPage({
         document: file
       });
     }
-  }
+  };
 
   /**
-   * Resets all selected filters.
+   * Resets all selected and excluded filters.
    */
   const handleClearFilters = () => {
     setSelectedKeywords([]);
+    setSelectedActors([]);
+    setDisabledFilters([]);
     setSelectedDocumentTypes([]);
   };
 
@@ -270,9 +357,11 @@ export default function SearchPage({
               <div className="folder-choice-wrapper">
                 <DocumentSearch onFileChange={handleDocumentSearch} />
               </div>
+
               <button className="search-submit-btn" type="button" onClick={handleShowAllClick} disabled={loading}>
                 Visa alla dokument
               </button>
+
               {selectedDocument && (
                 <DisplaySelectedDocumentTitle
                   file={selectedDocument}
@@ -285,15 +374,26 @@ export default function SearchPage({
               <div className="filter-section">
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
+                  selectedActors={selectedActors}
+                  disabledFilters={disabledFilters}
                   selectedDocumentTypes={selectedDocumentTypes}
                   keywordOptions={keywordOptions}
+                  actorOptions={actorOptions}
                   documentTypeOptions={documentTypeOptions}
                   onKeywordChange={handleKeywordChange}
+                  onActorChange={handleActorChange}
+                  onKeywordDisable={(keyword) =>
+                    handleDisableFilter(keyword, setSelectedKeywords)
+                  }
+                  onActorDisable={(actor) =>
+                    handleDisableFilter(actor, setSelectedActors)
+                  }
                   onDocumentTypeChange={handleDocumentTypeChange}
                   onClearFilters={handleClearFilters}
                 />
               </div>
             )}
+
             {!loading && hasSearched && (
               <ResultCount count={filteredResults.length} />
             )}

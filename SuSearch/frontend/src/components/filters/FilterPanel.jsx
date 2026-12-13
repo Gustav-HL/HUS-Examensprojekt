@@ -8,10 +8,16 @@ import './FilterPanel.css';
  */
 export default function FilterPanel({
   selectedKeywords = [],
+  selectedActors = [],
+  disabledFilters = [],
   selectedDocumentTypes = [],
   keywordOptions = [],
+  actorOptions = [],
   documentTypeOptions = [],
   onKeywordChange,
+  onActorChange,
+  onKeywordDisable,
+  onActorDisable,
   onDocumentTypeChange,
   onClearFilters
 }) {
@@ -37,7 +43,7 @@ export default function FilterPanel({
             </h2>
 
             <p className="filter-subtitle">
-              Välj ett eller flera alternativ för att begränsa sökresultaten.
+              Anpassa vilka dokument du vill se.
             </p>
           </div>
         </div>
@@ -66,11 +72,49 @@ export default function FilterPanel({
         </button>
       </div>
 
+      <div className="filter-legend">
+        <span className="filter-legend-item">
+          <span
+            className="legend-symbol legend-check"
+            aria-hidden="true"
+          >
+            ✓
+          </span>
+          Visa matchande dokument
+        </span>
+
+        <span className="filter-legend-item">
+          <span className="legend-symbol" aria-hidden="true">
+            ×
+          </span>
+          Dölj matchande dokument
+        </span>
+
+        <span className="filter-legend-item">
+          <span className="legend-symbol" aria-hidden="true">
+            ↶
+          </span>
+          Sluta dölja
+        </span>
+      </div>
+
       <div className="filter-content">
         <KeywordFilter
+          title="Nyckelord"
           selectedKeywords={selectedKeywords}
+          disabledFilters={disabledFilters}
           options={keywordOptions}
           onChange={onKeywordChange}
+          onDisable={onKeywordDisable}
+        />
+
+        <KeywordFilter
+          title="Personer och organisationer"
+          selectedKeywords={selectedActors}
+          disabledFilters={disabledFilters}
+          options={actorOptions}
+          onChange={onActorChange}
+          onDisable={onActorDisable}
         />
 
         <DocumentTypeFilter
@@ -82,8 +126,11 @@ export default function FilterPanel({
 
       <ActiveFilters
         selectedKeywords={selectedKeywords}
+        selectedActors={selectedActors}
+        disabledFilters={disabledFilters}
         selectedDocumentTypes={selectedDocumentTypes}
         onKeywordRemove={onKeywordChange}
+        onActorRemove={onActorChange}
         onDocumentTypeRemove={onDocumentTypeChange}
       />
     </section>
