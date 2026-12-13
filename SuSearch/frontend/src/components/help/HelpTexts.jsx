@@ -79,6 +79,9 @@ export const projectHelpTexts = {
 /**
  * Questions and answers for the search help accordion.
  */
+/**
+ * Questions and answers for the search help accordion.
+ */
 export const searchHelpItems = [
     {
         question: 'Vad är SuSearch?',
@@ -86,22 +89,79 @@ export const searchHelpItems = [
     },
     {
         question: 'Hur fungerar sökningen?',
-        answer: 'SuSearch använder semantisk sökning, vilket innebär att sökningen utgår från ordens betydelse och sammanhang snarare än enbart exakta ordmatchningar. Du kan söka med enstaka ord, flera begrepp eller hela meningar som beskriver vilken information du söker.'
+        answer: 'SuSearch använder semantisk sökning, vilket innebär att sökningen utgår från ordens betydelse och sammanhang snarare än enbart exakta ordmatchningar.',
+        subItems: [
+            {
+                question: 'Hur söker jag med text?',
+                answer: 'Du kan söka med enstaka ord, flera begrepp eller hela meningar som beskriver vilken information du söker.'
+            },
+            {
+                question: 'Hur söker jag med ett dokument?',
+                answer: 'Välj ett befintligt dokument som sökunderlag. SuSearch analyserar dokumentets innehåll och söker efter andra dokument med liknande innehåll.'
+            },
+            {
+                question: 'Hur rangordnas sökresultaten?',
+                answer: 'Sökresultaten rangordnas utifrån beräknad relevans i förhållande till ditt sökunderlag. Rangordningen är inte en bedömning av dokumentets kvalitet, aktualitet eller användbarhet.'
+            },
+            {
+                question: 'Hur visar jag alla tillgängliga dokument?',
+                answer: 'Genom att välja Visa alla dokument kan du bläddra bland det material som finns tillgängligt i SuSearch utan att ange ett sökunderlag.'
+            }
+        ]
     },
     {
-        question: 'Hur söker jag med ett dokument?',
-        answer: 'Du kan välja ett befintligt dokument som sökunderlag. SuSearch analyserar dokumentets innehåll och söker efter andra dokument med liknande innehåll. Sökningen startar automatiskt när du har valt ett dokument.'
-    },
-    {
-        question: 'Hur rangordnas sökresultaten?',
-        answer: 'Sökresultaten rangordnas utifrån beräknad relevans i förhållande till ditt sökunderlag. Ett dokument som visas högt upp i sökresultatet bedöms ha en starkare innehållsmässig koppling till din sökning. Rangordningen är inte en bedömning av dokumentets kvalitet, aktualitet eller användbarhet.'
+        question: 'Hur får jag bättre sökresultat?',
+        answer: 'Försök att beskriva vilken information du behöver snarare än att enbart söka efter en förväntad dokumenttitel.',
+        subItems: [
+            {
+                question: 'Kan jag söka med enstaka ord?',
+                answer: 'Ja. Enstaka ord och begrepp, exempelvis cirkulär ekonomi eller matsvinn, kan användas för att utforska ett ämnesområde.'
+            },
+            {
+                question: 'Kan jag söka med hela meningar?',
+                answer: 'Ja. Du kan exempelvis söka efter Hur kan kommuner minska matsvinnet i skolor? för att ge sökningen mer sammanhang.'
+            },
+            {
+                question: 'Hur gör jag min sökning mer specifik?',
+                answer: 'Komplettera din sökning med information om exempelvis målgrupp, verksamhetsområde, metod eller önskat material. Istället för upphandling kan du exempelvis söka efter miljökrav vid offentlig upphandling av textilier.'
+            },
+            {
+                question: 'Måste jag använda exakt rätt begrepp?',
+                answer: 'Nej. Eftersom sökningen är semantisk kan även dokument som använder andra men innehållsmässigt närliggande begrepp vara relevanta. Prova gärna alternativa formuleringar.'
+            },
+            {
+                question: 'Vad gör jag om sökresultaten inte är relevanta?',
+                answer: 'Prova att omformulera sökningen, lägga till mer sammanhang, använda alternativa begrepp eller återställa eventuella filter. Du kan också prova att använda ett befintligt dokument som sökunderlag.'
+            }
+        ]
     },
     {
         question: 'Hur fungerar filtreringen?',
-        answer: 'Du kan avgränsa sökresultatet genom att välja nyckelord och dokumenttyper. De föreslagna nyckelorden hämtas från de högst rangordnade sökresultaten. Du kan kombinera flera filter samtidigt. Filtreringen påverkar vilka av de befintliga sökresultaten som visas utan att en ny sökning genomförs.'
+        answer: 'Filtreringen hjälper dig att avgränsa befintliga sökresultat utan att genomföra en ny sökning.',
+        subItems: [
+            {
+                question: 'Hur fungerar nyckelordsfiltreringen?',
+                answer: 'De föreslagna nyckelorden hämtas från de tio högst rangordnade sökresultaten. Genom att välja nyckelord kan du avgränsa resultatet till dokument där dessa har identifierats.'
+            },
+            {
+                question: 'Hur fungerar filtrering efter dokumenttyp?',
+                answer: 'Du kan välja vilka dokumenttyper som ska visas, exempelvis PDF, DOCX eller PPTX, beroende på vilka dokumenttyper som förekommer i sökresultatet.'
+            },
+            {
+                question: 'Kan jag kombinera flera filter?',
+                answer: 'Ja. Om du väljer flera nyckelord visas dokument som innehåller minst ett av dessa. Om du även väljer dokumenttyper måste dokumenten dessutom tillhöra någon av de valda dokumenttyperna.'
+            },
+            {
+                question: 'Påverkar filtreringen rangordningen?',
+                answer: 'Nej. Filtreringen avgör vilka dokument som visas, men förändrar inte deras ursprungliga rangordning.'
+            },
+            {
+                question: 'Hur återställer jag filtreringen?',
+                answer: 'Genom att återställa filtreringen tas samtliga valda filter bort och det ursprungliga sökresultatet visas igen.'
+            }
+        ]
     }
 ];
-
 /**
  * Questions and answers for the overview help accordion.
  */
