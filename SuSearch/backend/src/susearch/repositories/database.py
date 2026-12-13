@@ -271,10 +271,14 @@ class LocalDataStorage:
             documents = []
             
             for document_data in rows:
+                dict_folder_elements = document_data["folder_elements"]
+                folder_elements = json.loads(dict_folder_elements) if dict_folder_elements else []
+
                 document = {
                     "id": document_data["doc_id"],
                     "name": Path(document_data["file_path"]).name,
                     "path": document_data["file_path"],
+                    "folder_elements": folder_elements,
                     "keywords": json.loads(document_data["keywords"]),
                     "preview_text": document_data["preview_text"],
                     "metadata": {
