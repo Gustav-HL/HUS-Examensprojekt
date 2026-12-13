@@ -130,9 +130,9 @@ class SearchEngine:
 
         return results
     
-    def write_csv(self, doc_counts, total_docs):
+    def write_csv(self, doc_counts, total_docs, filename="ner_prevalence.csv"):
         """ Write data to a csv file for bug and testing pusposes"""
-        with open("ner_prevalence.csv", mode="w", newline="", encoding="utf-8-sig") as f:
+        with open(filename, mode="w", newline="", encoding="utf-8-sig") as f:
             writer = csv.writer(f)
             writer.writerow(["entity", "doc_count", "total_docs", "prevalence_pct"])
 
@@ -252,7 +252,7 @@ class SearchEngine:
             entity_doc_counts.update(all_unique_entities)
 
         # Enable if you want to write entity statistics
-        # self.write_csv(entity_doc_counts, total_docs)
+        self.write_csv(entity_doc_counts, total_docs)
 
         checked_query = search_query_or_document.name == "query_text"
         raw_query_text = getattr(search_query_or_document, "raw_text", "")
@@ -269,15 +269,13 @@ class SearchEngine:
                 )
                 continue
 
-            count_keywords = [
+            count_keywords = {
                 (keyword.get("word") or keyword.get("keyword") or "" if isinstance(keyword, dict) else str(keyword)).lower().strip()
                 for keyword in keyword_result.get("keywords", [])
                 if keyword
-            ]
+            }
             
             keyword_doc_counts.update(count_keywords)
-            # Enable if you want to write keyword statistics
-            #self.write_csv(keyword_doc_counts, total_docs)
 
             cos_score = document_cos_scores.get(doc_row["id"], 0.0)
             keyword_score = keyword_result["score"]
@@ -290,6 +288,9 @@ class SearchEngine:
                 continue
 
             ranked_results.append(self.create_results(doc_row, keyword_result, doc_ner_chunks, matched_ner, total_score, cos_score, keyword_score, ner_score))
+        
+        # Enable if you want to write keyword statistics
+        self.write_csv(keyword_doc_counts, total_docs, "keyword_prevalence.csv")
 
         # sort by score from match
         ranked_results.sort(key=lambda item: item["score"], reverse=True)
