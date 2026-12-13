@@ -1,21 +1,19 @@
 import { useState } from 'react';
-
 import TextSearch from '../components/search/TextSearch';
 import DocumentSearch from '../components/search/DocumentSearch';
 import DisplaySelectedDocumentTitle from '../components/search/DisplaySelectedDocumentTitle';
-
 import FilterPanel from '../components/filters/FilterPanel';
-
 import ResultCount from '../components/results/ResultCount';
 import SearchResults from '../components/results/SearchResults';
 import ProjectCardSkeleton from '../components/results/ProjectCardSkeleton';
-
 import HelpBox from '../components/help/HelpBox';
 import { searchHelpTexts } from '../components/help/HelpTexts';
-
 import './SearchPage.css';
 /**
  * Extracts unique keywords from a project.
+ *
+ * @param {Object} project - Project data.
+ * @returns {string[]} Unique normalized keywords.
  */
 function getKeywords(project) {
   return [...new Set(
@@ -26,9 +24,11 @@ function getKeywords(project) {
       .filter(Boolean)
   )];
 }
-
 /**
  * Extracts the document type from the file path.
+ *
+ * @param {Object} project - Project data.
+ * @returns {string} Document file extension.
  */
 function getDocumentType(project) {
   const fileName = project.file_path?.split(/[\\/]/).pop();
@@ -42,17 +42,17 @@ function getDocumentType(project) {
 
 /**
  * Main search page for SuSearch.
- * Connects text search, document search, filters and project results.
+ * Connects text search, document search, filters,
+ * project results and contextual help.
  *
  * @param {Object} props - Component properties.
  * @param {Array} props.results - Projects returned by the search.
  * @param {boolean} props.loading - Indicates if a search is loading.
  * @param {Function} props.onSearch - Starts a search.
+ * @param {Function} props.onShowAll - Displays all available documents.
  * @param {Function} props.onSelectProject - Opens the selected project.
  * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  * @param {Function} props.onCloseHelp - Closes contextual help mode.
- * @param {Function} props.onShowAll - Displays all available documents.
- * 
  */
 export default function SearchPage({
   results = [],
@@ -64,29 +64,58 @@ export default function SearchPage({
   onCloseHelp
 }) {
   const [searchTerm, setSearchTerm] = useState('');
+  const [submittedSearch, setSubmittedSearch] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
   const [selectedDocumentTypes, setSelectedDocumentTypes] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
-  const helpHighlight = helpMode    // Defines the highlight classes used during contextual help mode.
-  // z-50 places the elements above the overlay, while shadow adds a white glow.
-  ? 'relative z-50 rounded-lg shadow-[0_0_8pt_#fff]' 
-  : '';
-  // Count keywords from the five highest ranked results.
+
+  // Highlight selected elements above the contextual help overlay.
+  const helpHighlight = helpMode
+    ? 'relative z-50 rounded-lg shadow-[0_0_8pt_#fff]'
+    : '';
+
+  // Extract the submitted search phrase and individual search words.
+  const searchWords = [
+    submittedSearch.trim().toLowerCase(),
+    ...submittedSearch.toLowerCase().split(/\s+/)
+  ].filter(Boolean);
+
+  // Count keywords from the ten highest ranked results.
   const keywordCounts = new Map();
 
-  results.slice(0, 5).forEach((project) => {
-    getKeywords(project).forEach((word) => {
-      keywordCounts.set(
-        word,
-        (keywordCounts.get(word) ?? 0) + 1
-      );
+  results.slice(0, 10).forEach((project) => {
+    const seen = new Set();
+
+    (project.keywords ?? []).forEach((item) => {
+      if (typeof item.keyword !== 'string') return;
+
+      const word = item.keyword.trim().toLowerCase();
+
+      if (!word || searchWords.includes(word) || seen.has(word)) {
+        return;
+      }
+
+      seen.add(word);
+
+      const current = keywordCounts.get(word) ?? {
+        count: 0,
+        score: 0
+      };
+
+      current.count += 1;
+      current.score += Number.isFinite(item.score) ? item.score : 1;
+
+      keywordCounts.set(word, current);
     });
   });
 
-  // Select the 10 most common keywords.
+  // Rank keywords by frequency and average YAKE score.
   const keywordOptions = [...keywordCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'sv'))
+    .sort((a, b) =>
+      b[1].count - a[1].count ||
+      a[1].score / a[1].count - b[1].score / b[1].count
+    )
     .slice(0, 10)
     .map(([word]) => word);
 
@@ -96,6 +125,7 @@ export default function SearchPage({
   )].sort();
 
   // Match at least one selected value within each filter group.
+  // Both filter groups must match when filters are selected.
   const filteredResults = results.filter((project) => {
     const matchesKeyword =
       selectedKeywords.length === 0 ||
@@ -133,16 +163,29 @@ export default function SearchPage({
   };
 
   /**
+   * Resets all selected filters.
+   */
+  const handleClearFilters = () => {
+    setSelectedKeywords([]);
+    setSelectedDocumentTypes([]);
+  };
+
+  /**
    * Sends the current search values to the parent component.
    */
   const handleSearch = (event) => {
     event?.preventDefault();
+
+    if (loading) {
+      return;
+    }
 
     if (!searchTerm.trim()) {
       alert('OBS! Ange sökord, mening.');
       return;
     }
 
+    setSubmittedSearch(searchTerm.trim());
     setSelectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
@@ -155,7 +198,7 @@ export default function SearchPage({
   };
 
   /**
-   * Starts a document search when file is selected.
+   * Starts a document search when a file is selected.
    */
   const handleDocumentSearch = (file) => {
     if (!file || loading) {
@@ -164,6 +207,7 @@ export default function SearchPage({
 
     setSelectedDocument(file);
     setSearchTerm('');
+    setSubmittedSearch('');
     setHasSearched(true);
     handleClearFilters();
 
@@ -172,14 +216,6 @@ export default function SearchPage({
         document: file
       });
     }
-  }
-
-  /**
-   * Resets all selected filters.
-   */
-  const handleClearFilters = () => {
-    setSelectedKeywords([]);
-    setSelectedDocumentTypes([]);
   };
 
   /**
@@ -188,32 +224,36 @@ export default function SearchPage({
   const handleRemoveDocument = () => {
     setSelectedDocument(null);
   };
-/**
- * Clears the current search and filters and displays all documents.
- */
-const handleShowAllClick = () => {
-  setSearchTerm('');
-  setSelectedDocument(null);
-  setHasSearched(true);
-  handleClearFilters();
 
-  if (onShowAll) {
-    onShowAll();
-  }
-};
+  /**
+   * Clears the current search and filters
+   * and displays all available documents.
+   */
+  const handleShowAllClick = () => {
+    setSearchTerm('');
+    setSubmittedSearch('');
+    setSelectedDocument(null);
+    setHasSearched(true);
+    handleClearFilters();
+
+    if (onShowAll) {
+      onShowAll();
+    }
+  };
+
   return (
     <main className="search-page">
-       {/* Contextual help overlay.
-        Covers the entire viewport with a semi-transparent black background.
-        Elements using helpHighlight are positioned above the overlay.
-        Clicking the overlay closes help mode. */}
+      {/* Contextual help overlay.
+          Highlighted elements are positioned above the overlay.
+          Clicking the overlay closes contextual help mode. */}
       {helpMode && (
-      <div
-        className="fixed inset-0 z-40 bg-black/50"
-        aria-hidden="true"
-        onClick={onCloseHelp}
-      />
-    )}
+        <div
+          className="fixed inset-0 z-40 bg-black/50"
+          aria-hidden="true"
+          onClick={onCloseHelp}
+        />
+      )}
+
       <div className="wrap">
         <div className="searchBanner">
 
@@ -233,61 +273,69 @@ const handleShowAllClick = () => {
           >
             <form className="search-bar" onSubmit={handleSearch}>
               <TextSearch
-              value={searchTerm}
-              onChange={setSearchTerm}
-              helpMode={helpMode}
-              helpHighlight={helpHighlight}
-            />
+                value={searchTerm}
+                onChange={setSearchTerm}
+                loading={loading}
+                helpMode={helpMode}
+                helpHighlight={helpHighlight}
+              />
+
               {/* Displays contextual help for the search button. */}
               <div className={`relative shrink-0 ${helpMode ? 'z-50' : ''}`}>
-                
-                {/* Applies the contextual help highlight to the search button. */}
                 <button
-                type="submit"
-                className={`search-submit-btn ${helpHighlight}`} 
-                disabled={loading}
-                aria-describedby={helpMode ? 'help-searchButton' : undefined}
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden="true"
+                  type="submit"
+                  className={`search-submit-btn ${helpHighlight}`}
+                  disabled={loading}
+                  aria-describedby={
+                    helpMode ? 'help-searchButton' : undefined
+                  }
                 >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m16 16 4 4" />
-                </svg>
-                {loading ? 'Söker...' : 'Sök'}
-              </button>
-                            {helpMode && (
-                <HelpBox id="help-searchButton" position="top">
-                  {searchHelpTexts.searchButton}
-                </HelpBox>
-              )}
-            </div>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 4 4" />
+                  </svg>
+
+                  {loading ? 'Söker...' : 'Sök'}
+                </button>
+
+                {helpMode && (
+                  <HelpBox
+                    id="help-searchButton"
+                    position="top"
+                  >
+                    {searchHelpTexts.searchButton}
+                  </HelpBox>
+                )}
+              </div>
             </form>
-            
+
+            {/* Document search and display all documents. */}
             <div className="selected-doc-container">
               <div className="folder-choice-wrapper">
-  <DocumentSearch
-    onFileChange={handleDocumentSearch}
-    helpMode={helpMode}
-    helpHighlight={helpHighlight}
-  />
-</div>
+                <DocumentSearch
+                  onFileChange={handleDocumentSearch}
+                  helpMode={helpMode}
+                  helpHighlight={helpHighlight}
+                />
+              </div>
 
-<button
-  type="button"
-  onClick={handleShowAllClick}
-  disabled={loading}
->
-  Visa alla dokument
-</button>
-              
+              <button
+                className="search-submit-btn"
+                type="button"
+                onClick={handleShowAllClick}
+                disabled={loading}
+              >
+                Visa alla dokument
+              </button>
 
               {selectedDocument && (
                 <DisplaySelectedDocumentTitle
@@ -295,11 +343,11 @@ const handleShowAllClick = () => {
                   onRemove={handleRemoveDocument}
                   helpMode={helpMode}
                   helpHighlight={helpHighlight}
-
                 />
               )}
             </div>
 
+            {/* Display available filters after a completed search. */}
             {hasSearched && !loading && (
               <div className="filter-section">
                 <FilterPanel
@@ -315,20 +363,21 @@ const handleShowAllClick = () => {
                 />
               </div>
             )}
+
+            {/* Display the number of filtered search results. */}
+            {!loading && hasSearched && (
+              <ResultCount count={filteredResults.length} />
+            )}
           </section>
         </div>
 
+        {/* Display loading placeholders or search results. */}
         <section
           className="results-section"
-          aria-labelledby="results-heading"
+          aria-label="Sökresultat"
         >
-          {!loading && hasSearched && (
-            <ResultCount count={filteredResults.length} />
-          )}
-
           {loading ? (
             <div role="status">
-
               <span className="sr-only">
                 Söker efter projekt...
               </span>
@@ -344,11 +393,15 @@ const handleShowAllClick = () => {
           ) : filteredResults.length > 0 ? (
             <SearchResults
               results={filteredResults}
+              searchWords={searchWords}
               onSelectProject={onSelectProject}
               helpHighlight={helpHighlight}
             />
           ) : (
-            <p role="status">
+            <p
+              role="status"
+              className="mt-12 w-full px-2 font-bold text-center sm:px-6"
+            >
               {hasSearched
                 ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
                 : ' '}
@@ -359,4 +412,3 @@ const handleShowAllClick = () => {
       </div>
     </main>
   );
-}

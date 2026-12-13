@@ -8,6 +8,7 @@ import './ProjectCard.css';
  *
  * @param {string} text - Text to display.
  * @param {number} [maxLength=500] - Maximum character length.
+ * @returns {string} The original or shortened text.
  */
 function LimitTextLength(text, maxLength = 500) {
     if (!text || text.length <= maxLength) {
@@ -18,24 +19,46 @@ function LimitTextLength(text, maxLength = 500) {
 }
 
 /**
- * Displays a clickable project card with its title, description,
- * optional area, matching entities and keywords, and contextual help.
+ * Displays a clickable project card with its title, creation year,
+ * description, optional area, entities, keywords and contextual help.
  *
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Project data to display.
  * @param {Function} props.onSelectProject - Opens the selected project.
+ * @param {string[]} [props.searchWords=[]] - Words excluded from displayed tags.
  * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
  */
 function ProjectCard({
     project,
     onSelectProject,
+    searchWords = [],
     helpHighlight = ''
 }) {
-    const entities = (project.matched_ner ?? [])
-        .map((match) => match.query_keyword);
+    // Extract the document creation year.
+    const year = project.creation_date
+        ? new Date(project.creation_date).getFullYear()
+        : null;
 
-    const keywords = (project.matched_keywords ?? [])
-        .map((match) => match.query_keyword);
+    // Extract unique matching entities and exclude search words.
+    const entities = [...new Set(
+        (project.matched_ner ?? [])
+            .map((item) => item.document_keyword)
+            .filter((word) => typeof word === 'string')
+            .map((word) => word.trim())
+            .filter((word) =>
+                word && !searchWords.includes(word.toLowerCase())
+            )
+    )].slice(0, 2);
+
+    // Sort extracted keywords by YAKE score and exclude search words.
+    const keywords = [...new Set(
+        [...(project.keywords ?? [])]
+            .sort((a, b) => (a.score ?? Infinity) - (b.score ?? Infinity))
+            .map((item) => item.keyword)
+            .filter((word) => typeof word === 'string')
+            .map((word) => word.trim().toLowerCase())
+            .filter((word) => word && !searchWords.includes(word))
+    )].slice(0, 5);
 
     return (
         <div className={`relative ${helpHighlight}`}>
@@ -43,7 +66,9 @@ function ProjectCard({
                 type="button"
                 className="project-card"
                 onClick={() => onSelectProject?.(project)}
-                aria-describedby={helpHighlight ? 'help-project-card' : undefined}
+                aria-describedby={
+                    helpHighlight ? 'help-project-card' : undefined
+                }
             >
                 {project.area && (
                     <p className="project-card-area">
@@ -52,6 +77,10 @@ function ProjectCard({
                 )}
 
                 <h3>{project.title}</h3>
+
+                <p className="text-sm">
+                    Skapat år: {year || 'Årtal saknas'}
+                </p>
 
                 <p className="project-card-description">
                     {LimitTextLength(project.preview_text, 500) ||

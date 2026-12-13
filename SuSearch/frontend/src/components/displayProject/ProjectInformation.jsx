@@ -17,6 +17,9 @@ export default function ProjectInformation({
     if (!project) {
         return null;
     }
+    const year = project.creation_date
+         ? new Date(project.creation_date).getFullYear()
+         : null;
 
     return (
         <section className="min-w-0 space-y-6">
@@ -41,6 +44,9 @@ export default function ProjectInformation({
             ">
                 {project.title || 'Namnlöst projekt'}
             </h1>
+            <p className="text-sm">
+             {year || 'Årtal saknas'}
+            </p>
 
             {/* Project description with contextual help. */}
             <div className="space-y-3">

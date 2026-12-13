@@ -5,7 +5,6 @@ import { projectHelpTexts } from '../components/help/HelpTexts';
 import HelpBox from '../components/help/HelpBox';
 import { useState, useLayoutEffect } from 'react';
 import './ProjectPage.css';
-
 /**
  * Displays information about the selected project
  * and its related projects.
@@ -48,10 +47,12 @@ export default function ProjectPage({
             const archive = document.getElementById('help-archive-target');
             const helpBox = document.getElementById('help-back');
 
-            if (!archive || !helpBox) return;
+            if (!archive || !helpBox) {
+                setArchiveConnector(null);
+                return;
+            }
 
-            // Retrieves the size and position of both elements
-            // relative to the viewport.
+            // Retrieves element positions relative to the viewport.
             const archiveRect = archive.getBoundingClientRect();
             const boxRect = helpBox.getBoundingClientRect();
 
@@ -62,7 +63,6 @@ export default function ProjectPage({
                 y2: boxRect.top
             });
         };
-
         updateConnector();
 
         window.addEventListener('resize', updateConnector);
@@ -72,8 +72,6 @@ export default function ProjectPage({
             window.removeEventListener('resize', updateConnector);
             window.removeEventListener('scroll', updateConnector, true);
         };
-
-        // Recalculates the connector when help mode or the selected project changes.
     }, [helpMode, project]);
 
     if (!project) {
@@ -83,21 +81,109 @@ export default function ProjectPage({
             </main>
         );
     }
+    /**
+     * Extracts the creation date from the document metadata.
+     *
+     * @param {Object} project - Selected project.
+     * @returns {string|null} Document creation date.
+     */
+    function getDate(project) {
+        const date = project.creation_date;
 
-    // Get related projects from project data.
+        if (!date || date === 'None') {
+            return null;
+        }
+
+        return date.split(' ')[0];
+    }
+
+    /**
+     * Determines project status from the document file path.
+     *
+     * @param {Object} project - Selected project.
+     * @returns {string} Project status.
+     */
+    function getStatus(project) {
+        const path = String(project.file_path ?? '').toLowerCase();
+
+        if (path.includes('avslutade')) {
+            return 'Avslutat';
+        }
+
+        if (path.includes('pågående')) {
+            return 'Pågående';
+        }
+
+        return '-';
+    }
+
+    // Organisations excluded from the extracted organisation list.
+    const EXCLUDED_ORGS = [
+        'hållbar utveckling skåne',
+        'hut skåne'
+    ];
+    /**
+     * Extracts and ranks organisations identified through NER.
+     *
+     * @param {Object} project - Selected project.
+     * @param {number} [minScore=0.9] - Minimum entity confidence score.
+     * @returns {Array} Identified organisations and occurrence counts.
+     */
+    function getOrgs(project, minScore = 0.9) {
+        const counts = new Map();
+
+        (project.entities ?? []).flat().forEach((entity) => {
+            if (
+                entity.entity_group !== 'ORG' ||
+                entity.score < minScore
+            ) {
+                return;
+            }
+
+            const name = entity.word.trim();
+            const key = name.toLowerCase();
+
+            if (EXCLUDED_ORGS.some((excluded) => key.includes(excluded))) {
+                return;
+            }
+
+            const previous = counts.get(key);
+
+            counts.set(key, {
+                name: previous?.name ?? name,
+                count: (previous?.count ?? 0) + 1
+            });
+        });
+
+        const all = [...counts.values()];
+
+        // Remove shorter organisation names that match longer names.
+        return all
+            .filter((organisation) =>
+                !all.some((other) =>
+                    other !== organisation &&
+                    other.name.length > organisation.name.length &&
+                    other.name.toLowerCase().startsWith(
+                        organisation.name.toLowerCase()
+                    )
+                )
+            )
+            .sort((a, b) => b.count - a.count);
+    }
+
+    // Retrieve related projects from the selected project.
     const relatedProjects =
         project.related_projects ?? project.relatedProjects ?? [];
 
-    // Retrieves the document identifier used by the backend.
+    // Retrieve the document identifier used by the backend.
     const docId = project.doc_id ?? project.id;
 
     return (
         <main className="project-page">
 
             {/* Contextual help overlay.
-                Covers the entire viewport with a semi-transparent black background.
-                Elements using the highlight classes are positioned above the overlay.
-                Clicking the overlay closes help mode. */}
+                Highlighted elements are positioned above the overlay.
+                Clicking the overlay closes contextual help mode. */}
             {helpMode && (
                 <div
                     className="fixed inset-0 z-40 bg-black/50"
@@ -145,8 +231,7 @@ export default function ProjectPage({
 
                 <div className="project-page-layout">
 
-                    {/* Passes contextual help state and highlight classes
-                        to the project information component. */}
+                    {/* Displays project information and contextual help. */}
                     <ProjectInformation
                         project={project}
                         helpMode={helpMode}
@@ -154,15 +239,15 @@ export default function ProjectPage({
                     />
 
                     <div>
-                        {/* Highlights individual project fact headings and labels
-                            while keeping their corresponding values dimmed. */}
                         <aside className="project-facts">
 
                             {/* Displays contextual help for the project facts heading. */}
                             <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
                                 <h2
                                     className={helpTextHighlight}
-                                    aria-describedby={helpMode ? 'help-facts' : undefined}
+                                    aria-describedby={
+                                        helpMode ? 'help-facts' : undefined
+                                    }
                                 >
                                     Projektfakta
                                 </h2>
@@ -174,68 +259,87 @@ export default function ProjectPage({
                                 )}
                             </div>
 
-                            {/* Organisation label with contextual help. */}
+                            {/* Displays the document author. */}
                             <p>
-                                <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
+                                <strong>Författare:</strong>{' '}
+                                {project.author || '-'}
+                            </p>
+
+                            {/* Displays the document creation date. */}
+                            <p>
+                                <strong>Skapelsedatum:</strong>{' '}
+                                {getDate(project) ?? '-'}
+                            </p>
+
+                            {/* Displays identified organisations and contextual help. */}
+                            <p>
+                                <span
+                                    className={`relative inline-block ${
+                                        helpMode ? 'z-50' : ''
+                                    }`}
+                                >
                                     <strong
                                         className={helpTextHighlight}
-                                        aria-describedby={helpMode ? 'help-organization' : undefined}
+                                        aria-describedby={
+                                            helpMode
+                                                ? 'help-organization'
+                                                : undefined
+                                        }
                                     >
                                         Organisation:
                                     </strong>
 
                                     {helpMode && (
-                                        <HelpBox id="help-organization" position="left">
+                                        <HelpBox
+                                            id="help-organization"
+                                            position="left"
+                                        >
                                             {projectHelpTexts.organization}
                                         </HelpBox>
                                     )}
                                 </span>
+
                                 {' '}
-                                {project.organization || '-'}
+
+                                {getOrgs(project)
+                                    .map((organisation) => organisation.name)
+                                    .join(', ') || '-'}
                             </p>
 
-                            {/* Location label with contextual help. */}
+                            {/* Displays project status and contextual help. */}
                             <p>
-                                <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
+                                <span
+                                    className={`relative inline-block ${
+                                        helpMode ? 'z-50' : ''
+                                    }`}
+                                >
                                     <strong
                                         className={helpTextHighlight}
-                                        aria-describedby={helpMode ? 'help-location' : undefined}
-                                    >
-                                        Plats:
-                                    </strong>
-
-                                    {helpMode && (
-                                        <HelpBox id="help-location" position="right">
-                                            {projectHelpTexts.location}
-                                        </HelpBox>
-                                    )}
-                                </span>
-                                {' '}
-                                {project.location || '-'}
-                            </p>
-
-                            {/* Status label with contextual help. */}
-                            <p>
-                                <span className={`relative inline-block ${helpMode ? 'z-50' : ''}`}>
-                                    <strong
-                                        className={helpTextHighlight}
-                                        aria-describedby={helpMode ? 'help-status' : undefined}
+                                        aria-describedby={
+                                            helpMode
+                                                ? 'help-status'
+                                                : undefined
+                                        }
                                     >
                                         Status:
                                     </strong>
 
                                     {helpMode && (
-                                        <HelpBox id="help-status" position="left">
+                                        <HelpBox
+                                            id="help-status"
+                                            position="left"
+                                        >
                                             {projectHelpTexts.status}
                                         </HelpBox>
                                     )}
                                 </span>
+
                                 {' '}
-                                {project.status || '-'}
+
+                                {getStatus(project)}
                             </p>
 
-                            {/* Displays additional project facts and passes
-                                contextual help properties to the fact cards. */}
+                            {/* Displays additional project facts and contextual help. */}
                             <ProjectFactCards
                                 project={project}
                                 helpMode={helpMode}
@@ -245,29 +349,45 @@ export default function ProjectPage({
                         </aside>
 
                         {/* Opens the source document or its containing folder. */}
-                        <div className="file-and-folder-button">
+                        <div className="file-and-folder-button grid grid-cols-2 gap-3">
                             <button
                                 type="button"
-                                className="project-file-path"
-                                onClick={() => window.pywebview.api.get_file_path(docId)}
+                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
+                                onClick={() =>
+                                    window.pywebview.api.get_file_path(docId)
+                                }
                             >
-                                Öppna Dokument
+                                <img
+                                    src="/images/file.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="h-6 w-6 shrink-0 object-contain brightness-0 invert"
+                                />
+
+                                <span>Öppna dokument</span>
                             </button>
 
                             <button
                                 type="button"
-                                className="project-file-path"
-                                onClick={() => window.pywebview.api.open_folder(docId)}
+                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
+                                onClick={() =>
+                                    window.pywebview.api.open_folder(docId)
+                                }
                             >
-                                Öppna Folder
+                                <img
+                                    src="/images/folder.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
+                                />
+
+                                <span>Öppna mapp</span>
                             </button>
                         </div>
                     </div>
 
                 </div>
-
-                {/* Displays related projects and passes contextual
-                    help properties to the related projects component. */}
+                {/* Displays related projects and contextual help. */}
                 <RelatedProjects
                     projects={relatedProjects}
                     onSelectProject={onSelectProject}

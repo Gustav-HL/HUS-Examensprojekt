@@ -1,19 +1,18 @@
 import { useState, useEffect } from 'react';
-import FolderSelector from './components/settings/FolderSelector';
 import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import HelpToggle from './components/layout/HelpToggle';
+import FolderToggle from './components/layout/FolderToggle';
 import './App.css';
-import { use } from 'react';
-
 
 /**
  * Main application component.
- * Handles page navigation, search results,
- * folder selection and backend testing.
+ *
+ * Handles page navigation, search results, folder selection,
+ * database management, accessibility settings and contextual help.
  */
 export default function App() {
 
@@ -33,56 +32,72 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  // Store and restore the selected contrast mode.
   const [isHighContrast, setHighContrast] = useState(() => {
     return localStorage.getItem('contrast') === 'high';
-    });
+  });
 
-    useEffect(() =>{
-      document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
-      localStorage.setItem('contrast', isHighContrast ? 'high' : 'normal');
-    }, [isHighContrast] )
+  // Apply the contrast mode and save the selection.
+  useEffect(() => {
+    document.documentElement.dataset.contrast =
+      isHighContrast ? 'high' : 'normal';
 
+    localStorage.setItem(
+      'contrast',
+      isHighContrast ? 'high' : 'normal'
+    );
+  }, [isHighContrast]);
+
+  // Switch between normal and high contrast modes.
   const handleToggleContrast = () => {
     setHighContrast((prev) => !prev);
   };
 
-  const [showTest, setShowTest] = useState(false);
-
+  // Restore the previously selected document folder.
   const [selectedFolder, setSelectedFolder] = useState(() => {
     return window.localStorage.getItem('selectedFolder') || '';
   });
 
   // Allow frontend preview during development.
-  const isPreviewMode = import.meta.env.DEV &&
+  const isPreviewMode =
+    import.meta.env.DEV &&
     new URLSearchParams(window.location.search).get('preview') === 'true';
 
-  const [showFolderModal, setShowFolderModal] = useState(!selectedFolder && !isPreviewMode);
+  // Folder selection and scanning state.
+  const [showFolderModal, setShowFolderModal] = useState(
+    !selectedFolder && !isPreviewMode
+  );
+
   const [isScanning, setIsScanning] = useState(false);
   const [folderError, setFolderError] = useState('');
+  const [scanStatus, setScanStatus] = useState('');
 
+  // Search results and page navigation state.
   const [selectedProject, setSelectedProject] = useState(null);
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [scanStatus, setScanStatus] = useState('');
   // Controls the contextual overlay help mode.
-const [helpMode, setHelpMode] = useState(false);
+  const [helpMode, setHelpMode] = useState(false);
 
-/**
- * Activates or deactivates contextual help mode.
- */
-const handleToggleHelp = () => {
-  setHelpMode((prev) => !prev);
-};
-
-/**
- * Closes contextual help mode.
- */
-const handleCloseHelp = () => {
-  setHelpMode(false);
-};
   /**
-   * Opens the selected project.
+   * Activates or deactivates contextual help mode.
+   */
+  const handleToggleHelp = () => {
+    setHelpMode((prev) => !prev);
+  };
+
+  /**
+   * Closes contextual help mode.
+   */
+  const handleCloseHelp = () => {
+    setHelpMode(false);
+  };
+
+  /**
+   * Opens the selected project and closes contextual help.
+   *
+   * @param {Object} project - Selected project data.
    */
   const handleSelectProject = (project) => {
     setHelpMode(false);
@@ -90,7 +105,7 @@ const handleCloseHelp = () => {
   };
 
   /**
-   * Returns to the search results.
+   * Returns to the search results and closes contextual help.
    */
   const handleBack = () => {
     setHelpMode(false);
@@ -98,7 +113,8 @@ const handleCloseHelp = () => {
   };
 
   /**
-   * Opens the folder selector through pywebview.
+   * Opens the folder selector through pywebview
+   * and scans the selected folder.
    */
   async function handleSelectFolder() {
     setFolderError('');
@@ -124,7 +140,9 @@ const handleCloseHelp = () => {
       }
     } catch (error) {
       console.error('Failed to select folder', error);
-      setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
+      setFolderError(
+        'Det gick inte att skanna dokumenten. Försök igen.'
+      );
     } finally {
       setIsScanning(false);
       setScanStatus('');
@@ -132,7 +150,8 @@ const handleCloseHelp = () => {
   }
 
   /**
-   * Removes the selected folder from local storage.
+   * Removes the selected folder from local storage
+   * and clears the current search results.
    */
   function handleRemoveFolder() {
     setSelectedFolder('');
@@ -143,82 +162,139 @@ const handleCloseHelp = () => {
   }
 
   /**
-   * Sends a document or text query to the backend.
-   * Stores the returned search results in state.
+   * Receives scanning progress updates from the backend.
+   * Removes the callback when the component unmounts.
    */
   useEffect(() => {
     window.onScanProgress = (msg) => {
       setScanStatus(msg);
     };
+
     return () => {
       delete window.onScanProgress;
     };
   }, []);
 
-function mapResultsToProjects(results) {
-  return Array.isArray(results)
-    ? results.map((item) => ({
-        ...item,
-        id: item.id ?? item.doc_id,
-        description: item.description ?? item.preview_text ?? '',
-      }))
-    : [];
-}
-
-async function handleSearch(searchData) {
-  console.log('Sökning: ', searchData);
-  setIsLoading(true);
-
-  try {
-    let results = null;
-
-    if (searchData.document) {
-      const base64data = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(searchData.document);
-      });
-
-      results = await window.pywebview.api.search_by_document({
-        name: searchData.document.name,
-        data: base64data,
-      });
-    } else if (searchData.query) {
-      results = await window.pywebview.api.search_text(searchData.query);
-    }
-
-    setSearchResults(mapResultsToProjects(results));
-    console.log('results: ', results);
-  } catch (error) {
-    console.error('Search failed', error);
-    setSearchResults([]);
-  } finally {
-    setIsLoading(false);
+  /**
+   * Normalizes backend search results for frontend components.
+   *
+   * @param {Array} results - Search results returned by the backend.
+   * @returns {Array} Normalized project objects.
+   */
+  function mapResultsToProjects(results) {
+    return Array.isArray(results)
+      ? results.map((item) => ({
+          ...item,
+          id: item.id ?? item.doc_id,
+          description: item.description ?? item.preview_text ?? '',
+        }))
+      : [];
   }
-}
-  async function handleShowAll() {
+
+  /**
+   * Sends a document or text query to the backend
+   * and stores the returned search results.
+   *
+   * @param {Object} searchData - Search query or uploaded document.
+   */
+  async function handleSearch(searchData) {
+    console.log('Sökning: ', searchData);
     setIsLoading(true);
 
     try {
-      const results = await window.pywebview.api.show_all_documents();
+      let results = null;
+
+      if (searchData.document) {
+        const base64data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(searchData.document);
+        });
+
+        results = await window.pywebview.api.search_by_document({
+          name: searchData.document.name,
+          data: base64data,
+        });
+
+      } else if (searchData.query) {
+        results = await window.pywebview.api.search_text(
+          searchData.query
+        );
+      }
+
       setSearchResults(mapResultsToProjects(results));
+      console.log('results: ', results);
+
     } catch (error) {
-      console.error('Failed to fetch all documents', error);
+      console.error('Search failed', error);
       setSearchResults([]);
+
     } finally {
       setIsLoading(false);
     }
   }
 
+  /**
+   * Retrieves all available documents from the backend
+   * without requiring a search query.
+   */
+  async function handleShowAll() {
+    setIsLoading(true);
+
+    try {
+      const results =
+        await window.pywebview.api.show_all_documents();
+
+      setSearchResults(mapResultsToProjects(results));
+
+    } catch (error) {
+      console.error('Failed to fetch all documents', error);
+      setSearchResults([]);
+
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  /**
+   * Resets the database and clears the selected folder
+   * and current search results.
+   */
+  const handleResetDatabase = async () => {
+    if (isScanning) return;
+
+    const api = window.pywebview?.api;
+
+    if (!api?.reset_database) return;
+
+    const response = await api.reset_database();
+
+    if (response?.status === 'success') {
+      setSelectedFolder('');
+      localStorage.removeItem('selectedFolder');
+      setSearchResults([]);
+      setSelectedProject(null);
+      setShowFolderModal(true);
+
+    } else if (response?.status === 'error') {
+      setFolderError(
+        response.message || 'Kunde inte återställa databasen.'
+      );
+    }
+  };
+
   return (
     <div id="wrapper">
 
+      {/* Display the folder setup modal when required. */}
       {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
         <FolderSetupModal
           selectedFolder={selectedFolder}
           onSelectFolder={handleSelectFolder}
           onRemoveFolder={handleRemoveFolder}
+          onResetDatabase={handleResetDatabase}
           onClose={() => {
             if ((selectedFolder || isPreviewMode) && !isScanning) {
               setFolderError('');
@@ -234,7 +310,12 @@ async function handleSearch(searchData) {
         />
       )}
 
-      <div className="contents" inert={showFolderModal || (!selectedFolder && !isPreviewMode)}>
+      {/* Prevent interaction with the application while the modal is open. */}
+      <div
+        className="contents"
+        inert={showFolderModal || (!selectedFolder && !isPreviewMode)}
+      >
+
         {/* Shared header for SearchPage and ProjectPage. */}
         <Header
           variant={selectedProject ? 'project' : 'search'}
@@ -247,26 +328,47 @@ async function handleSearch(searchData) {
                 theme={theme}
                 onToggleTheme={handleToggleTheme}
                 helpMode={helpMode}
+              />
+
+              <ContrastToggle
+                isHighContrast={isHighContrast}
+                onToggleContrast={handleToggleContrast}
+                helpMode={helpMode}
+              />
+
+              <FolderToggle
+                onToggleFolder={() => setShowFolderModal(true)}
+              />
+
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded
+                  !bg-red-600 px-3 py-1.5 text-sm font-medium
+                  !text-white hover:!bg-red-700 disabled:opacity-50"
+                onClick={handleResetDatabase}
+                disabled={isScanning}
+              >
+                <img
+                  src="/images/trash.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 object-contain
+                    brightness-0 invert"
                 />
-                <HelpToggle
-                  onToggleHelp={handleToggleHelp}
-                  helpMode={helpMode}
-                />
-                <ContrastToggle
-                  isHighContrast={isHighContrast}
-                  onToggleContrast={handleToggleContrast}
-                  helpMode={helpMode}
-                />
+
+                <span>Radera Data</span>
+              </button>
+
+              <HelpToggle
+                onToggleHelp={handleToggleHelp}
+                helpMode={helpMode}
+              />
             </>
           }
         />
 
         {/* Preserve search state when navigating between pages. */}
         <div hidden={selectedProject !== null}>
-
-          {/* SearchPage receives the search results and loading status.
-          When the user searches or selects a project,
-          it calls the corresponding function in App. */}
           <SearchPage
             results={results}
             loading={isLoading}
@@ -275,11 +377,6 @@ async function handleSearch(searchData) {
             onSelectProject={handleSelectProject}
             helpMode={helpMode}
             onCloseHelp={handleCloseHelp}
-          />
-          <FolderSelector
-            selectedFolder={selectedFolder}
-            onSelectFolder={() => setShowFolderModal(true)}
-            helpMode={helpMode}
           />
         </div>
 
@@ -298,4 +395,3 @@ async function handleSearch(searchData) {
     </div>
   );
 }
-

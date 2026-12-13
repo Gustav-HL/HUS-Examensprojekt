@@ -1,4 +1,3 @@
-
 import ProjectCard from './ProjectCard';
 import './SearchResults.css';
 
@@ -7,13 +6,15 @@ import './SearchResults.css';
  *
  * @param {Object} props - Component properties.
  * @param {Array} props.results - List of matching projects.
+ * @param {string[]} [props.searchWords=[]] - Words excluded from displayed tags.
  * @param {Function} props.onSelectProject - Opens a selected project.
  * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
  */
 export default function SearchResults({
   results = [],
+  searchWords = [],
   onSelectProject,
-  helpHighlight = ''          // Applies highlight classes to selected elements.
+  helpHighlight = ''
 }) {
   if (results.length === 0) {
     return <p>Inga projekt hittades.</p>;
@@ -26,6 +27,7 @@ export default function SearchResults({
           <ProjectCard
             key={project.id}
             project={project}
+            searchWords={searchWords}
             onSelectProject={onSelectProject}
             helpHighlight={index === 0 ? helpHighlight : ''}
           />
