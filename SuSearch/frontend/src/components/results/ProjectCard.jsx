@@ -28,9 +28,9 @@ function LimitTextLength(text, maxLength = 500) {
 function ProjectCard({ project, onSelectProject, searchWords = [] }) {
 
     const year = project.creation_date
-        ? new Date(project.creation_date).getFullYear()
+        ? new Date(project.creation_date).toLocaleDateString("sv-SE")
         : null;
-        
+
     const entities = [...new Set(
         (project.matched_ner ?? [])
             .map((item) => item.document_keyword)
@@ -55,11 +55,16 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
                     {project.area}
                 </p>
             )}
+            <div className="flex items-center justify-between">
+                <p className="text-sm cursor-help" title="Datum då dokumentet skapades">
+                    {year || 'Årtal saknas'}
+                </p>
+                <p className="text-sm cursor-help" title="Dokumentets författare">
+                    {project.author || ''}
+                </p>
+            </div>
 
             <h3>{project.title}</h3>
-            <p className="text-sm">
-              Skapat år: {year || 'Årtal saknas'}
-            </p>
 
             <p className="project-card-description">
                 {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
