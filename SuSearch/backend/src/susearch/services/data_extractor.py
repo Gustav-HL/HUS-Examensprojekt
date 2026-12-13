@@ -11,7 +11,7 @@ class DataExtractor:
             lan = "sv",
             n = 2, # Amount of words per phrase
             dedupLim = 0.4, # Let duplicates
-            top = 25,  # Amount of results
+            top = 70,  # Amount of results
             features = None
         )
         self._vectorizer = Vectorizer()
