@@ -47,6 +47,12 @@ class LocalDataStorage:
         try:
             with conn:
                 conn.execute("PRAGMA foreign_keys = ON")
+                
+                conn.execute(
+                    "DELETE FROM Documents WHERE file_path = ? AND doc_id != ?",
+                    (document_data["path"], document_data["id"]),
+                )
+
                 self.insert_document_to_db(document, conn=conn, document_data=document_data)
                 self.insert_chunks_to_db(document, conn=conn, document_data=document_data)
                 self.insert_vectors_to_db(document, conn=conn, document_data=document_data)
@@ -116,7 +122,7 @@ class LocalDataStorage:
                     metadata.get("author"),
                     metadata.get("creator"),
                     metadata.get("creation_date"),
-                    metadata.get("modification_date"),
+                    None,
                     keywords_json,
                     preview_text,
                 ),
@@ -567,3 +573,27 @@ class LocalDataStorage:
         except Exception as e:
             print(f"Error i reset_database: {e}")
             return False
+
+    def get_file_data(self, conn=None):
+        should_close = conn is None
+        conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
+        try:
+            rows = conn.execute("SELECT file_path, modification_date FROM Documents").fetchall()
+            return {path: mod_date for path, mod_date in rows}
+        finally:
+            if should_close:
+                conn.close()
+
+    def update_mod_date(self, file_path, modification_date, conn=None):
+        should_close = conn is None
+        conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
+        try:
+            conn.execute(
+                "UPDATE Documents SET modification_date = ? WHERE file_path = ?",
+                (modification_date, str(file_path)),
+            )
+            if should_close:
+                conn.commit()
+        finally:
+            if should_close:
+                conn.close()
