@@ -25,7 +25,7 @@ class SearchEngine:
                 source_name (str): 
                 file_path: Either a file path or None depenting on if the search source is a File or Search with search bar
 
-            Results:
+            Returns:
                 Document: Document
         """
         yake_result = self._data_extractor._keyword_extractor.get_yake([text])
@@ -172,6 +172,10 @@ class SearchEngine:
             score = 0.60 * cos_score
         return round(score, 4)
     
+    def metadata_match():
+        pass
+
+
     def create_results(self,doc_row, keyword_result, doc_ner_chunks, matched_ner, total_score, cos_score, keyword_score, ner_score):
         """Gather and format the data around a matching document to be returned to frontend"""
         metadata = doc_row.get("metadata") or {}
@@ -248,25 +252,34 @@ class SearchEngine:
 
         # Enable if you want to write entity statistics
         # self.write_csv(entity_doc_counts, total_docs)
-     
+
+        checked_query = search_query_or_document.name == "query_text"
+        raw_query_text = getattr(search_query_or_document, "raw_text", "")
         ranked_results = []
         keyword_doc_counts = Counter()
         for doc_row, keyword_result in zip(documents_from_db, keyword_results):
+
+            doc_ner_chunks = ner_from_document_db.get(doc_row["id"], [])
+
+            # For matching a query with metadata title, author or date if it returns ture set total score to 1 and continue
+            if checked_query and matcher.metadata_match(raw_query_text, doc_row):
+                ranked_results.append(
+                    self.create_results(doc_row, keyword_result, doc_ner_chunks, [], 1.0, 0.0, 0.0, 0.0)
+                )
+                continue
 
             count_keywords = [
                 (keyword.get("word") or keyword.get("keyword") or "" if isinstance(keyword, dict) else str(keyword)).lower().strip()
                 for keyword in keyword_result.get("keywords", [])
                 if keyword
             ]
-
+            
             keyword_doc_counts.update(count_keywords)
             # Enable if you want to write keyword statistics
             #self.write_csv(keyword_doc_counts, total_docs)
 
             cos_score = document_cos_scores.get(doc_row["id"], 0.0)
             keyword_score = keyword_result["score"]
-
-            doc_ner_chunks = ner_from_document_db.get(doc_row["id"], [])
 
             ner_score, matched_ner = self.score_ner(matcher, effective_query_ner, doc_ner_chunks, entity_doc_counts, len(documents_from_db))
             total_score = self.total_score(cos_score, keyword_score, ner_score, bool(matched_ner or (effective_query_ner and any(doc_ner_chunks))))
