@@ -369,11 +369,9 @@ export default function App() {
           }
         />
 
-        {/* Preserve search state when navigating between pages. */}
+               {/* Preserve search state when navigating between pages. */}
         <div hidden={selectedProject !== null}>
           <SearchPage
-            project={selectedProject}
-            onBack={handleBack}
             results={results}
             loading={isLoading}
             onSearch={handleSearch}
@@ -384,7 +382,16 @@ export default function App() {
           />
         </div>
 
-    
+        {/* Display the selected document overview. */}
+        {selectedProject && (
+          <ProjectPage
+            project={selectedProject}
+            onBack={handleBack}
+            onSelectProject={handleSelectProject}
+            helpMode={helpMode}
+            onCloseHelp={handleCloseHelp}
+          />
+        )}
 
       </div>
     </div>

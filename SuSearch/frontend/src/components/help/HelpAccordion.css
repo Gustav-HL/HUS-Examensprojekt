@@ -93,6 +93,24 @@
         @apply bg-white/10;
     }
 }
+/* Nested help questions */
+.help-subitems {
+    @apply mt-4 border-l border-primary/20 pl-4;
+}
+
+.help-subitem {
+    @apply py-1;
+}
+
+.help-subitem > summary {
+    @apply py-2 text-sm;
+}
+
+@variant dark {
+    .help-subitems {
+        @apply border-accent/30;
+    }
+}
 
 /* ----------- High contrast mode ----------- */
 :root[data-contrast="high"] .help-wrapper {
@@ -114,6 +132,14 @@
 :root[data-contrast="high"] .help-toggle:focus-visible,
 :root[data-contrast="high"] .help-item summary:focus-visible {
     @apply outline-yellow-300;
+}
+/* Nested help questions */
+:root[data-contrast="high"] .help-subitems {
+    @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .help-subitem > summary {
+    @apply text-xl text-yellow-300;
 }
 
 /* Responsive layout */
