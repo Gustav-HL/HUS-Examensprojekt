@@ -93,20 +93,16 @@ export const searchHelpItems = [
         subItems: [
             {
                 question: 'Hur söker jag med text?',
-                answer: 'Du kan söka med enstaka ord, flera begrepp eller hela meningar som beskriver vilken information du söker.'
-            },
+                answer: 'text tex text.'            },
             {
                 question: 'Hur söker jag med ett dokument?',
-                answer: 'Välj ett befintligt dokument som sökunderlag. SuSearch analyserar dokumentets innehåll och söker efter andra dokument med liknande innehåll.'
-            },
+                answer: 'text tex text.'            },
             {
                 question: 'Hur rangordnas sökresultaten?',
-                answer: 'Sökresultaten rangordnas utifrån beräknad relevans i förhållande till ditt sökunderlag. Rangordningen är inte en bedömning av dokumentets kvalitet, aktualitet eller användbarhet.'
-            },
+                answer: 'text tex text.'            },
             {
                 question: 'Hur visar jag alla tillgängliga dokument?',
-                answer: 'Genom att välja Visa alla dokument kan du bläddra bland det material som finns tillgängligt i SuSearch utan att ange ett sökunderlag.'
-            }
+                answer: 'text tex text.'            }
         ]
     },
     {
@@ -115,15 +111,13 @@ export const searchHelpItems = [
         subItems: [
             {
                 question: 'Kan jag söka med enstaka ord?',
-                answer: 'Ja. Enstaka ord och begrepp, exempelvis cirkulär ekonomi eller matsvinn, kan användas för att utforska ett ämnesområde.'
-            },
+                answer: 'text tex text.'            },
             {
                 question: 'Kan jag söka med hela meningar?',
-                answer: 'Ja. Du kan exempelvis söka efter Hur kan kommuner minska matsvinnet i skolor? för att ge sökningen mer sammanhang.'
-            },
+                answer: 'text tex text.'            },
             {
                 question: 'Hur gör jag min sökning mer specifik?',
-                answer: 'Komplettera din sökning med information om exempelvis målgrupp, verksamhetsområde, metod eller önskat material. Istället för upphandling kan du exempelvis söka efter miljökrav vid offentlig upphandling av textilier.'
+                answer: 'text tex text.'
             },
             {
                 question: 'Måste jag använda exakt rätt begrepp?',
@@ -140,24 +134,24 @@ export const searchHelpItems = [
         answer: 'Filtreringen hjälper dig att avgränsa befintliga sökresultat utan att genomföra en ny sökning.',
         subItems: [
             {
-                question: 'Hur fungerar nyckelordsfiltreringen?',
-                answer: 'De föreslagna nyckelorden hämtas från de tio högst rangordnade sökresultaten. Genom att välja nyckelord kan du avgränsa resultatet till dokument där dessa har identifierats.'
+                question: 'Hur fungerar filtrer?',
+                answer: 'text tex text.'
             },
             {
                 question: 'Hur fungerar filtrering efter dokumenttyp?',
-                answer: 'Du kan välja vilka dokumenttyper som ska visas, exempelvis PDF, DOCX eller PPTX, beroende på vilka dokumenttyper som förekommer i sökresultatet.'
+               answer: 'text tex text.'
             },
             {
                 question: 'Kan jag kombinera flera filter?',
-                answer: 'Ja. Om du väljer flera nyckelord visas dokument som innehåller minst ett av dessa. Om du även väljer dokumenttyper måste dokumenten dessutom tillhöra någon av de valda dokumenttyperna.'
+                answer: 'text tex text.'
             },
             {
                 question: 'Påverkar filtreringen rangordningen?',
-                answer: 'Nej. Filtreringen avgör vilka dokument som visas, men förändrar inte deras ursprungliga rangordning.'
+               answer: 'text tex text.'
             },
             {
                 question: 'Hur återställer jag filtreringen?',
-                answer: 'Genom att återställa filtreringen tas samtliga valda filter bort och det ursprungliga sökresultatet visas igen.'
+                answer: 'text tex text.'
             }
         ]
     }
@@ -172,16 +166,14 @@ export const overviewHelpItems = [
         subItems: [
             {
                 question: 'Varifrån kommer dokumentets titel och årtal?',
-                answer: 'Titeln och årtalet baseras på den information som finns tillgänglig om dokumentet.'
+                  answer: 'text tex text.'
             },
             {
                 question: 'Vad visar dokumentets textutdrag?',
-                answer: 'Textutdraget ger en inblick i dokumentets innehåll och är inte en fullständig sammanfattning.'
-            },
+                answer: 'text tex text.'            },
             {
                 question: 'Vad visar faktarutan?',
-                answer: 'Faktarutan samlar kompletterande information om dokumentet, exempelvis författare, skapelsedatum, organisationer och projektstatus.'
-            },
+                answer: 'text tex text.'            },
             {
                 question: 'Varför saknas viss dokumentinformation?',
                 answer: 'Uppgifter kan saknas i dokumentets metadata eller inte ha kunnat identifieras automatiskt.'
@@ -194,12 +186,11 @@ export const overviewHelpItems = [
         subItems: [
             {
                 question: 'Vad är skillnaden mellan identifierade och matchande taggar?',
-                answer: 'Identifierade taggar beskriver dokumentets innehåll oberoende av din sökning. Matchande taggar har bedömts vara relevanta i förhållande till din sökning.'
+              answer: 'text tex text.'
             },
             {
                 question: 'Hur fungerar taggarnas kategorier och färger?',
-                answer: 'Taggarna kategoriseras automatiskt utifrån fördefinierade begrepp och språkliga mönster. Färgerna skiljer kategorierna åt och är inspirerade av de globala målen inom Agenda 2030.'
-            }
+                answer: 'text tex text.'            }
         ]
     }
 ];
