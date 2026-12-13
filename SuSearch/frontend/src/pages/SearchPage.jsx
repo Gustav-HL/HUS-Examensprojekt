@@ -409,6 +409,7 @@ export default function SearchPage({
           )}
         </section>
 
-      </div>
+          </div>
     </main>
   );
+}

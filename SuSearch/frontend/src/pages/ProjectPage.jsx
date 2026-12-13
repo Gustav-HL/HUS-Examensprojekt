@@ -387,14 +387,7 @@ export default function ProjectPage({
                     </div>
 
                 </div>
-                {/* Displays related projects and contextual help. */}
-                <RelatedProjects
-                    projects={relatedProjects}
-                    onSelectProject={onSelectProject}
-                    helpMode={helpMode}
-                    helpHighlight={helpTextHighlight}
-                />
-
+         
             </div>
         </main>
     );
