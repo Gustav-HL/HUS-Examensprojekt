@@ -3,6 +3,7 @@ import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import { projectHelpTexts } from '../components/help/HelpTexts';
 import HelpBox from '../components/help/HelpBox';
+import OverviewHelp from '../components/help/OverviewHelp';
 import { useState, useLayoutEffect } from 'react';
 import './ProjectPage.css';
 /**
@@ -385,9 +386,18 @@ export default function ProjectPage({
                             </button>
                         </div>
                     </div>
-
                 </div>
-         
+
+                {/* Display guidance for interpreting document information. */}
+                <OverviewHelp />
+
+                {/* Display related documents. */}
+                <RelatedProjects
+                    projects={relatedProjects}
+                    onSelectProject={onSelectProject}
+                    helpMode={helpMode}
+                    helpHighlight={helpTextHighlight}
+                />
             </div>
         </main>
     );

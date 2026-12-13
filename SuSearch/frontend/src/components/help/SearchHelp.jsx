@@ -2,12 +2,12 @@ import HelpAccordion from './HelpAccordion';
 import { searchHelpItems } from './HelpTexts';
 
 /**
- * Displays getheneral info and search guidance for the system
+ * Displays general information and search guidance for the system.
  */
 export default function SearchHelp() {
     return (
         <HelpAccordion
-            title="Så fungerar SuSearch"
+            title="Hur fungerar SuSearch?"
             items={searchHelpItems}
         />
     );

@@ -8,6 +8,7 @@ import SearchResults from '../components/results/SearchResults';
 import ProjectCardSkeleton from '../components/results/ProjectCardSkeleton';
 import HelpBox from '../components/help/HelpBox';
 import { searchHelpTexts } from '../components/help/HelpTexts';
+import SearchHelp from '../components/help/SearchHelp';
 import './SearchPage.css';
 /**
  * Extracts unique keywords from a project.
@@ -368,20 +369,23 @@ export default function SearchPage({
             {!loading && hasSearched && (
               <ResultCount count={filteredResults.length} />
             )}
-          </section>
-        </div>
-
-        {/* Display loading placeholders or search results. */}
+            </section>
+          </div>
+        {/* Display general system information and search guidance. */}
+        <SearchHelp />
+        {/* Display loading placeholders or filtered search results. */}
         <section
           className="results-section"
           aria-label="Sökresultat"
         >
           {loading ? (
             <div role="status">
+              {/* Announce the loading status to screen readers. */}
               <span className="sr-only">
                 Söker efter projekt...
               </span>
 
+              {/* Display skeleton cards while search results are loading. */}
               <div className="search-results" aria-hidden="true">
                 <div className="project-list">
                   {[0, 1, 2].map((index) => (

@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
+
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import HelpToggle from './components/layout/HelpToggle';
 import FolderToggle from './components/layout/FolderToggle';
+
 import './App.css';
 
 /**
@@ -370,6 +372,8 @@ export default function App() {
         {/* Preserve search state when navigating between pages. */}
         <div hidden={selectedProject !== null}>
           <SearchPage
+            project={selectedProject}
+            onBack={handleBack}
             results={results}
             loading={isLoading}
             onSearch={handleSearch}
@@ -380,16 +384,7 @@ export default function App() {
           />
         </div>
 
-        {/* Display the selected project. */}
-        {selectedProject && (
-          <ProjectPage
-            project={selectedProject}
-            onBack={handleBack}
-            onSelectProject={handleSelectProject}
-            helpMode={helpMode}
-            onCloseHelp={handleCloseHelp}
-          />
-        )}
+    
 
       </div>
     </div>

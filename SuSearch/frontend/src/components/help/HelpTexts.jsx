@@ -21,14 +21,17 @@ export const searchHelpTexts = {
   reset:
     'reset Ta bort alla valda filter',
 
-    filter: 'filter Du kan begränsa dina sökresultat genom att välja relevanta nyckelord och dokumenttyper Du kan också ha flera filter aktiva samtidigt',
+  filter: 
+  'filter Du kan begränsa dina sökresultat genom att välja relevanta nyckelord och dokumenttyper Du kan också ha flera filter aktiva samtidigt',
 
   theme:
     'theme Växla mellan ljust och mörkt läge',
 
-  contrast: 'contrast Växla mellan standardläge och högkontrastläge.',
+  contrast: 
+  'contrast Växla mellan standardläge och högkontrastläge.',
 
-  selectedDocument: 'selectedDocument Här visas dokumentet som används som sökunderlag',
+  selectedDocument: 
+  'selectedDocument Här visas dokumentet som används som sökunderlag',
 
   close:
     'close SOMETHING',
@@ -65,9 +68,9 @@ export const searchHelpItems = [
 ];
 
 /**
- * Questions and answers for the project help accordion.
+ * Questions and answers for the overview help accordion.
  */
-export const projectHelpItems = [
+export const overviewHelpItems = [
     {
         question: 'Vad betyder dokumentets taggar?',
         answer: 'Taggarna består av automatiskt identifierade nyckelord och fraser från dokumentets innehåll.'
