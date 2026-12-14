@@ -458,9 +458,7 @@ export default function SearchPage({
               </div>
             )}
 
-            {!loading && hasSearched && (
-              <ResultCount count={filteredResults.length} />
-            )}
+            
           </section>
         </div>
 
