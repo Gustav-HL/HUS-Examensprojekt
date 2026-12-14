@@ -1,3 +1,4 @@
+import datetime
 import re
 from pathlib import Path
 from pypdf import PdfReader
@@ -9,6 +10,7 @@ from sumy.nlp.tokenizers import Tokenizer
 from sumy.nlp.stemmers import Stemmer
 from sumy.utils import get_stop_words
 from sumy.summarizers.lex_rank import LexRankSummarizer
+from datetime import datetime
 
 class MetaTextExtractor:
     def __init__(self, language = "swedish"):
@@ -83,6 +85,15 @@ class MetaTextExtractor:
             data["creator"] = metadata.author
             data["creation_date"] = metadata.created
             data["modification_date"] = metadata.modified
+
+        elif suffix == ".txt":
+            stat = path.stat()
+
+            data["title"] = path.stem
+            data["author"] = None
+            data["creator"] = None
+            data["creation_date"] = str(datetime.fromtimestamp(stat.st_ctime))
+            data["modification_date"] = str(datetime.fromtimestamp(stat.st_mtime))
 
         else:
             raise ValueError(f"'{suffix}' is not supported :(")
