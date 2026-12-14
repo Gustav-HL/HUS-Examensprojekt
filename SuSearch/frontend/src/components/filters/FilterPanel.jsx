@@ -10,16 +10,6 @@ import { searchHelpTexts } from '../help/HelpTexts';
  * Displays the available filters and selected values.
  */
 export default function FilterPanel({
-  selectedKeywords = [],      // Currently selected keywords.
-  selectedDocumentTypes = [], // Currently selected document types.
-  keywordOptions = [],        // Available keywords for filtering.
-  documentTypeOptions = [],   // Available document types for filtering.
-  onKeywordChange,            // Handles keyword selection and deselection.
-  onDocumentTypeChange,       // Handles document type selection and deselection.
-  onClearFilters,             // Resets all selected filters.
-  helpMode = false,           // Controls the visibility of help boxes.
-  helpHighlight = '',          // Applies highlight classes to selected elements.
-  
   selectedKeywords = [],
   selectedActors = [],
   selectedProjects = [],
@@ -37,7 +27,9 @@ export default function FilterPanel({
   onKeywordDisable,
   onActorDisable,
   onDocumentTypeChange,
-  onClearFilters
+  onClearFilters,
+  helpMode = false,
+  helpHighlight = '',
 }) {
   console.log('FilterPanel helpMode:', helpMode);
   return (
