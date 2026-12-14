@@ -49,7 +49,7 @@ export default function FilterPanel({
             </h2>
 
             <p className="filter-subtitle">
-              Klicka på ett nyckelord för att visa matchande sökträffar. Dubbelklicka på det för att exkludera träffar som matchar nyckelordet..
+              Klicka på ett nyckelord för att visa matchande sökträffar. Dubbelklicka på det för att exkludera träffar som matchar nyckelordet.
             </p>
             
           </div>
