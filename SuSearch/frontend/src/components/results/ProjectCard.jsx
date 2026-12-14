@@ -19,7 +19,7 @@ function LimitTextLength(text, maxLength = 500) {
 }
 
 /**
- * Displays a clickable project card with its title, creation year,
+ * Displays a clickable project card with its title, creation date,
  * description, optional area, entities, keywords and contextual help.
  *
  * @param {Object} props - Component properties.
@@ -34,9 +34,9 @@ function ProjectCard({
     searchWords = [],
     helpHighlight = ''
 }) {
-    // Extract the document creation year.
+    // Extract the document creation date.
     const year = project.creation_date
-        ? new Date(project.creation_date).getFullYear()
+        ? new Date(project.creation_date).toLocaleDateString('sv-SE')
         : null;
 
     // Extract unique matching entities and exclude search words.
@@ -76,11 +76,22 @@ function ProjectCard({
                     </p>
                 )}
 
-                <h3>{project.title}</h3>
+                <div className="flex items-center justify-between">
+                    <p
+                        className="cursor-help text-sm"
+                        title="Datum då dokumentet skapades"
+                    >
+                        Skapat: {year || 'Årtal saknas'}
+                    </p>
+                    <p
+                        className="cursor-help text-sm"
+                        title="Dokumentets författare"
+                    >
+                        {project.author || ''}
+                    </p>
+                </div>
 
-                <p className="text-sm">
-                    Skapat år: {year || 'Årtal saknas'}
-                </p>
+                <h3>{project.title}</h3>
 
                 <p className="project-card-description">
                     {LimitTextLength(project.preview_text, 500) ||
@@ -89,8 +100,8 @@ function ProjectCard({
 
                 <footer className="mt-auto shrink-0 border-t
                     border-lightgray pt-[15px]
-                    dark:border-accent/25">
-
+                    dark:border-accent/25"
+                >
                     {(entities.length > 0 || keywords.length > 0) && (
                         <div className="project-card-tags flex-1 min-w-0">
                             <ProjectTags
@@ -102,7 +113,6 @@ function ProjectCard({
                 </footer>
             </button>
 
-            {/* Displays contextual help for the highlighted project card. */}
             {helpHighlight && (
                 <HelpBox id="help-project-card" position="right">
                     {searchHelpTexts.viewProject}

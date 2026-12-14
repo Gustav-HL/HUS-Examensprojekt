@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
-
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
@@ -10,14 +9,13 @@ import FolderToggle from './components/layout/FolderToggle';
 
 import './App.css';
 
-/**
+/*
  * Main application component.
  *
  * Handles page navigation, search results, folder selection,
  * database management, accessibility settings and contextual help.
  */
 export default function App() {
-
   // Store and restore the selected theme.
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
@@ -69,7 +67,6 @@ export default function App() {
   const [showFolderModal, setShowFolderModal] = useState(
     !selectedFolder && !isPreviewMode
   );
-
   const [isScanning, setIsScanning] = useState(false);
   const [folderError, setFolderError] = useState('');
   const [scanStatus, setScanStatus] = useState('');
@@ -79,8 +76,11 @@ export default function App() {
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Controls the contextual overlay help mode.
+  // Controls contextual overlay help mode.
   const [helpMode, setHelpMode] = useState(false);
+
+  // Stores the search page's scroll position between renders.
+  const scrollPosition = useRef(0);
 
   /**
    * Activates or deactivates contextual help mode.
@@ -102,6 +102,10 @@ export default function App() {
    * @param {Object} project - Selected project data.
    */
   const handleSelectProject = (project) => {
+    if (selectedProject === null) {
+      scrollPosition.current = window.scrollY;
+    }
+
     setHelpMode(false);
     setSelectedProject(project);
   };
@@ -113,6 +117,15 @@ export default function App() {
     setHelpMode(false);
     setSelectedProject(null);
   };
+
+  // Restore the search page's scroll position when returning to it.
+  useLayoutEffect(() => {
+    if (selectedProject === null) {
+      window.scrollTo(0, scrollPosition.current);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [selectedProject]);
 
   /**
    * Opens the folder selector through pywebview
@@ -219,7 +232,6 @@ export default function App() {
           name: searchData.document.name,
           data: base64data,
         });
-
       } else if (searchData.query) {
         results = await window.pywebview.api.search_text(
           searchData.query
@@ -228,11 +240,9 @@ export default function App() {
 
       setSearchResults(mapResultsToProjects(results));
       console.log('results: ', results);
-
     } catch (error) {
       console.error('Search failed', error);
       setSearchResults([]);
-
     } finally {
       setIsLoading(false);
     }
@@ -250,11 +260,9 @@ export default function App() {
         await window.pywebview.api.show_all_documents();
 
       setSearchResults(mapResultsToProjects(results));
-
     } catch (error) {
       console.error('Failed to fetch all documents', error);
       setSearchResults([]);
-
     } finally {
       setIsLoading(false);
     }
@@ -279,7 +287,6 @@ export default function App() {
       setSearchResults([]);
       setSelectedProject(null);
       setShowFolderModal(true);
-
     } else if (response?.status === 'error') {
       setFolderError(
         response.message || 'Kunde inte återställa databasen.'
@@ -289,7 +296,6 @@ export default function App() {
 
   return (
     <div id="wrapper">
-
       {/* Display the folder setup modal when required. */}
       {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
         <FolderSetupModal
@@ -317,7 +323,6 @@ export default function App() {
         className="contents"
         inert={showFolderModal || (!selectedFolder && !isPreviewMode)}
       >
-
         {/* Shared header for SearchPage and ProjectPage. */}
         <Header
           variant={selectedProject ? 'project' : 'search'}
@@ -357,7 +362,6 @@ export default function App() {
                   className="h-5 w-5 shrink-0 object-contain
                     brightness-0 invert"
                 />
-
                 <span>Radera Data</span>
               </button>
 
@@ -369,7 +373,7 @@ export default function App() {
           }
         />
 
-               {/* Preserve search state when navigating between pages. */}
+        {/* Preserve search state when navigating between pages. */}
         <div hidden={selectedProject !== null}>
           <SearchPage
             results={results}
@@ -392,7 +396,6 @@ export default function App() {
             onCloseHelp={handleCloseHelp}
           />
         )}
-
       </div>
     </div>
   );

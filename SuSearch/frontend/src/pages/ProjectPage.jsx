@@ -1,11 +1,13 @@
 import RelatedProjects from '../components/displayProject/RelatedProjects';
+import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import { projectHelpTexts } from '../components/help/HelpTexts';
 import HelpBox from '../components/help/HelpBox';
 import OverviewHelp from '../components/help/OverviewHelp';
-import { useState, useLayoutEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import './ProjectPage.css';
+
 /**
  * Displays information about the selected project
  * and its related projects.
@@ -53,7 +55,6 @@ export default function ProjectPage({
                 return;
             }
 
-            // Retrieves element positions relative to the viewport.
             const archiveRect = archive.getBoundingClientRect();
             const boxRect = helpBox.getBoundingClientRect();
 
@@ -64,6 +65,7 @@ export default function ProjectPage({
                 y2: boxRect.top
             });
         };
+
         updateConnector();
 
         window.addEventListener('resize', updateConnector);
@@ -82,6 +84,7 @@ export default function ProjectPage({
             </main>
         );
     }
+
     /**
      * Extracts the creation date from the document metadata.
      *
@@ -123,6 +126,7 @@ export default function ProjectPage({
         'hållbar utveckling skåne',
         'hut skåne'
     ];
+
     /**
      * Extracts and ranks organisations identified through NER.
      *
@@ -181,10 +185,7 @@ export default function ProjectPage({
 
     return (
         <main className="project-page">
-
-            {/* Contextual help overlay.
-                Highlighted elements are positioned above the overlay.
-                Clicking the overlay closes contextual help mode. */}
+            {/* Contextual help overlay. Clicking it closes help mode. */}
             {helpMode && (
                 <div
                     className="fixed inset-0 z-40 bg-black/50"
@@ -211,7 +212,6 @@ export default function ProjectPage({
             )}
 
             <div className="project-page-container">
-
                 {/* Displays contextual help for the back button. */}
                 <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
                     <button
@@ -231,17 +231,19 @@ export default function ProjectPage({
                 </div>
 
                 <div className="project-page-layout">
+                    {/* Project information and document keywords. */}
+                    <div className="project-left-column">
+                        <ProjectInformation
+                            project={project}
+                            helpMode={helpMode}
+                            helpHighlight={helpTextHighlight}
+                        />
+                        <DocumentKeywords project={project} />
+                    </div>
 
-                    {/* Displays project information and contextual help. */}
-                    <ProjectInformation
-                        project={project}
-                        helpMode={helpMode}
-                        helpHighlight={helpTextHighlight}
-                    />
-
+                    {/* Project facts and file actions. */}
                     <div>
                         <aside className="project-facts">
-
                             {/* Displays contextual help for the project facts heading. */}
                             <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
                                 <h2
@@ -260,19 +262,16 @@ export default function ProjectPage({
                                 )}
                             </div>
 
-                            {/* Displays the document author. */}
                             <p>
                                 <strong>Författare:</strong>{' '}
                                 {project.author || '-'}
                             </p>
 
-                            {/* Displays the document creation date. */}
                             <p>
                                 <strong>Skapelsedatum:</strong>{' '}
                                 {getDate(project) ?? '-'}
                             </p>
 
-                            {/* Displays identified organisations and contextual help. */}
                             <p>
                                 <span
                                     className={`relative inline-block ${
@@ -298,16 +297,13 @@ export default function ProjectPage({
                                             {projectHelpTexts.organization}
                                         </HelpBox>
                                     )}
-                                </span>
-
-                                {' '}
+                                </span>{' '}
 
                                 {getOrgs(project)
                                     .map((organisation) => organisation.name)
                                     .join(', ') || '-'}
                             </p>
 
-                            {/* Displays project status and contextual help. */}
                             <p>
                                 <span
                                     className={`relative inline-block ${
@@ -317,9 +313,7 @@ export default function ProjectPage({
                                     <strong
                                         className={helpTextHighlight}
                                         aria-describedby={
-                                            helpMode
-                                                ? 'help-status'
-                                                : undefined
+                                            helpMode ? 'help-status' : undefined
                                         }
                                     >
                                         Status:
@@ -333,23 +327,18 @@ export default function ProjectPage({
                                             {projectHelpTexts.status}
                                         </HelpBox>
                                     )}
-                                </span>
-
-                                {' '}
+                                </span>{' '}
 
                                 {getStatus(project)}
                             </p>
 
-                            {/* Displays additional project facts and contextual help. */}
                             <ProjectFactCards
                                 project={project}
                                 helpMode={helpMode}
                                 helpHighlight={helpTextHighlight}
                             />
-
                         </aside>
 
-                        {/* Opens the source document or its containing folder. */}
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
                             <button
                                 type="button"
@@ -364,7 +353,6 @@ export default function ProjectPage({
                                     aria-hidden="true"
                                     className="h-6 w-6 shrink-0 object-contain brightness-0 invert"
                                 />
-
                                 <span>Öppna dokument</span>
                             </button>
 
@@ -381,17 +369,14 @@ export default function ProjectPage({
                                     aria-hidden="true"
                                     className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
                                 />
-
                                 <span>Öppna mapp</span>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                {/* Display guidance for interpreting document information. */}
                 <OverviewHelp />
 
-                {/* Display related documents. */}
                 <RelatedProjects
                     projects={relatedProjects}
                     onSelectProject={onSelectProject}
