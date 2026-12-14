@@ -72,7 +72,33 @@ export default function ProjectPage({ project, onBack }) {
                 other.name.length > org.name.length &&
                 other.name.toLowerCase().startsWith(org.name.toLowerCase())
             ))
-            .sort((a, b) => b.count - a.count);
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10);
+    }
+
+    function getPers(project, minScore = 0.9) {
+        const counts = new Map();
+
+        (project.entities ?? []).flat().forEach(e => {
+            if (e.entity_group !== 'PER' || e.score < minScore) return;
+            const name = e.word.trim();
+            const wordCount = name.split(/\s+/).length;
+            if (wordCount < 2 || wordCount > 4) return;
+            const key = name.toLowerCase();
+            const prev = counts.get(key);
+            counts.set(key, { name: prev?.name ?? name, count: (prev?.count ?? 0) + 1 });
+        });
+
+        const all = [...counts.values()];
+
+        return all
+            .filter(a => !all.some(b =>
+            b !== a &&
+            b.name.length > a.name.length &&
+            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+            ))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10);
     }
 
     const docId = project.doc_id ?? project.id;
@@ -103,13 +129,18 @@ export default function ProjectPage({ project, onBack }) {
                             </p>
 
                             <p>
-                                <strong>Skapad:</strong>{' '}
+                                <strong>Skapelsedatum:</strong>{' '}
                                 {getDate(project) ?? '-'}
                             </p>
 
                             <p>
-                                <strong>Organisation:</strong>{' '}
-                                {getOrgs(project).map(org => org.name).join(', ') || '-'}
+                                <strong>Organisationer:</strong>{' '}
+                                {getOrgs(project).map(o => o.name).join(', ') || '-'}
+                            </p>
+
+                            <p>
+                                <strong>Personer:</strong>{' '}
+                                {getPers(project).map(p => p.name).join(', ') || '-'}
                             </p>
 
                             <p>
