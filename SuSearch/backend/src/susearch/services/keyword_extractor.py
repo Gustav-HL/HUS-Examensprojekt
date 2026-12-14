@@ -25,7 +25,7 @@ STOPWORDS = {
     "vill", "dig", "jag", "vara", "finns", "gick", "varit", "namn",
     "visa", "varje", "mängder", "följas", "gärna", "kom", "tycker",
     "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång", "båda", 
-    "varför", "Flera", "kanske", "vissa", "tror", "aäaä", "tfn",
+    "varför", "Flera", "kanske", "vissa", "tror", "aäaä", "tfn", "urb", "sal",
     
     
     "ingen", "inget", "användaren", "vara", "11-16 Jenny", "bör", 
