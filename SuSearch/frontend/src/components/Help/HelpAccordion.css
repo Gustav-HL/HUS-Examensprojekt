@@ -1,0 +1,161 @@
+@reference "../../index.css";
+
+/* Help accordion */
+.help-section {
+    @apply mx-auto my-6 w-full max-w-[1150px] min-w-0 px-4;
+}
+
+.help-wrapper {
+    @apply rounded-xl bg-accent/10;
+}
+
+.help-toggle {
+    @apply flex cursor-pointer list-none items-center
+    justify-between gap-4 rounded-xl px-6 py-4
+    font-heading text-xl font-semibold text-navy
+    hover:bg-primary/5;
+}
+
+.help-toggle::-webkit-details-marker,
+.help-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Expand and collapse indicators */
+.help-toggle::after {
+    content: "+";
+    @apply shrink-0 text-2xl text-primary;
+}
+
+.help-wrapper[open] > .help-toggle::after {
+    content: "−";
+}
+
+/* Questions and answers */
+.help-content {
+    @apply border-t border-primary/10 px-4 pb-4 sm:px-6;
+}
+
+.help-item {
+    @apply py-2;
+}
+
+.help-item summary {
+    @apply flex cursor-pointer list-none items-start
+    gap-4 rounded-md px-2 py-3 font-ui
+    font-medium text-navy wrap-anywhere
+    hover:bg-primary/5;
+}
+
+.help-item summary::before {
+    content: "+";
+    @apply w-5 shrink-0 text-xl text-primary;
+}
+
+.help-item[open] > summary::before {
+    content: "−";
+}
+
+.help-answer {
+    @apply pb-4 pl-11 pr-2 font-body
+    leading-relaxed text-navy wrap-anywhere;
+}
+
+/* Keyboard navigation */
+.help-toggle:focus-visible,
+.help-item summary:focus-visible {
+    @apply outline-2 outline-offset-2 outline-secondary;
+}
+
+/* Nested help questions */
+.help-subitems {
+    @apply mt-4 border-l border-primary/20 pl-4;
+}
+
+.help-subitem {
+    @apply py-1;
+}
+
+.help-subitem > summary {
+    @apply py-2 text-sm;
+}
+
+/* Dark mode */
+@variant dark {
+    .help-wrapper {
+        @apply bg-accent/10;
+    }
+
+    .help-toggle,
+    .help-item summary,
+    .help-answer {
+        @apply text-background;
+    }
+
+    .help-toggle::after,
+    .help-item summary::before {
+        @apply text-accent;
+    }
+
+    .help-content {
+        @apply border-accent/20;
+    }
+
+    .help-toggle:hover,
+    .help-item summary:hover {
+        @apply bg-white/10;
+    }
+
+    .help-subitems {
+        @apply border-accent/30;
+    }
+}
+
+/* High contrast mode */
+:root[data-contrast="high"] .help-wrapper {
+    @apply border border-yellow-300 bg-navy;
+}
+
+:root[data-contrast="high"] .help-content {
+    @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .help-toggle,
+:root[data-contrast="high"] .help-toggle::after,
+:root[data-contrast="high"] .help-item summary,
+:root[data-contrast="high"] .help-item summary::before,
+:root[data-contrast="high"] .help-answer {
+    @apply text-xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .help-toggle:focus-visible,
+:root[data-contrast="high"] .help-item summary:focus-visible {
+    @apply outline-yellow-300;
+}
+
+:root[data-contrast="high"] .help-subitems {
+    @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .help-subitem > summary {
+    @apply text-xl text-yellow-300;
+}
+
+/* Responsive layout */
+@media (max-width: 640px) {
+    .help-toggle {
+        @apply px-4 py-3;
+    }
+
+    .help-content {
+        @apply px-3;
+    }
+
+    .help-item summary {
+        @apply gap-2;
+    }
+
+    .help-answer {
+        @apply pl-8 pr-1;
+    }
+}
