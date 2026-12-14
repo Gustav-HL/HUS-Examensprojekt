@@ -105,13 +105,12 @@ class DesktopBridge:
             results = result[0] 
         return str(Path(results))
     
-    def handle_documents(self):
-        folderP = self.select_folder()
+    def handle_documents(self, folder=None):
+        folderP = folder or self.select_folder()
         if not folderP:
             print("Canceled")
             return
-        folder_res = self.file_scanner.scan_and_track(folderP)
-        folderPath = Path(folder_res)
+        folderPath = Path(folderP).resolve()
 
         def send_status(message: str):
             self._window.evaluate_js(f"window.onScanProgress?.({json.dumps(message)})")
@@ -255,8 +254,8 @@ def main():
 
     def load_backend(window):
         data_extractor = DataExtractor()
-        file_scanner = DocumentScanner()
         database = LocalDataStorage(DB_PATH)
+        file_scanner = DocumentScanner(database)
         search_engine = SearchEngine(data_extractor, database)
 
         bridge.data_extractor = data_extractor
@@ -266,6 +265,12 @@ def main():
         bridge.is_ready = True
 
         window.evaluate_js("window.onBackendReady && window.onBackendReady()")
+        saved_folder = window.evaluate_js("localStorage.getItem('selectedFolder')")
+        if saved_folder:
+            try:
+                bridge.handle_documents(saved_folder)
+            finally:
+                window.evaluate_js("window.onScanDone && window.onScanDone()")
 
     window = webview.create_window(
         title="SuSearch",
