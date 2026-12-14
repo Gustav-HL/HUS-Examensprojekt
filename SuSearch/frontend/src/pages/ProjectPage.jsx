@@ -185,9 +185,8 @@ export default function ProjectPage({ project, onBack }) {
                     <DocumentKeywords project={project} />
                     
                 </div>
-                                <div className="project-page-layout">
-                    {/* Existing project details */}
-                </div>
+                        
+          
 
                 <OverviewHelp />
             </div>

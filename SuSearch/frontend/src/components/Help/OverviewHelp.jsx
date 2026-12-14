@@ -1,14 +1,16 @@
+
+
 import HelpAccordion from './HelpAccordion';
-import { searchHelpItems } from './HelpTexts';
+import { overviewHelpItems } from './HelpTexts';
 
 /**
- * Displays general information and search guidance for the system.
+ * Displays guidance for interpreting document information.
  */
-export default function SearchHelp() {
+export default function OverviewHelp() {
     return (
         <HelpAccordion
-            title="Hur fungerar SuSearch?"
-            items={searchHelpItems}
+            title="Så tolkar du dokumentinformationen"
+            items={overviewHelpItems}
         />
     );
 }
