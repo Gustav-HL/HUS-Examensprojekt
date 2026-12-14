@@ -1,6 +1,6 @@
 import RelatedProjects from '../components/displayProject/RelatedProjects';
 import DocumentKeywords from '../components/displayProject/DocumentKeywords';
-import ProjectFactCards from '../components/displayProject/ProjectFactCards';
+
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import { projectHelpTexts } from '../components/help/HelpTexts';
 import HelpBox from '../components/help/HelpBox';
@@ -15,7 +15,6 @@ import './ProjectPage.css';
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Selected project.
  * @param {Function} props.onBack - Returns to search results.
- * @param {Function} props.onSelectProject - Opens a related project.
  * @param {boolean} [props.helpMode=false] - Indicates if contextual help is active.
  * @param {Function} props.onCloseHelp - Closes contextual help mode.
  */
@@ -309,11 +308,6 @@ export default function ProjectPage({
                                 {getStatus(project) || '-'}
                             </p>
 
-                            <ProjectFactCards
-                                project={project}
-                                helpMode={helpMode}
-                                helpHighlight={helpTextHighlight}
-                            />
                         </aside>
 
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
@@ -354,12 +348,7 @@ export default function ProjectPage({
 
                 <OverviewHelp />
 
-                <RelatedProjects
-                    projects={relatedProjects}
-                    onSelectProject={onSelectProject}
-                    helpMode={helpMode}
-                    helpHighlight={helpTextHighlight}
-                />
+
             </div>
         </main>
     );

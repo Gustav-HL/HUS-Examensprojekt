@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import TextSearch from '../components/search/TextSearch';
 import DocumentSearch from '../components/search/DocumentSearch';
@@ -11,41 +10,54 @@ import HelpBox from '../components/help/HelpBox';
 import { searchHelpTexts } from '../components/help/HelpTexts';
 import SearchHelp from '../components/help/SearchHelp';
 import './SearchPage.css';
+
 /**
- * Extracts unique keywords from a project.
+ * Extracts unique normalized keywords from a project.
  *
  * @param {Object} project - Project data.
  * @returns {string[]} Unique normalized keywords.
  */
 function getKeywords(project) {
-  return [...new Set(
-    (project.keywords ?? [])
-      .map((item) => item.keyword)
-      .filter((keyword) => typeof keyword === 'string')
-      .map((keyword) => keyword.trim().toLowerCase())
-      .filter(Boolean)
-  )];
+  return [
+    ...new Set(
+      (project.keywords ?? [])
+        .map((item) => item?.keyword)
+        .filter((keyword) => typeof keyword === 'string')
+        .map((keyword) => keyword.trim().toLowerCase())
+        .filter(Boolean)
+    ),
+  ];
 }
+
 /**
  * Extracts people and organisations from a project.
+ *
+ * @param {Object} project - Project data.
+ * @returns {string[]} Unique normalized names.
  */
 function getActors(project) {
-  return [...new Set(
-    (project.entities ?? [])
-      .flat()
-      .filter((entity) =>
-        entity?.entity_group === 'PER' ||
-        entity?.entity_group === 'ORG'
-      )
-      .map((entity) => entity.word)
-      .filter((word) => typeof word === 'string')
-      .map((word) => word.trim().toLowerCase())
-      .filter(Boolean)
-  )];
+  return [
+    ...new Set(
+      (project.entities ?? [])
+        .flat()
+        .filter(
+          (entity) =>
+            entity?.entity_group === 'PER' ||
+            entity?.entity_group === 'ORG'
+        )
+        .map((entity) => entity.word)
+        .filter((word) => typeof word === 'string')
+        .map((word) => word.trim().toLowerCase())
+        .filter(Boolean)
+    ),
+  ];
 }
 
 /**
  * Extracts the project name from the folder structure.
+ *
+ * @param {Object} project - Project data.
+ * @returns {string} Project name.
  */
 function getProjectName(project) {
   const folders = project.folder_elements;
@@ -75,12 +87,10 @@ function getDocumentType(project) {
 
 /**
  * Main search page for SuSearch.
- * Connects text search, document search, filters,
- * project results and contextual help.
  *
  * @param {Object} props - Component properties.
- * @param {Array} props.results - Projects returned by the search.
- * @param {boolean} props.loading - Indicates if a search is loading.
+ * @param {Array} [props.results=[]] - Projects returned by the search.
+ * @param {boolean} [props.loading=false] - Indicates if a search is loading.
  * @param {Function} props.onSearch - Starts a search.
  * @param {Function} props.onShowAll - Displays all available documents.
  * @param {Function} props.onSelectProject - Opens the selected project.
@@ -94,7 +104,7 @@ export default function SearchPage({
   onShowAll,
   onSelectProject,
   helpMode = false,
-  onCloseHelp
+  onCloseHelp,
 }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [submittedSearch, setSubmittedSearch] = useState('');
@@ -107,26 +117,21 @@ export default function SearchPage({
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  // Highlight selected elements above the contextual help overlay.
   const helpHighlight = helpMode
     ? 'relative z-50 rounded-lg shadow-[0_0_8pt_#fff]'
     : '';
 
-  // Extract the submitted search phrase and individual search words.
   const searchWords = [
     submittedSearch.trim().toLowerCase(),
-    ...submittedSearch.toLowerCase().split(/\s+/)
+    ...submittedSearch.toLowerCase().split(/\s+/),
   ].filter(Boolean);
 
-  // Count actors from the ten highest ranked results.
+  // Count actors in the ten highest-ranked results.
   const actorCounts = new Map();
 
   results.slice(0, 10).forEach((project) => {
     getActors(project).forEach((actor) => {
-      actorCounts.set(
-        actor,
-        (actorCounts.get(actor) ?? 0) + 1
-      );
+      actorCounts.set(actor, (actorCounts.get(actor) ?? 0) + 1);
     });
   });
 
@@ -136,14 +141,16 @@ export default function SearchPage({
     .slice(0, 10)
     .map(([actor]) => actor);
 
-  // Count keywords from the ten highest ranked results.
+  // Count keywords in the ten highest-ranked results.
   const keywordCounts = new Map();
 
   results.slice(0, 10).forEach((project) => {
     const seen = new Set();
 
     (project.keywords ?? []).forEach((item) => {
-      if (typeof item.keyword !== 'string') return;
+      if (typeof item?.keyword !== 'string') {
+        return;
+      }
 
       const word = item.keyword.trim().toLowerCase();
 
@@ -160,7 +167,7 @@ export default function SearchPage({
 
       const current = keywordCounts.get(word) ?? {
         count: 0,
-        score: 0
+        score: 0,
       };
 
       current.count += 1;
@@ -170,42 +177,36 @@ export default function SearchPage({
     });
   });
 
-  // Rank keywords by frequency and average YAKE score.
   const keywordOptions = [...keywordCounts.entries()]
-    .sort((a, b) =>
-      b[1].count - a[1].count ||
-      a[1].score / a[1].count - b[1].score / b[1].count
+    .sort(
+      (a, b) =>
+        b[1].count - a[1].count ||
+        a[1].score / a[1].count - b[1].score / b[1].count
     )
     .slice(0, 10)
     .map(([word]) => word);
 
-  // Extract available project names.
-  const projectOptions = [...new Set(
-    results.map(getProjectName).filter(Boolean)
-  )].sort((a, b) => a.localeCompare(b, 'sv'));
+  const projectOptions = [
+    ...new Set(results.map(getProjectName).filter(Boolean)),
+  ].sort((a, b) => a.localeCompare(b, 'sv'));
 
-  // Extract available document types.
-  const documentTypeOptions = [...new Set(
-    results.map(getDocumentType).filter(Boolean)
-  )].sort();
+  const documentTypeOptions = [
+    ...new Set(results.map(getDocumentType).filter(Boolean)),
+  ].sort();
 
-  // Match selected filters and remove excluded results.
   const filteredResults = results.filter((project) => {
     const keywords = getKeywords(project);
     const actors = getActors(project);
     const projectName = getProjectName(project);
+    const documentType = getDocumentType(project);
 
     const matchesKeyword =
       selectedKeywords.length === 0 ||
-      selectedKeywords.some((keyword) =>
-        keywords.includes(keyword)
-      );
+      selectedKeywords.some((keyword) => keywords.includes(keyword));
 
     const matchesActor =
       selectedActors.length === 0 ||
-      selectedActors.some((actor) =>
-        actors.includes(actor)
-      );
+      selectedActors.some((actor) => actors.includes(actor));
 
     const matchesProject =
       selectedProjects.length === 0 ||
@@ -213,23 +214,22 @@ export default function SearchPage({
 
     const matchesDocumentType =
       selectedDocumentTypes.length === 0 ||
-      selectedDocumentTypes.includes(getDocumentType(project));
+      selectedDocumentTypes.includes(documentType);
 
-    const matchesExcludedFilter = disabledFilters.some((value) =>
-      keywords.includes(value) || actors.includes(value)
+    const matchesExcludedFilter = disabledFilters.some(
+      (value) => keywords.includes(value) || actors.includes(value)
     );
 
-    return matchesKeyword &&
+    return (
+      matchesKeyword &&
       matchesActor &&
       matchesProject &&
       matchesDocumentType &&
       !matchesExcludedFilter &&
-      !excludedProjects.includes(projectName);
+      !excludedProjects.includes(projectName)
+    );
   });
 
-  /**
-   * Selects or deselects a keyword.
-   */
   const handleKeywordChange = (keyword) => {
     setSelectedKeywords((previous) =>
       previous.includes(keyword)
@@ -238,9 +238,6 @@ export default function SearchPage({
     );
   };
 
-  /**
-   * Selects or deselects an actor.
-   */
   const handleActorChange = (actor) => {
     setSelectedActors((previous) =>
       previous.includes(actor)
@@ -249,9 +246,6 @@ export default function SearchPage({
     );
   };
 
-  /**
-   * Selects or deselects a project.
-   */
   const handleProjectChange = (project) => {
     setSelectedProjects((previous) =>
       previous.includes(project)
@@ -260,9 +254,6 @@ export default function SearchPage({
     );
   };
 
-  /**
-   * Excludes or restores a project.
-   */
   const handleProjectExclude = (project) => {
     setExcludedProjects((previous) =>
       previous.includes(project)
@@ -275,9 +266,6 @@ export default function SearchPage({
     );
   };
 
-  /**
-   * Excludes or restores a filter.
-   */
   const handleDisableFilter = (value, setSelected) => {
     setDisabledFilters((previous) =>
       previous.includes(value)
@@ -290,9 +278,6 @@ export default function SearchPage({
     );
   };
 
-  /**
-   * Selects or deselects a document type.
-   */
   const handleDocumentTypeChange = (documentType) => {
     setSelectedDocumentTypes((previous) =>
       previous.includes(documentType)
@@ -301,17 +286,15 @@ export default function SearchPage({
     );
   };
 
-  /**
-   * Resets all selected filters.
-   */
   const handleClearFilters = () => {
     setSelectedKeywords([]);
+    setSelectedActors([]);
+    setSelectedProjects([]);
+    setExcludedProjects([]);
+    setDisabledFilters([]);
     setSelectedDocumentTypes([]);
   };
 
-  /**
-   * Sends the current search values to the parent component.
-   */
   const handleSearch = (event) => {
     event?.preventDefault();
 
@@ -319,26 +302,21 @@ export default function SearchPage({
       return;
     }
 
-    if (!searchTerm.trim()) {
-      alert('OBS! Ange sökord, mening.');
+    const query = searchTerm.trim();
+
+    if (!query) {
+      alert('OBS! Ange sökord eller en mening.');
       return;
     }
 
-    setSubmittedSearch(searchTerm.trim());
+    setSubmittedSearch(query);
     setSelectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
 
-    if (onSearch) {
-      onSearch({
-        query: searchTerm.trim(),
-      });
-    }
+    onSearch?.({ query });
   };
 
-  /**
-   * Starts a document search when a file is selected.
-   */
   const handleDocumentSearch = (file) => {
     if (!file || loading) {
       return;
@@ -350,36 +328,13 @@ export default function SearchPage({
     setHasSearched(true);
     handleClearFilters();
 
-    if (onSearch) {
-      onSearch({
-        document: file
-      });
-    }
+    onSearch?.({ document: file });
   };
 
-  /**
-   * Resets all selected and excluded filters.
-   */
-  const handleClearFilters = () => {
-    setSelectedKeywords([]);
-    setSelectedActors([]);
-    setSelectedProjects([]);
-    setExcludedProjects([]);
-    setDisabledFilters([]);
-    setSelectedDocumentTypes([]);
-  };
-
-  /**
-   * Removes the selected document.
-   */
   const handleRemoveDocument = () => {
     setSelectedDocument(null);
   };
 
-  /**
-   * Clears the current search and filters
-   * and displays all available documents.
-   */
   const handleShowAllClick = () => {
     setSearchTerm('');
     setSubmittedSearch('');
@@ -387,16 +342,11 @@ export default function SearchPage({
     setHasSearched(true);
     handleClearFilters();
 
-    if (onShowAll) {
-      onShowAll();
-    }
+    onShowAll?.();
   };
 
   return (
     <main className="search-page">
-      {/* Contextual help overlay.
-          Highlighted elements are positioned above the overlay.
-          Clicking the overlay closes contextual help mode. */}
       {helpMode && (
         <div
           className="fixed inset-0 z-40 bg-black/50"
@@ -407,7 +357,6 @@ export default function SearchPage({
 
       <div className="wrap">
         <div className="searchBanner">
-
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
               Sök efter projekt
@@ -447,35 +396,20 @@ export default function SearchPage({
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m16 16 4 4" />
-                  </svg>
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16 16 4 4" />
+                </svg>
 
-                  {loading ? 'Söker...' : 'Sök'}
-                </button>
+                {loading ? 'Söker...' : 'Sök'}
+              </button>
 
-                {helpMode && (
-                  <HelpBox
-                    id="help-searchButton"
-                    position="top"
-                  >
-                    {searchHelpTexts.searchButton}
-                  </HelpBox>
-                )}
-              </div>
+              {helpMode && (
+                <HelpBox id="help-searchButton" position="top">
+                  {searchHelpTexts.searchButton}
+                </HelpBox>
+              )}
             </form>
 
-            {/* Document search and display all documents. */}
             <div className="selected-doc-container">
               <div className="folder-choice-wrapper">
                 <DocumentSearch
@@ -485,7 +419,12 @@ export default function SearchPage({
                 />
               </div>
 
-              <button className="search-submit-btn" type="button" onClick={handleShowAllClick} disabled={loading}>
+              <button
+                className="search-submit-btn"
+                type="button"
+                onClick={handleShowAllClick}
+                disabled={loading}
+              >
                 Visa alla dokument
               </button>
 
@@ -499,7 +438,6 @@ export default function SearchPage({
               )}
             </div>
 
-            {/* Display available filters after a completed search. */}
             {hasSearched && !loading && (
               <div className="filter-section">
                 <FilterPanel
@@ -534,23 +472,16 @@ export default function SearchPage({
             {!loading && hasSearched && (
               <ResultCount count={filteredResults.length} />
             )}
-            </section>
-          </div>
-        {/* Display general system information and search guidance. */}
+          </section>
+        </div>
+
         <SearchHelp />
-        {/* Display loading placeholders or filtered search results. */}
-        <section
-          className="results-section"
-          aria-label="Sökresultat"
-        >
+
+        <section className="results-section" aria-label="Sökresultat">
           {loading ? (
             <div role="status">
-              {/* Announce the loading status to screen readers. */}
-              <span className="sr-only">
-                Söker efter projekt...
-              </span>
+              <span className="sr-only">Söker efter projekt...</span>
 
-              {/* Display skeleton cards while search results are loading. */}
               <div className="search-results" aria-hidden="true">
                 <div className="project-list">
                   {[0, 1, 2].map((index) => (
@@ -569,7 +500,7 @@ export default function SearchPage({
           ) : (
             <p
               role="status"
-              className="mt-12 w-full px-2 font-bold text-center sm:px-6"
+              className="mt-12 w-full px-2 text-center font-bold sm:px-6"
             >
               {hasSearched
                 ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
@@ -577,8 +508,7 @@ export default function SearchPage({
             </p>
           )}
         </section>
-
-          </div>
+      </div>
     </main>
   );
 }
