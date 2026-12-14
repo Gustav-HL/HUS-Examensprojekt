@@ -402,16 +402,15 @@ export default function SearchPage({
                   >
                     Visa alla dokument
                   </button>
-
-                  {selectedDocument && (
+                </div>
+          
+                <div className="search-actions-right">
+        {selectedDocument && (
                     <DisplaySelectedDocumentTitle
                       file={selectedDocument}
                       onRemove={handleRemoveDocument}
                     />
                   )}
-                </div>
-
-                <div className="search-actions-right">
                   <div title="Gör matchningar med ett fullständigt dokument." className="folder-choice-wrapper">
                     <DocumentSearch onFileChange={handleDocumentSearch} />
                   </div>
