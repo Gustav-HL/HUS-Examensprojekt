@@ -251,8 +251,8 @@ class SearchEngine:
             }
             entity_doc_counts.update(all_unique_entities)
 
-        # Enable if you want to write entity statistics
-        self.write_csv(entity_doc_counts, total_docs)
+        # # Enable if you want to write entity statistics
+        # self.write_csv(entity_doc_counts, total_docs)
 
         checked_query = search_query_or_document.name == "query_text"
         raw_query_text = getattr(search_query_or_document, "raw_text", "")
@@ -289,8 +289,8 @@ class SearchEngine:
 
             ranked_results.append(self.create_results(doc_row, keyword_result, doc_ner_chunks, matched_ner, total_score, cos_score, keyword_score, ner_score))
         
-        # Enable if you want to write keyword statistics
-        self.write_csv(keyword_doc_counts, total_docs, "keyword_prevalence.csv")
+        # # Enable if you want to write keyword statistics
+        # self.write_csv(keyword_doc_counts, total_docs, "keyword_prevalence.csv")
 
         # sort by score from match
         ranked_results.sort(key=lambda item: item["score"], reverse=True)
