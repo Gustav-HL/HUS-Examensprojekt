@@ -363,6 +363,7 @@ export default function SearchPage({
 
   return (
     <main className="search-page">
+
       <div className="wrap">
         <div className="searchBanner">
 
@@ -382,52 +383,76 @@ export default function SearchPage({
             className="search-section"
             aria-labelledby="search-heading"
           >
-            <form className="search-bar" onSubmit={handleSearch}>
-              <TextSearch
-                value={searchTerm}
-                onChange={setSearchTerm}
-              />
-
-              <button
-                type="submit"
-                className="search-submit-btn"
-                disabled={loading}
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m16 16 4 4" />
-                </svg>
-                {loading ? 'Söker...' : 'Sök'}
-              </button>
-
-            </form>
-
-            <div className="selected-doc-container">
-              <div className="folder-choice-wrapper">
-                <DocumentSearch onFileChange={handleDocumentSearch} />
+            <form className="search-form" onSubmit={handleSearch}>
+              <div className="search-bar">
+                <TextSearch
+                  value={searchTerm}
+                  onChange={setSearchTerm}
+                />
               </div>
 
-              <button className="search-submit-btn" type="button" onClick={handleShowAllClick} disabled={loading}>
-                Visa alla dokument
-              </button>
+              <div className="selected-doc-container">
+                <div className="search-actions-left">
+                  <button
+                    className="search-submit-btn"
+                    type="button"
+                    onClick={handleShowAllClick}
+                    disabled={loading}
+                    title="Visa alla dokument skannade utan någon sökning eller matchning."
+                  >
+                    Visa alla dokument
+                  </button>
 
-              {selectedDocument && (
-                <DisplaySelectedDocumentTitle
-                  file={selectedDocument}
-                  onRemove={handleRemoveDocument}
-                />
-              )}
-            </div>
+                  {selectedDocument && (
+                    <DisplaySelectedDocumentTitle
+                      file={selectedDocument}
+                      onRemove={handleRemoveDocument}
+                    />
+                  )}
+                </div>
+
+                <div className="search-actions-right">
+                  <div title="Gör matchningar med ett fullständigt dokument." className="folder-choice-wrapper">
+                    <DocumentSearch onFileChange={handleDocumentSearch} />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="search-submit-btn search-submit-btn--primary"
+                    disabled={loading}
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m16 16 4 4" />
+                    </svg>
+
+                    {loading ? (
+                      <span role="status" className="inline-flex items-baseline gap-1">
+                        <span>Söker</span>
+                        <span className="inline-flex items-end space-x-0.5 pb-[1px]" aria-hidden="true">
+                          <span className="h-1 w-1 animate-bounce rounded-full bg-current [animation-delay:-0.3s]"></span>
+                          <span className="h-1 w-1 animate-bounce rounded-full bg-current [animation-delay:-0.15s]"></span>
+                          <span className="h-1 w-1 animate-bounce rounded-full bg-current"></span>
+                        </span>
+                      </span>
+                    ) : (
+                      <span>Sök</span>
+                    )}
+                  </button>
+
+                </div>
+              </div>
+            </form>
 
                         {hasSearched && !loading && (
               <div className="filter-section">
@@ -492,6 +517,6 @@ export default function SearchPage({
         </section>
 
       </div>
-    </main>
+    </main >
   );
 }

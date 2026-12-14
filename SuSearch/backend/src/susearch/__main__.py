@@ -198,6 +198,22 @@ class DesktopBridge:
         doc.name = path.name
         return self.search_engine.search(doc)
     
+    def check_for_updates(self, folder_path: str = None) -> dict:
+        if not self.is_ready:
+            return {"has_updates": False}
+
+        if not folder_path and self._window:
+            folder_path = self._window.evaluate_js("localStorage.getItem('selectedFolder')")
+
+        if not folder_path:
+            return {"has_updates": False}
+
+        changed_files = self.file_scanner.scan_and_track(folder_path)
+        return {
+            "has_updates": len(changed_files) > 0,
+            "count": len(changed_files),
+        }
+    
     def show_all_documents(self):
         if not self.is_ready:
             return []
@@ -265,12 +281,6 @@ def main():
         bridge.is_ready = True
 
         window.evaluate_js("window.onBackendReady && window.onBackendReady()")
-        saved_folder = window.evaluate_js("localStorage.getItem('selectedFolder')")
-        if saved_folder:
-            try:
-                bridge.handle_documents(saved_folder)
-            finally:
-                window.evaluate_js("window.onScanDone && window.onScanDone()")
 
     window = webview.create_window(
         title="SuSearch",

@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import KeywordFilter from './KeywordFilter';
 import DocumentTypeFilter from './DocumentTypeFilter';
 import ActiveFilters from './ActiveFilters';
@@ -27,6 +28,8 @@ export default function FilterPanel({
   onDocumentTypeChange,
   onClearFilters
 }) {
+  const [isExpanded, setIsExpanded] = useState(true);
+
   return (
     <section
       className="filter-panel"
@@ -55,65 +58,96 @@ export default function FilterPanel({
           </div>
         </div>
 
-        <button
-          className="clear-button"
-          type="button"
-          onClick={onClearFilters}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        <div className="filter-header-actions">
+          <button
+            className="clear-button"
+            type="button"
+            onClick={onClearFilters}
           >
-            <path d="M3 12a9 9 0 1 1 3 6.7" />
-            <path d="M3 4v8h8" />
-          </svg>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 1 3 6.7" />
+              <path d="M3 4v8h8" />
+            </svg>
 
-          Nollställ
-        </button>
+            Rensa alla filter
+          </button>
+
+          <button
+            className="clear-button filter-toggle-button"
+            type="button"
+            onClick={() => setIsExpanded((previous) => !previous)}
+            aria-expanded={isExpanded}
+            aria-controls="filter-options"
+          >
+            {isExpanded ? 'Dölj filter' : 'Visa filter'}
+
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d={isExpanded ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'}
+              />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <div className="filter-content">
-        <KeywordFilter
-          title="Nyckelord"
-          selectedKeywords={selectedKeywords}
-          disabledFilters={disabledFilters}
-          options={keywordOptions}
-          onChange={onKeywordChange}
-          onDisable={onKeywordDisable}
-        />
+      <div id="filter-options" hidden={!isExpanded}>
 
-        <KeywordFilter
-          title="Personer och organisationer"
-          selectedKeywords={selectedActors}
-          disabledFilters={disabledFilters}
-          options={actorOptions}
-          onChange={onActorChange}
-          onDisable={onActorDisable}
-        />
-
-        {projectOptions.length > 0 && (
+        <div className="filter-content">
           <KeywordFilter
-            title="Projekt"
-            selectedKeywords={selectedProjects}
-            disabledFilters={excludedProjects}
-            options={projectOptions}
-            onChange={onProjectChange}
-            onDisable={onProjectExclude}
+            title="Nyckelord"
+            selectedKeywords={selectedKeywords}
+            disabledFilters={disabledFilters}
+            options={keywordOptions}
+            onChange={onKeywordChange}
+            onDisable={onKeywordDisable}
           />
-        )}
 
-        <DocumentTypeFilter
-          selectedDocumentTypes={selectedDocumentTypes}
-          options={documentTypeOptions}
-          onChange={onDocumentTypeChange}
-        />
+          <KeywordFilter
+            title="Personer och organisationer"
+            selectedKeywords={selectedActors}
+            disabledFilters={disabledFilters}
+            options={actorOptions}
+            onChange={onActorChange}
+            onDisable={onActorDisable}
+          />
+
+          {projectOptions.length > 0 && (
+            <KeywordFilter
+              title="Projekt"
+              selectedKeywords={selectedProjects}
+              disabledFilters={excludedProjects}
+              options={projectOptions}
+              onChange={onProjectChange}
+              onDisable={onProjectExclude}
+            />
+          )}
+
+          <DocumentTypeFilter
+            selectedDocumentTypes={selectedDocumentTypes}
+            options={documentTypeOptions}
+            onChange={onDocumentTypeChange}
+          />
+        </div>
       </div>
 
       <ActiveFilters
