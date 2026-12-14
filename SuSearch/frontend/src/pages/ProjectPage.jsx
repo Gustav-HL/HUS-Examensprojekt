@@ -1,6 +1,7 @@
 import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
+import OverviewHelp from '../components/help/OverviewHelp';
 
 /**
  * Displays information about the selected project
@@ -182,7 +183,13 @@ export default function ProjectPage({ project, onBack }) {
                     </div>
 
                     <DocumentKeywords project={project} />
+                    
                 </div>
+                                <div className="project-page-layout">
+                    {/* Existing project details */}
+                </div>
+
+                <OverviewHelp />
             </div>
         </main>
     );
