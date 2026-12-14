@@ -229,7 +229,9 @@ export default function SearchPage({
             </h1>
 
             <p className="search-subtitle">
-              Hitta erfarenheter, metoder och material från HUT Skånes tidigare arbete.
+              Hitta information, metoder och material från tidigare arbete.
+
+
             </p>
           </header>
 
