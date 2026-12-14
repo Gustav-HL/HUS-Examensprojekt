@@ -413,7 +413,7 @@ export default function SearchPage({
                 </div>
 
                 <div className="search-actions-right">
-                  <div title="Gör matchningar med ett fullständigt dokument." className="folder-choice-wrapper">
+                  <div title="Välj ett dokument för att hitta dokument med liknande innehåll." className="folder-choice-wrapper">
                     <DocumentSearch onFileChange={handleDocumentSearch} />
                   </div>
 
