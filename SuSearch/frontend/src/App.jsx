@@ -122,6 +122,7 @@ export default function App() {
       return;
     }
 
+    setShowFolderModal(true);
     setIsScanning(true);
 
     try {
@@ -132,7 +133,6 @@ export default function App() {
         localStorage.setItem('selectedFolder', folder);
         setSearchResults([]);
         setSelectedProject(null);
-        setShowFolderModal(false);
       }
     } catch (error) {
       console.error('Failed to select folder', error);
@@ -142,7 +142,7 @@ export default function App() {
       setScanStatus('');
     }
   }
-
+  
   /**
    * Removes the selected folder from local storage.
    */
@@ -253,6 +253,7 @@ export default function App() {
           onClose={() => {
             if ((selectedFolder || isPreviewMode) && !isScanning) {
               setFolderError('');
+              setScanStatus('');
               setShowFolderModal(false);
             }
           }}
