@@ -9,6 +9,20 @@ from services.cosine_similarity import cosineSimilarityCalculator
 from services.vector_extractor import Vectorizer
 from collections import Counter
 import csv
+import time
+from functools import wraps
+from collections import Counter
+
+def timed(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"{func.__name__} tog {elapsed:.3f} sekunder")
+    return wrapper
 
 class SearchEngine:
     def __init__(self, data_extractor, database):
@@ -197,7 +211,8 @@ class SearchEngine:
             "matched_keywords": keyword_result["matched_keywords"],
             "matched_ner": matched_ner,
         }
-    
+
+    @timed
     def search(self, search_query_or_document: Document):
         """
         Match a processed query against stored documents in the database
