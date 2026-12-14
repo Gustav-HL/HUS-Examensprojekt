@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { classifyKeyword, keywordCategories } from './keywordCategories';
 
@@ -32,6 +33,12 @@ export default function DocumentKeywords({ project }) {
     categories: classifyKeyword(keyword)
   }));
 
+  // Classify matching search keywords as well.
+  const classifiedMatchedKeywords = matchedKeywords.map((keyword) => ({
+    keyword,
+    categories: classifyKeyword(keyword)
+  }));
+
   // Identify categories represented in the current document.
   const availableCategories = Object.entries(keywordCategories)
     .filter(([category]) =>
@@ -46,20 +53,58 @@ export default function DocumentKeywords({ project }) {
     item.categories.includes(selectedCategory)
   );
 
+  /**
+   * Returns styling for a keyword based on its categories.
+   * Multi-category keywords are blue under "Alla".
+   * When a category is selected, its colour is used instead.
+   */
+  const getKeywordStyle = (categories, activeCategory = 'all') => {
+    // Use blue for keywords belonging to multiple categories.
+    if (activeCategory === 'all' && categories.length > 1) {
+      return {
+        '--keyword-color': 'var(--color-primary)'
+      };
+    }
+
+    // Use the selected category or the keyword's only category.
+    const category = activeCategory === 'all'
+      ? categories[0]
+      : activeCategory;
+
+    return {
+      '--keyword-color':
+        keywordCategories[category]?.color ??
+        'var(--color-lightgray)'
+    };
+  };
+
+  // Get the display names of all matching categories.
+  const getCategoryTitle = (categories) =>
+    categories
+      .map((category) => keywordCategories[category]?.label)
+      .filter(Boolean)
+      .join(', ');
+
   return (
     <section className="document-keywords">
       <h2>Dokumentets taggar</h2>
 
       {/* Display matching keywords only when matches exist. */}
-      {matchedKeywords.length > 0 && (
+      {classifiedMatchedKeywords.length > 0 && (
         <div className="keyword-section">
           <h3 title="Nyckelord i dokumentet som matchar din sökning.">
             Matchar din sökning
           </h3>
 
           <ul className="document-keyword-list">
-            {matchedKeywords.map((keyword) => (
-              <li key={keyword}>{keyword}</li>
+            {classifiedMatchedKeywords.map(({ keyword, categories }) => (
+              <li
+                key={keyword}
+                style={getKeywordStyle(categories)}
+                title={getCategoryTitle(categories)}
+              >
+                {keyword}
+              </li>
             ))}
           </ul>
         </div>
@@ -112,28 +157,15 @@ export default function DocumentKeywords({ project }) {
         {/* Display colour-coded keywords belonging to the selected category. */}
         {filteredKeywords.length > 0 ? (
           <ul className="document-keyword-list">
-            {filteredKeywords.map(({ keyword, categories }) => {
-              // Use the selected category or the first matching category.
-              const category = selectedCategory === 'all'
-                ? categories[0]
-                : selectedCategory;
-
-              return (
-                <li
-                  key={keyword}
-                  style={{
-                    '--keyword-color':
-                      keywordCategories[category]?.color ??
-                      'var(--color-lightgray)'
-                  }}
-                  title={categories
-                    .map((category) => keywordCategories[category].label)
-                    .join(', ')}
-                >
-                  {keyword}
-                </li>
-              );
-            })}
+            {filteredKeywords.map(({ keyword, categories }) => (
+              <li
+                key={keyword}
+                style={getKeywordStyle(categories, selectedCategory)}
+                title={getCategoryTitle(categories)}
+              >
+                {keyword}
+              </li>
+            ))}
           </ul>
         ) : (
           <p>Inga taggar att visa.</p>

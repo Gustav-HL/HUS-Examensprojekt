@@ -31,6 +31,7 @@ export default function ProjectFactCards({ project = {} }) {
 
     return String(value);
   };
+  
 
   // Project facts to display.
   const facts = [

@@ -27,22 +27,27 @@
 }
 /* Keyword category colors inspired by the UN Sustainable Development Goals */
 @theme static {
-  --color-category-activities: var(--color-orange-500);
-  --color-category-methods: var(--color-sky-700);
-  --color-category-food: var(--color-yellow-500);
-  --color-category-ecosystems: var(--color-lime-600);
-  --color-category-circularity: var(--color-yellow-600);
-  --color-category-resources: var(--color-amber-500);
-  --color-category-sustainability: var(--color-green-600);
-  --color-category-organizations: var(--color-blue-900);
-  --color-category-climate: var(--color-green-800);
-  --color-category-projects: var(--color-yellow-400);
-  --color-category-networks: var(--color-cyan-600);
-  --color-category-procurement: var(--color-rose-800);
-  --color-category-target-groups: var(--color-pink-600);
-  --color-category-persons: var(--color-red-500);
-  --color-category-competencies: var(--color-red-700);
-  --color-category-other: var(--color-gray-300);
+  --color-category-activities: var(--color-orange-500);       /* orange-500, mål 9 */
+  --color-category-methods: var(--color-sky-700);             /* indigo-700 */
+  --color-category-food: var(--color-yellow-500);             /* amber-400, mål 2 */
+  --color-category-ecosystems: var(--color-lime-600);         /* green-500, mål 15 */
+  --color-category-circularity: var(--color-yellow-600);      /* yellow-600, mål 12 */
+  --color-category-resources: var(--color-amber-600);         /* sky-400, mål 6 och 14 */
+  --color-category-sustainability: var(--color-green-400);    /* emerald-400 */
+  --color-category-organizations: var(--color-blue-900);      /* blue-900, mål 17 */
+  --color-category-finance: var(--color-rose-900);            /* rose-800, mål 8 */
+  --color-category-documentation: var(--color-red-700);       /* red-700, mål 4 */
+  --color-category-outcomes: var(--color-pink-700);           /* pink-700, mål 10 */
+  --color-category-locations: var(--color-violet-600);
+  --color-category-climate: var(--color-green-800);           /* green-800, mål 13 */
+  --color-category-projects: var(--color-yellow-600);         /* orange-600 */
+  --color-category-networks: var(--color-cyan-600);           /* cyan-400 */
+  --color-category-procurement: var(--color-rose-700);        /* amber-700, mål 12 */
+  --color-category-target-groups: var(--color-pink-400);      /* rose-400, mål 5 */
+  --color-category-persons: var(--color-red-400);             /* sky-400, mål 16 */
+  --color-category-competencies: var(--color-red-800);        /* red-800, mål 4 */
+  --color-category-other: var(--color-gray-300);              /* slate-300 */
+  
 }
 
 
