@@ -10,6 +10,7 @@ import FilterPanel from '../components/filters/FilterPanel';
 import ResultCount from '../components/results/ResultCount';
 import SearchResults from '../components/results/SearchResults';
 import ProjectCardSkeleton from '../components/results/ProjectCardSkeleton';
+import SearchHelp from '../components/help/SearchHelp';
 
 import './SearchPage.css';
 
@@ -484,6 +485,7 @@ export default function SearchPage({
 
             
           </section>
+          
         </div>
 
                 {/* Search results and status */}
