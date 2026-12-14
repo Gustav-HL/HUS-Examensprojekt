@@ -7,7 +7,7 @@ Examens Projekt Malmö Universitet för Hållbar Utveckling Skåne
 cd SuSearch
 ```
 
-## Create and start local virutual enviroment
+## Create and run a local virtual enviroment
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -27,7 +27,7 @@ pip install transformers torch
 pip install sumy nltk
 ```
 
-## Install fronend packets
+## Install frontend packets
 ```powershell
 npm --prefix frontend install
 ```
