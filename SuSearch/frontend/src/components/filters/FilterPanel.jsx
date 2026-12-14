@@ -37,14 +37,7 @@ export default function FilterPanel({
     >
       <div className="filter-header">
         <div className="filter-heading-group">
-          <div className="filter-icon-container">
-            <img
-              className="filter-icon"
-              src="/images/filter.svg"
-              alt=""
-              aria-hidden="true"
-            />
-          </div>
+        
 
           <div>
             <h2 id="filter-heading" className="filter-title">
