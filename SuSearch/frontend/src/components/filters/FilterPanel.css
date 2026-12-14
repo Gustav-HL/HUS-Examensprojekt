@@ -346,3 +346,15 @@
     transform: none;
   }
 }
+/* Filter header actions */
+.filter-header-actions {
+  @apply flex flex-wrap items-center justify-end gap-2;
+}
+
+.filter-toggle-button:hover svg {
+  transform: none;
+}
+
+#filter-options[hidden] {
+  display: none;
+}
