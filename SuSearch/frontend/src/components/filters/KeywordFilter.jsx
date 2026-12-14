@@ -27,44 +27,37 @@ export default function KeywordFilter({
             const isDisabled = disabledFilters.includes(keyword);
 
             return (
-              <div
+              <button
+                type="button"
                 className={`filter-option ${isDisabled ? 'disabled-filter' : ''}`}
                 key={keyword}
+                title={isDisabled
+                  ? 'Dubbelklicka för att visa igen'
+                  : 'Dubbelklicka för att exkludera sökträffar'}
+                aria-pressed={selectedKeywords.includes(keyword) || isDisabled}
+                aria-label={`${keyword}${isDisabled ? ', exkluderad' : ''}`}
+                onClick={(event) => {
+                  if (event.detail <= 1 && !isDisabled) {
+                    onChange(keyword);
+                  }
+                }}
+                onDoubleClick={() => onDisable(keyword)}
+                onKeyDown={(event) => {
+                  if (event.shiftKey && event.key === 'Enter') {
+                    event.preventDefault();
+                    onDisable(keyword);
+                  }
+                }}
               >
-                <label className="keyword-label">
-                  <input
-                    className="filter-checkbox"
-                    type="checkbox"
-                    checked={selectedKeywords.includes(keyword)}
-                    disabled={isDisabled}
-                    onChange={() => onChange(keyword)}
-                    aria-label={`Visa dokument som matchar ${keyword}`}
-                  />
+                <span
+                  className={`filter-checkbox ${selectedKeywords.includes(keyword) ? 'filter-checked' : ''}`}
+                  aria-hidden="true"
+                />
 
-                  <span className="filter-option-text">
-                    {keyword}
-                  </span>
-                </label>
-
-                <button
-                  className="disable-filter-button"
-                  type="button"
-                  onClick={() => onDisable(keyword)}
-                  title={
-                    isDisabled
-                      ? `Sluta dölja dokument som matchar ${keyword}`
-                      : `Dölj dokument som matchar ${keyword}`
-                  }
-                  aria-label={
-                    isDisabled
-                      ? `Sluta dölja dokument som matchar ${keyword}`
-                      : `Dölj dokument som matchar ${keyword}`
-                  }
-                  aria-pressed={isDisabled}
-                >
-                  {isDisabled ? '↶' : '×'}
-                </button>
-              </div>
+                <span className="filter-option-text">
+                  {keyword}
+                </span>
+              </button>
             );
           })}
         </div>
