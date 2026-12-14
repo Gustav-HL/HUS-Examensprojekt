@@ -36,5 +36,5 @@ class DocumentScanner:
                         "full_path": full_path,
                         "modification_date": current_mod_date,
                     })
-
+                    
         return documents_to_process
