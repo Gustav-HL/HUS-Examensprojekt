@@ -14,7 +14,7 @@ export default function SearchResults({
   onSelectProject
 }) {
   if (results.length === 0) {
-    return <p>Inga projekt hittades.</p>;
+    return <p>Inga dokument hittades.</p>;
   }
 
   return (

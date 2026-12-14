@@ -52,3 +52,36 @@
 
 /* Enable dark mode using the application's existing theme toggle */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+
+/* High contrast default cursor */
+:root[data-contrast="high"],
+:root[data-contrast="high"] body {
+  cursor: url("/images/cursor-high-contrast.svg") 4 2, auto;
+}
+
+/* High contrast interactive cursor */
+:root[data-contrast="high"] button:not(:disabled),
+:root[data-contrast="high"] a[href],
+:root[data-contrast="high"] label,
+:root[data-contrast="high"] select,
+:root[data-contrast="high"] input[type="checkbox"],
+:root[data-contrast="high"] input[type="radio"],
+:root[data-contrast="high"] input[type="file"],
+:root[data-contrast="high"] [role="button"],
+:root[data-contrast="high"] .cursor-pointer,
+:root[data-contrast="high"] .filter-option,
+:root[data-contrast="high"] .filter-option *,
+:root[data-contrast="high"] .folder-icon-btn,
+:root[data-contrast="high"] .folder-icon-btn *,
+:root[data-contrast="high"] .active-filter-tag,
+:root[data-contrast="high"] .remove-filter-icon,
+:root[data-contrast="high"] .remove-document-btn {
+  cursor: url("/images/pointer-high-contrast.svg") 14 2, pointer;
+}
+
+/* Disabled controls */
+:root[data-contrast="high"] button:disabled,
+:root[data-contrast="high"] input:disabled {
+  cursor: not-allowed;
+}

@@ -1,8 +1,6 @@
 import DocumentKeywords from '../components/displayProject/DocumentKeywords';
-import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
-import { useEffect, useRef, useState } from 'react';
 
 /**
  * Displays information about the selected project
@@ -12,21 +10,23 @@ import { useEffect, useRef, useState } from 'react';
  * @param {Object} props.project - Selected project.
  * @param {Function} props.onBack - Returns to search results.
  */
-export default function ProjectPage({ 
-    project, 
-    onBack }) {
+export default function ProjectPage({ project, onBack }) {
     if (!project) {
         return (
             <main className="project-page">
-                <p>Inget projekt har valts.</p>
+                <p>Inget dokument har valts.</p>
             </main>
         );
     }
 
     function getDate(project) {
-        const d = project.creation_date;
-        if (!d || d === 'None') return null;
-        return d.split(' ')[0]; 
+        const date = project.creation_date;
+
+        if (!date || date === 'None') {
+            return null;
+        }
+
+        return date.split(' ')[0];
     }
 
     function getStatus(project) {
@@ -34,33 +34,42 @@ export default function ProjectPage({
 
         if (path.includes('avslutade')) return 'Avslutat';
         if (path.includes('pågående')) return 'Pågående';
+
         return '-';
     }
-    
-    const EXCLUDED_ORGS = ['hållbar utveckling skåne', "hut skåne"];
+
+    const excludedOrgs = ['hållbar utveckling skåne', 'hut skåne'];
 
     function getOrgs(project, minScore = 0.9) {
         const counts = new Map();
 
-        (project.entities ?? []).flat().forEach(e => {
-            if (e.entity_group !== 'ORG' || e.score < minScore) return;
+        (project.entities ?? []).flat().forEach(entity => {
+            if (entity.entity_group !== 'ORG' || entity.score < minScore) {
+                return;
+            }
 
-            const name = e.word.trim();
+            const name = entity.word.trim();
             const key = name.toLowerCase();
 
-            if (EXCLUDED_ORGS.some(ex => key.includes(ex))) return;
+            if (excludedOrgs.some(org => key.includes(org))) {
+                return;
+            }
 
-            const prev = counts.get(key);
-            counts.set(key, { name: prev?.name ?? name, count: (prev?.count ?? 0) + 1 });
+            const previous = counts.get(key);
+
+            counts.set(key, {
+                name: previous?.name ?? name,
+                count: (previous?.count ?? 0) + 1,
+            });
         });
 
-        const all = [...counts.values()];
+        const allOrgs = [...counts.values()];
 
-        return all
-            .filter(a => !all.some(b =>
-            b !== a &&
-            b.name.length > a.name.length &&
-            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+        return allOrgs
+            .filter(org => !allOrgs.some(other =>
+                other !== org &&
+                other.name.length > org.name.length &&
+                other.name.toLowerCase().startsWith(org.name.toLowerCase())
             ))
             .sort((a, b) => b.count - a.count)
             .slice(0, 10);
@@ -91,14 +100,11 @@ export default function ProjectPage({
             .slice(0, 10);
     }
 
-
     const docId = project.doc_id ?? project.id;
 
-
-      return (
+    return (
         <main className="project-page">
             <div className="project-page-container">
-
                 <button
                     type="button"
                     className="project-back-button"
@@ -108,19 +114,13 @@ export default function ProjectPage({
                 </button>
 
                 <div className="project-page-layout">
-
-                    {/* Left column: project information and document keywords */}
                     <div className="project-left-column">
-
                         <ProjectInformation project={project} />
-
-
                     </div>
 
-                    {/* Right column: project facts and file actions */}
                     <div>
                         <aside className="project-facts">
-                            <h2>Projektfakta</h2>
+                            <h2>Faktaruta</h2>
 
                             <p>
                                 <strong>Författare:</strong>{' '}
@@ -144,10 +144,10 @@ export default function ProjectPage({
 
                             <p>
                                 <strong>Status:</strong>{' '}
-                                {getStatus(project) || '-'}
+                                {getStatus(project)}
                             </p>
 
-
+                          
                         </aside>
 
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
@@ -162,7 +162,7 @@ export default function ProjectPage({
                                     aria-hidden="true"
                                     className="h-6 w-6 shrink-0 object-contain brightness-0 invert"
                                 />
-                                <span>Öppna Dokument</span>
+                                <span>Öppna dokument</span>
                             </button>
 
                             <button
@@ -176,13 +176,13 @@ export default function ProjectPage({
                                     aria-hidden="true"
                                     className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
                                 />
-                                <span>Öppna Folder</span>
+                                <span>Visa i mapp</span>
                             </button>
                         </div>
                     </div>
-                </div>
-                                        <DocumentKeywords project={project} />
 
+                    <DocumentKeywords project={project} />
+                </div>
             </div>
         </main>
     );
