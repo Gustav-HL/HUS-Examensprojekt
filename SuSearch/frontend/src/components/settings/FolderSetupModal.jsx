@@ -139,34 +139,7 @@ export default function FolderSetupModal({
                         ? `Vald mapp: ${selectedFolder}`
                         : 'Välj en mapp som ska skannas.'}
                 </p>
-                ) : scanCompleted ? (
-                    <div className="folder-modal-loading flex flex-col items-center text-center" role="status">
-                        <div className="w-full my-2">
-                            <div className="flex items-center justify-between gap-4 mb-1.5 text-sm">
-                                <span className="font-bold">Skanningen är klar!</span>
-                                <span className="font-bold">100%</span>
-                            </div>
-                            <div className="w-full bg-lightgray rounded-full h-2.5 overflow-hidden">
-                                <div className="bg-primary dark:bg-accent h-2.5 rounded-full w-full" />
-                            </div>
-                        </div>
-
-                        <span className="folder-modal-loading-info">
-                            Alla dokument är indexerade och redo att sökas i. ^_^
-                        </span>
-
-                        <div className="flex justify-center w-full mt-4">
-                            <button
-                                type="button"
-                                className="px-6 py-2 font-bold rounded bg-primary text-white hover:opacity-90 cursor-pointer"
-                                onClick={handleConfirmClose}
-                            >
-                                Klar
-                            </button>
-                        </div>
-                    </div>
-                ) : (
-                {isScanning ? (
+               {isScanning ? (
                     <div className="folder-modal-loading" role="status">
                         <div
                             className="folder-modal-spinner"
@@ -207,6 +180,32 @@ export default function FolderSetupModal({
                             {getLoadingMessage()}
                         </span>
                     </div>
+                ) : scanCompleted ? (
+                    <div className="folder-modal-loading flex flex-col items-center text-center" role="status">
+                        <div className="w-full my-2">
+                            <div className="flex items-center justify-between gap-4 mb-1.5 text-sm">
+                                <span className="font-bold">Skanningen är klar!</span>
+                                <span className="font-bold">100%</span>
+                            </div>
+                            <div className="w-full bg-lightgray rounded-full h-2.5 overflow-hidden">
+                                <div className="bg-primary dark:bg-accent h-2.5 rounded-full w-full" />
+                            </div>
+                        </div>
+
+                        <span className="folder-modal-loading-info">
+                            Alla dokument är redo att sökas i. ^_^
+                        </span>
+
+                        <div className="flex justify-center w-full mt-4">
+                            <button
+                                type="button"
+                                className="px-6 py-2 font-bold rounded bg-primary text-white hover:opacity-90 cursor-pointer"
+                                onClick={handleConfirmClose}
+                            >
+                                Klar
+                            </button>
+                        </div>
+                    </div>
                 ) : (
                     <>
                         <FolderSelector
@@ -240,7 +239,7 @@ export default function FolderSetupModal({
 
                                 <button
                                     type="button"
-                                    onClick={onClose}
+                                    onClick={handleConfirmClose}
                                 >
                                     Stäng
                                 </button>
