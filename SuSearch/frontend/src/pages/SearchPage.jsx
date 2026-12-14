@@ -225,7 +225,7 @@ export default function SearchPage({
 
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
-              Hitta Det Vi Redan Vet
+              S u S e a r c h
             </h1>
 
             <p className="search-subtitle">

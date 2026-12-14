@@ -10,7 +10,7 @@ export default function ResultCount({ count = 0, loading = false }) {
         {loading
           ? 'Letar HUT...'
           : count > 0
-            ? 'Hittad HUT!'
+            ? 'Sök Resultat!'
             : 'Inga dokument hittades'}
       </h2>
 
