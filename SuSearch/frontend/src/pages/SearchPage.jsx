@@ -407,6 +407,7 @@ export default function SearchPage({
                     <DisplaySelectedDocumentTitle
                       file={selectedDocument}
                       onRemove={handleRemoveDocument}
+                      loading={loading}
                     />
                   )}
                 </div>
