@@ -6,7 +6,7 @@ import './ProjectCard.css';
  *
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Project data to display.
- * @param {string[]} [props.project.tags] - Tags to display when the list isn't empty. 
+ * @param {string[]} [props.project.tags] - Tags to display when the list isn't empty.
  * @param {Function} props.onSelectProject - Opens the selected project.
  */
 
@@ -18,16 +18,35 @@ function LimitTextLength(text, maxLength = 500) {
     return shortText;
 }
 // function LimitProjectTagLength(tags, maxLength = 100){
-//     if (!tags || tags.length <= maxLength) 
+//     if (!tags || tags.length <= maxLength)
 //         return tags;
-
+//
 //     const shortTagsLenght = tags.split(". ").slice(3).join(". ").slice(0, maxLength);
 //     return shortTagsLenght;
 // }
 
-function ProjectCard({ project, onSelectProject }) {
-    const entities = (project.matched_ner ?? []).map((m) => m.query_keyword);
-    const keywords = (project.matched_keywords ?? []).map((m) => m.query_keyword);
+function ProjectCard({ project, onSelectProject, searchWords = [] }) {
+
+    const year = project.creation_date
+        ? new Date(project.creation_date).toLocaleDateString("sv-SE")
+        : null;
+
+    const entities = [...new Set(
+        (project.matched_ner ?? [])
+            .map((item) => item.document_keyword)
+            .filter((word) => typeof word === 'string')
+            .map((word) => word.trim())
+            .filter((word) => word && !searchWords.includes(word.toLowerCase()))
+    )].slice(0, 2);
+
+    const keywords = [...new Set(
+        [...(project.keywords ?? [])]
+            .sort((a, b) => (a.score ?? Infinity) - (b.score ?? Infinity))
+            .map((item) => item.keyword)
+            .filter((word) => typeof word === 'string')
+            .map((word) => word.trim().toLowerCase())
+            .filter((word) => word && !searchWords.includes(word))
+    )].slice(0, 5);
 
     return (
         <button className="project-card" onClick={() => onSelectProject?.(project)}>
@@ -36,6 +55,14 @@ function ProjectCard({ project, onSelectProject }) {
                     {project.area}
                 </p>
             )}
+            <div className="flex items-center justify-between">
+                <p className="text-sm cursor-help" title="Datum då dokumentet skapades">
+                    {year || 'Årtal saknas'}
+                </p>
+                <p className="text-sm cursor-help" title="Dokumentets författare">
+                    {project.author || ''}
+                </p>
+            </div>
 
             <h3>{project.title}</h3>
 

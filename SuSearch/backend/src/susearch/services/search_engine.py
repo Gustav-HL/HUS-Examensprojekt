@@ -25,7 +25,7 @@ class SearchEngine:
                 source_name (str): 
                 file_path: Either a file path or None depenting on if the search source is a File or Search with search bar
 
-            Results:
+            Returns:
                 Document: Document
         """
         yake_result = self._data_extractor._keyword_extractor.get_yake([text])
@@ -36,6 +36,7 @@ class SearchEngine:
         doc = Document(
             name=source_name,
             path=file_path if file_path else Path(source_name),
+            folder_elements=[],
             raw_text=text,
             preview_text=preview_text,
             keywords=keywords,
@@ -128,8 +129,76 @@ class SearchEngine:
             })
 
         return results
+    
+    def write_csv(self, doc_counts, total_docs, filename="ner_prevalence.csv"):
+        """ Write data to a csv file for bug and testing pusposes"""
+        with open(filename, mode="w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.writer(f)
+            writer.writerow(["entity", "doc_count", "total_docs", "prevalence_pct"])
 
-    def search(self, search_query_or_document: Document, return_amount = 30):
+            for entity, count in doc_counts.most_common():
+                prevalence_pct = round((count / total_docs) * 100, 2) if total_docs > 0 else 0.0
+                writer.writerow([entity, count, total_docs, prevalence_pct])
+
+    def cosine_score(self, search_query_or_document):
+        """Calculate the cosine similarity of search and chunks from db"""
+        chunks = self._database.get_all_chunks()
+        query_vector = torch.stack([chunk.vector for chunk in search_query_or_document.chunks])
+
+        cos_results = cosineSimilarityCalculator().calculateChunks(query_vector, chunks)
+
+        document_cos_scores = {}
+        for data in cos_results.values():
+            doc_id = data["doc_id"]
+            document_cos_scores[doc_id] = max(document_cos_scores.get(doc_id, 0.0), data["score"])
+
+        return document_cos_scores
+    
+    def score_ner(self, matcher: KeywordMatcher, query_ner, doc_ner_chunks, entity_doc_counts: Counter, total_docs: int):
+        """Score NER entities if there are any calling score_ner_chunks() else return 0 []"""
+        # check if there is NER entities in the query and the db document
+        if not query_ner or not any(doc_ner_chunks):
+            return 0.0, []
+        
+        return matcher.score_ner_chunks(query_ner, doc_ner_chunks, entity_doc_counts=entity_doc_counts, total_docs=total_docs)
+    
+    def total_score(self, cos_score, keyword_score, ner_score, has_ner_match: bool):
+        """Calculate the total score for a match"""
+        if has_ner_match:
+            score = (0.40 * cos_score) + (0.40 * keyword_score) + (0.20 * ner_score)
+        elif keyword_score > 0:
+            score = (0.45 * cos_score) + (0.55 * keyword_score)
+        else:
+            score = 0.60 * cos_score
+        return round(score, 4)
+    
+    def metadata_match():
+        pass
+
+
+    def create_results(self,doc_row, keyword_result, doc_ner_chunks, matched_ner, total_score, cos_score, keyword_score, ner_score):
+        """Gather and format the data around a matching document to be returned to frontend"""
+        metadata = doc_row.get("metadata") or {}
+
+        return{
+            "doc_id": doc_row["id"],
+            "title": doc_row["name"],
+            "file_path": doc_row["path"],
+            "folder_elements": doc_row["folder_elements"],
+            "creation_date": metadata.get("creation_date"),
+            "preview_text": doc_row.get("preview_text", ""),
+            "author": metadata.get("author"),
+            "score": total_score,
+            "keyword_score": keyword_score,
+            "ner_score": ner_score,
+            "cos_score": cos_score,
+            "keywords": keyword_result.get("keywords", []),
+            "entities": doc_ner_chunks,
+            "matched_keywords": keyword_result["matched_keywords"],
+            "matched_ner": matched_ner,
+        }
+    
+    def search(self, search_query_or_document: Document):
         """
         Match a processed query against stored documents in the database
 
@@ -141,13 +210,13 @@ class SearchEngine:
         """
 
         if not search_query_or_document:
-            return []
+            return [], []
 
         documents_from_db = self._database.get_document_data()
         ner_from_document_db = self._database.get_all_document_ner()
         
         if not documents_from_db:
-            return []
+            return [], []
 
         db_keywords_list = [
             row.get("keywords") or []
@@ -169,20 +238,7 @@ class SearchEngine:
         matcher = KeywordMatcher(db_keywords_list)
         keyword_results = matcher.match(search_query_or_document.keywords)
 
-        chunks = self._database.get_all_chunks()
-        vectorizer = self._data_extractor._vectorizer
-        query_text = [chunk.text for chunk in search_query_or_document.chunks]
-        query_vector = vectorizer.vectorize(query_text)
-
-        cos_similarity_calculator = cosineSimilarityCalculator()
-        cos_results = cos_similarity_calculator.calculateChunks(query_vector, chunks)
-
-        document_cos_scores = {}
-        for data in cos_results.values():
-            doc_id = data["doc_id"]
-            document_cos_scores[doc_id] = max(document_cos_scores.get(doc_id, 0.0), data["score"])
-
-        print("DB docs:", len(documents_from_db), "Keyword results:", len(keyword_results))
+        document_cos_scores = self.cosine_score(search_query_or_document)
 
         total_docs = len(documents_from_db)
         entity_doc_counts = Counter()
@@ -195,96 +251,49 @@ class SearchEngine:
             }
             entity_doc_counts.update(all_unique_entities)
 
-        # # Write ALL entities in the database as CSV
-        # with open("ner_prevalence.csv", mode="w", newline="", encoding="utf-8-sig") as f:
-        #     writer = csv.writer(f)
-        #     writer.writerow(["entity", "doc_count", "total_docs", "prevalence_pct"])
+        # Enable if you want to write entity statistics
+        self.write_csv(entity_doc_counts, total_docs)
 
-        #     for entity, count in entity_doc_counts.most_common():
-        #         prevalence_pct = round((count / total_docs) * 100, 2) if total_docs > 0 else 0.0
-        #         writer.writerow([entity, count, total_docs, prevalence_pct])
-
-        all_scores = []        
+        checked_query = search_query_or_document.name == "query_text"
+        raw_query_text = getattr(search_query_or_document, "raw_text", "")
         ranked_results = []
         keyword_doc_counts = Counter()
         for doc_row, keyword_result in zip(documents_from_db, keyword_results):
 
-            count_keywords = [
+            doc_ner_chunks = ner_from_document_db.get(doc_row["id"], [])
+
+            # For matching a query with metadata title, author or date if it returns ture set total score to 1 and continue
+            if checked_query and matcher.metadata_match(raw_query_text, doc_row):
+                ranked_results.append(
+                    self.create_results(doc_row, keyword_result, doc_ner_chunks, [], 1.0, 0.0, 0.0, 0.0)
+                )
+                continue
+
+            count_keywords = {
                 (keyword.get("word") or keyword.get("keyword") or "" if isinstance(keyword, dict) else str(keyword)).lower().strip()
                 for keyword in keyword_result.get("keywords", [])
                 if keyword
-            ]
-
+            }
+            
             keyword_doc_counts.update(count_keywords)
 
             cos_score = document_cos_scores.get(doc_row["id"], 0.0)
             keyword_score = keyword_result["score"]
 
-            doc_ner_chunks = ner_from_document_db.get(doc_row["id"], [])
+            ner_score, matched_ner = self.score_ner(matcher, effective_query_ner, doc_ner_chunks, entity_doc_counts, len(documents_from_db))
+            total_score = self.total_score(cos_score, keyword_score, ner_score, bool(matched_ner or (effective_query_ner and any(doc_ner_chunks))))
 
-            has_doc_ner = any(bool(chunk) for chunk in doc_ner_chunks)
-
-            entities = []
-            ner_score, matched_ner = 0.0, []
-            # check if there is NER entities in the query and the db document
-            if effective_query_ner and has_doc_ner:
-                ner_score, matched_ner = matcher.score_ner_chunks(effective_query_ner, doc_ner_chunks, entity_doc_counts=entity_doc_counts, total_docs=total_docs)
-
-            if effective_query_ner and has_doc_ner:
-                total_score = (0.40 * cos_score) + (0.40 * keyword_score) + (0.20 * ner_score)
-            
-            elif keyword_score > 0:
-                total_score = (0.45 * cos_score) + (0.55 * keyword_score)
-
-            else:
-                total_score = 0.60 * cos_score
-
-            total_score = round(total_score, 4)
-            print(doc_row["id"], total_score)
-
-            all_scores.append((doc_row["id"], total_score))
-            for doc_id, score in sorted(all_scores, key=lambda x: x[1], reverse=True):
-                print(doc_id, score)
-
+            # print(doc_row["id"], total_score)
             if total_score < 0.45:
                 continue
 
-            metadata = doc_row.get("metadata") or {}
-
-            ranked_results.append({
-                "doc_id": doc_row["id"],
-                "title": doc_row["name"],
-                "file_path": doc_row["path"],
-                "creation_date": metadata.get("creation_date"),
-                "preview_text": doc_row.get("preview_text", ""),
-                "author": metadata.get("author"),
-                "score": total_score,
-                "keyword_score": keyword_score,
-                "ner_score": ner_score,
-                "cos_score": cos_score,
-                "keywords": keyword_result.get("keywords", []),
-                "entities": doc_ner_chunks,
-                "matched_keywords": keyword_result["matched_keywords"],
-                "matched_ner": matched_ner,
-            })
-        # # Write ALL keywords in the database as CSV
-        # with open("keyword_prevalence.csv", mode="w", newline="", encoding="utf-8-sig") as f:
-        #     writer = csv.writer(f)
-        #     writer.writerow(["keyword", "doc_count", "total_docs", "prevalence_pct"])
-        #     writer.writerows(
-        #         (kw, count, total_docs, round((count / total_docs) * 100, 2) if total_docs > 0 else 0.0)
-        #         for kw, count in keyword_doc_counts.most_common()
-        #     )
+            ranked_results.append(self.create_results(doc_row, keyword_result, doc_ner_chunks, matched_ner, total_score, cos_score, keyword_score, ner_score))
+        
+        # Enable if you want to write keyword statistics
+        self.write_csv(keyword_doc_counts, total_docs, "keyword_prevalence.csv")
 
         # sort by score from match
         ranked_results.sort(key=lambda item: item["score"], reverse=True)
-        # top_results = ranked_results[]
         bottom_results = ranked_results[-5:][::-1]
-
-        # matched_doc_ids = [item["doc_id"] for item in top_results]
-        # first_chunk_text = self._database.get_first_chunk_texts(matched_doc_ids)
-
-        # for item in top_results:
-        #     item["preview_text"] = first_chunk_text.get(item["doc_id"], "")
 
         return ranked_results, bottom_results

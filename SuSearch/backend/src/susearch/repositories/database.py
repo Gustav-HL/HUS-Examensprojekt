@@ -47,6 +47,12 @@ class LocalDataStorage:
         try:
             with conn:
                 conn.execute("PRAGMA foreign_keys = ON")
+                
+                conn.execute(
+                    "DELETE FROM Documents WHERE file_path = ? AND doc_id != ?",
+                    (document_data["path"], document_data["id"]),
+                )
+
                 self.insert_document_to_db(document, conn=conn, document_data=document_data)
                 self.insert_chunks_to_db(document, conn=conn, document_data=document_data)
                 self.insert_vectors_to_db(document, conn=conn, document_data=document_data)
@@ -76,11 +82,11 @@ class LocalDataStorage:
         preview_text = document_data["preview_text"]
         metadata = document_data.get("metadata") or {}
         file_path = Path(document_data["path"])
-
+        folder_elements = document_data["folder_elements"] or {}
         # Convert the data to JSON text. 
         # ensure_ascii=False keeps Swedish characters (å, ä, ö) readable.
         keywords_json = json.dumps(keywords, ensure_ascii=False)
-
+        folder_elements_json = json.dumps(folder_elements, ensure_ascii=False)
 
         should_close = conn is None
         conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
@@ -96,6 +102,7 @@ class LocalDataStorage:
                     doc_id,
                     title,
                     file_path,
+                    folder_elements,
                     file_type,
                     author,
                     creator,
@@ -104,17 +111,18 @@ class LocalDataStorage:
                     keywords, 
                     preview_text
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     document_data["id"],
                     file_path.name,
                     document_data["path"],
+                    folder_elements_json,
                     Path(document_data["path"]).suffix,
                     metadata.get("author"),
                     metadata.get("creator"),
                     metadata.get("creation_date"),
-                    metadata.get("modification_date"),
+                    None,
                     keywords_json,
                     preview_text,
                 ),
@@ -269,10 +277,14 @@ class LocalDataStorage:
             documents = []
             
             for document_data in rows:
+                dict_folder_elements = document_data["folder_elements"]
+                folder_elements = json.loads(dict_folder_elements) if dict_folder_elements else []
+
                 document = {
                     "id": document_data["doc_id"],
                     "name": Path(document_data["file_path"]).name,
                     "path": document_data["file_path"],
+                    "folder_elements": folder_elements,
                     "keywords": json.loads(document_data["keywords"]),
                     "preview_text": document_data["preview_text"],
                     "metadata": {
@@ -550,3 +562,42 @@ class LocalDataStorage:
             )
             row = cursor.fetchone()
             return row["file_path"] if row else None
+
+    def reset_database(self) -> bool:
+        try:
+            if hasattr(self, "conn") and self.conn:
+                self.conn.close()
+
+            db_path = Path(self.DB_PATH)
+            if db_path.exists():
+                db_path.unlink()
+
+            self.create_tables()
+            return True
+        except Exception as e:
+            print(f"Error i reset_database: {e}")
+            return False
+
+    def get_file_data(self, conn=None):
+        should_close = conn is None
+        conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
+        try:
+            rows = conn.execute("SELECT file_path, modification_date FROM Documents").fetchall()
+            return {path: mod_date for path, mod_date in rows}
+        finally:
+            if should_close:
+                conn.close()
+
+    def update_mod_date(self, file_path, modification_date, conn=None):
+        should_close = conn is None
+        conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
+        try:
+            conn.execute(
+                "UPDATE Documents SET modification_date = ? WHERE file_path = ?",
+                (modification_date, str(file_path)),
+            )
+            if should_close:
+                conn.commit()
+        finally:
+            if should_close:
+                conn.close()

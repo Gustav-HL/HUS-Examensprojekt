@@ -1,8 +1,8 @@
-
-import RelatedProjects from '../components/displayProject/RelatedProjects';
+import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Displays information about the selected project
@@ -11,14 +11,10 @@ import './ProjectPage.css';
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Selected project.
  * @param {Function} props.onBack - Returns to search results.
- * @param {Function} props.onSelectProject - Opens a related project.
  */
-export default function ProjectPage({
-    project,
-    onBack,
-    onSelectProject
-}) {
-    console.log(project)
+export default function ProjectPage({ 
+    project, 
+    onBack }) {
     if (!project) {
         return (
             <main className="project-page">
@@ -27,13 +23,53 @@ export default function ProjectPage({
         );
     }
 
-    // Get related projects from project data.
-    const relatedProjects =
-        project.related_projects ?? project.relatedProjects ?? [];
+    function getDate(project) {
+        const d = project.creation_date;
+        if (!d || d === 'None') return null;
+        return d.split(' ')[0]; 
+    }
+
+    function getStatus(project) {
+        const path = String(project.file_path ?? '').toLowerCase();
+
+        if (path.includes('avslutade')) return 'Avslutat';
+        if (path.includes('pågående')) return 'Pågående';
+        return '-';
+    }
+    
+    const EXCLUDED_ORGS = ['hållbar utveckling skåne', "hut skåne"];
+
+    function getOrgs(project, minScore = 0.9) {
+        const counts = new Map();
+
+        (project.entities ?? []).flat().forEach(e => {
+            if (e.entity_group !== 'ORG' || e.score < minScore) return;
+
+            const name = e.word.trim();
+            const key = name.toLowerCase();
+
+            if (EXCLUDED_ORGS.some(ex => key.includes(ex))) return;
+
+            const prev = counts.get(key);
+            counts.set(key, { name: prev?.name ?? name, count: (prev?.count ?? 0) + 1 });
+        });
+
+        const all = [...counts.values()];
+
+        return all
+            .filter(a => !all.some(b =>
+            b !== a &&
+            b.name.length > a.name.length &&
+            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+            ))
+            .sort((a, b) => b.count - a.count)
+    }
+
+
     const docId = project.doc_id ?? project.id;
 
 
-    return (
+      return (
         <main className="project-page">
             <div className="project-page-container">
 
@@ -47,30 +83,42 @@ export default function ProjectPage({
 
                 <div className="project-page-layout">
 
-                    <ProjectInformation project={project} />
+                    {/* Left column: project information and document keywords */}
+                    <div className="project-left-column">
+
+                        <ProjectInformation project={project} />
+
+
+                    </div>
+
+                    {/* Right column: project facts and file actions */}
                     <div>
                         <aside className="project-facts">
                             <h2>Projektfakta</h2>
 
                             <p>
-                                <strong>Organisation:</strong>{' '}
-                                {project.organization || '-'}
+                                <strong>Author:</strong>{' '}
+                                {project.author || '-'}
                             </p>
 
                             <p>
-                                <strong>Plats:</strong>{' '}
-                                {project.location || '-'}
+                                <strong>Creation date:</strong>{' '}
+                                {getDate(project) ?? '-'}
+                            </p>
+
+                            <p>
+                                <strong>Organisation:</strong>{' '}
+                                {getOrgs(project).map(o => o.name).join(', ') || '-'}
                             </p>
 
                             <p>
                                 <strong>Status:</strong>{' '}
-                                {project.status || '-'}
+                                {getStatus(project) || '-'}
                             </p>
 
-                            {/* Display additional project facts */}
-                            <ProjectFactCards project={project} />
 
                         </aside>
+
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
                             <button
                                 type="button"
@@ -102,12 +150,7 @@ export default function ProjectPage({
                         </div>
                     </div>
                 </div>
-
-                {/* Display related projects */}
-                <RelatedProjects
-                    projects={relatedProjects}
-                    onSelectProject={onSelectProject}
-                />
+                                        <DocumentKeywords project={project} />
 
             </div>
         </main>
