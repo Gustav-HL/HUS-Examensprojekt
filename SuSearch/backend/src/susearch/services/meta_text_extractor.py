@@ -24,6 +24,19 @@ class MetaTextExtractor:
         self.stemmer = Stemmer(language)
         self.stop_words = get_stop_words(language)
 
+    def clean_text(self, text) -> str:
+        """Remove unnecessary characters, icons or custom fonts from text.
+        
+            Args:
+                text(str): The raw text extracted from document.
+            Reutrns:
+                (str): The same text with characters removed.
+        """
+        text = re.sub(r"[\uE000-\uF8FF]", "", text)
+        text = re.sub(r"[ \t]{2,}", " ", text)
+        
+        return text.strip()
+    
     def extract_text(self, path) -> str:
         path = Path(path)
 
@@ -31,17 +44,17 @@ class MetaTextExtractor:
 
         if suffix == ".pdf":
             reader = PdfReader(path)
-            return "\n".join(page.extract_text() or " " for page in reader.pages)
-
-        if suffix == ".docx":
+            text = "\n".join(page.extract_text() or " " for page in reader.pages)
+        elif suffix == ".docx":
             document = Document(str(path))
-            return "\n".join(paragraph.text for paragraph in document.paragraphs)
-
-        if suffix == ".txt":
+            text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+        elif suffix == ".txt":
             with open(path, "r", encoding="utf-8") as file:
-                return file.read()
+                text = file.read()
+        else:
+            raise ValueError(f"'{suffix}' is not supported :(")
 
-        raise ValueError(f"'{suffix}' is not supported :(")
+        return self.clean_text(text)
 
     def extract_metadata(self, path) -> dict:
         path = Path(path)

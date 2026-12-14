@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
 import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
@@ -10,7 +10,7 @@ import FolderToggle from './components/layout/FolderToggle';
 import { use } from 'react';
 
 
-/**
+/*
  * Main application component.
  * Handles page navigation, search results,
  * folder selection and backend testing.
@@ -62,20 +62,52 @@ export default function App() {
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
+  /* 
+   * Stores the scroll position of the search page. 
+   * useRef is a React hook that stores a value between renders, 
+   * without causing a new render when the value changes.
+   * Start-value is 0, which represents the top of the page.
+   */
+  const scrollPosition = useRef(0);
+
   const [scanStatus, setScanStatus] = useState('');
-  /**
+  /*
    * Opens the selected project.
    */
   const handleSelectProject = (project) => {
+    
+    /* Saves the current scroll position when leaving the search page, 
+     * to open a project.
+     */
+    if (selectedProject === null) {
+      scrollPosition.current = window.scrollY;
+      console.log("Current scroll position:", scrollPosition.current);
+    }
+
     setSelectedProject(project);
   };
 
-  /**
+  /*
    * Returns to the search results.
    */
   const handleBack = () => {
     setSelectedProject(null);
   };
+
+  /* 
+   * Restores the saved scroll position when the user returns to the search page.
+   * Scrolls to the top of the page when the user opens a project.
+   * useLayoutEffect is a hook used to restore the saved scroll position 
+   * before updated page is displayed to the user.
+   */
+  useLayoutEffect(() => {
+      if (selectedProject === null) {
+        window.scrollTo(0, scrollPosition.current);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }, [selectedProject]
+  );
 
   /**
    * Opens the folder selector through pywebview.
@@ -122,7 +154,7 @@ export default function App() {
     setShowFolderModal(true);
   }
 
-  /**
+  /*
    * Sends a document or text query to the backend.
    * Stores the returned search results in state.
    */
@@ -291,7 +323,6 @@ export default function App() {
           <ProjectPage
             project={selectedProject}
             onBack={handleBack}
-            onSelectProject={handleSelectProject}
           />
         )}
 
