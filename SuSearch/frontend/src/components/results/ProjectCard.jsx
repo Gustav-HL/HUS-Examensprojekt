@@ -32,6 +32,8 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
         ? valid_date.toLocaleDateString("sv-SE")
         : "";
 
+    const proj = project.folder_elements?.[0]?.trim() || null;
+
     const entities = [...new Set(
         (project.matched_ner ?? [])
             .map((item) => item.document_keyword)
@@ -66,7 +68,11 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
             </div>
 
             <h3 title="Dokumentets filnamn">{project.title}</h3>
-
+            {proj && (
+            <h4 className="project-card-project-header">
+                {proj}
+            </h4>
+            )}
             <p className="project-card-description">
                 {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
             </p>
