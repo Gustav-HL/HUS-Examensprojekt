@@ -52,28 +52,7 @@ export default function FilterPanel({
         </div>
 
         <div className="filter-header-actions">
-          <button
-            className="clear-button"
-            type="button"
-            onClick={onClearFilters}
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 12a9 9 0 1 1 3 6.7" />
-              <path d="M3 4v8h8" />
-            </svg>
-
-            Rensa alla filter
-          </button>
+        
 
           <button
             className="clear-button filter-toggle-button"
@@ -141,22 +120,25 @@ export default function FilterPanel({
             onChange={onDocumentTypeChange}
           />
         </div>
+        
       </div>
 
-      <ActiveFilters
-        selectedKeywords={selectedKeywords}
-        selectedActors={selectedActors}
-        selectedProjects={selectedProjects}
-        disabledFilters={[
-          ...disabledFilters,
-          ...excludedProjects.map((project) => `Projekt: ${project}`)
-        ]}
-        selectedDocumentTypes={selectedDocumentTypes}
-        onKeywordRemove={onKeywordChange}
-        onActorRemove={onActorChange}
-        onProjectRemove={onProjectChange}
-        onDocumentTypeRemove={onDocumentTypeChange}
-      />
+     <ActiveFilters
+  selectedKeywords={selectedKeywords}
+  selectedActors={selectedActors}
+  selectedProjects={selectedProjects}
+  disabledFilters={[
+    ...disabledFilters,
+    ...excludedProjects.map((project) => `Projekt: ${project}`)
+  ]}
+  selectedDocumentTypes={selectedDocumentTypes}
+  onKeywordRemove={onKeywordChange}
+  onActorRemove={onActorChange}
+  onProjectRemove={onProjectChange}
+  onDocumentTypeRemove={onDocumentTypeChange}
+  onClearFilters={onClearFilters}
+/>
+      
     </section>
   );
 }
