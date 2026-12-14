@@ -15,45 +15,37 @@ class FileProcessor:
         self.database = database
         self.status_report = status_report
         self.meta_text_extractor = MetaTextExtractor()
-        
+
         
     def process_all_documents(self):
-        folder_data = self.document_scanner.fetch_data()
-        files = folder_data.get("files", {})
+        files = self.document_scanner.scan_and_track(self.folder)
         total = len(files)
 
-        for i, (file_path, file_info) in enumerate(files.items(), start=1):
-            if not file_info['name'].endswith(('.pdf', '.docx', '.txt')) or not file_path.endswith(('.pdf', '.docx', '.txt')):
+        for i, file_info in enumerate(files, start=1):
+            if not file_info['name'].endswith(('.pdf', '.docx', '.txt')):
                 continue
 
             if file_info['name'].startswith(('.', '_')):
                 print(f"\nIgnore {file_info['name']}")
                 continue
-            
+
             name = file_info["name"]
-            file_full_path = self.folder / file_path
-            
             try:
-                print(f"\nName: {file_info['name']}")
-                
-                with open(file_explorer_path/"services/file_tracker.json", "r", encoding="utf-8") as file:
-                    data = json.load(file)
-
-                    file_record = data.get("files", {}).get(file_path, {})
-
-                if file_record.get("state") is not True:
-                     print(f"Skipping {file_info['name']}")
-                     continue
+                print(f"\nName: {name}")
                 if self.status_report:
-                    self.status_report(f"Skannar fil: {i}/{total}\n{Path(file_path).name}")
+                    self.status_report(f"Skannar fil: {i}/{total}\n{name}")
 
-                self.process_document(name, file_full_path)
+                self.process_document(name, file_info["full_path"])
+
+                self.database.update_mod_date(
+                    file_info["full_path"], file_info["modification_date"]
+                )
 
                 if self.status_report:
                     self.status_report(f"Done with {name}")
-                
             except Exception as e:
                 print(f"Error processing file {name}: {e}")
+
 
     def process_document(self, name: str, folder: str ):
         raw_text = self.meta_text_extractor.extract_text(folder)
