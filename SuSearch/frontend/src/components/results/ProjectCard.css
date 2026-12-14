@@ -11,7 +11,9 @@
          shadow-md transition-all duration-200 ease-out
          ;
 }
-
+.project-card-project-header {
+  @apply m-0 text-[1.05rem] font-bold text-emerald-600;
+}
 /* Project area */
 .project-card-area {
   @apply m-0 text-[0.78rem] font-semibold

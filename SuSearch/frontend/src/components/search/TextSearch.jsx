@@ -10,16 +10,16 @@ export default function TextSearch({ value, onChange, loading = false }) {
     };
 
     return (
-            <textarea
-                id="searchText"
-                className="text-search-input"
-                type="search"
-                placeholder="Skriv din sökning här ..."
-                aria-label="Sök efter projekt"
-                value={value}
-                onChange={(event) => onChange(event.target.value)}
-                onKeyDown={handleKeyDown}
-            />
-      
+        <textarea
+            id="searchText"
+            className="text-search-input"
+            type="search"
+            placeholder="Skriv din sökning här det kan vara ett par ord eller kopiera in fullständig text..."
+            aria-label="Sök efter projekt"
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={handleKeyDown}
+        />
+
     );
 }
