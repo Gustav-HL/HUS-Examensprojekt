@@ -1,8 +1,8 @@
-
-import RelatedProjects from '../components/displayProject/RelatedProjects';
+import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Displays information about the selected project
@@ -11,14 +11,10 @@ import './ProjectPage.css';
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Selected project.
  * @param {Function} props.onBack - Returns to search results.
- * @param {Function} props.onSelectProject - Opens a related project.
  */
-export default function ProjectPage({
-    project,
-    onBack,
-    onSelectProject
-}) {
-    console.log(project)
+export default function ProjectPage({ 
+    project, 
+    onBack }) {
     if (!project) {
         return (
             <main className="project-page">
@@ -69,13 +65,11 @@ export default function ProjectPage({
             .sort((a, b) => b.count - a.count)
     }
 
-    // Get related projects from project data.
-    const relatedProjects =
-        project.related_projects ?? project.relatedProjects ?? [];
+
     const docId = project.doc_id ?? project.id;
 
 
-    return (
+      return (
         <main className="project-page">
             <div className="project-page-container">
 
@@ -89,7 +83,15 @@ export default function ProjectPage({
 
                 <div className="project-page-layout">
 
-                    <ProjectInformation project={project} />
+                    {/* Left column: project information and document keywords */}
+                    <div className="project-left-column">
+
+                        <ProjectInformation project={project} />
+
+
+                    </div>
+
+                    {/* Right column: project facts and file actions */}
                     <div>
                         <aside className="project-facts">
                             <h2>Projektfakta</h2>
@@ -114,10 +116,9 @@ export default function ProjectPage({
                                 {getStatus(project) || '-'}
                             </p>
 
-                            {/* Display additional project facts */}
-                            <ProjectFactCards project={project} />
 
                         </aside>
+
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
                             <button
                                 type="button"
@@ -149,12 +150,7 @@ export default function ProjectPage({
                         </div>
                     </div>
                 </div>
-
-                {/* Display related projects */}
-                <RelatedProjects
-                    projects={relatedProjects}
-                    onSelectProject={onSelectProject}
-                />
+                                        <DocumentKeywords project={project} />
 
             </div>
         </main>

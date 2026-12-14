@@ -110,31 +110,6 @@ export default function FilterPanel({
       </div>
 
       <div id="filter-options" hidden={!isExpanded}>
-        <div className="filter-legend">
-          <span className="filter-legend-item">
-            <span
-              className="legend-symbol legend-check"
-              aria-hidden="true"
-            >
-              ✓
-            </span>
-            Visa matchande dokument
-          </span>
-
-          <span className="filter-legend-item">
-            <span className="legend-symbol" aria-hidden="true">
-              ×
-            </span>
-            Dölj matchande dokument
-          </span>
-
-          <span className="filter-legend-item">
-            <span className="legend-symbol" aria-hidden="true">
-              ↶
-            </span>
-            Sluta dölja
-          </span>
-        </div>
 
         <div className="filter-content">
           <KeywordFilter
