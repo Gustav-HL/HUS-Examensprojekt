@@ -53,6 +53,33 @@
   outline-offset: 2px;
 }
 
+/* Category-coloured keyword tags */
+.project-card-tags li[style*="--keyword-color"] {
+  background-color: color-mix(
+    in srgb, var(--keyword-color) 25%, white
+  );
+
+  border-color: color-mix(
+    in srgb, var(--keyword-color) 40%, white
+  );
+}
+
+:root[data-theme="dark"] .project-card-tags li[style*="--keyword-color"] {
+  background-color: color-mix(
+    in srgb, var(--keyword-color) 30%, var(--color-navy)
+  );
+
+  border-color: color-mix(
+    in srgb, var(--keyword-color) 50%, var(--color-navy)
+  );
+}
+
+:root[data-contrast="high"] .project-card-tags li[style*="--keyword-color"] {
+  background-color: var(--color-navy);
+  border-color: var(--color-yellow-300);
+  color: var(--color-yellow-300);
+}
+
 /* Dark mode card */
 :root[data-theme="dark"] .project-card {
   @apply border-accent/30
