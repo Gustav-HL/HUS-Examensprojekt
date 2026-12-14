@@ -8,12 +8,70 @@ import platform
 import subprocess
 from pathlib import Path
 
-from services.file_scanner import DocumentScanner
-from services.search_engine import SearchEngine
-from repositories.database import LocalDataStorage
-from services.file_processor import FileProcessor
-from services.data_extractor import DataExtractor
+# Words that will be excluded by YAKE in keyword generation
+STOPWORDS = {
+    "och", "att", "det", "som", "för", "med", "till", "den", "samt",
+    "ska", "skall", "kan", "har", "hade", "var", "är", "ett", "en",
+    "på", "av", "om", "men", "inte", "eller", "från", "vid", "inom",
+    "över", "under", "genom", "mellan", "mot", "hos", "ut", "upp",
+    "sig", "sin", "sitt", "sina", "vi", "ni", "de", "dem", "deras",
+    "vår", "vårt", "våra", "denna", "detta", "dessa", "här", "där",
+    "när", "hur", "vad", "vilken", "vilket", "vilka", "alla", "andra",
+    "olika", "även", "också", "dock", "bara", "mer", "mest", "mycket",
+    "oss", "vem", "stad", "skåne", "region", "gäller", "dokument",
+    "orginal", "dokumentid", "gällande", "projekt", "ange", "gör",
+    "medel", "version", "projektet", "göra", "dagen", "bra", "idag",
+    "dig", "saker", "nej", "man", "kommer", "går", "välkommen", "bli",
+    "vill", "dig", "jag", "vara", "finns", "gick", "varit", "namn",
+    "visa", "varje", "mängder", "följas", "gärna", "kom", "tycker",
+    "ofta", "utan", "får", "ser", "vara", "han", "hon", "gång", "båda", 
+    "varför", "Flera", "kanske", "vissa", "tror", "aäaä", "tfn",
+    
+    
+    "ingen", "inget", "användaren", "vara", "11-16 Jenny", "bör", 
+    "sådan", "sådant", "sådana", "finns", "man", "kommer", "går", 
+    "samma", "själv", "själva", "jag", "gör", "göra", "ab" ,"ö", 
+    "många", "efter", "minska", "bakom", "allt", "enligt", "ökad", 
+    "någon", "något", "Aster kommer", "några", "ingen", "inget", "inga", 
+    "två", "Lagras elektroniskt", "sådan", "sådant", "sådana", "samma", 
+    "själv", "själva", "vilja", "csr dark", "csr light", "csr medi", 
+    "csr-färger lidl", "bildens innehållsområde", "24096-001 hållbar",  
+    "eftersom", "därför", "alltså", "både", "bland", "annat", "datum", 
+    "Användaren ansvarar", "hej", "sista", "ovan", "nedan", "följande", 
+    "entré", "användaren", "fler", "min", "mitt", "medlem frånvarande", 
+    "din", "dina", "fram", "hemsida", "ner", "osv", "fått", "blir", 
+    "tar", "skulle", "senare", "projektnamn", "projektägare", "eftersom", 
+    "antalet", "blir", "kunna", "sätt", "exempel", "skulle", "använda", 
+    "använder", "dela", "inkl", "sek", "moms", "malmö Anna", "era svar",
+    "foto", "kompensations", "deltagare", "deltagarna", "deltagarnas", 
+    "fem", "foto", "kompensations", "fanns", "finnas", "layout",
+    "28-29 maj", "beslutsdatum 2022-01076", "bilaga", "bilagor", 
+    "bilagan", "bilagorna", "232100-0255 läs", "fax", 
+    "använder", "sida", "äs förordet", "yrkesroll e-post", "läs förordet", 
+    "brödtext", "måste förstå", "demand helena", "skriver angående", 
+    "11:14 del", "dmk", "liv innebär", "aldrig tidigare", "bör", "obs", 
+    "tipsar aldrig", "vet", "besök kom.com", "gate", "xxx", "läs",
+    "steg", "text", "tid", "era", "procent", "torsdag", "ton", "rad",
+    "boka datumet", "www faktura", "a-pris belopp", "rubrik",
+    "underrubrik", "avseende", "anser", "anser angående", "figur", 
 
+
+    "and", "the", "for", "with", "that", "this", "from", "are", "was",
+    "were", "been", "have", "has", "had", "will", "would", "could",
+    "should", "can", "may", "might", "not", "but", "what", "all",
+    "when", "where", "which", "who", "how", "why", "into", "than",
+    "then", "there", "their", "they", "them", "these", "those", "its",
+    "our", "your", "more", "most", "other", "some", "such", "only",
+    "also", "very", "just", "about", "over", "after", "before", "between",
+    "eur", "due",
+    
+    "you", "now", "a", "an", "of", "to", "in", "on", "at", "by", "day", 
+    "one", "use", "make", "is", "it", "as", "be", "or", "if", "south", 
+    "public", "page", "need", "needs", "specify", "please", "copyright", 
+    "2021:18 layout", 
+    
+    
+}
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
 

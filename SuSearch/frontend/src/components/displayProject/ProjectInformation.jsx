@@ -14,20 +14,9 @@ export default function ProjectInformation({ project }) {
          : null;
 
     return (
-        <section className="min-w-0 space-y-6">
+       <section className="project-main min-w-0 space-y-6">
 
-            {/* Project area or theme. */}
-            {project.area && (
-                <p className="
-                    font-ui text-xs font-bold uppercase
-                    tracking-wider text-secondary
-                    wrap-anywhere dark:text-accent
-                ">
-                    {project.area}
-                </p>
-            )}
-
-            {/* Responsive project title. */}
+            {/* Responsive dokument title. */}
             <h1 className="
                 font-heading text-3xl font-bold leading-tight
                 text-primary wrap-anywhere
@@ -40,13 +29,13 @@ export default function ProjectInformation({ project }) {
              {year || 'Årtal saknas'}
             </p>
 
-            {/* Project description. */}
+            {/* dokument description. */}
             <div className="space-y-3">
                 <h2 className="
                     font-heading text-2xl font-bold
                     text-primary dark:text-accent
                 ">
-                    Om projektet
+                    Utdrag från dokument
                 </h2>
 
                 <p className="

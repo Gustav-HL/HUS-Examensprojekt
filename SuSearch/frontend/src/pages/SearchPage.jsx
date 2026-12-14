@@ -369,11 +369,13 @@ export default function SearchPage({
 
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
-              Sök efter projekt.
+              SuSearch
             </h1>
 
             <p className="search-subtitle">
-              Hitta information, metoder och erfarenheter från tidigare projekt.
+              Hitta information, metoder och material från tidigare arbete.
+
+
             </p>
           </header>
 
@@ -452,7 +454,7 @@ export default function SearchPage({
               </div>
             </form>
 
-            {hasSearched && !loading && (
+                        {hasSearched && !loading && (
               <div className="filter-section">
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
@@ -481,30 +483,28 @@ export default function SearchPage({
               </div>
             )}
 
-            {!loading && hasSearched && (
-              <ResultCount count={filteredResults.length} />
-            )}
+            
           </section>
         </div>
 
+                {/* Search results and status */}
         <section
           className="results-section"
-          aria-labelledby="results-heading"
+          aria-label="Sökresultat"
         >
+          {(hasSearched || loading) && (
+            <ResultCount
+              count={filteredResults.length}
+              loading={loading}
+            />
+          )}
 
           {loading ? (
-            <div role="status">
-
-              <span className="sr-only">
-                Söker efter projekt...
-              </span>
-
-              <div className="search-results" aria-hidden="true">
-                <div className="project-list">
-                  {[0, 1, 2].map((index) => (
-                    <ProjectCardSkeleton key={index} />
-                  ))}
-                </div>
+            <div className="search-results" aria-hidden="true">
+              <div className="project-list">
+                {[0, 1, 2].map((index) => (
+                  <ProjectCardSkeleton key={index} />
+                ))}
               </div>
             </div>
           ) : filteredResults.length > 0 ? (
@@ -513,13 +513,7 @@ export default function SearchPage({
               searchWords={searchWords}
               onSelectProject={onSelectProject}
             />
-          ) : (
-            <p role="status" className="mt-12 w-full px-2 font-bold text-center sm:px-6">
-              {hasSearched
-                ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
-                : ' '}
-            </p>
-          )}
+          ) : null}
         </section>
 
       </div>

@@ -145,8 +145,8 @@ export default function FolderSetupModal({
                 </div>
                 <p id="folder-modal-description" className="text-center">
                     {selectedFolder
-                        ? `Vald mapp: ${selectedFolder}`
-                        : 'Välj en mapp som ska skannas.'}
+                        ? `Aktuell sökmapp: ${selectedFolder}`
+                        : 'Välj vilken mapp SuSearch ska söka efter dokument i.'}
                 </p>
 
                 {isScanning ? (
@@ -236,7 +236,7 @@ export default function FolderSetupModal({
                         />
                         {isPreviewMode && (
                             <p>
-                                Mappval är endast tillgängligt i desktopappen.
+                                Val av sökmapp är endast tillgängligt i skrivbordsapplikationen.
                             </p>
                         )}
 
@@ -254,7 +254,7 @@ export default function FolderSetupModal({
                                         className="folder-modal-remove"
                                         onClick={onRemoveFolder}
                                     >
-                                        Ta bort mapp
+                                        Ta bort sökmapp
                                     </button>
                                 )}
 

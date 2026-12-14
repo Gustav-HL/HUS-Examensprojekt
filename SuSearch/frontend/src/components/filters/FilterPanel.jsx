@@ -52,8 +52,9 @@ export default function FilterPanel({
             </h2>
 
             <p className="filter-subtitle">
-              Anpassa vilka dokument du vill se.
+              Klicka på ett nyckelord för att visa matchande sökträffar. Dubbelklicka på det för att exkludera träffar som matchar nyckelordet.
             </p>
+            
           </div>
         </div>
 
