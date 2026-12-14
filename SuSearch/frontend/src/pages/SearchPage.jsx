@@ -225,7 +225,7 @@ export default function SearchPage({
 
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
-              S u S e a r c h
+              SuSearch
             </h1>
 
             <p className="search-subtitle">
