@@ -1,3 +1,4 @@
+
 import KeywordFilter from './KeywordFilter';
 import DocumentTypeFilter from './DocumentTypeFilter';
 import ActiveFilters from './ActiveFilters';
@@ -17,8 +18,26 @@ export default function FilterPanel({
   onDocumentTypeChange,       // Handles document type selection and deselection.
   onClearFilters,             // Resets all selected filters.
   helpMode = false,           // Controls the visibility of help boxes.
-  helpHighlight = ''          // Applies highlight classes to selected elements.
+  helpHighlight = '',          // Applies highlight classes to selected elements.
   
+  selectedKeywords = [],
+  selectedActors = [],
+  selectedProjects = [],
+  excludedProjects = [],
+  disabledFilters = [],
+  selectedDocumentTypes = [],
+  keywordOptions = [],
+  actorOptions = [],
+  projectOptions = [],
+  documentTypeOptions = [],
+  onKeywordChange,
+  onActorChange,
+  onProjectChange,
+  onProjectExclude,
+  onKeywordDisable,
+  onActorDisable,
+  onDocumentTypeChange,
+  onClearFilters
 }) {
   console.log('FilterPanel helpMode:', helpMode);
   return (
@@ -44,7 +63,7 @@ export default function FilterPanel({
             </h2>
 
             <p className="filter-subtitle">
-              Välj ett eller flera alternativ för att begränsa sökresultaten.
+              Anpassa vilka dokument du vill se.
             </p>
           </div>
         </div>
@@ -83,10 +102,33 @@ export default function FilterPanel({
         helpHighlight ? 'bg-white dark:bg-navy' : ''
         }`}>
         <KeywordFilter
+          title="Nyckelord"
           selectedKeywords={selectedKeywords}
+          disabledFilters={disabledFilters}
           options={keywordOptions}
           onChange={onKeywordChange}
+          onDisable={onKeywordDisable}
         />
+
+        <KeywordFilter
+          title="Personer och organisationer"
+          selectedKeywords={selectedActors}
+          disabledFilters={disabledFilters}
+          options={actorOptions}
+          onChange={onActorChange}
+          onDisable={onActorDisable}
+        />
+
+        {projectOptions.length > 0 && (
+          <KeywordFilter
+            title="Projekt"
+            selectedKeywords={selectedProjects}
+            disabledFilters={excludedProjects}
+            options={projectOptions}
+            onChange={onProjectChange}
+            onDisable={onProjectExclude}
+          />
+        )}
 
         <DocumentTypeFilter
           selectedDocumentTypes={selectedDocumentTypes}
@@ -104,8 +146,16 @@ export default function FilterPanel({
 
       <ActiveFilters
         selectedKeywords={selectedKeywords}
+        selectedActors={selectedActors}
+        selectedProjects={selectedProjects}
+        disabledFilters={[
+          ...disabledFilters,
+          ...excludedProjects.map((project) => `Projekt: ${project}`)
+        ]}
         selectedDocumentTypes={selectedDocumentTypes}
         onKeywordRemove={onKeywordChange}
+        onActorRemove={onActorChange}
+        onProjectRemove={onProjectChange}
         onDocumentTypeRemove={onDocumentTypeChange}
       />
     </section>

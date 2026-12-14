@@ -183,10 +183,19 @@ export default function App() {
   useEffect(() => {
     window.onScanProgress = (msg) => {
       setScanStatus(msg);
+      setIsScanning(true);
+      setShowFolderModal(true);
+    };
+
+    window.onScanDone = () => {
+      setIsScanning(false);
+      setScanStatus('');
+      setShowFolderModal(false);
     };
 
     return () => {
       delete window.onScanProgress;
+      delete window.onScanDone;
     };
   }, []);
 

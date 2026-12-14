@@ -33,7 +33,7 @@ class Document:
 
             Returns: doc_ + 12 symbol Hachcode
         """
-        content = self.raw_text or str(self.path)
+        content = f"{self.path}\n{self.raw_text or ''}"
         hash_digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
         return f"doc_{hash_digest[:12]}"
 

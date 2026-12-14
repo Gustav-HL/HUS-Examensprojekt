@@ -164,16 +164,38 @@ export default function ProjectPage({
 
         // Remove shorter organisation names that match longer names.
         return all
-            .filter((organisation) =>
-                !all.some((other) =>
-                    other !== organisation &&
-                    other.name.length > organisation.name.length &&
-                    other.name.toLowerCase().startsWith(
-                        organisation.name.toLowerCase()
-                    )
-                )
-            )
-            .sort((a, b) => b.count - a.count);
+            .filter(a => !all.some(b =>
+            b !== a &&
+            b.name.length > a.name.length &&
+            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+            ))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10);
+    }
+
+    function getPers(project, minScore = 0.9) {
+        const counts = new Map();
+
+        (project.entities ?? []).flat().forEach(e => {
+            if (e.entity_group !== 'PER' || e.score < minScore) return;
+            const name = e.word.trim();
+            const wordCount = name.split(/\s+/).length;
+            if (wordCount < 2 || wordCount > 4) return;
+            const key = name.toLowerCase();
+            const prev = counts.get(key);
+            counts.set(key, { name: prev?.name ?? name, count: (prev?.count ?? 0) + 1 });
+        });
+
+        const all = [...counts.values()];
+
+        return all
+            .filter(a => !all.some(b =>
+            b !== a &&
+            b.name.length > a.name.length &&
+            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+            ))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10);
     }
 
     // Retrieve related projects from the selected project.
@@ -273,63 +295,18 @@ export default function ProjectPage({
                             </p>
 
                             <p>
-                                <span
-                                    className={`relative inline-block ${
-                                        helpMode ? 'z-50' : ''
-                                    }`}
-                                >
-                                    <strong
-                                        className={helpTextHighlight}
-                                        aria-describedby={
-                                            helpMode
-                                                ? 'help-organization'
-                                                : undefined
-                                        }
-                                    >
-                                        Organisation:
-                                    </strong>
-
-                                    {helpMode && (
-                                        <HelpBox
-                                            id="help-organization"
-                                            position="left"
-                                        >
-                                            {projectHelpTexts.organization}
-                                        </HelpBox>
-                                    )}
-                                </span>{' '}
-
-                                {getOrgs(project)
-                                    .map((organisation) => organisation.name)
-                                    .join(', ') || '-'}
+                                <strong>Organisationer:</strong>{' '}
+                                {getOrgs(project).map(o => o.name).join(', ') || '-'}
                             </p>
 
                             <p>
-                                <span
-                                    className={`relative inline-block ${
-                                        helpMode ? 'z-50' : ''
-                                    }`}
-                                >
-                                    <strong
-                                        className={helpTextHighlight}
-                                        aria-describedby={
-                                            helpMode ? 'help-status' : undefined
-                                        }
-                                    >
-                                        Status:
-                                    </strong>
+                                <strong>Personer:</strong>{' '}
+                                {getPers(project).map(p => p.name).join(', ') || '-'}
+                            </p>
 
-                                    {helpMode && (
-                                        <HelpBox
-                                            id="help-status"
-                                            position="left"
-                                        >
-                                            {projectHelpTexts.status}
-                                        </HelpBox>
-                                    )}
-                                </span>{' '}
-
-                                {getStatus(project)}
+                            <p>
+                                <strong>Status:</strong>{' '}
+                                {getStatus(project) || '-'}
                             </p>
 
                             <ProjectFactCards
