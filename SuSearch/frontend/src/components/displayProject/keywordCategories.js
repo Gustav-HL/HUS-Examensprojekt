@@ -16,12 +16,14 @@ export const keywordCategories = {
         /resterkocken/,
         /mystery box(es)?/,
         /matlagningsaktivitet/,
+
         // Practical environmental interventions
         /gräsklippning|klipper gräs/,
         /klipper rotskott/,
         /trimma runt/,
         /bevattning|irrigation/,
         /jordförbättring/,
+
         // Project activities
         /gruppdiskussioner/,
         /projektgenomförande/,
@@ -277,7 +279,6 @@ export const keywordCategories = {
         /kompensationsåtgärd|compensation measure/,
         /återställningsarbete|restoration activity/,
         /sorteringsinsats|sorting initiative/
-
             ],
 
     exclusions: [
@@ -325,6 +326,7 @@ export const keywordCategories = {
         /beteendepåverkan/,
         /beteendeförändring/,
         /företagslotsar/,
+
         // Educational and participatory approaches
         /mystery box(es)?/,
         /cook[- ]off/,
@@ -350,7 +352,6 @@ export const keywordCategories = {
         /kompensationsåtgärd/,
         /coastal management|kustförvaltning/,
         /soil amendment|jordförbättring/,
-
 
         // Business and market development
         /efterfrågan utbud/,
@@ -378,6 +379,7 @@ export const keywordCategories = {
         /mobility management/,
         /beteendepåverkande åtgärder/,
         /\bsumo\b/,
+
         // Digital communication and engagement
         /\btiktok\b/,
         /\binstagram\b/,
@@ -400,42 +402,30 @@ export const keywordCategories = {
         /kundsegment/,
         /distributionskanal/,
         /kundrelation/,
-
-        /samverkan|collaboration/,
+     /samverkan|collaboration/,
         /samarbet(e|en|et|ets)\b|cooperation/,
         /referensgruppsarbete/,
         /innovationssamarbete/,
         /hyrmodell|rental model/,
-
-
         /marknadsdialog|market dialogue/,
         /aktörsdialog|stakeholder dialogue/,
         /miljödialog/,
         /marknadskonsultation|market consultation/,
         /marknadsundersökning|market research/,
         /marknadsanalys|market analysis/,
-
-    
         /intervjumetod|interview method/,
         /kartläggning|mapping/,
-
-     
-        /spendanalys/,
+   /spendanalys/,
         /miljöbedömning|environmental assessment/,
         /livscykelanalys|life[- ]cycle assessment|\blca\b/,
         /flödesanalys|flow analysis/,
         /väsentlighetsanalys|materiality assessment/,
 
-     
         /policylabb|policy lab/,
         /cirkulär design|circular design/,
         /industriell symbios|industrial symbiosis/,
-
-   
         /beteendeförändring|behaviou?r change/,
         /beteendemodell|behaviou?ral model/,
-
-       
         /cirkulär upphandling|circular procurement/,
         /innovationsupphandling|innovation procurement/,
         /hållbar upphandling|sustainable procurement/,
@@ -452,6 +442,7 @@ export const keywordCategories = {
         /intern styrning/,
         /bättre kontroll/,
         /skapa intresse/,
+
         // Logical Framework Approach (LFA)
         /logical framework|logicial framwork/,
         /framework approach|framwork approach/,
@@ -493,6 +484,7 @@ export const keywordCategories = {
         /klimatstrategi/,
         /kommunikationsstrategi/,
         /naturliga steget|the natural step/,
+
         // Evaluation and measurement
         /resultatindikator/,
         /hållbarhetsindikator/,
@@ -1386,7 +1378,6 @@ locations: {
         /östra göinge/,
         /ludvigsborg/,
         /rosengård/,
-
         /\bdalarna\b/,
         /\buppland\b/,
         /\bsvedala\b/,
@@ -1538,6 +1529,7 @@ finance: {
         /\bamortering\b/,
         /\bbetala\b/,
         /\b[f]?inansiering/,
+
         // Financial interests and market conditions
         /ekonomiska intressen|financial interests/,
 
@@ -1585,6 +1577,7 @@ finance: {
         /development fund/,
         /miljoner eur/,
         /miljoner euro/,
+
         // General economics and economic indicators
         /^ekonomi(n|ns)?$/,
         /ekonomiskt system|economic system/,
@@ -1719,6 +1712,7 @@ finance: {
         /\bksek\b/,
         /\btsek\b/,
         /\bmsek\b/,
+
         // Funding and financial actors
         /bidrag|grants?/,
         /verksamhetsbidrag|operating grants?/,
@@ -1783,6 +1777,7 @@ organizations: {
         /\bsysav\b/,
         /malmö restaurangskola/,
         /^spill$/,
+
         // Public authorities and institutions
         /vinnova/,
         /individuell människohjälp/,
@@ -1827,6 +1822,7 @@ organizations: {
 
         // Public authorities
         /lantmäteri(et|ets)/,
+        
         // Public authorities and regional 
         /\bmsb\b/,
         /myndigheten för samhällsskydd och beredskap/,
@@ -1953,8 +1949,6 @@ climate: {
     label: "Klimat",
     patterns: [
         /klimatberedning/,
-        // Lighting and energy performance
-
         /\bbelysning(en|ens)?\b/,
         /gatubelysning|street lighting/,
         /ljusstyrning|lighting control/,
@@ -1992,24 +1986,22 @@ climate: {
         // Fossil dependency
         /fossilfri|fossil[- ]free/,
         /fossilbaserad|fossil[- ]based/,
-
-        // Transport and environmental benefits
         /transport(er|erna|en)?\b/,
         /miljövinst|environmental benefit/,
-        // Emissions and greenhouse gases
         /utsläpp|emissions?/,
         /koldioxid|carbon dioxide|\bco2\b/,
         /växthusgas|greenhouse gas/,
-        // Renewable energy and fuels
         /biogas/,
         /drivmedel|fuel/,
         /förnybar|förnybart|renewable/,
+
         // Energy efficiency and energy management
         /energieffektiv|energy efficien/,
         /energianvändning|energy use|energy consumption/,
         /energiarbete/,
         /energistyrning|energy management/,
         /energibesparing|energy saving/,
+
         // Climate challenges and strategies
         /klimatkris|climate crisis/,
         /klimatstrategi|climate strategy/,
@@ -2021,12 +2013,14 @@ climate: {
         /elbil|electric vehicle/,
         /laddinfrastruktur|charging infrastructure/,
         /laddstation|charging station/,
+
         // Climate-related emotions
         /klimatoro|klimatångest|climate anxiety/,
 
         // Electric mobility and charging infrastructure
         /elbil|electric vehicle/,
         /laddinfrastruktur|charging infrastructure/,
+
         // General climate terminology
         /\bclimate\b/,
         /^klimat(et|ets)?$/,
@@ -2034,8 +2028,6 @@ climate: {
         // Sea levels and climate impacts
         /sea level|havsnivå/,
         /climate impacts?|klimateffekter/,
-
-        // Greenhouse gases
         /\bghg\b/,
 
         // IPCC working groups
@@ -2143,6 +2135,7 @@ outcomes: {
         /ökad självförsörjning/,
         /hållbar omställning/,
         /regional utveckling/,
+
         // Goals and ambitions
         /^mål(en|et)?$/,
         /målsättning|objectives?/,
@@ -2274,6 +2267,7 @@ projects: {
         /scopescope/,
         /databaserad energistyrning(?: i offentliga byggnader)?/,
         /databaseret energistyring(?: i offentlige bygninger)?/,
+
         // Full project names and title variants
         /nötodling för utveckling av ett tryggt och grönt skåne/,
         /samverkan för cirkulära processer och ekonomi/,
@@ -2402,9 +2396,6 @@ procurement: {
     textColor: "white",
     label: "Upphandling",
     patterns: [
-
-
-  // Quality and procurement requirements
         /kvalitetskrav/,
         /kemikaliekrav/,
         /hygienkrav/,
@@ -2412,6 +2403,7 @@ procurement: {
 
         // Strategic procurement
         /upphandlingsstrategi|procurement strategy/,
+
         // Procurement authorities and market actors
         /public authorities|offentliga myndigheter/,
         /offentligrättsligt organ|body governed by public law/,
@@ -2420,6 +2412,7 @@ procurement: {
         /innovationsförmedling|innovation brokering/,
         /marknadsdialog|market dialogue/,
         /marknadsaktörer|market actors/,
+
         // Contractual relationships
         /\bparten\b|\bparterna\b/,
         /avtalspart|contracting party/,
@@ -2431,9 +2424,9 @@ procurement: {
         // Products and services
         /profilprodukter|promotional products/,
         /totallösningar|turnkey solutions/,
-        // Procurement
         /upphandl|procurement/,
          /upphandlingsunderlag|procurement document/,
+
         // Agreements and contractual conditions
         /\bavtal(et|ets|en|ens)?\b/,
         /avtalsvillkor/,
@@ -2455,17 +2448,21 @@ procurement: {
         // Tenders and tendering
         /anbud|tender/,
         // Requirements and criteria
+
         /\bkrav(en|et|ets|ens)?\b/,
         /transportkrav/,
         /grundkrav/,
+
         // Requirements and criteria
         /kravställ/,
         /bör[- ]krav/,
         /ska[- ]krav/,
         /kriterium|kriterier|criteria/,
+
         // Environmentally sustainable procurement
         /miljöanpassad offentlig/,
         /miljöanpassad upphandling/,
+
         // Procurement documentation
         /förfrågningsunderlag/,
         /\bffu\b/,
@@ -2477,10 +2474,12 @@ procurement: {
         // Market engagement
         /marknadsdialog|market dialogue/,
         /marknadskonsultation|market consultation/,
+
         // Environmental and sustainability requirements
         /hållbarhetskrav|sustainability requirements/,
         /miljökrav|environmental requirements/,
         /miljö[- ]och hållbarhetskrav/,
+
         // Public procurement approaches
         /\bppi\b/,
         /cross-border ppi/,
@@ -2496,7 +2495,6 @@ procurement: {
 
         // Contractual conditions
         /allmänna villkor|general terms/,
-        // Product specifications and supply
         /produktegenskap|product characteristics/,
         /leveransmöjlighet/,
         /leveranskapacitet|delivery capacity/,
@@ -2511,6 +2509,7 @@ procurement: {
         /leveransvillkor|delivery terms/,
         /f-skattebevis/,
         /förfallodatum|due date/,
+
         // Procurement actors
         /procuring authorit(y|ies)/,
         /contracting authorit(y|ies)/,
@@ -2528,11 +2527,13 @@ procurement: {
         /innovativa lösningar|innovative solutions/,
         /innovation ecosystems?/,
         /gränsöverskridande upphandling|cross-border procurement/,
+
         // Procurement brokerage and innovation
         /procurement broker/,
         /innovation broker/,
         /cross-border innovation/,
         /disinfection products|desinfektionsprodukter/,
+
         // Procurement themes from the information model
         /cirkulär(a)? upphandling|circular procurement/,
         /hållbara? inköp|sustainable purchasing/,
@@ -2642,6 +2643,7 @@ targetGroups: {
         /studieförbund/,
         /idéburna organisationer/,
         /idéburna/,
+
         // Municipalities and public sector
         /\bkommun(er|erna|en)?s?\b|municipalit/,
         /pilotkommun/,
@@ -2654,10 +2656,12 @@ targetGroups: {
         /\björgen\b/,
         /\börnling\b/,
         // Public authorities and organisations
+
         /länsstyrelse/,
         /stadskontor/,
         /anbudsgivare|tenderer/,
         // Public administration
+
         /stadsledningsförvaltning/,
 
         // Professional roles
@@ -2826,6 +2830,7 @@ targetGroups: {
         /pedagogiska krav/,
         /studentkraft/,
         /arkitektur|architecture/,
+        
         // Organization types from the information model
         /civilsamhällesorganisation(er)?|civil society organi[sz]ations?/,
         /offentlig(a)? organisation(er)?|public organi[sz]ations?/,
