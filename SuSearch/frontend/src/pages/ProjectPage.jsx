@@ -63,6 +63,7 @@ export default function ProjectPage({
             b.name.toLowerCase().startsWith(a.name.toLowerCase())
             ))
             .sort((a, b) => b.count - a.count)
+            .slice(0, 10);
     }
 
     function getPers(project, minScore = 0.9) {
@@ -87,6 +88,7 @@ export default function ProjectPage({
             b.name.toLowerCase().startsWith(a.name.toLowerCase())
             ))
             .sort((a, b) => b.count - a.count)
+            .slice(0, 10);
     }
 
 
