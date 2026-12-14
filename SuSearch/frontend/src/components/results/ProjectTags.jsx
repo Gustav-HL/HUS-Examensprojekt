@@ -1,4 +1,4 @@
-import { classifyKeyword, keywordCategories } from '../DisplayProject/keywordCategories';
+import { classifyKeyword, keywordCategories } from '../displayProject/keywordCategories';
 /**
  * Displays matching project terms as individually styled tags
  * with category-based colours and responsive wrapping.
