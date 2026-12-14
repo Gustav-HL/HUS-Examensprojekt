@@ -1,5 +1,4 @@
 import DocumentKeywords from '../components/displayProject/DocumentKeywords';
-import ProjectFactCards from '../components/displayProject/ProjectFactCards';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
 
@@ -148,7 +147,7 @@ export default function ProjectPage({ project, onBack }) {
                                 {getStatus(project)}
                             </p>
 
-                            <ProjectFactCards project={project} />
+                          
                         </aside>
 
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
