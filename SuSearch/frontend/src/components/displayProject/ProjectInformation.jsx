@@ -51,26 +51,11 @@ export default function ProjectInformation({
             {/* Project description with contextual help. */}
             <div className="space-y-3">
                 <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
-                    <h2
-                        className={`
-                            font-heading text-2xl font-bold
-                            text-primary dark:text-accent
-                            ${helpHighlight}
-                        `}
-                        aria-describedby={helpMode ? 'help-about' : undefined}
-                    >
-                        Om projektet
+                    <h2> Om projektet
                     </h2>
 
-                    {helpMode && (
-                        <HelpBox
-                            id="help-about"
-                            position="bottom"
-                        >
-                            Läs texten från dokumentet för att bedöma
-                            om träffen är användbar för dig.
-                        </HelpBox>
-                    )}
+                  
+        
                 </div>
 
                 <p className="

@@ -197,9 +197,7 @@ export default function ProjectPage({
             .slice(0, 10);
     }
 
-    // Retrieve related projects from the selected project.
-    const relatedProjects =
-        project.related_projects ?? project.relatedProjects ?? [];
+
 
     // Retrieve the document identifier used by the backend.
     const docId = project.doc_id ?? project.id;
@@ -266,22 +264,7 @@ export default function ProjectPage({
                     <div>
                         <aside className="project-facts">
                             {/* Displays contextual help for the project facts heading. */}
-                            <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
-                                <h2
-                                    className={helpTextHighlight}
-                                    aria-describedby={
-                                        helpMode ? 'help-facts' : undefined
-                                    }
-                                >
-                                    Projektfakta
-                                </h2>
-
-                                {helpMode && (
-                                    <HelpBox id="help-facts" position="top">
-                                        {projectHelpTexts.facts}
-                                    </HelpBox>
-                                )}
-                            </div>
+                            <h2>Projektfakta</h2>
 
                             <p>
                                 <strong>Författare:</strong>{' '}
