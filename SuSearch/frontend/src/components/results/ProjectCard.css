@@ -12,7 +12,7 @@
          ;
 }
 .project-card-project-header {
-  @apply m-0 text-[1.05rem] font-bold text-emerald-600;
+  @apply m-0 text-[1.25rem] font-bold text-emerald-600;
 }
 /* Project area */
 .project-card-area {
@@ -136,4 +136,11 @@
 }
 :root[data-contrast="high"] .project-card-info {
   @apply text-yellow-300 text-xl leading-relaxed;
+}
+
+:root[data-contrast="high"] .project-card-project-header {
+  @apply m-0 text-[2.25rem] text-green-300  leading-relaxed;
+}
+:root[data-contrast="high"] .project-card h3 {
+  @apply m-0 text-[2.25rem] text-red-400  leading-relaxed;
 }

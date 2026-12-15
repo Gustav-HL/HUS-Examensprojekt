@@ -8,7 +8,7 @@
 }
 
 .result-count-title {
-  @apply m-0 font-heading text-2xl font-semibold;
+  @apply !m-0 font-heading text-2xl font-semibold leading-none;
 }
 
 .result-count-number {

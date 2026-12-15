@@ -402,8 +402,10 @@ export default function SearchPage({
                   >
                     Visa alla dokument
                   </button>
-
-                  {selectedDocument && (
+                </div>
+          
+                <div className="search-actions-right">
+        {selectedDocument && (
                     <DisplaySelectedDocumentTitle
                       file={selectedDocument}
                       onRemove={handleRemoveDocument}
