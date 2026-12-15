@@ -18,9 +18,12 @@
          gap-6 pt-12
          font-ui text-navy;
 }
+.results-section {
+  @apply mt-2 rounded-lg;
+}
 
 /* Shared section widths */
-.search-section,
+
 .filter-section,
 .results-section {
   @apply w-full max-w-[1150px] min-w-0;

@@ -1,38 +1,29 @@
 /**Questions and answers for the search help accordion.
  */
 export const searchHelpItems = [
-  {
-    question: 'Vad är SuSearch?',
-    answer:
-      'SuSearch hjälper dig att hitta och återanvända kunskap från tidigare hållbarhetsprojekt, till exempel metoder, erfarenheter, resultat och material.',
-  },
-  {
-    question: 'Hur fungerar sökningen?',
-    answer:
-      'SuSearch använder semantisk sökning. Det innebär att sökningen utgår från textens betydelse och sammanhang, inte bara från exakta ordmatchningar.',
-    subItems: [
+  
       {
         question: 'Hur söker jag?',
         answer:
-          'Skriv ett eller flera sökord, en mening eller en längre beskrivning i sökfältet och starta sökningen. Men du kan också söka med dokument.',
+          'Skriv ett eller flera sökord, en mening eller en längre beskrivning i sökfältet och starta sökningen tex genom att klsitra in längre text stycken från utlysningar, antekningar om teman och dylikt. Men du kan också söka med dokument.',
       },
       {
         question: 'Hur söker jag med ett dokument?',
         answer:
           'Välj en PDF-, DOCX- eller TXT-fil. Sökningen startar automatiskt och hittar dokument med liknande innehåll.',
       },
+            {
+        question: 'varför kan sökning med dokument vara en bra ide',
+        answer:
+          'Du skulle tex kunna ta en gammal utlysning för att hitta dokument med information kanske matchar, eller en ansökan om ett projekt för hitta dokument från projekt som nämner likande saker',
+      },
       {
         question: 'Hur rangordnas sökresultaten?',
         answer:
           'Dokumenten rangordnas efter beräknad relevans för sökningen. De mest relevanta träffarna visas först.',
       },
-      {
-        question: 'Hur visar jag alla tillgängliga dokument?',
-        answer:
-          'Välj ”Visa alla dokument”. Då visas dokumenten utan ett tidigare sökunderlag och tidigare filter återställs.',
-      },
-    ],
-  },
+
+
   {
     question: 'Hur får jag bättre sökresultat?',
     answer:
@@ -45,7 +36,7 @@ export const searchHelpItems = [
           'Nej. Semantisk sökning kan hitta dokument med andra, innehållsmässigt närliggande begrepp. Prova gärna alternativa formuleringar.',
       },
       {
-        question: 'Vad gör jag om sökresultaten inte är relevanta?',
+        question: 'Vad gör jag om sökresultaten inte känns relevanta?',
         answer:
           'Prova att omformulera sökningen, lägga till sammanhang, använda alternativa begrepp eller återställa filtren. Du kan också söka med ett dokument som underlag.',
       },
@@ -59,18 +50,10 @@ export const searchHelpItems = [
       {
         question: 'Hur använder jag filtren?',
         answer:
-          'Välj ett eller flera alternativ bland nyckelord, personer och organisationer, projekt eller dokumenttyper för att avgränsa resultatet.',
+          'Välj ett eller flera alternativ bland nyckelord, genom att klicka en gång filtrerar du fram träffar som matchar med de nyckelorden, om du du dubbelklickar så excluderar du träffar som matachar de nyckelorden',
       },
-      {
-        question: 'Hur fungerar filtrering efter filtyp?',
-        answer:
-          'Välj ett filformat för att bara visa träffar med den dokumenttypen.',
-      },
-      {
-        question: 'Kan jag kombinera flera filter?',
-        answer:
-          'Ja. Du kan kombinera alternativ inom samma filtergrupp och använda flera filtergrupper samtidigt.',
-      },
+
+  
       {
         question: 'Påverkar filtreringen rangordningen?',
         answer:
@@ -113,7 +96,7 @@ export const overviewHelpItems = [
     ],
   },
   {
-    question: 'Vad betyder dokumentets taggar?',
+    question: 'Vad betyder innebär taggarna?',
     answer:
       'Taggarna består av nyckelord som har identifierats automatiskt i dokumentets innehåll.',
     subItems: [
