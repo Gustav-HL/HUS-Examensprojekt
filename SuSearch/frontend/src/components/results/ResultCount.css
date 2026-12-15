@@ -1,7 +1,7 @@
 @reference "../../index.css";
 
 .result-count-box {
-  @apply mt-6 mb-2 flex w-full max-w-[1150px]
+  @apply mt-2 mb-2 flex w-full max-w-[1150px]
          flex-wrap items-center justify-between gap-3
          rounded-lg bg-white px-6 py-4
          text-navy shadow-md;
