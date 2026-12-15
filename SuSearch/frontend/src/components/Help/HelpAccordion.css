@@ -2,7 +2,8 @@
 
 /* Help accordion */
 .help-section {
-    @apply mx-auto my-6 w-full max-w-[1150px] min-w-0 px-4;
+  @apply mx-auto my-2 w-full max-w-[1150px] min-w-0 px-4;
+
 }
 
 .help-wrapper {
@@ -21,7 +22,7 @@
     display: none;
 }
 
-/* Expand and collapse indicators */
+/* Expand and collapse the indicators */
 .help-toggle::after {
     content: "+";
     @apply shrink-0 text-2xl text-primary;
@@ -61,7 +62,7 @@
     leading-relaxed text-navy wrap-anywhere;
 }
 
-/* Keyboard navigation */
+/* Keyboard nav */
 .help-toggle:focus-visible,
 .help-item summary:focus-visible {
     @apply outline-2 outline-offset-2 outline-secondary;
@@ -141,7 +142,7 @@
     @apply text-xl text-yellow-300;
 }
 
-/* Responsive layout */
+/* Responsive*/
 @media (max-width: 640px) {
     .help-toggle {
         @apply px-4 py-3;
