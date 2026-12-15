@@ -90,7 +90,7 @@ export default function FilterPanel({
       </svg>
     </button>
 
-      <div id="filter-options" hidden={!isExpanded}>
+      <div id="filter-options" className={`filter-options ${isExpanded ? 'is-expanded' : ''}`} aria-hidden={!isExpanded}>
 
         <div className="filter-content">
           <KeywordFilter

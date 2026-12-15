@@ -83,13 +83,24 @@
          bg-white px-3 py-1.5
          text-[0.82rem] text-navy;
 
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+}
+.filter-options {
+  @apply grid grid-rows-[0fr] opacity-0
+         transition-[grid-template-rows,opacity] duration-250 ease-out;
 }
 
+.filter-options.is-expanded {
+  @apply grid-rows-[1fr] opacity-100;
+}
+
+.filter-options > .filter-content {
+  @apply overflow-hidden min-h-0 py-0
+         transition-[padding] duration-250 ease-out;
+}
+
+.filter-options.is-expanded > .filter-content {
+  @apply py-3;
+}
 .filter-option:hover {
   @apply border-primary/50 bg-primary/[0.04];
 
