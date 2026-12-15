@@ -51,7 +51,7 @@ class MetaTextExtractor:
             document = Document(str(path))
             text = "\n".join(paragraph.text for paragraph in document.paragraphs)
         elif suffix == ".txt":
-            with open(path, "r", encoding="utf-8") as file:
+            with open(path, "r", encoding="utf-8-sig") as file:
                 text = file.read()
         else:
             raise ValueError(f"'{suffix}' is not supported :(")
