@@ -1,114 +1,105 @@
-/**Questions and answers for the search help accordion.
+/**
+ * Questions and answers for the search help accordion.
  */
 export const searchHelpItems = [
-  
+  {
+    question: 'Hur söker jag?',
+    answer:
+      'Du kan söka med ett eller flera sökord, hela meningar, längre textstycken eller ett befintligt dokument.',
+    subItems: [
       {
-        question: 'Hur söker jag?',
+        question: 'Hur söker jag med text?',
         answer:
-          'Skriv ett eller flera sökord, en mening eller en längre beskrivning i sökfältet och starta sökningen tex genom att klsitra in längre text stycken från utlysningar, antekningar om teman och dylikt. Men du kan också söka med dokument.',
+          'Skriv en beskrivning av den information du söker. Du kan även klistra in textstycken från exempelvis utlysningar, projektansökningar eller egna anteckningar. Välj Sök eller tryck på Enter för att starta sökningen.',
       },
       {
         question: 'Hur söker jag med ett dokument?',
         answer:
-          'Välj en PDF-, DOCX- eller TXT-fil. Sökningen startar automatiskt och hittar dokument med liknande innehåll.',
+          'Välj Sök med dokument och välj en PDF-, DOCX- eller TXT-fil från din dator. Sökningen startar automatiskt och SuSearch söker efter dokument med liknande innehåll.',
       },
-            {
-        question: 'varför kan sökning med dokument vara en bra ide',
+      {
+        question: 'När kan det vara användbart att söka med ett dokument?',
         answer:
-          'Du skulle tex kunna ta en gammal utlysning för att hitta dokument med information kanske matchar, eller en ansökan om ett projekt för hitta dokument från projekt som nämner likande saker',
+          'Om du exempelvis arbetar med en ny utlysning kan du använda den som sökunderlag för att hitta tidigare projekt med liknande syften, målgrupper eller aktiviteter. Du kan även använda en befintlig projektansökan för att undersöka vilka liknande erfarenheter och arbetssätt som finns inom organisationen.',
+      },
+      {
+        question: 'Kan jag söka med delar av ett dokument?',
+        answer:
+          'Ja. Om du är särskilt intresserad av exempelvis en utlysnings syfte, mål eller prioriteringar kan du kopiera dessa textstycken och klistra in dem direkt i sökfältet.',
+      },
+      {
+        question: 'Hur visar jag alla tillgängliga dokument?',
+        answer:
+          'Välj Visa alla dokument för att bläddra bland samtliga tillgängliga dokument utan att ange ett sökunderlag.',
       },
       {
         question: 'Hur rangordnas sökresultaten?',
         answer:
-          'Dokumenten rangordnas efter beräknad relevans för sökningen. De mest relevanta träffarna visas först.',
+          'Dokumenten rangordnas utifrån hur väl deras innehåll bedöms överensstämma med ditt sökunderlag. De mest relevanta träffarna visas först. Rangordningen tar inte hänsyn till dokumentens kvalitet, aktualitet eller användbarhet.',
       },
-
-
+    ],
+  },
   {
     question: 'Hur får jag bättre sökresultat?',
     answer:
-      'Beskriv vilken information du söker efter. En beskrivning av behovet kan ge bättre resultat än en förväntad dokumenttitel. Du kan söka med ett eller flera ord, men lägg gärna till sammanhang om sökningen ger för många eller irrelevanta träffar, Du kan skriva en mening eller en längre beskrivning av informationen du behöver.',
+      'Beskriv vilken information du behöver. Om du exempelvis söker efter tidigare erfarenheter av hållbar upphandling kan du precisera sökningen genom att ange vad som upphandlats, vilka som varit involverade eller vilken typ av material du söker.',
     subItems: [
-
       {
         question: 'Måste jag använda exakt rätt begrepp?',
         answer:
-          'Nej. Semantisk sökning kan hitta dokument med andra, innehållsmässigt närliggande begrepp. Prova gärna alternativa formuleringar.',
+          'Nej. SuSearch använder semantisk sökning, vilket innebär att sökningen tar hänsyn till ordens betydelse och sammanhang. Du kan därför få relevanta träffar även när andra formuleringar används i dokumenten.',
+      },
+      {
+        question: 'Hur gör jag min sökning mer specifik?',
+        answer:
+          'Komplettera sökningen med exempelvis en målgrupp, metod eller verksamhet. I stället för att enbart söka på matsvinn kan du exempelvis söka på metoder för att minska matsvinnet i kommunala skolkök.',
+      },
+      {
+        question: 'Hur breddar jag min sökning?',
+        answer:
+          'Prova att ta bort detaljer ur sökningen eller använda ett mer övergripande begrepp. Du kan även återställa eventuella filter för att se fler sökträffar.',
       },
       {
         question: 'Vad gör jag om sökresultaten inte känns relevanta?',
         answer:
-          'Prova att omformulera sökningen, lägga till sammanhang, använda alternativa begrepp eller återställa filtren. Du kan också söka med ett dokument som underlag.',
+          'Prova att omformulera sökningen, använda alternativa begrepp eller beskriva vilket material du vill hitta. Om du har ett dokument som berör ämnet kan du även använda det som sökunderlag.',
       },
     ],
   },
   {
     question: 'Hur fungerar filtreringen?',
     answer:
-      'Filtren avgränsar de sökresultat som redan visas. De startar inte en ny sökning.',
+      'Du kan avgränsa sökresultatet genom att välja nyckelord, personer och organisationer, projekt eller dokumenttyper. Filtreringen utgår från de sökträffar du redan har fått.',
     subItems: [
       {
         question: 'Hur använder jag filtren?',
         answer:
-          'Välj ett eller flera alternativ bland nyckelord, genom att klicka en gång filtrerar du fram träffar som matchar med de nyckelorden, om du du dubbelklickar så excluderar du träffar som matachar de nyckelorden',
+          'Klicka en gång på ett filteralternativ för att visa dokument som matchar ditt val. Klicka på samma alternativ igen för att avmarkera det.',
       },
-
-  
+      {
+        question: 'Hur utesluter jag vissa sökträffar?',
+        answer:
+          'Dubbelklicka på ett nyckelord, en person, en organisation eller ett projekt för att utesluta dokument som matchar alternativet. Dubbelklicka igen för att upphäva exkluderingen.',
+      },
+      {
+        question: 'Kan jag kombinera flera filter?',
+        answer:
+          'Ja. Om du exempelvis väljer nyckelorden återbruk och textilier visas dokument där minst ett av dessa har identifierats. Om du även väljer dokumenttypen PDF visas endast PDF-dokument som uppfyller något av dessa kriterier.',
+      },
+      {
+        question: 'Varför visas olika filter vid olika sökningar?',
+        answer:
+          'Filteralternativen hämtas från information som har identifierats i sökresultaten och varierar därför beroende på vad du söker efter.',
+      },
       {
         question: 'Påverkar filtreringen rangordningen?',
         answer:
-          'Nej. Filtreringen avgränsar den befintliga resultatlistan utan att göra om sökningen.',
+          'Nej. Filtreringen påverkar vilka dokument som visas, men dokumenten behåller sin inbördes rangordning.',
       },
       {
         question: 'Hur återställer jag filtreringen?',
         answer:
-          'Välj ”Nollställ” för att ta bort inkluderade och exkluderade filter och visa det ursprungliga sökresultatet igen.',
-      },
-    ],
-  },
-];
-
-/**
- * Questions and answers for the document overview help accordion.
- */
-export const overviewHelpItems = [
-  {
-    question: 'Vilken information visas i översikten?',
-    answer:
-      'Dokumentöversikten samlar information om dokumentets innehåll och metadata.',
-    subItems: [
-
-      {
-        question: 'Vad menas med textutdrag?',
-        answer:
-          'Textutdraget visar delar av dokumentets innehåll för att hjälpa dig bedöma om det är relevant.',
-      },
-      {
-        question: 'Varifrån kommer informationen från faktarutan?',
-        answer:
-          'Uppgifterna hämtas från dokumentets tillgängliga metadata. I faktarutan visas författare, skapelsedatum, organisationer, personer och status.',
-      },
-      {
-        question: 'Vad menas med "Saknad information"',
-        answer:
-          'Uppgifter som saknas i dokumentets metadata eller inte ha kunnat identifieras automatiskt.',
-      },
-    ],
-  },
-  {
-    question: 'Vad betyder innebär taggarna?',
-    answer:
-      'Taggarna består av nyckelord som har identifierats automatiskt i dokumentets innehåll.',
-    subItems: [
-      {
-        question: 'Vad är skillnaden mellan identifierade och matchande taggar?',
-        answer:
-          'Identifierade taggar beskriver innehåll som hittats i dokumentet. Matchande taggar visar termer som överensstämmer med sökningen.',
-      },
-      {
-        question: 'Hur fungerar taggarnas kategorier och färger?',
-        answer:
-          'Kategorierna grupperar taggar efter typ av innehåll och är baserade på Agenda 30 färgboxar, tanken är förhoppningsvis ge kontext till taggarna.',
+          'Välj Nollställ för att ta bort samtliga inkluderade och exkluderade filter och visa det ursprungliga sökresultatet igen.',
       },
     ],
   },
