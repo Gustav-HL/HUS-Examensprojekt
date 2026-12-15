@@ -5,13 +5,9 @@ export const searchHelpItems = [
   {
     question: 'Hur söker jag?',
     answer:
-      'Du kan söka med ett eller flera sökord, hela meningar, längre textstycken eller ett befintligt dokument.',
+      'Du kan söka med ett eller flera sökord,Skriv en beskrivning av den information du söker. Du kan även klistra in textstycken från exempelvis utlysningar, projektansökningar eller egna anteckningar eller ett befintligt dokument.',
     subItems: [
-      {
-        question: 'Hur söker jag med text?',
-        answer:
-          'Skriv en beskrivning av den information du söker. Du kan även klistra in textstycken från exempelvis utlysningar, projektansökningar eller egna anteckningar. Välj Sök eller tryck på Enter för att starta sökningen.',
-      },
+
       {
         question: 'Hur söker jag med ett dokument?',
         answer:
@@ -26,11 +22,6 @@ export const searchHelpItems = [
         question: 'Kan jag söka med delar av ett dokument?',
         answer:
           'Ja. Om du är särskilt intresserad av exempelvis en utlysnings syfte, mål eller prioriteringar kan du kopiera dessa textstycken och klistra in dem direkt i sökfältet.',
-      },
-      {
-        question: 'Hur visar jag alla tillgängliga dokument?',
-        answer:
-          'Välj Visa alla dokument för att bläddra bland samtliga tillgängliga dokument utan att ange ett sökunderlag.',
       },
       {
         question: 'Hur rangordnas sökresultaten?',
@@ -58,11 +49,6 @@ export const searchHelpItems = [
         question: 'Hur breddar jag min sökning?',
         answer:
           'Prova att ta bort detaljer ur sökningen eller använda ett mer övergripande begrepp. Du kan även återställa eventuella filter för att se fler sökträffar.',
-      },
-      {
-        question: 'Vad gör jag om sökresultaten inte känns relevanta?',
-        answer:
-          'Prova att omformulera sökningen, använda alternativa begrepp eller beskriva vilket material du vill hitta. Om du har ett dokument som berör ämnet kan du även använda det som sökunderlag.',
       },
     ],
   },

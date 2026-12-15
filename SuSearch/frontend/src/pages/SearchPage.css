@@ -18,9 +18,7 @@
          gap-6 pt-12
          font-ui text-navy;
 }
-.results-section {
-  @apply mt-2 rounded-lg;
-}
+
 
 /* Shared section widths */
 
