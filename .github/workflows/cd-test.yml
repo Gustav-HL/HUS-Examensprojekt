@@ -18,7 +18,7 @@ jobs:
           node-version: "20"
 
       - name: Build Vite frontend
-        working-directory: frontend
+        working-directory: SuSearch/frontend
         run: |
           npm ci
           npm run build
@@ -31,7 +31,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r SuSearch/backend/requirements.txt
           pip install fonttools
           pip install langchain-text-splitters yake
           pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -44,10 +44,10 @@ jobs:
         run: |
           pyinstaller --noconfirm --onedir `
             --name "SuSearch" `
-            --paths . `
-            --add-data "frontend/dist;frontend/dist" `
+            --paths SuSearch/backend/src `
+            --add-data "SuSearch/frontend/dist;frontend/dist" `
             --hidden-import=clr `
-            backend/__main__.py
+            SuSearch/backend/src/__main__.py
 
       - name: Zip packaged application
         shell: pwsh
