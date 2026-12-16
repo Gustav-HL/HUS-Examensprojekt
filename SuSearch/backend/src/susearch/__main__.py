@@ -2,6 +2,7 @@ import webview
 import tempfile
 import base64
 import logging
+import sys
 import json
 import os
 import platform
@@ -261,6 +262,13 @@ def terminal_print_format(search_result):
         print(f"   Cos score: {item.get('cos_score', 0.0):.4f}")
         print(f"   Matched NER: {', '.join(matched_ner) if matched_ner else 'None'}")
 
+def get_ui_url():
+    if getattr(sys, "frozen", False):
+        base_dir = sys._MEIPASS
+        index_path = os.path.join(base_dir, "frontend", "dist", "index.html")
+        return f"file:///{index_path.replace(os.sep, '/')}"
+
+    return "http://localhost:5173"
 
 def main():
     """
@@ -284,7 +292,7 @@ def main():
 
     window = webview.create_window(
         title="SuSearch",
-        url="http://localhost:5173",
+        url=get_ui_url(),
         js_api=bridge,
         text_select=True,
     )
