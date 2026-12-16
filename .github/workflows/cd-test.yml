@@ -44,7 +44,7 @@ jobs:
         run: |
           python -m PyInstaller --noconfirm --onedir `
             --name "SuSearch" `
-            --paths SuSearch/backend/src `
+            --paths SuSearch/backend/susearch/src `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
             --hidden-import=clr `
             --hidden-import=pypdf `
