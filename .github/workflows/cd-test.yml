@@ -51,7 +51,7 @@ jobs:
             --paths SuSearch/backend/src `
             --paths SuSearch/backend/src/susearch `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
-            --add-data "SuSearch/backend/src/repositories/HUT_db.sql;repositories" `
+            --add-data "SuSearch/backend/src/susearch/repositories/HUT_db.sql;repositories" `
             --add-data "${pythonnetRuntime};pythonnet/runtime" `
             --collect-all webview `
             --collect-all pythonnet `
