@@ -1,0 +1,51 @@
+name: CD Pipeline
+
+on:
+  push:
+    branches:
+      - cd-test
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Package dummy executable
+        run: pyinstaller --onefile --name MyApp-Test dummy_app.py
+
+      - name: Upload packaged binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-bundle
+          path: dist/MyApp-Test*
+
+  deploy-release:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: write
+    steps:
+      - name: Download packaged binary
+        uses: actions/download-artifact@v4
+        with:
+          name: app-bundle
+          path: ./release-files
+
+      - name: Publish test release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-test-${{ github.run_number }}
+          name: "Test Build #${{ github.run_number }}"
+          prerelease: true
+          files: ./release-files/*
