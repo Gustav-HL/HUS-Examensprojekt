@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
+import { getImageUrl } from './assets';
 import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
@@ -328,7 +329,7 @@ export default function App() {
                 disabled={isScanning}
               >
                 <img
-                  src="/images/trash.svg"
+                  src={getImageUrl('trash.svg')}
                   alt=""
                   aria-hidden="true"
                   className="h-5 w-5 shrink-0 object-contain brightness-0 invert"

@@ -43,12 +43,16 @@ jobs:
           python -c "import pypdf, docx, nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
 
       - name: Package with PyInstaller
+        shell: pwsh
         run: |
+          $pythonnetRuntime = python -c "import os, pythonnet; print(os.path.join(os.path.dirname(pythonnet.__file__), 'runtime', 'Python.Runtime.dll'))"
           python -m PyInstaller --noconfirm --onedir `
             --name "SuSearch" `
             --paths SuSearch/backend/src `
             --paths SuSearch/backend/src/susearch `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
+            --add-data "SuSearch/backend/src/repositories/HUT_db.sql;repositories" `
+            --add-data "${pythonnetRuntime};pythonnet/runtime" `
             --collect-all webview `
             --collect-all pythonnet `
             --collect-all clr_loader `
@@ -67,6 +71,18 @@ jobs:
             --copy-metadata safetensors `
             --copy-metadata tokenizers `
             SuSearch/backend/src/susearch/__main__.py
+
+      - name: Add .NET config to allow downloaded assemblies
+        shell: pwsh
+        run: |
+          @'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <runtime>
+              <loadFromRemoteSources enabled="true" />
+            </runtime>
+          </configuration>
+          '@ | Set-Content -Path "dist/SuSearch/SuSearch.exe.config" -Encoding UTF8
 
       - name: Zip packaged application
         shell: pwsh
