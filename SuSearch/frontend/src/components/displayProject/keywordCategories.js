@@ -3,7 +3,1068 @@
  *
  * grammatical variations and Swedish and English equivalents.
  */
+
+
 export const keywordCategories = {
+  // -------------------------------------------------------------------------------------Beredskap
+    preparedness: {
+    color: "var(--color-category-preparedness, var(--color-primary))",
+    textColor: "white",
+    label: "Beredskap",
+    patterns: [
+        /krisberedskap|crisis preparedness/,
+        /motståndskraft|resilience|resiliens/,
+        /lokal beredskap|local preparedness/,
+        /lokalsamhällens beredskap|community preparedness/,
+        /försörjningsberedskap|supply preparedness/,
+        /livsmedelsberedskap|food preparedness/
+    ]
+},
+  // -------------------------------------------------------------------------------------Cirkus
+circularity: {
+    color: "var(--color-category-circularity)",
+    textColor: "black",
+    label: "Cirkularitet",
+    patterns: [
+                /value[- ]added products?/,
+        /locally produced products?/,
+        /local agro-industrial/,
+        /commerciali[sz]ation projects?/,
+        /mineral fertilisers?|mineral fertilizers?/,
+        /biologiska material/,
+        /biomaterial|biomaterials/,
+        /biologiska restprodukter/,
+        /kompost|compost/,
+        /alger|algae/,
+        /resursåtervinning/,
+        /materialåtervinning/,
+        /materialflöden/,
+        /cirkulära material/,
+        /restmaterial/,
+        /materialeffektivitet/,
+        /återvinningssystem/,
+        /förpackningsmaterial/,
+        /resterkocken/,
+        /material efficiency/,
+        /residue materials/,
+                /efficiency material/,
+                        /finite materials/,
+/esource panel/,
+
+        /matsvinnstävling/,
+        /beach wrack/,
+        /composted beach/,
+        /wrack biomass/,
+        /coastal biomass/,
+        /coastal bioresources/,
+        /biologiska restprodukter/,
+        /mussels? shells?|musselskal/,
+        /soil amendment|jordförbättring/,
+        /\bbiomass(a)?\b/,
+        /cirkulär|cirkularitet|circular/,
+        /livslängd|lifespan/,
+        /kassation/,
+        /återanskaffning/,
+        /circulated plastic/,
+        /\bcirculated\b/,
+        /\bplastics?\b/,
+        /resursanvändning|resource use/,
+        /bioekonomi|bioeconomy/,
+        /bioekonomisk/,
+        /sidoströmmar|side streams/,
+        /nya material|new materials/,
+        /återbruk|reuse|reusable/,
+        /återvinn|återvinning|återvunnet|återvunna/,
+        /recycl(e|ed|ing)/,
+        /återtillverkning|remanufacturing/,
+        /planerat åldrande|planned obsolescence/,
+        /råvaror knappare|resource scarcity/,
+        /produktlivslängd|product lifespan/,
+        /vattenåtgång|water consumption/,
+        /kemikalieanvändning|chemical use/,
+        /resursintensiv|resource intensive/,
+        /förorenad bransch/,
+        /textilindustri|textile industry/,
+        /plastflask|plastic bottles?/,
+        /\bplastic\b|\bplast\b/,
+        /biobaserad plast|bio[- ]based plastic/,
+        /take back|take[- ]back/,
+        /back plastic/,
+        /sorted separately|separat sortering/,
+        /riskavfall/,
+        /möbel|möbler|furniture/,
+        /avfall|waste/,
+        /matsvinn/,
+        /resurseffektiv|resource efficiency/,
+        /reparation|repair/,
+        /ersätta fossilbaserad/,
+        /texfill/,
+        /arbetskläder|workwear/,
+        /kläd(er|erna|plagg|esplagg)/,
+        /\bplagg(en|ets|et)?\b|garments?/,
+        /textil|textile/,
+        /tvätt|laundering/,
+        /bekväm vardag/,
+        /god passform|good fit/,
+        /värdefull(a)? råvar(a|or)/,
+        /saknar användning/,
+        /outnyttjade resurser|unused resources/,
+        /sekundära råvaror|secondary raw materials/,
+        /materialutnyttjande|material utilisation/,
+        /materialflöde|material flow/,
+        /circle economy/,
+        /circle city/,
+        /kretslopp/,
+        /industriell symbios|industrial symbiosis/,
+        /hållbar konsumtion|sustainable consumption/,
+        /återanvändning/,
+        /kretslopp/,
+        /hållbar konsumtion|sustainable consumption/,
+        /återanvändning/,
+        /giftfri|non-toxic/,
+        /sortera sopor/,
+        /sopsortering|waste sorting/,
+        /avfallssortering/,
+        /slösa papper/,
+        /pappersavfall|paper waste/,
+        /valuable materials|värdefulla material/,
+        /material recovery|materialåtervinning/,
+        /take[- ]back/,
+        /throw away/,
+        /avoid buying/,
+        /reducing bulky|reduce bulky/,
+        /bulky waste|grovavfall/,
+        /cirkulär omställning|circular transition/,
+        /cirkulär handlingsplan|circular action plan/,
+        /cirkulära strategier|cirkulär strategi|circular strateg(y|ies)/,
+        /cirkulära principer|circular principles/,
+        /cirkulär innovation|circular innovation/,
+        /cirkulär produktdesign|circular product design/,
+        /cirkulära produkter|circular products/,
+        /cirkulär bioekonomi|circular bioeconomy/,
+        /cirkulära affärsmodeller|cirkulär affärsmodell|circular business models?/,
+        /cirkulära flöden|circular flows/,
+        /återbrukat material|reused materials?/,
+        /återvunnet material|recycled materials?/,
+        /jungfruliga material|virgin materials/,
+        /materialbank|material bank/,
+        /materialpass|material passport/,
+        /delningsekonomi|sharing economy/,
+        /zero waste/,
+        /matavfall|food waste/,
+        /avfallshierarki|waste hierarchy/,
+        /\bdiapers?\b/,
+        /\bblöj(a|or|orna)\b/,
+        /\bbottles?\b/,
+        /återanvändbara förpackningar|reusable packaging/,
+                    ],
+
+    exclusions: [
+        /preparation/
+    ]
+},
+  // -------------------------------------------------------------------------------------ekosystem
+ecosystems: {
+    color: "var(--color-category-ecosystems)",
+    textColor: "black",
+    label: "Ekosystem",
+    patterns: [
+                /wrack accumulations?/,
+        /wrack located/,
+        /dune protection/,
+        /sea coast/,
+        /biologiska kulturarvet/,
+        /indicator of light|indikerar ljus/,
+        /haymaking|slåtter/,
+        /grazing|bete/,
+        // Biodiversity, species and habitats
+        /^mångfald(en)?$/,
+        /biologisk(a)? mångfald(en)?|biodiversity|biological diversity|species diversity/,
+        /artrikedom|species richness|artmångfald/,
+        /genetisk mångfald|genetic diversity/,
+        /ekologisk mångfald|ecological diversity/,
+        /biologisk variation/,
+        /ökad mångfald|increase diversity/,
+        /naturvärden/,
+        /naturtyper/,
+        /naturmiljö(er)?/,
+        /naturresurs|natural resources/,
+        /livsmiljö|\bhabitats?\b/,
+        /habitatförlust|habitat loss|livsmiljöförlust/,
+        /habitatrestaurering|habitat restoration/,
+        /habitatförbättring|habitat enhancement/,
+        /biotopskydd|habitat protection/,
+        /biotopvård|habitat management/,
+        /artskydd|species protection/,
+        /hotade arter|threatened species|hotade livsmiljöer/,
+        /rödlistad|red[- ]listed/,
+        /invasiva arter|invasive species/,
+
+        // Ecological compensation and nature conservation
+        /ekologisk kompensa|ecological compensation/,
+        /kompensationsarbete/,
+        /kompensationsområde/,
+        /kompensationsåtgärd|compensation measure/,
+        /naturvård|nature conservation/,
+        /naturskydd|nature protection/,
+        /naturvårdsåtgärd|conservation measure/,
+        /naturvårdsinsats|conservation intervention/,
+        /naturvårdsplan|nature conservation plan/,
+        /naturvårdsprogram|conservation programme/,
+        /naturvärdesinventering|naturvärdesbedömning/,
+        /naturrestaurering|nature restoration/,
+        /ekologisk restaurering|ecological restoration/,
+        /återställning av natur/,
+        /naturreservat|nature reserve/,
+        /skyddad natur|protected natural areas/,
+        /områdesskydd|area protection/,
+        /naturvårdsbränning|prescribed burning/,
+
+        // Coastal, marine and freshwater ecosystems
+        /kustskydd|coastal protection/,
+        /kustzon|coastal zone/,
+        /sanddyner|sanddyn|coastal dunes|sand dunes?/,
+        /marina resurser|marine resources/,
+        /marina miljö|marine environment/,
+        /kustmiljö|coastal environment/,
+        /beach wrack|strandvall|tångvall/,
+        /coastal bioresources|coastal biomass/,
+        /coastal management|kustförvaltning/,
+        /dune stabilis(er|ation)/,
+        /mussels? shells?|musselskal/,
+        /våtmark|wetland/,
+        /våtmarksstrateg/,
+        /limniska miljö|freshwater environment/,
+        /vattendrag|watercourse/,
+        /vattenvård/,
+        /övergödning|eutrophication/,
+        /fiskevård/,
+        /\bfiske(t|ts)?\b|fishing/,
+        /avlopp|wastewater/,
+        /råvattenledning/,
+        /vägtrumm/,
+        /dikning|ditching/,
+        /\bdike(n|t|na)?\b/,
+
+        // Vegetation, pollination and wildlife
+        /\bgräs(et)?\b/,
+        /gräsklippning|klipper gräs/,
+        /rotskott/,
+        /pollinatör|pollinator/,
+        /pollinering|pollination/,
+        /pollinator[- ]friendly|pollinatörsvänlig|pollinatörsfrämjande/,
+        /pollinerande insekter|pollinating insects/,
+        /pollineringshabitat|pollinator habitat/,
+        /pollineringstjänst|pollination service/,
+        /pollinatörsstråk|pollinator corridor/,
+        /vilda bin|wild bees/,
+        /\bbi(et|ets|n|na|nas)?\b|\bbees?\b/,
+        /biodling|beekeeping/,
+        /biodlare|beekeeper/,
+        /varroa/,
+        /kvalster|mites?/,
+        /bisamhäll|bee colon(y|ies)/,
+        /bigård|apiar(y|ies)/,
+        /huml[ao]|humlebo|humledrottning|bumblebee/,
+        /fjäril|butterfl(y|ies)/,
+        /insekt|insect/,
+        /blommor|flowers?/,
+        /blommande ängar|flower meadows/,
+        /ängsmark|meadow habitat/,
+        /ängsskötsel|meadow management/,
+        /blomsteräng|wildflower meadow/,
+        /insektshotell|insect hotel/,
+        /boplatser för pollinatörer/,
+        /nektarväxter|nectar plants/,
+        /pollenresurser|pollen resources/,
+        /(?:^|\s)art(er|erna|en|ens|ernas)?(?=\s|$)/,
+
+        // Trees, forests and green infrastructure
+        /\bträd(en|ens|ets|et)?\b|\btrees?\b/,
+        /buskar|shrubs/,
+        /\bskog(en|ens|ar|arna)?\b|forest/,
+        /skogsbruk|forestry/,
+        /död ved|dead wood/,
+        /grön infrastruktur|green infrastructure/,
+        /grönstruktur|green structure/,
+        /grönblå infrastruktur|blågrön infrastruktur|blue[- ]green infrastructure/,
+        /grönblå lösningar|blue[- ]green solutions/,
+        /gröna stråk|green corridors/,
+        /ekologiska korridorer|ecological corridors/,
+        /spridningskorridor|wildlife corridor/,
+        /spridningssamband|ecological connectivity/,
+        /grönområdesplanering|grönstrukturplan/,
+        /grönytefaktor|green space factor/,
+        /gröna väggar|green walls/,
+        /grönområde|green space/,
+        /regnbädd|rain garden/,
+        /urban grönska|urban greenery/,
+        /stadsträd|urban trees/,
+        /trädplantering|tree planting/,
+        /gröna tak|green roofs?/,
+
+        // Cultivation and urban nature
+        /odling|cultivation/,
+        /odlingssystem|cultivation system/,
+        /odlingsyt(or)?/,
+        /odlingssäsong/,
+        /stadsodling|urban farming|urban agriculture/,
+        /urban odling|urban cultivation/,
+        /stadsnära odling|peri[- ]urban farming/,
+        /gemenskapsodling|community gardening/,
+        /koloniodling|allotment gardening/,
+        /odlingslotter|allotment gardens/,
+        /gemensamhetsodling/,
+        /takodling|rooftop farming/,
+        /vertikal odling|vertical farming/,
+        /odlingsbäddar|growing beds/,
+        /ätbara landskap|edible landscapes/,
+        /stadsjordbruk/,
+        /gröna gård/,
+        /tätortsnära natur/,
+        /urbana miljöer|urban environments/,
+
+        // Soil, nutrients and ecological processes
+        /matjord|topsoil/,
+        /mellangrödor|cover crops/,
+        /mikroorganismer|microorganisms/,
+        /markförbättring|soil amendment/,
+        /jordhälsa|soil health/,
+        /markbördighet|soil fertility/,
+        /\bsoil\b/,
+        /\bnutrients?\b/,
+        /näringsämne/,
+        /näringskretslopp|nutrient cycling/,
+        /biokol|biochar/,
+        /kompostering|composting/,
+        /\bbiomass(a)?\b/,
+        /landskap|landscape/,
+        /biologiskt kulturarv|natural heritage/,
+        /grönt? kulturarv|gröna kulturarv/,
+
+        // Ecosystem services and nature-based solutions
+        /ekosystem|ecosystem/,
+        /ekosystemtjänst|ecosystem services?/,
+        /ekosystemnytta|ecosystem benefits?/,
+        /ekosystemtjänstanalys/,
+        /ekosystemtjänstkartläggning/,
+        /ekosystemtjänstvärdering/,
+        /reglerande ekosystemtjänster/,
+        /försörjande ekosystemtjänster/,
+        /kulturella ekosystemtjänster/,
+        /stödjande ekosystemtjänster/,
+        /klimatreglering|climate regulation/,
+        /naturlig vattenrening|natural water purification/,
+        /naturlig vattenreglering/,
+        /kolinlagring|carbon sequestration/,
+        /erosionsskydd|erosion control/,
+        /naturens nyttor|benefits from nature/,
+        /naturbaserade lösningar|nature[- ]based solutions?/,
+        /naturbaserad lösning|naturbaserade åtgärder/,
+        /naturbaserad klimatanpassning/,
+        /ekosystembaserad anpassning|ecosystem[- ]based adaptation/,
+        /ekosystembaserad förvaltning|ecosystem[- ]based management/,
+        /grön klimatanpassning/,
+        /naturliga översvämningsskydd/,
+        /hållbar dagvattenhantering|sustainable drainage/,
+        /öppna dagvattenlösningar/,
+        /dagvattenbädd|stormwater garden/,
+        /översvämningsyta|flood retention area/,
+        /svackdike|bioswale/,
+        /naturbaserat kustskydd/,
+        /levande strandlinjer|living shorelines/,
+        /natural capital|naturkapital/,
+    ],
+
+    exclusions: [
+        // Ekosystem i affärsmässig eller digital betydelse
+        /innovation ecosystem|innovationsekosystem/,
+        /digitalt ekosystem|digital ecosystem/,
+        /affärsekosystem|business ecosystem/,
+
+        // Organisationsnamn
+        /naturvårdsverket/,
+        /naturskyddsförening/,
+        /bee urban/,
+        /bee connect/,
+
+        // Klimatbegrepp, inte natur- eller ekosystemträff
+        /växthuseffekten/,
+        /växthusgaser/,
+
+        // Träd i andra betydelser
+        /\bdecision trees?\b/,
+        /\bfamily trees?\b/,
+    ]
+},
+// ------------------------------------------------------------------------------------------Hölsa
+health: {
+    color: "var(--color-category-health, var(--color-primary))",
+    textColor: "white",
+    label: "Hälsa",
+    patterns: [
+        /folkhälsa|public health/,
+        /fysisk hälsa|physical health/,
+        /psykisk hälsa|mental health/,
+        /välmående|well[- ]?being|wellness/,
+        /levnadsvanor|lifestyle habits/,
+        /hållbar livsstil|sustainable lifestyle/,
+        /tobaksförebyggande arbete|tobacco prevention/,
+        /hälsa och miljö|health and environment/,
+        /klimatoro|climate anxiety/,
+        /naturkontakt|contact with nature|nature connection/
+    ]
+},
+// ------------------------------------------------------------------------------------------Sport
+sports: {
+    color: "var(--color-category-sports, var(--color-primary))",
+    textColor: "white",
+    label: "Idrott",
+    patterns: [
+        /tillgång till idrott|access to sport/,
+        /idrottsdeltagande|sports participation/,
+        /jämlik idrott|equitable sport/,
+        /organiserad idrott|organised sport|organized sport/,
+        /föreningsliv|association life/,
+        /hållbarhet inom idrotten|sustainability in sport/,
+        /hållbar idrott|sustainable sport/
+    ]
+},
+ // -----------------------------------------------------------klimat
+climate: {
+    color: "var(--color-category-climate)",
+    textColor: "white",
+    label: "Klimat",
+    patterns: [
+        /klimatberedning/,
+        /\bbelysning(en|ens)?\b/,
+        /gatubelysning|street lighting/,
+        /ljusstyrning|lighting control/,
+        /energieffektiv belysning|energy-efficient lighting/,
+        /energiprestanda|energy performance/,
+        /byggnaders energiprestanda/,
+        /belysning besparingar/,
+        /\bleni\b/,
+        /global(a)? uppvärmning(en)?|global warming/,
+        /översvämningsområde|flood zone/,
+        /översvämningsrisk|flood risk/,
+
+        // Climate-related emotions and engagement
+        /klimatkänslor|climate emotions?/,
+        /klimataktivis(t|m)|climate activis(t|m)/,
+        /klimatengagemang|climate engagement/,
+        /klimatkraft/,
+        /terra[- ]?pi/,
+
+        // Climate impact and transition
+        /klimatpåverkan|climate impact/,
+        /klimatomställning|climate transition/,
+        /klimatanpassning|climate adaptation/,
+        /klimatförändring|climate change/,
+        /embodied carbon/,
+        /\benergi\b|\benergy\b/,
+        /\bcarbon\b/,
+        /\benergy\b/,
+        /diesel/,
+        /\bhvo\b/,
+        /miljöfordon/,
+        /miljölastbil/,
+        /hållbar livsstil|sustainable lifestyle/,
+
+        // Fossil dependency
+        /fossilfri|fossil[- ]free/,
+        /fossilbaserad|fossil[- ]based/,
+        /transport(er|erna|en)?\b/,
+        /miljövinst|environmental benefit/,
+        /utsläpp|emissions?/,
+        /koldioxid|carbon dioxide|\bco2\b/,
+        /växthusgas|greenhouse gas/,
+        /biogas/,
+        /drivmedel|fuel/,
+        /förnybar|förnybart|renewable/,
+
+        // Energy efficiency and energy management
+        /energieffektiv|energy efficien/,
+        /energianvändning|energy use|energy consumption/,
+        /energiarbete/,
+        /energistyrning|energy management/,
+        /energibesparing|energy saving/,
+
+        // Climate challenges and strategies
+        /klimatkris|climate crisis/,
+        /klimatstrategi|climate strategy/,
+        /klimatsmart/,
+        /klimatprotokoll/,
+        /klimatoro|klimatångest|climate anxiety/,
+
+        // Sustainable mobility
+        /elbil|electric vehicle/,
+        /laddinfrastruktur|charging infrastructure/,
+        /laddstation|charging station/,
+
+        // Climate-related emotions
+        /klimatoro|klimatångest|climate anxiety/,
+
+        // Electric mobility and charging infrastructure
+        /elbil|electric vehicle/,
+        /laddinfrastruktur|charging infrastructure/,
+
+        // General climate terminology
+        /\bclimate\b/,
+        /^klimat(et|ets)?$/,
+
+        // Sea levels and climate impacts
+        /sea level|havsnivå/,
+        /climate impacts?|klimateffekter/,
+        /\bghg\b/,
+
+        // IPCC working groups
+        /\bipcc\b/,
+        /\bwgi{1,3}\b/,
+        /^klimat(et|ets)?$/,
+
+        // Mobility and transport
+        /mobilitet|mobility/,
+        /kollektivtrafik|public transport/,
+        /bilpool|car sharing/,
+        /bilsnål samhällsplanering/,
+        /trafik|\btraffic\b/,
+        // Climate science
+        /klimatfråg/,
+        /klimatscenario|klimatscenarier|climate scenarios?/,
+        /växthuseffekt|greenhouse effect/,
+        /global uppvärmning|global warming/,
+        /\b(atmosfär|atmosfären|atmosphere)\b/,
+        /klimatvänlig|climate[- ]friendly/,
+        /klimatpåverkan|climate impacts?/,
+
+        // Energy and fuels
+        /kärnkraftverk|nuclear power plant/,
+        /etanol|ethanol/,
+
+        // Weather
+        /^väder(et)?$/,
+        /^weather$/,
+
+        // Information model themes
+        /hållbar konsumtion|sustainable consumption/,
+        /utsläppsminskning|emissions reduction|reducing emissions/,
+
+        // Climate challenges and impacts
+        /extremväder|extreme weather/,
+        /klimatpolitik|climate polic(y|ies)/,
+        /koldioxidavtryck|carbon footprint/,
+
+        // Electric mobility and charging equipment
+        /laddare|chargers?/,
+        /laddbox(ar|en)?|charging boxes?/,
+        /laddning|charging/,
+    ]
+},
+ // --------------------------------------------------------------------livsmedel
+food: {
+    color: "var(--color-category-food)",
+    textColor: "black",
+    label: "Livsmedel",
+    patterns: [
+
+        // Food waste and food rescue
+        /matsvinnsminskning|food waste reduction/,
+        /matsvinnshantering|food waste management/,
+        /matsvinnsförebyggande|food waste prevention/,
+        /livsmedelssvinn|food loss/,
+        /svinnhantering|waste reduction in food systems/,
+        /maträddning|food rescue/,
+        /räddad mat|rescued food/,
+        /överskottsmat|surplus food/,
+        /livsmedelsöverskott|surplus food products/,
+        /matdonation|food donation/,
+        /ätbara restprodukter|edible by-products/,
+
+        // Locally produced food
+        /lokalproducerad mat|locally produced food/,
+        /lokalproducerade livsmedel|locally produced food products/,
+        /närproducerad mat|locally sourced food/,
+        /närproducerade livsmedel/,
+        /lokal matproduktion|local food production/,
+        /lokala livsmedel|local food products/,
+        /lokala livsmedelsproducenter/,
+        /lokala matproducenter/,
+        /lokala råvaror|local ingredients/,
+        /regional livsmedelsproduktion|regional food production/,
+        /lokala livsmedelskedjor|local food chains/,
+        /korta livsmedelskedjor|short food supply chains/,
+
+        // Food distribution and supply chains
+        /livsmedelsdistribution|food distribution/,
+        /matdistribution|meal distribution/,
+        /livsmedelslogistik|food logistics/,
+        /matlogistik/,
+        /livsmedelstransport|food transportation/,
+        /livsmedelsleverans|food delivery/,
+        /livsmedelsförsörjning|food supply/,
+        /livsmedelskedja|food supply chain/,
+        /livsmedelslager|food storage/,
+        /kylkedja|cold chain/,
+        /livsmedelsförvaring|food storage/,
+
+        // Food preparedness and resilience
+        /beredskapsmat|emergency food/,
+        /beredskapslager|emergency food stockpile/,
+        /livsmedelsförsörjningsberedskap/,
+        /livsmedelssäkerhet|food security/,
+        /försörjningstrygghet|security of supply/,
+        /försörjningsförmåga|supply capacity/,
+        /livsmedelsresiliens|food system resilience/,
+        /livsmedelskris|food crisis/,
+        /livsmedelsbrist|food shortage/,
+        /krismåltider|emergency meals/,
+
+        // Nut cultivation
+        /nötproduktion|nut production/,
+        /hasselnötsodling|hazelnut cultivation/,
+        /valnötsodling|walnut cultivation/,
+        /kastanjeodling|chestnut cultivation/,
+        /nötodlare|nut grower/,
+        /nötplantage|nut orchard/,
+        /nötförädling|nut processing/,
+        /ätbara nötter|edible nuts/,
+
+        // Public meals and food services
+        /offentliga måltider|public meals/,
+        /offentlig måltidsverksamhet/,
+        /skolmåltid|school meal/,
+        /skolmat|school food/,
+        /förskolemåltid|preschool meal/,
+        /äldreomsorgsmåltid|elderly care meal/,
+        /sjukhusmåltid|hospital meal/,
+        /måltidsservice|meal service/,
+        /måltidsplanering|meal planning/,
+        /måltidsverksamhet/,
+        /måltidsproduktion|meal production/,
+        /hållbara offentliga måltider/,
+
+        // Primary production
+        /livsmedelsodling|food cultivation/,
+        /grönsaksodling|vegetable cultivation/,
+        /fruktodling|fruit cultivation/,
+        /växtodling|crop production/,
+        /spannmålsodling|grain cultivation/,
+        /animalieproduktion|animal production/,
+        /livsmedelsråvara|food raw material/,
+        /livsmedelsproducent|food producer/,
+        /livsmedelsproduktion|food production/,
+        /jordbruksproduktion|agricultural production/,
+        /odlingssystem|cultivation system/,
+        /livsmedelsförädling|food processing/,
+
+        // Sustainable food
+        /hållbar mat|sustainable food/,
+        /hållbara livsmedel|sustainable food products/,
+        /hållbar matkonsumtion|sustainable food consumption/,
+        /hållbar livsmedelsproduktion|sustainable food production/,
+        /klimatsmart mat|climate[- ]smart food/,
+        /klimatvänlig mat|climate[- ]friendly food/,
+        /hållbara matvanor|sustainable eating habits/,
+        /växtbaserad mat|plant[- ]based food/,
+        /växtbaserade livsmedel|plant[- ]based foods/,
+        /ekologisk mat|organic food/,
+        /hållbara måltider|sustainable meals/,
+
+        // Sustainable food systems
+        /hållbara livsmedelssystem|sustainable food systems/,
+        /hållbart livsmedelssystem/,
+        /livsmedelssystem|food systems?/,
+        /matsystem|food system/,
+        /lokala matsystem|local food systems/,
+        /regionala livsmedelssystem/,
+        /cirkulära livsmedelssystem|circular food systems/,
+        /livsmedelskedjor|food supply chains/,
+        /livsmedelsomställning|food system transition/,
+        /hållbar livsmedelskedja|sustainable food supply chain/,
+
+        // Self-sufficiency
+        /livsmedelssjälvförsörjning|food self[- ]sufficiency/,
+        /självförsörjningsgrad|self[- ]sufficiency rate/,
+        /självförsörjningsförmåga/,
+        /lokal självförsörjning|local self[- ]sufficiency/,
+        /regional självförsörjning|regional self[- ]sufficiency/,
+        /nationell livsmedelsförsörjning/,
+        /inhemsk livsmedelsproduktion|domestic food production/,
+        /ökad självförsörjning|increased self[- ]sufficiency/,
+
+        // Additional terms observed in extracted keywords
+        /rädda maten/,
+        /matsvinnsutmaningen/,
+        /halvera matsvinnet/,
+        /minskat matsvinn/,
+        /matsvinnsfestival/,
+        /matsvinnskonferens/,
+        /\blocal food\b/,
+        /\blivsmedelskedjan\b/,
+        /\blivsmedelssektor/,
+        /\blivsmedelshantering/,
+        /\bmatsystemet\b/,
+        /lokala livsmedelssamarbeten/,
+        /cirkulära livsmedelsprodukter/,
+
+
+        /cook[- ]off/,
+        /resterkocken/,
+        /matsvinnstävling/,
+        /restaurangskola/,
+        // Ingredients
+        /\blök(en|ar|arna)?\b/,
+        /vitlök/,
+        /gul lök/,
+        /morot|morötter/,
+        /\bsalt(et)?\b/,
+        /fårfärs/,
+        /rosmarin/,
+        /tomatpuré/,
+        /basilika/,
+        /ingredienser|ingredients/,
+
+        // Cooking and preparation
+        /tillagning|food preparation/,
+        /tillagningstid|cooking time/,
+        /låt sjuda/,
+        /fräs lök/,
+        /hacka lök/,
+        /\brecept(et|en)?\b|\brecipes?\b/,
+        // Food and food systems
+        /livsmedel/,
+        /\bfood(s)?\b/,
+       /\bmat(en|ens)?\b|måltidsrelaterad/,
+        /\bsvinn(et|ets)?\b/,
+        /\bnötter\b/,
+        /\bnuts\b/,
+        /hasselnöt|hazelnut/,
+        /matkastanj|chestnut/,
+        /kolhydrat|carbohydrate/,
+        /mineraler/,
+        /proteiner?/,
+        /\bfett(er|et)?\b/,
+
+        // Meals and food services
+        /skolrestaurang|skolresturang|school restaurant/,
+        /\bkock(ar|en|arna)?\b/,
+        /dietist|dietitian/,
+        // Food waste
+        /matsvinn|food waste/,
+        /matavfall/,
+
+        // Food production and agriculture
+        /primärproducent|primärproduktion/,
+        /matproducent|matproduktion/,
+        /jordbruk|agriculture/,
+        /lantbruk|farming/,
+        /nötodling|nut cultivation/,
+
+        // Meals and public kitchens
+        /måltid|meals?/,
+        /skolkök|school kitchen/,
+        /offentliga kök|public kitchen/,
+        /restaurang|restaurant/,
+
+        // Food supply and preparedness
+        /livsmedelsberedskap|food preparedness/,
+        /självförsörjning|self-sufficiency/,
+
+        // Food-related projects
+        /truefoods/,
+        /foodloopz/,
+
+        // Post-harvest systems and processes
+        /post[- ]harvest/,
+        /efterskörd/,
+
+        // Food preparation and consumption
+        /matlagning|cooking/,
+        /livsmedelskonsumtion/,
+        /matkonsumtion/,
+        /maträddarna/,
+
+        // Public and commercial kitchens
+        /storkök/,
+        /maträddarna/,
+
+        // Nutritional content and food processing
+        /näringsinnehåll|nutritional content/,
+        /näringsvärde|nutritional value/,
+        /förädlingsbehov/,
+        /livsmedelsförädling|food processing/,
+        /äta ekologiskt/,
+        /ekologisk kost/,
+        /ekologisk konsumtion/,
+        /ekologiska livsmedel|organic food/,
+            ]
+},
+ // --------------------------------------------------------------------Mobilitet
+mobility: {
+    color: "var(--color-category-mobility, var(--color-primary))",
+    textColor: "white",
+    label: "Mobilitet",
+    patterns: [
+        /hållbart resande|sustainable travel/,
+        /hållbara resor|sustainable trips/,
+        /trygga resor|safe travel/,
+        /resvanor|travel habits/,
+        /reseändamål|travel purpose/,
+        /idrottsresor|sports travel/,
+        /fritidsresor|leisure travel/,
+        /transportlösningar|transport solutions/,
+        /kollektivtrafik|public transport/,
+        /samåkning|carpooling/,
+        /reseplanering|travel planning/
+    ]
+},
+business: {
+    color: "var(--color-category-business, var(--color-primary))",
+    textColor: "white",
+    label: "Näringsliv",
+    patterns: [
+        /affärs- och företagsutveckling|business and company development/,
+        /företagsutveckling|business development/,
+        /hållbar affärsutveckling|sustainable business development/,
+        /cirkulära affärsmodeller|circular business models?/,
+        /innovation och teknik|innovation and technology/,
+        /innovation|innovations/,
+        /miljöteknik|environmental technology|cleantech/,
+        /strategisk utveckling|strategic development/,
+        /strategiskt hållbarhetsarbete|strategic sustainability work/,
+        /regional utveckling|regional development/
+    ]
+},
+ // -----------------------------------------------------------------------------------social
+socialSustainability: {
+    color: "var(--color-category-social-sustainability, var(--color-primary))",
+    textColor: "white",
+    label: "Social hållbarhet",
+    patterns: [
+        /delaktighet och inflytande|participation and influence/,
+        /delaktighet|participation/,
+        /egenmakt|empowerment/,
+        /demokrati|democracy/,
+        /jämlikhet och rättigheter|equality and rights/,
+        /inkludering|inclusion/,
+        /social rättvisa|social justice/,
+        /barns rättigheter|children'?s rights/,
+        /social gemenskap|social cohesion|community ties/,
+        /lokalsamhälle|local community/,
+        /samhällsvägledning|community guidance/,
+        /beteendeförändring|behavio?ral change/,
+        /socialt och emotionellt lärande|social and emotional learning/
+    ]
+},
+
+// ------------------------------------------------------------------------------upphandling
+procurement: {
+    color: "var(--color-category-procurement)",
+    textColor: "white",
+    label: "Upphandling",
+    patterns: [
+        /kvalitetskrav/,
+        /kemikaliekrav/,
+        /hygienkrav/,
+        /verksamhetskrav/,
+
+        // Strategic procurement
+        /upphandlingsstrategi|procurement strategy/,
+
+        // Procurement authorities and market actors
+        /public authorities|offentliga myndigheter/,
+        /offentligrättsligt organ|body governed by public law/,
+        /prior information notice/,
+        /behovsbeskrivning|need statement/,
+        /innovationsförmedling|innovation brokering/,
+        /marknadsdialog|market dialogue/,
+        /marknadsaktörer|market actors/,
+
+        // Contractual relationships
+        /\bparten\b|\bparterna\b/,
+        /avtalspart|contracting party/,
+        /\btvist(en|er|erna)?\b/,
+        /avtalstvist|contractual dispute/,
+        /uppdragets genomförande/,
+        /genomföra uppdraget/,
+
+        // Products and services
+        /profilprodukter|promotional products/,
+        /totallösningar|turnkey solutions/,
+        /upphandl|procurement/,
+         /upphandlingsunderlag|procurement document/,
+
+        // Agreements and contractual conditions
+        /\bavtal(et|ets|en|ens)?\b/,
+        /avtalsvillkor/,
+        /avtalstid/,
+        /uppsägning|contract termination/,
+        /beställare/,
+        // Purchasing
+        /(?:^|[\s-])inköp|purchas/,
+        /skarpa krav/,
+        /ställ skarpa/,
+        /smarta krav/,
+        /avtalstrohet/,
+        /grundsortiment/,
+        /reklamation/,
+        /återanskaffning/,
+        /e[- ]handel|e-commerce/,
+        /beställning/,
+
+        // Tenders and tendering
+        /anbud|tender/,
+        // Requirements and criteria
+
+        /\bkrav(en|et|ets|ens)?\b/,
+        /transportkrav/,
+        /grundkrav/,
+
+        // Requirements and criteria
+        /kravställ/,
+        /bör[- ]krav/,
+        /ska[- ]krav/,
+        /kriterium|kriterier|criteria/,
+
+        // Environmentally sustainable procurement
+        /miljöanpassad offentlig/,
+        /miljöanpassad upphandling/,
+
+        // Procurement documentation
+        /förfrågningsunderlag/,
+        /\bffu\b/,
+
+        // Contracts and contract periods
+        /avtalsperiod/,
+        /kontrakt|contract/,
+
+        // Market engagement
+        /marknadsdialog|market dialogue/,
+        /marknadskonsultation|market consultation/,
+
+        // Environmental and sustainability requirements
+        /hållbarhetskrav|sustainability requirements/,
+        /miljökrav|environmental requirements/,
+        /miljö[- ]och hållbarhetskrav/,
+
+        // Public procurement approaches
+        /\bppi\b/,
+        /cross-border ppi/,
+
+        // Procurement requirements
+        /\brequirements?\b/,
+
+        // Contracting authorities
+        /contracting entity/,
+        /contracting authority/,
+        /upphandlande myndighet/,
+        /upphandlande enhet/,
+
+        // Contractual conditions
+        /allmänna villkor|general terms/,
+        /produktegenskap|product characteristics/,
+        /leveransmöjlighet/,
+        /leveranskapacitet|delivery capacity/,
+        /logistiklösning|logistics solution/,
+
+        // Procurement brokerage
+        /brokering cross-border/,
+
+        // Delivery and payment conditions
+        /leveranssätt/,
+        /betalningsvillkor|payment terms/,
+        /leveransvillkor|delivery terms/,
+        /f-skattebevis/,
+        /förfallodatum|due date/,
+
+        // Procurement actors
+        /procuring authorit(y|ies)/,
+        /contracting authorit(y|ies)/,
+        /upphandlande myndighet/,
+        /upphandlande enhet/,
+
+        // Procurement procedures
+        /prior information notice/,
+        /information notice/,
+        /procurement procedures?/,
+        /upphandlingsförfarande/,
+
+        // Innovation procurement
+        /innovationsupphandling|innovation procurement/,
+        /innovativa lösningar|innovative solutions/,
+        /innovation ecosystems?/,
+        /gränsöverskridande upphandling|cross-border procurement/,
+
+        // Procurement brokerage and innovation
+        /procurement broker/,
+        /innovation broker/,
+        /cross-border innovation/,
+        /disinfection products|desinfektionsprodukter/,
+
+        // Procurement themes from the information model
+        /cirkulär(a)? upphandling|circular procurement/,
+        /hållbara? inköp|sustainable purchasing/,
+        /inköpsbeteende|buying behavio(u)r|purchasing behavio(u)r/,
+        /procurement broker/,
+
+        // Buyers and suppliers
+        /buyers?|lead buyer/,
+        /leverantör(er|en|ens|erna)?|suppliers?/,
+        /underleverantör(er|en|erna)?|sub[- ]contractors?/,
+
+            ],
+
+        exclusions: [
+            /inköpslista julfrukost/
+    ]
+},
+ // --------------------------------------------------------------------Distribution
+
+distribution: {
+    color: "var(--color-category-distribution, var(--color-primary))",
+    textColor: "white",
+    label: "Distribution",
+    patterns: [
+        /logistik|logistics/,
+        /leveranskedjor|supply chains?/,
+        /distributionskanaler|distribution channels?/,
+        /varudistribution|goods distribution/,
+        /livsmedelsdistribution|food distribution/
+    ]
+},
+ // ----------------------------------------------------------hålls hålla Hållbar utveckling
+sustainableDevelopment: {
+    color: "var(--color-category-sustainability)",
+    textColor: "black",
+    label: "Övergripande hållbarhet",
+    patterns: [
+        /^hållbar(t|a|het|heten)?$/,
+        /^sustainable|sustainability/,
+        /livsstil(en)?|lifestyle|leva hållbart|living sustainably/,
+        /^miljö(n|ns)?|environment(al)?/,
+        
+        /hållbar utveckling|sustainable development/,
+        /hållbarhetsarbete|sustainability work/,
+        /systematiskt hållbarhetsarbete/,
+        /hållbarhetsstrategi|sustainability strateg(y|ies)/,
+        /hållbarhetsmål|sustainability goals/,
+        /hållbarhetsagenda|sustainability agenda/,
+        /agenda 2030|globala målen|global goals/,
+        /\bsdgs?\b/,
+        /\bcsrd\b/,
+        /hållbarhetsrapportering|sustainability reporting/,
+        /hållbarhetsredovisning|sustainability reporting/,
+        /dubbel väsentlighet|double materiality/,
+        /väsentlighetsbedömning|materiality assessment/,
+        /strategiskt hållbarhetsarbete/
+    ],
+    exclusions: [
+        /resilience cent(er|re)/,
+        /myndigheten för samhällsskydd och beredskap/
+    ]
+},
+ // --------------------------------------------------------------------Aktiviteter
     activities: {
     color: "var(--color-category-activities)",
     textColor: "black",
@@ -82,7 +1143,18 @@ export const keywordCategories = {
         /presentation/,
         /temadag|theme day/,
         /marknadsanalys|market analysis/,
-
+/naturvårdsåtgärd|conservation measure/,
+        /naturvårdsinsats|conservation intervention/,
+        /naturvårdsplan|nature conservation plan/,
+        /naturvårdsprogram|conservation programme/,
+        /naturvärdesinventering|naturvärdesbedömning/,
+        /naturrestaurering|nature restoration/,
+        /ekologisk restaurering|ecological restoration/,
+        /återställning av natur/,
+        /naturreservat|nature reserve/,
+        /skyddad natur|protected natural areas/,
+        /områdesskydd|area protection/,
+        /naturvårdsbränning|prescribed burning/,
         // Meetings and dialogue
         /dialog/,
         /dialoggrupp/,
@@ -301,8 +1373,6 @@ export const keywordCategories = {
         /kontant insats/
     ]
 },
-
-
 
   // --------------------------------------------------------------------  metoder
     methods: {
@@ -588,632 +1658,7 @@ export const keywordCategories = {
         /metodbeskrivning/
     ]
 },
-  // --------------------------------------------------------------------livsmedel
-food: {
-    color: "var(--color-category-food)",
-    textColor: "black",
-    label: "Livsmedel",
-    patterns: [
-
-        // Food waste and food rescue
-        /matsvinnsminskning|food waste reduction/,
-        /matsvinnshantering|food waste management/,
-        /matsvinnsförebyggande|food waste prevention/,
-        /livsmedelssvinn|food loss/,
-        /svinnhantering|waste reduction in food systems/,
-        /maträddning|food rescue/,
-        /räddad mat|rescued food/,
-        /överskottsmat|surplus food/,
-        /livsmedelsöverskott|surplus food products/,
-        /matdonation|food donation/,
-        /ätbara restprodukter|edible by-products/,
-
-        // Locally produced food
-        /lokalproducerad mat|locally produced food/,
-        /lokalproducerade livsmedel|locally produced food products/,
-        /närproducerad mat|locally sourced food/,
-        /närproducerade livsmedel/,
-        /lokal matproduktion|local food production/,
-        /lokala livsmedel|local food products/,
-        /lokala livsmedelsproducenter/,
-        /lokala matproducenter/,
-        /lokala råvaror|local ingredients/,
-        /regional livsmedelsproduktion|regional food production/,
-        /lokala livsmedelskedjor|local food chains/,
-        /korta livsmedelskedjor|short food supply chains/,
-
-        // Food distribution and supply chains
-        /livsmedelsdistribution|food distribution/,
-        /matdistribution|meal distribution/,
-        /livsmedelslogistik|food logistics/,
-        /matlogistik/,
-        /livsmedelstransport|food transportation/,
-        /livsmedelsleverans|food delivery/,
-        /livsmedelsförsörjning|food supply/,
-        /livsmedelskedja|food supply chain/,
-        /livsmedelslager|food storage/,
-        /kylkedja|cold chain/,
-        /livsmedelsförvaring|food storage/,
-
-        // Food preparedness and resilience
-        /beredskapsmat|emergency food/,
-        /beredskapslager|emergency food stockpile/,
-        /livsmedelsförsörjningsberedskap/,
-        /livsmedelssäkerhet|food security/,
-        /försörjningstrygghet|security of supply/,
-        /försörjningsförmåga|supply capacity/,
-        /livsmedelsresiliens|food system resilience/,
-        /livsmedelskris|food crisis/,
-        /livsmedelsbrist|food shortage/,
-        /krismåltider|emergency meals/,
-
-        // Nut cultivation
-        /nötproduktion|nut production/,
-        /hasselnötsodling|hazelnut cultivation/,
-        /valnötsodling|walnut cultivation/,
-        /kastanjeodling|chestnut cultivation/,
-        /nötodlare|nut grower/,
-        /nötplantage|nut orchard/,
-        /nötförädling|nut processing/,
-        /ätbara nötter|edible nuts/,
-
-        // Public meals and food services
-        /offentliga måltider|public meals/,
-        /offentlig måltidsverksamhet/,
-        /skolmåltid|school meal/,
-        /skolmat|school food/,
-        /förskolemåltid|preschool meal/,
-        /äldreomsorgsmåltid|elderly care meal/,
-        /sjukhusmåltid|hospital meal/,
-        /måltidsservice|meal service/,
-        /måltidsplanering|meal planning/,
-        /måltidsverksamhet/,
-        /måltidsproduktion|meal production/,
-        /hållbara offentliga måltider/,
-
-        // Primary production
-        /livsmedelsodling|food cultivation/,
-        /grönsaksodling|vegetable cultivation/,
-        /fruktodling|fruit cultivation/,
-        /växtodling|crop production/,
-        /spannmålsodling|grain cultivation/,
-        /animalieproduktion|animal production/,
-        /livsmedelsråvara|food raw material/,
-        /livsmedelsproducent|food producer/,
-        /livsmedelsproduktion|food production/,
-        /jordbruksproduktion|agricultural production/,
-        /odlingssystem|cultivation system/,
-        /livsmedelsförädling|food processing/,
-
-        // Sustainable food
-        /hållbar mat|sustainable food/,
-        /hållbara livsmedel|sustainable food products/,
-        /hållbar matkonsumtion|sustainable food consumption/,
-        /hållbar livsmedelsproduktion|sustainable food production/,
-        /klimatsmart mat|climate[- ]smart food/,
-        /klimatvänlig mat|climate[- ]friendly food/,
-        /hållbara matvanor|sustainable eating habits/,
-        /växtbaserad mat|plant[- ]based food/,
-        /växtbaserade livsmedel|plant[- ]based foods/,
-        /ekologisk mat|organic food/,
-        /hållbara måltider|sustainable meals/,
-
-        // Sustainable food systems
-        /hållbara livsmedelssystem|sustainable food systems/,
-        /hållbart livsmedelssystem/,
-        /livsmedelssystem|food systems?/,
-        /matsystem|food system/,
-        /lokala matsystem|local food systems/,
-        /regionala livsmedelssystem/,
-        /cirkulära livsmedelssystem|circular food systems/,
-        /livsmedelskedjor|food supply chains/,
-        /livsmedelsomställning|food system transition/,
-        /hållbar livsmedelskedja|sustainable food supply chain/,
-
-        // Self-sufficiency
-        /livsmedelssjälvförsörjning|food self[- ]sufficiency/,
-        /självförsörjningsgrad|self[- ]sufficiency rate/,
-        /självförsörjningsförmåga/,
-        /lokal självförsörjning|local self[- ]sufficiency/,
-        /regional självförsörjning|regional self[- ]sufficiency/,
-        /nationell livsmedelsförsörjning/,
-        /inhemsk livsmedelsproduktion|domestic food production/,
-        /ökad självförsörjning|increased self[- ]sufficiency/,
-
-        // Additional terms observed in extracted keywords
-        /rädda maten/,
-        /matsvinnsutmaningen/,
-        /halvera matsvinnet/,
-        /minskat matsvinn/,
-        /matsvinnsfestival/,
-        /matsvinnskonferens/,
-        /\blocal food\b/,
-        /\blivsmedelskedjan\b/,
-        /\blivsmedelssektor/,
-        /\blivsmedelshantering/,
-        /\bmatsystemet\b/,
-        /lokala livsmedelssamarbeten/,
-        /cirkulära livsmedelsprodukter/,
-
-
-        /cook[- ]off/,
-        /resterkocken/,
-        /matsvinnstävling/,
-        /restaurangskola/,
-        // Ingredients
-        /\blök(en|ar|arna)?\b/,
-        /vitlök/,
-        /gul lök/,
-        /morot|morötter/,
-        /\bsalt(et)?\b/,
-        /fårfärs/,
-        /rosmarin/,
-        /tomatpuré/,
-        /basilika/,
-        /ingredienser|ingredients/,
-
-        // Cooking and preparation
-        /tillagning|food preparation/,
-        /tillagningstid|cooking time/,
-        /låt sjuda/,
-        /fräs lök/,
-        /hacka lök/,
-        /\brecept(et|en)?\b|\brecipes?\b/,
-        // Food and food systems
-        /livsmedel/,
-        /\bfood(s)?\b/,
-       /\bmat(en|ens)?\b|måltidsrelaterad/,
-        /\bsvinn(et|ets)?\b/,
-        /\bnötter\b/,
-        /\bnuts\b/,
-        /hasselnöt|hazelnut/,
-        /matkastanj|chestnut/,
-        /kolhydrat|carbohydrate/,
-        /mineraler/,
-        /proteiner?/,
-        /\bfett(er|et)?\b/,
-
-        // Meals and food services
-        /skolrestaurang|skolresturang|school restaurant/,
-        /\bkock(ar|en|arna)?\b/,
-        /dietist|dietitian/,
-        // Food waste
-        /matsvinn|food waste/,
-        /matavfall/,
-
-        // Food production and agriculture
-        /primärproducent|primärproduktion/,
-        /matproducent|matproduktion/,
-        /jordbruk|agriculture/,
-        /lantbruk|farming/,
-        /nötodling|nut cultivation/,
-
-        // Meals and public kitchens
-        /måltid|meals?/,
-        /skolkök|school kitchen/,
-        /offentliga kök|public kitchen/,
-        /restaurang|restaurant/,
-
-        // Food supply and preparedness
-        /livsmedelsberedskap|food preparedness/,
-        /självförsörjning|self-sufficiency/,
-
-        // Food-related projects
-        /truefoods/,
-        /foodloopz/,
-
-        // Post-harvest systems and processes
-        /post[- ]harvest/,
-        /efterskörd/,
-
-        // Food preparation and consumption
-        /matlagning|cooking/,
-        /livsmedelskonsumtion/,
-        /matkonsumtion/,
-        /maträddarna/,
-
-        // Public and commercial kitchens
-        /storkök/,
-        /maträddarna/,
-
-        // Nutritional content and food processing
-        /näringsinnehåll|nutritional content/,
-        /näringsvärde|nutritional value/,
-        /förädlingsbehov/,
-        /livsmedelsförädling|food processing/,
-        /äta ekologiskt/,
-        /ekologisk kost/,
-        /ekologisk konsumtion/,
-        /ekologiska livsmedel|organic food/,
-            ]
-},
-
-  // -------------------------------------------------------------------- ekosystem
-ecosystems: {
-    color: "var(--color-category-ecosystems)",
-    textColor: "black",
-    label: "Ekosystem",
-    patterns: [
-                /wrack accumulations?/,
-        /wrack located/,
-        /dune protection/,
-        /sea coast/,
-        /biologiska kulturarvet/,
-        /indicator of light|indikerar ljus/,
-        /haymaking|slåtter/,
-        /grazing|bete/,
-        // Biodiversity, species and habitats
-        /^mångfald(en)?$/,
-        /biologisk(a)? mångfald(en)?|biodiversity|biological diversity|species diversity/,
-        /artrikedom|species richness|artmångfald/,
-        /genetisk mångfald|genetic diversity/,
-        /ekologisk mångfald|ecological diversity/,
-        /biologisk variation/,
-        /ökad mångfald|increase diversity/,
-        /naturvärden/,
-        /naturtyper/,
-        /naturmiljö(er)?/,
-        /naturresurs|natural resources/,
-        /livsmiljö|\bhabitats?\b/,
-        /habitatförlust|habitat loss|livsmiljöförlust/,
-        /habitatrestaurering|habitat restoration/,
-        /habitatförbättring|habitat enhancement/,
-        /biotopskydd|habitat protection/,
-        /biotopvård|habitat management/,
-        /artskydd|species protection/,
-        /hotade arter|threatened species|hotade livsmiljöer/,
-        /rödlistad|red[- ]listed/,
-        /invasiva arter|invasive species/,
-
-        // Ecological compensation and nature conservation
-        /ekologisk kompensa|ecological compensation/,
-        /kompensationsarbete/,
-        /kompensationsområde/,
-        /kompensationsåtgärd|compensation measure/,
-        /naturvård|nature conservation/,
-        /naturskydd|nature protection/,
-        /naturvårdsåtgärd|conservation measure/,
-        /naturvårdsinsats|conservation intervention/,
-        /naturvårdsplan|nature conservation plan/,
-        /naturvårdsprogram|conservation programme/,
-        /naturvärdesinventering|naturvärdesbedömning/,
-        /naturrestaurering|nature restoration/,
-        /ekologisk restaurering|ecological restoration/,
-        /återställning av natur/,
-        /naturreservat|nature reserve/,
-        /skyddad natur|protected natural areas/,
-        /områdesskydd|area protection/,
-        /naturvårdsbränning|prescribed burning/,
-
-        // Coastal, marine and freshwater ecosystems
-        /kustskydd|coastal protection/,
-        /kustzon|coastal zone/,
-        /sanddyner|sanddyn|coastal dunes|sand dunes?/,
-        /marina resurser|marine resources/,
-        /marina miljö|marine environment/,
-        /kustmiljö|coastal environment/,
-        /beach wrack|strandvall|tångvall/,
-        /coastal bioresources|coastal biomass/,
-        /coastal management|kustförvaltning/,
-        /dune stabilis(er|ation)/,
-        /mussels? shells?|musselskal/,
-        /våtmark|wetland/,
-        /våtmarksstrateg/,
-        /limniska miljö|freshwater environment/,
-        /vattendrag|watercourse/,
-        /vattenvård/,
-        /övergödning|eutrophication/,
-        /fiskevård/,
-        /\bfiske(t|ts)?\b|fishing/,
-        /avlopp|wastewater/,
-        /råvattenledning/,
-        /vägtrumm/,
-        /dikning|ditching/,
-        /\bdike(n|t|na)?\b/,
-
-        // Vegetation, pollination and wildlife
-        /\bgräs(et)?\b/,
-        /gräsklippning|klipper gräs/,
-        /rotskott/,
-        /pollinatör|pollinator/,
-        /pollinering|pollination/,
-        /pollinator[- ]friendly|pollinatörsvänlig|pollinatörsfrämjande/,
-        /pollinerande insekter|pollinating insects/,
-        /pollineringshabitat|pollinator habitat/,
-        /pollineringstjänst|pollination service/,
-        /pollinatörsstråk|pollinator corridor/,
-        /vilda bin|wild bees/,
-        /\bbi(et|ets|n|na|nas)?\b|\bbees?\b/,
-        /biodling|beekeeping/,
-        /biodlare|beekeeper/,
-        /varroa/,
-        /kvalster|mites?/,
-        /bisamhäll|bee colon(y|ies)/,
-        /bigård|apiar(y|ies)/,
-        /huml[ao]|humlebo|humledrottning|bumblebee/,
-        /fjäril|butterfl(y|ies)/,
-        /insekt|insect/,
-        /blommor|flowers?/,
-        /blommande ängar|flower meadows/,
-        /ängsmark|meadow habitat/,
-        /ängsskötsel|meadow management/,
-        /blomsteräng|wildflower meadow/,
-        /insektshotell|insect hotel/,
-        /boplatser för pollinatörer/,
-        /nektarväxter|nectar plants/,
-        /pollenresurser|pollen resources/,
-        /(?:^|\s)art(er|erna|en|ens|ernas)?(?=\s|$)/,
-
-        // Trees, forests and green infrastructure
-        /\bträd(en|ens|ets|et)?\b|\btrees?\b/,
-        /buskar|shrubs/,
-        /\bskog(en|ens|ar|arna)?\b|forest/,
-        /skogsbruk|forestry/,
-        /död ved|dead wood/,
-        /grön infrastruktur|green infrastructure/,
-        /grönstruktur|green structure/,
-        /grönblå infrastruktur|blågrön infrastruktur|blue[- ]green infrastructure/,
-        /grönblå lösningar|blue[- ]green solutions/,
-        /gröna stråk|green corridors/,
-        /ekologiska korridorer|ecological corridors/,
-        /spridningskorridor|wildlife corridor/,
-        /spridningssamband|ecological connectivity/,
-        /grönområdesplanering|grönstrukturplan/,
-        /grönytefaktor|green space factor/,
-        /gröna väggar|green walls/,
-        /grönområde|green space/,
-        /regnbädd|rain garden/,
-        /urban grönska|urban greenery/,
-        /stadsträd|urban trees/,
-        /trädplantering|tree planting/,
-        /gröna tak|green roofs?/,
-
-        // Cultivation and urban nature
-        /odling|cultivation/,
-        /odlingssystem|cultivation system/,
-        /odlingsyt(or)?/,
-        /odlingssäsong/,
-        /stadsodling|urban farming|urban agriculture/,
-        /urban odling|urban cultivation/,
-        /stadsnära odling|peri[- ]urban farming/,
-        /gemenskapsodling|community gardening/,
-        /koloniodling|allotment gardening/,
-        /odlingslotter|allotment gardens/,
-        /gemensamhetsodling/,
-        /takodling|rooftop farming/,
-        /vertikal odling|vertical farming/,
-        /odlingsbäddar|growing beds/,
-        /ätbara landskap|edible landscapes/,
-        /stadsjordbruk/,
-        /gröna gård/,
-        /tätortsnära natur/,
-        /urbana miljöer|urban environments/,
-
-        // Soil, nutrients and ecological processes
-        /matjord|topsoil/,
-        /mellangrödor|cover crops/,
-        /mikroorganismer|microorganisms/,
-        /markförbättring|soil amendment/,
-        /jordhälsa|soil health/,
-        /markbördighet|soil fertility/,
-        /\bsoil\b/,
-        /\bnutrients?\b/,
-        /näringsämne/,
-        /näringskretslopp|nutrient cycling/,
-        /biokol|biochar/,
-        /kompostering|composting/,
-        /\bbiomass(a)?\b/,
-        /landskap|landscape/,
-        /biologiskt kulturarv|natural heritage/,
-        /grönt? kulturarv|gröna kulturarv/,
-
-        // Ecosystem services and nature-based solutions
-        /ekosystem|ecosystem/,
-        /ekosystemtjänst|ecosystem services?/,
-        /ekosystemnytta|ecosystem benefits?/,
-        /ekosystemtjänstanalys/,
-        /ekosystemtjänstkartläggning/,
-        /ekosystemtjänstvärdering/,
-        /reglerande ekosystemtjänster/,
-        /försörjande ekosystemtjänster/,
-        /kulturella ekosystemtjänster/,
-        /stödjande ekosystemtjänster/,
-        /klimatreglering|climate regulation/,
-        /naturlig vattenrening|natural water purification/,
-        /naturlig vattenreglering/,
-        /kolinlagring|carbon sequestration/,
-        /erosionsskydd|erosion control/,
-        /naturens nyttor|benefits from nature/,
-        /naturbaserade lösningar|nature[- ]based solutions?/,
-        /naturbaserad lösning|naturbaserade åtgärder/,
-        /naturbaserad klimatanpassning/,
-        /ekosystembaserad anpassning|ecosystem[- ]based adaptation/,
-        /ekosystembaserad förvaltning|ecosystem[- ]based management/,
-        /grön klimatanpassning/,
-        /naturliga översvämningsskydd/,
-        /hållbar dagvattenhantering|sustainable drainage/,
-        /öppna dagvattenlösningar/,
-        /dagvattenbädd|stormwater garden/,
-        /översvämningsyta|flood retention area/,
-        /svackdike|bioswale/,
-        /naturbaserat kustskydd/,
-        /levande strandlinjer|living shorelines/,
-        /natural capital|naturkapital/,
-    ],
-
-    exclusions: [
-        // Ekosystem i affärsmässig eller digital betydelse
-        /innovation ecosystem|innovationsekosystem/,
-        /digitalt ekosystem|digital ecosystem/,
-        /affärsekosystem|business ecosystem/,
-
-        // Organisationsnamn
-        /naturvårdsverket/,
-        /naturskyddsförening/,
-        /bee urban/,
-        /bee connect/,
-
-        // Klimatbegrepp, inte natur- eller ekosystemträff
-        /växthuseffekten/,
-        /växthusgaser/,
-
-        // Träd i andra betydelser
-        /\bdecision trees?\b/,
-        /\bfamily trees?\b/,
-    ]
-},
-
-  // ---------------------------------------...................Cirkus
-circularity: {
-    color: "var(--color-category-circularity)",
-    textColor: "black",
-    label: "Cirkularitet",
-    patterns: [
-                /value[- ]added products?/,
-        /locally produced products?/,
-        /local agro-industrial/,
-        /commerciali[sz]ation projects?/,
-        /mineral fertilisers?|mineral fertilizers?/,
-        /biologiska material/,
-        /biomaterial|biomaterials/,
-        /biologiska restprodukter/,
-        /kompost|compost/,
-        /alger|algae/,
-        /resursåtervinning/,
-        /materialåtervinning/,
-        /materialflöden/,
-        /cirkulära material/,
-        /restmaterial/,
-        /materialeffektivitet/,
-        /återvinningssystem/,
-        /förpackningsmaterial/,
-        /resterkocken/,
-        /material efficiency/,
-        /residue materials/,
-                /efficiency material/,
-                        /finite materials/,
-/esource panel/,
-
-        /matsvinnstävling/,
-        /beach wrack/,
-        /composted beach/,
-        /wrack biomass/,
-        /coastal biomass/,
-        /coastal bioresources/,
-        /biologiska restprodukter/,
-        /mussels? shells?|musselskal/,
-        /soil amendment|jordförbättring/,
-        /\bbiomass(a)?\b/,
-        /cirkulär|cirkularitet|circular/,
-        /livslängd|lifespan/,
-        /kassation/,
-        /återanskaffning/,
-        /circulated plastic/,
-        /\bcirculated\b/,
-        /\bplastics?\b/,
-        /resursanvändning|resource use/,
-        /bioekonomi|bioeconomy/,
-        /bioekonomisk/,
-        /sidoströmmar|side streams/,
-        /nya material|new materials/,
-        /återbruk|reuse|reusable/,
-        /återvinn|återvinning|återvunnet|återvunna/,
-        /recycl(e|ed|ing)/,
-        /återtillverkning|remanufacturing/,
-        /planerat åldrande|planned obsolescence/,
-        /råvaror knappare|resource scarcity/,
-        /produktlivslängd|product lifespan/,
-        /vattenåtgång|water consumption/,
-        /kemikalieanvändning|chemical use/,
-        /resursintensiv|resource intensive/,
-        /förorenad bransch/,
-        /textilindustri|textile industry/,
-        /plastflask|plastic bottles?/,
-        /\bplastic\b|\bplast\b/,
-        /biobaserad plast|bio[- ]based plastic/,
-        /take back|take[- ]back/,
-        /back plastic/,
-        /sorted separately|separat sortering/,
-        /riskavfall/,
-        /möbel|möbler|furniture/,
-        /avfall|waste/,
-        /matsvinn/,
-        /resurseffektiv|resource efficiency/,
-        /reparation|repair/,
-        /ersätta fossilbaserad/,
-        /texfill/,
-        /arbetskläder|workwear/,
-        /kläd(er|erna|plagg|esplagg)/,
-        /\bplagg(en|ets|et)?\b|garments?/,
-        /textil|textile/,
-        /tvätt|laundering/,
-        /bekväm vardag/,
-        /god passform|good fit/,
-        /värdefull(a)? råvar(a|or)/,
-        /saknar användning/,
-        /outnyttjade resurser|unused resources/,
-        /sekundära råvaror|secondary raw materials/,
-        /materialutnyttjande|material utilisation/,
-        /materialflöde|material flow/,
-        /circle economy/,
-        /circle city/,
-        /kretslopp/,
-        /industriell symbios|industrial symbiosis/,
-        /hållbar konsumtion|sustainable consumption/,
-        /återanvändning/,
-        /kretslopp/,
-        /hållbar konsumtion|sustainable consumption/,
-        /återanvändning/,
-        /giftfri|non-toxic/,
-        /sortera sopor/,
-        /sopsortering|waste sorting/,
-        /avfallssortering/,
-        /slösa papper/,
-        /pappersavfall|paper waste/,
-        /valuable materials|värdefulla material/,
-        /material recovery|materialåtervinning/,
-        /take[- ]back/,
-        /throw away/,
-        /avoid buying/,
-        /reducing bulky|reduce bulky/,
-        /bulky waste|grovavfall/,
-        /cirkulär omställning|circular transition/,
-        /cirkulär handlingsplan|circular action plan/,
-        /cirkulära strategier|cirkulär strategi|circular strateg(y|ies)/,
-        /cirkulära principer|circular principles/,
-        /cirkulär innovation|circular innovation/,
-        /cirkulär produktdesign|circular product design/,
-        /cirkulära produkter|circular products/,
-        /cirkulär bioekonomi|circular bioeconomy/,
-        /cirkulära affärsmodeller|cirkulär affärsmodell|circular business models?/,
-        /cirkulära flöden|circular flows/,
-        /återbrukat material|reused materials?/,
-        /återvunnet material|recycled materials?/,
-        /jungfruliga material|virgin materials/,
-        /materialbank|material bank/,
-        /materialpass|material passport/,
-        /delningsekonomi|sharing economy/,
-        /zero waste/,
-        /matavfall|food waste/,
-        /avfallshierarki|waste hierarchy/,
-        /\bdiapers?\b/,
-        /\bblöj(a|or|orna)\b/,
-        /\bbottles?\b/,
-        /återanvändbara förpackningar|reusable packaging/,
-                    ],
-
-    exclusions: [
-        /preparation/
-    ]
-},
-
-
-
-
-
-
-
-  // ---------------------------------------...................- verktyg
+  // -----------------------------------------------------------------------------verktyg
 resources: {
     color: "var(--color-category-resources)",
     textColor: "black",
@@ -1341,793 +1786,96 @@ resources: {
         
     ]
 },
- // ----------------------------------------------------------hålls hålla Hållbar utveckling
-sustainableDevelopment: {
-    color: "var(--color-category-sustainability)",
-    textColor: "black",
-    label: "Övergripande hållbarhet",
-    patterns: [
-        /^hållbar(t|a|het|heten)?$/,
-        /^sustainable|sustainability/,
-        /livsstil(en)?|lifestyle|leva hållbart|living sustainably/,
-        /^miljö(n|ns)?|environment(al)?/,
-        
-        /hållbar utveckling|sustainable development/,
-        /hållbarhetsarbete|sustainability work/,
-        /systematiskt hållbarhetsarbete/,
-        /hållbarhetsstrategi|sustainability strateg(y|ies)/,
-        /hållbarhetsmål|sustainability goals/,
-        /hållbarhetsagenda|sustainability agenda/,
-        /agenda 2030|globala målen|global goals/,
-        /\bsdgs?\b/,
-        /\bcsrd\b/,
-        /hållbarhetsrapportering|sustainability reporting/,
-        /hållbarhetsredovisning|sustainability reporting/,
-        /dubbel väsentlighet|double materiality/,
-        /väsentlighetsbedömning|materiality assessment/,
-        /strategiskt hållbarhetsarbete/
-    ],
-    exclusions: [
-        /resilience cent(er|re)/,
-        /myndigheten för samhällsskydd och beredskap/
-    ]
-},
- // ------------------------------------------------------------ PLATSER
-locations: {
-    color: "var(--color-category-locations)",
-    textColor: "white",
-    label: "Geografiska platser",
-
-    patterns: [
-                /lithuania|litauen/,
-        /denmark|danmark/,
-        /north yorkshire/,
-        /lappland/,
-        /north yorkshire/,
-        /sofielund/,
-        /köpenhamn|copenhagen/,
-        /european union|\beu\b/,
-        /alba iulia/,
-        /frederiksberg/,
-        /sorø/,
-        /bornholm/,
-        /amsterdam/,
-        /glasgow/,
-        /scotland|skottland/,
-        /oxford/,
-        /västra götaland/,
-        /hörby/,
-        /höör/,
-        /ängelholm/,
-        /östra göinge/,
-        /ludvigsborg/,
-        /rosengård/,
-        /\bdalarna\b/,
-        /\buppland\b/,
-        /\bsvedala\b/,
-        /\bkina\b|\bchina\b/,
-        /\bb elgien\b|\bbelgium\b/,
-        /hovdala slott/,
-        /katrinetorp landeri/,
-        /torups slott/,
-        /gunnebo slott/,
-        /ledebursgatan/,
-        /lomma/,
-        /helsingborg/,
-        /landskrona/,
-        /ystad/,
-        /trelleborg/,
-        /osby/,
-        /tomelilla/,
-        /sjöbo/,
-        /östersjön|baltic sea/,
-        /\briga\b/,
-        /gdansk|gdańsk/,
-        /polen|poland/,
-        /\blettland\b|latvia/,
-        /göteborg|gothenburg/,
-        /malmö/,
-        /eslöv/,
-        /sverige|sweden/,
-        /skåne|skånsk/,
-        /lund/,
-        /lunds/,
-        /stockholm/,
-        /linköping/,
-        /västra götaland/,
-        /kristianstad/,
-        /skandinavien|scandinavia/,
-        /bruxelles|brussels|bryssel/,
-        /hässleholm/,
-        /skövde/,
-        /grums/,
-                /nordenskiöldsgatan/,
-          /glasgow/,
-        /uppsala/,
-        /copenhagen airport|köpenhamns flygplats|kastrup/,
-        /brabant/,
-    ]
-},
-//-------------------------------------------------------------------------buzz
-documentation: {
-    color: "var(--color-category-documentation)",
-    textColor: "white",
-    label: "Dokumenttyper och rapporter",
-    patterns: [
-        // Project reports and follow-up
-        /slutrapport|final report/,
-        /delrapport|interim report/,
-        /lägesrapport|progress report/,
-        /årsrapport|annual report/,
-        /slutredovisning/,
-        /resultatredovisning/,
-        /projektredovisning/,
-        /verksamhetsberättelse/,
-        /resultatsammanställning/,
-        /slututvärdering|final evaluation/,
-
-        // Project plans and applications
-        /projektansökan|project application/,
-        /ansökningshandlingar|application documents?/,
-        /projektbeskrivning|project description/,
-        /projektplan|project plan/,
-        /uppdragsbeskrivning|assignment description/,
-
-        // Meeting and decision documents
-        /mötesprotokoll|meeting minutes/,
-        /minnesanteckningar?|meeting notes?/,
-        /dagordning|agenda/,
-        /beslutsunderlag|decision document/,
-        /beslutsprotokoll|decision minutes/,
-        /granskningsrapport|review report/,
-
-        // Keep report types in documentation
-        /slutrapport|final reports?/,
-        /delrapport|interim reports?/,
-        /lägesrapport|progress reports?/,
-        /årsrapport|annual reports?/,
-        /konferensrapport|conference reports?/,
-        /resultatredovisning|results? report(ing)?/,
-        /slutredovisning|final accounting/,
-        /projektredovisning|project reports?/,
-
-        // Project reports and follow-up
-        /slutrapport|final reports?/,
-        /delrapport|interim reports?/,
-        /lägesrapport|progress reports?/,
-        /årsrapport|annual reports?/,
-        /slutredovisning|final accounting/,
-        /resultatredovisning|results? report(ing)?/,
-        /projektredovisning|project reports?/,
-        /konferensrapport|conference reports?/,
-        /partner reports?/,
-        /periodic reports?/,
-        /model reports?/,
-        /engagement reports?/,
-        /verksamhetsberättelse/,
-        /resultatsammanställning/,
-        /slututvärdering|final evaluation/,
-
-        // Other document types
-        /white[- ]papers?/,
-        /betänkande/,
-        /remissvar/,
-        /avsiktsförklaring|letter of intent/,
-        /\bintyg\b/,
-        /registreringsbevis|registration certificate/
-        
-    ]
-},
-// F------------------------------------------ekok
-finance: {
-    color: "var(--color-category-finance)",
-    textColor: "white",
-    label: "Ekonomi",
-    patterns: [
-        /gröna obligationer|green bonds/,
-        /grön fond|green fund/,
-        /investeringsfond|investment fund/,
-        /privata bidrag/,
-        /offentliga bidrag/,
-        /stödberättigande kostnader/,
-        /direkta kostnader/,
-        /indirekta kostnader/,
-        /finansiellt stöd/,
-        /beviljat stöd/,
-        /stödmottagare/,
-        /finansieringsmodell/,
-        /finansiella instrument/,
-        /arbetstid|working hours/,
-        /summa arbetstid/,
-        /debiterbar tid|billable hours/,
-        /[aàá][- ]pris|unit price/,
-        /privatekonomi|personal finance/,
-        /hushållsekonomi|household finances/,
-        /\bsparande(t)?\b/,
-        /\bspara\b/,
-        /\bpengar\b/,
-        /låna pengar|borrow money/,
-        /\bbolån(et)?\b/,
-        /\blån(et|en)?\b/,
-        /\bränta(n|ns|or|orna)?\b/,
-        /\bpension(en|er|erna)?\b/,
-        /\bpensionssparande\b/,
-        /\bamortering\b/,
-        /\bbetala\b/,
-        /\b[f]?inansiering/,
-
-        // Financial interests and market conditions
-        /ekonomiska intressen|financial interests/,
-
-        // Project financing
-        /extern finansiering|external funding/,
-        /externa bidrag/,
-        /bidrag extern/,
-        /finansiering totalt/,
-        /\b inansiering/,
-        /total amount|totalt belopp/,
-        /tilldelade medel/,
-        /beviljade medel/,
-        /disponibla medel/,
-        /bruttolön|gross salary/,
-        /nettolön|net salary/,
-        /lönebesked|payslip/,
-        /lönespecifikation/,
-        /\blönebesked\b|payslip/,
-        /\blönespecifikation\b/,
-        /löneart/,
-        /semestertillägg/,
-        /semesterersättning/,
-        /betalda semesterdagar/,
-        /kvarvarande semesterdagar/,
-        /tidssaldo/,
-        /komptid/,
-        /\bförmån(er|en|erna)?\b/,
-
-        // Taxation
-        /\bskatt(en|er|erna)?\b/,
-        /skatt beräknad/,
-        /beräknad skatt/,
-
-        // Pricing and remuneration
-        /a[- ]pris/,
-        /\bbelopp(et|en)?\b/,
-        /success fee/,
-        /resultatbaserad ersättning/,
-        /spara pengar|save money/,
-
-        // Project funding
-        /project funded/,
-        /seed money|såddfinansiering/,
-        /såddkapital|seed capital/,
-        /development fund/,
-        /miljoner eur/,
-        /miljoner euro/,
-
-        // General economics and economic indicators
-        /^ekonomi(n|ns)?$/,
-        /ekonomiskt system|economic system/,
-        /\bbnp\b|\bgdp\b/,
-        /bruttonationalprodukt|gross domestic product/,
-        /ekonomisk tillväxt|economic growth/,
-        /ekonomisk utveckling|economic development/,
-        /ekonomisk hållbarhet|economic sustainability/,
-
-        // Budgeting and financial planning
-        /budget/,
-        /budgetering|budgeting/,
-        /budgetuppföljning/,
-        /budgetfördelning/,
-        /ekonomisk planering|financial planning/,
-        /ekonomisk beräkning/,
-        /finansieringsplan|financing plan/,
-        /kostnadsberäkning|cost estimation/,
-        /kostnadsfördelning|cost allocation/,
-        /kostnadsstruktur|cost structure/,
-
-        // Costs, revenue and profitability
-        /kostnad|costs?\b/,
-        /intäkt|revenue/,
-        /intäktsflöde|revenue streams?/,
-        /utgift|expenditure/,
-        /lönsamhet|profitability/,
-        /omsättning|turnover/,
-        /ekonomisk(a)? besparing|cost savings?/,
-        /ersättning|compensation/,
-        /investering|investment/,
-        /resultatenhet|profit cent(re|er)/,
-        /nya affärer|new business/,
-
-        // Project financing and funding
-        /finansiering|funding|financing/,
-        /medfinansiering|co[- ]financing/,
-        /co[- ]funded/,
-        /finansiellt stöd|financial support/,
-        /projektbidrag|project grants?/,
-        /föreningsbidrag/,
-        /statsbidrag/,
-        /bidragsbelopp/,
-        /sökt belopp/,
-        /beviljat belopp/,
-        /bidragsansökan|grant application/,
-        /grant agreement/,
-        /strukturfond|structural funds?/,
-        /\bcosme\b/,
-        /\b(eruf|erdf)\b/,
-        /european regional development fund/,
-        /europeiska regionala utvecklingsfonden/,
-
-        // Accounting and bookkeeping
-        /bokföring|bookkeeping/,
-        /redovisning|accounting/,
-        /huvudbok|general ledger/,
-        /ingående saldo|opening balance/,
-        /utgående saldo|closing balance/,
-        /\bsaldo\b/,
-        /\bdebet\b/,
-        /\bkredit\b/,
-        /kontering/,
-        /kontoplan|chart of accounts/,
-        /verifikation/,
-        /eekonomi/,
-        /balansräkning|balance sheet/,
-        /resultaträkning|income statement/,
-        /årsredovisning|annual accounts/,
-
-        // Financial reporting and monitoring
-        /ekonomisk halvtidsredovisning/,
-        /ekonomisk redovisning|financial report/,
-        /ekonomisk rapportering|financial reporting/,
-        /ekonomisk uppföljning|financial monitoring/,
-        /redovisningsperiod|accounting period/,
-        /finansiell rapport/,
-        /finansiell analys|financial analysis/,
-        /ekonomiskt utfall/,
-        /budgetavvikelse|budget variance/,
-
-        // Invoicing and payments
-        /faktur|invoic/,
-        /betalningsvillkor|payment terms/,
-        /förfallodatum|due date/,
-        /betalning|\bpayments?\b/,
-        /utbetalning|disbursement/,
-        /inbetalning/,
-        /debitering/,
-        /\bdebiterad(e)?\b/,
-        /bankgiro/,
-        /plusgiro/,
-        /kreditnota|credit note/,
-
-        // Taxation and employer declarations
-        /\bmoms\b/,
-        /momskod|vat code/,
-        /momsregistrering/,
-        /momsreg[.]?nr/,
-        /momsredovisning/,
-        /momsdeklaration/,
-        /\bvat\b/,
-        /f[- ]skatt/,
-        /f-skattebevis/,
-        /skatteform/,
-        /arbetsgivardeklaration/,
-        /arbetsgivaravgift/,
-        /skattedeklaration/,
-        /flygskatt/,
-
-        // Personnel and operational expenses
-        /personalkostnad|personnel costs?/,
-        /lönekostnad|salary costs?/,
-        /lokalkostnad/,
-        /lokalhyra/,
-        /driftkostnad|operating costs?/,
-        /administrativ(a)? kostnad/,
-        /indirekt(a)? kostnad|indirect costs?/,
-        /direkt(a)? kostnad|direct costs?/,
-        /overhead/,
-        /tidredovisning|time reporting/,
-
-        // Travel expenses
-        /resekostnad|travel costs?|travel expenses?/,
-        /traktamente/,
-        /milersättning/,
-        /reseersättning/,
-        /logikostnad/,
-        /hotellkostnad/,
-
-        // Monetary units
-        /\bksek\b/,
-        /\btsek\b/,
-        /\bmsek\b/,
-
-        // Funding and financial actors
-        /bidrag|grants?/,
-        /verksamhetsbidrag|operating grants?/,
-        /finansiär(er)?|funders?/,
-        /medfinansiär(er)?|co[- ]financiers?/,
-        /beviljats? stöd/,
-
-        // Financial status and indicators
-        /finansiell ställning|financial position/,
-        /ekonomiskt index|economic index/,
-
-// Taxation
-/\btax(es)?\b|taxation/,
-    ],
-
-    exclusions: [
-        // Sustainability concepts rather than financial matters
-        /^cirkulär ekonomi$/,
-        /^circular economy$/,
-        /^bioekonomi$/,
-        /^bioeconomy$/,
-        /^circle economy$/,
-
-        // Unrelated uses of financial terminology
-        /economy class/,
-        /economy arrival/,
-        /socialt kapital|social capital/,
-        /naturkapital|natural capital/,
-    ]
-},
- // -------------------------------------------------------------orgs Organisation
-organizations: {
-    color: "var(--color-category-organizations)",
-    textColor: "white",
-    label: "Organisationer",
-    patterns: [
-        
-        // Companies
-        /\ballwin\b/,
-        /\bfindus\b/,
-        /\bsmartmat\b/,
-        /\blogtrade\b/,
-        /\bnsr\b/,
-        /brödlabbet|brodlabbet/,
-
-        // Public institutions and associations
-        /svenska kyrkan/,
-        /nordiskt genresurscenter/,
-        /\bnordgen\b/,
-        /riksantikvarieämbetet/,
-        /raa\.se/,
-        /luleås? tekniska/,
-        /\bsensus\b/,
-        /syd bic/,
-        /\bacr\b/,
-
-        // Cultural institutions
-        /gunnebo slott|gunneboslott/,
-        /hovdala slott/,
-        /katrinetorp landeri/,
-        /torups slott/,
-        /\bhut\b/,
-        /\bsysav\b/,
-        /malmö restaurangskola/,
-        /^spill$/,
-
-        // Public authorities and institutions
-        /vinnova/,
-        /individuell människohjälp/,
-        /energikontoret/,
-        /akademiska hus/,
-        /riga technical university/,
-        /riga technical/,
-        /\brtu iese\b/,
-        /iuc syd/,
-
-        // Companies
-        /easystepsgo/,
-        /big hair/,
-        /hair mama/,
-        /chic hair/,
-        /hair lounge/,
-        /damanco/,
-        /frisyrmakarna/,
-        /thorn lighting/,
-        /\bosram\b/,
-        /zumtobel/,
-        /acceleravia/,
-
-        // Funding programmes
-        /south baltic programme/,
-        /baltic programme/,
-        /^meta$/,
-        /kretseum/,
-        /skatteverket/,
-        /aktuellt? hållbarhet/,
-        /folkets hus/,
-        /svenska resegruppen/,
-        /\bresegruppen\b/,
-        // Companies
-        /stena fastigheter|stenas fastigheter/,
-        /\bstena\b/,
-        /loop factory/,
-        /\bswedese\b/,
-        /erikshjälpen/,
-        /\bgiab\b/,
-        /giab consulting/,
-
-        // Public authorities
-        /lantmäteri(et|ets)/,
-        
-        // Public authorities and regional 
-        /\bmsb\b/,
-        /myndigheten för samhällsskydd och beredskap/,
-        /utvecklingsnämnden/,
-        /miljöförvaltningen/,
-        /tillväxtverket/,
-        /\bnuteks?\b/,
-        /vägverket/,
-        /banverket/,
-        /region skåne/,
-        /region halland/,
-        /\bhalland\b/,
-        /skånetrafiken/,
-        /blekingetrafiken/,
-
-        // Universities and research institutes
-        /\bslu\b/,
-        /sveriges lantbruksuniversitet/,
-        /resilience cent(er|re)/,
-        /scandinavian green/,
-        /roof institute/,
-        /\bsgri\b/,
-
-        // International institutions and funding bodies
-        /europeiska regionala/,
-        /utvecklingsfonden/,
-        /european regional development fund/,
-        /\b(eruf|erdf)\b/,
-        /miljövårdsfond/,
-        /world bank|världsbanken/,
-        /international monetary|monetary fund/,
-        /ellen macarthur foundation/,
-
-        // Companies and commercial brands
-        /brussels airlines/,
-        /\bsvea\b/,
-        /\bvisma\b/,
-        /clemondo/,
-        /bee urban/,
-        /bee connect/,
-        /\bdaf\b/,
-        /scania/,
-        /mercedes[- ]benz/,
-        /volvo/,
-        /sparbanken syd/,
-        /ekologigruppen/,
-        /oncemore|once more/,
-        /trivector/,
-
-        // Other named orgaizations
-        /färgfabriken/,
-        /ängdala/,
-
-        // Public authorities
-        /naturvårdsverket/,
-        /riksantikvarieämbetet/,
-        /miljödepartementet/,
-        /naturstyrelsen bornholm/,
-
-
-        // International institutions
-        /european union|europeiska unionen/,
-        /european parliament|europaparlamentet/,
-        /\boecd\b/,
-        /interreg/,
-
-        // Regional and local 
-        /regionmuseet/,
-        /lunds stift/,
-        /bid malmö/,
-        /bid sofielund/,
-        /parkering malmö/,
-
-        // Companies and other 
-        /\bsysav\b/,
-        /circle economy/,
-        /lbs kreativa/,
-        /\bsvt\b/,
-
-        // Public institutions and authorities
-        /regionmuseet/,
-        /riksantikvarieämbetet/,
-        /european union|europeiska unionen/,
-        /\boecd\b/,
-
-        // Companies and local 
-        /\bsysav\b/,
-        /bid malmö/,
-        /bid sofielund/,
-        /circle economy/,
-        /riksdagen/,
-        /\be[.]on\b/,
-        /miløre centres/,
-        /rossby cent(re|er)/,
-        /kairos future/,
-        /sånnaskolan/,
-        /europeiska kommissionen|european commission/,
-
-        // Municipal authorities
-        /\bmalmö kommun\b/,
-        /\blunds kommun\b/,
-        /\bkristianstad kommun\b/,
-        /\tomelilla kommun\b/,
-        /\bsilale municipality\b/,
-
-        // Universities and public authorities
-        /göteborgs universitet/,
-        /lunds universitet/,
-        /polismyndigheten/,
-        /boverket/,
-
-        // Companies, associations and other organizations
-        /fritidsbanken/,
-        /fastighetsägarna sofielund/,
-        /fastighetsägareföreningen sofielund/,
-        /lunds stift/,
-        /svenska flaggan[- ]föreningen/,
-    ]
-},
- // -----------------------------------------------------------klimat
-climate: {
-    color: "var(--color-category-climate)",
-    textColor: "white",
-    label: "Klimat",
-    patterns: [
-        /klimatberedning/,
-        /\bbelysning(en|ens)?\b/,
-        /gatubelysning|street lighting/,
-        /ljusstyrning|lighting control/,
-        /energieffektiv belysning|energy-efficient lighting/,
-        /energiprestanda|energy performance/,
-        /byggnaders energiprestanda/,
-        /belysning besparingar/,
-        /\bleni\b/,
-        /global(a)? uppvärmning(en)?|global warming/,
-        /översvämningsområde|flood zone/,
-        /översvämningsrisk|flood risk/,
-
-        // Climate-related emotions and engagement
-        /klimatkänslor|climate emotions?/,
-        /klimataktivis(t|m)|climate activis(t|m)/,
-        /klimatengagemang|climate engagement/,
-        /klimatkraft/,
-        /terra[- ]?pi/,
-
-        // Climate impact and transition
-        /klimatpåverkan|climate impact/,
-        /klimatomställning|climate transition/,
-        /klimatanpassning|climate adaptation/,
-        /klimatförändring|climate change/,
-        /embodied carbon/,
-        /\benergi\b|\benergy\b/,
-        /\bcarbon\b/,
-        /\benergy\b/,
-        /diesel/,
-        /\bhvo\b/,
-        /miljöfordon/,
-        /miljölastbil/,
-        /hållbar livsstil|sustainable lifestyle/,
-
-        // Fossil dependency
-        /fossilfri|fossil[- ]free/,
-        /fossilbaserad|fossil[- ]based/,
-        /transport(er|erna|en)?\b/,
-        /miljövinst|environmental benefit/,
-        /utsläpp|emissions?/,
-        /koldioxid|carbon dioxide|\bco2\b/,
-        /växthusgas|greenhouse gas/,
-        /biogas/,
-        /drivmedel|fuel/,
-        /förnybar|förnybart|renewable/,
-
-        // Energy efficiency and energy management
-        /energieffektiv|energy efficien/,
-        /energianvändning|energy use|energy consumption/,
-        /energiarbete/,
-        /energistyrning|energy management/,
-        /energibesparing|energy saving/,
-
-        // Climate challenges and strategies
-        /klimatkris|climate crisis/,
-        /klimatstrategi|climate strategy/,
-        /klimatsmart/,
-        /klimatprotokoll/,
-        /klimatoro|klimatångest|climate anxiety/,
-
-        // Sustainable mobility
-        /elbil|electric vehicle/,
-        /laddinfrastruktur|charging infrastructure/,
-        /laddstation|charging station/,
-
-        // Climate-related emotions
-        /klimatoro|klimatångest|climate anxiety/,
-
-        // Electric mobility and charging infrastructure
-        /elbil|electric vehicle/,
-        /laddinfrastruktur|charging infrastructure/,
-
-        // General climate terminology
-        /\bclimate\b/,
-        /^klimat(et|ets)?$/,
-
-        // Sea levels and climate impacts
-        /sea level|havsnivå/,
-        /climate impacts?|klimateffekter/,
-        /\bghg\b/,
-
-        // IPCC working groups
-        /\bipcc\b/,
-        /\bwgi{1,3}\b/,
-        /^klimat(et|ets)?$/,
-
-        // Mobility and transport
-        /mobilitet|mobility/,
-        /kollektivtrafik|public transport/,
-        /bilpool|car sharing/,
-        /bilsnål samhällsplanering/,
-        /trafik|\btraffic\b/,
-        // Climate science
-        /klimatfråg/,
-        /klimatscenario|klimatscenarier|climate scenarios?/,
-        /växthuseffekt|greenhouse effect/,
-        /global uppvärmning|global warming/,
-        /\b(atmosfär|atmosfären|atmosphere)\b/,
-        /klimatvänlig|climate[- ]friendly/,
-        /klimatpåverkan|climate impacts?/,
-
-        // Energy and fuels
-        /kärnkraftverk|nuclear power plant/,
-        /etanol|ethanol/,
-
-        // Weather
-        /^väder(et)?$/,
-        /^weather$/,
-
-        // Information model themes
-        /hållbar konsumtion|sustainable consumption/,
-        /utsläppsminskning|emissions reduction|reducing emissions/,
-
-        // Climate challenges and impacts
-        /extremväder|extreme weather/,
-        /klimatpolitik|climate polic(y|ies)/,
-        /koldioxidavtryck|carbon footprint/,
-
-        // Electric mobility and charging equipment
-        /laddare|chargers?/,
-        /laddbox(ar|en)?|charging boxes?/,
-        /laddning|charging/,
-    ]
-},
-// outcomes.......................SYFTE
+// ----------------------------------------------------------------------------------------SYFTE
 outcomes: {
     color: "var(--color-category-outcomes)",
     textColor: "white",
-    label: "Syfte/mål",
+    label: "Mål / effekter",
     patterns: [
-        /genomföra/,
-        /viktiga studier/,
- /hjälpa klimatet/,
- /inför projektstart/,
- /avstämning inför/,
- /främjat hållbar/,
-/resurserett mål/,
-/hungerett mål/,
-/allaett mål/,
-/hållbar industri/,
-/hållbara städer/,
-/god hälsa/,
-/identiﬁera behov/,
-/uppstarts/,
-/kartlägg interna/,
-/beaktning innan/,
-/statliga ramavtalen/,
-/ramavtalen/,
+        // Purpose and project objectives
+        /syfte(t)?|purpose/,
+        /ändamål|aims?/,
+        /målsättning|objectives?/,
+        /^mål(en|et)?$/,
+        /övergripande mål|overall goals?/,
+        /gemensamma mål|shared goals?/,
+        /projektmål|project goals?/,
+        /effektmål|impact objectives?/,
+        /resultatmål|result objectives?/,
+        /delmål|sub[- ]?goals?/,
+        /långsiktiga mål|long[- ]term goals?/,
+        /kortsiktiga mål|short[- ]term goals?/,
+
+        // Ambition and intended direction
+        /ambition(er)?|ambitions?/,
+        /vision(er)?|visions?/,
+        /målbild|target picture/,
+        /önskat läge|desired state/,
+        /önskat resultat|desired results?/,
+        /förväntat resultat|expected results?/,
+        /förväntade effekter|expected impacts?/,
+        /strategisk inriktning|strategic direction/,
+        /regional inriktning|regional direction/,
+        /global inriktning|global direction/,
+        /framtida inriktning|future direction/,
+        /strategiska prioriteringar|strategic priorities/,
+        /prioriterade områden|priority areas?/,
+        /utvecklingsmål|development goals?/,
+
+        // Alignment with established goals and strategies
+        /nationella miljökvalitetsmålen|national environmental quality objectives/,
+        /hållbara städer|sustainable cities/,
+        /hållbar industri|sustainable industry/,
+        /god hälsa|good health/,
+        /anständiga arbetsvillkor|decent work/,
+        /jämställdhet\s*(?:ett mål)?|gender equality/,
+        /mångfald\s*(?:ett mål)?|diversity/,
+        /fattigdom\s*(?:ett mål)?|poverty/,
+        /hunger\s*(?:ett mål)?|hunger/,
+        /ojämlikhet\s*(?:ett mål)?|inequality/,
+        /partnerskap\s*(?:ett mål)?|partnerships?/,
+        /regeringens strategi|government strategy/,
+        /lokal strategi|local strateg(y|ies)/,
+        /lokala vägval|local choices/,
+        /etappmål|milestone objectives?/,
 /stödberättigande/, /innehållsförteckning ansökan/, /ansökan lämnas/, 
 /övervägande positiv/, /stöd ansökan/, /bifogas ansökan/, /ansökan omfattar/, //, //, //, //, //, //, //, //, //, //, //, //, //, //,
 /övervägande/, /beslut/, /sökande/, /beskriv kortfattat/, //, //, //, //, //, //, //, //, //, //, //, //, //, //,
+        // Needs and gaps
+        /identifiera behov|identify needs/,
+        /identifierade behov|identified needs/,
+        /behovsanalys|needs analysis/,
+        /utvecklingsbehov|development needs?/,
+        /förbättringsbehov|improvement needs?/,
+        /kompetensbehov|skills needs?/,
 
+        // Challenges, risks and barriers
+        /utmaning(ar|en|arna)?|challenges?/,
+        /hinder|barriers?/,
+        /strukturella hinder|structural barriers?/,
+        /utvecklingshinder|development barriers?/,
+        /målkonflikt(er)?|conflicting goals?/,
+        /intressekonflikt(er)?|conflicts of interest/,
+        /risk(er|en|erna)?|risks?/,
+        /riskfaktorer|risk factors?/,
+        /begränsning(ar)?|limitations?/,
+        /flaskhals(ar)?|bottlenecks?/,
+
+        // Conditions, drivers and opportunities
+        /förutsättning(ar|en|arna)?|conditions?/,
+        /drivkraft(er|en|erna)?|drivers?/,
+        /incitament|incentives?/,
+        /stödjande strukturer|supporting structures?/,
+        /potential|potential/,
+        /utvecklingspotential|development potential/,
+        /förbättringspotential|improvement potential/,
+        /innovationspotential|innovation potential/,
+        /besparingspotential|savings potential/,
+        /utvecklingsmöjligheter|development opportunities/,
+        /förbättringsmöjligheter|improvement opportunities/,
+        /framgångsfaktorer|success factors?/,
+        /styrkor|strengths?/,
+        /svagheter|weaknesses?/,
 
         /genomförs tillsammans/,
         /genomföra utmaningen/,
@@ -2299,6 +2047,42 @@ outcomes: {
         /ökad självförsörjning/,
         /hållbar omställning/,
         /regional utveckling/,
+        // Methods, processes and solutions produced by the project
+        /utvecklad(e)? metod(er)?|developed methods?/,
+        /utvecklat arbetssätt|developed working approaches?/,
+        /utvecklad(e)? lösning(ar)?|developed solutions?/,
+        /testad(e)? lösning(ar)?|tested solutions?/,
+        /utvecklad(e)? process(er)?|developed processes?/,
+        /testad(e)? process(er)?|tested processes?/,
+        /utvecklad(e)? teknik|developed technolog(y|ies)/,
+        /tillämpningar|applications?/,
+
+        // Products, models, resources and tools
+        /utvecklad(e)? produkt(er)?|developed products?/,
+        /utvecklad(e)? modell(er)?|developed models?/,
+        /utvecklad(e)? resurs(er)?|developed resources?/,
+        /utvecklat verktyg|developed tools?/,
+        /utvecklad affärsmodell|developed business models?/,
+        /nya produkter|new products?/,
+
+        // Pilots and practical results
+        /genomförd(e)? pilot(er)?|completed pilots?/,
+        /pilotprojekt|pilot projects?/,
+        /testbädd|test[- ]?beds?/,
+
+        // Collaboration and structures established by the project
+        /etablerat nätverk|established networks?/,
+        /utvecklat nätverk|developed networks?/,
+        /etablerat samarbete|established collaborations?/,
+        /utvecklat samarbete|developed collaborations?/,
+        /utvecklad(e)? värdekedja|developed value chains?/,
+
+        // Plans and documents produced as project outputs
+        /policyunderlag|policy documents?/,
+        /beslutsunderlag|decision support/,
+        /handlingsplan|action plans?/,
+        /resultatindikator(er)?|result indicators?/,
+        /mätbara resultat|measurable results?/,
 
         // Goals and ambitions
         /^mål(en|et)?$/,
@@ -2402,9 +2186,166 @@ outcomes: {
         /strategiska prioriteringar/,
         /framtidsvision/,
         /framtidsscenario/,
+          // Changes in knowledge, skills and capacity
+        /ökad kunskap|öka kunskapen|increased knowledge/,
+        /ökad kompetens|increased competence/,
+        /ökad kapacitet|increased capacity/,
+        /stärkt förmåga|strengthened capacity/,
+
+        // Changes in behaviour, practice and attitudes
+        /förändrat beteende|changed behavio(u)r/,
+        /förändrat arbetssätt|changed working practices/,
+        /förändrade attityder|changed attitudes/,
+        /förändrade normer|changed norms/,
+        /förändrad efterfrågan|changed demand/,
+
+        // Continued collaboration and participation
+        /nytt samarbete|new collaboration/,
+        /fortsatt samarbete|continued collaboration/,
+        /stärkt nätverk|strengthened network/,
+        /ökad delaktighet|increased participation/,
+        /spridning till fler aktörer|spread to more stakeholders/,
+        /spridning till fler platser|spread to more locations/,
+
+        // Organisational, strategic and policy changes
+        /organisatorisk förändring|organi[sz]ational change/,
+        /strategisk förändring|strategic change/,
+        /policyförändring|policy change/,
+
+        // Measurable economic, social and environmental effects
+        /stärkt konkurrenskraft|strengthened competitiveness/,
+        /stärkt internationaliseringsförmåga/,
+        /ökat företagsanvändande/,
+        /minskat klimatavtryck|reduced climate footprint/,
+        /minskat fotavtryck|reduced footprint/,
+        /ökad effektivitet|increased efficiency/,
+        /förbättrad produktivitet|improved productivity/,
+        /ökad tillgång|increased access/,
+        /ökad självförsörjning|increased self[- ]sufficiency/,
+        /hållbar omställning|sustainable transition/,
+        /regional utveckling|regional development/,
+        /ekonomiska effekter|economic impacts?/,
+        /miljömässiga effekter|environmental impacts?/,
+        /sociala effekter|social impacts?/,
+        /samhällseffekter|societal impacts?/,
+        /synergieffekter|synerg(y|ies) effects?/,
+        /spridningseffekter|spillover effects?/,
+        /samhällsnytta|societal benefit/,
+        /miljönytta|environmental benefit/,
+        /klimatnytta|climate benefit/,
+        /värdeskapande|value creation/,
+        /mervärde|added value/,
+        /indirekta effekter|indirect impacts?/,
+        /positiv påverkan|positive impact/,
+        /negativ påverkan|negative impact/
     ]
 },
- // ---------------------------------------- -------- projekt 
+// -------------------- ------------------------ ------------------------ --------kunskap
+  competencies: {
+    color: "var(--color-category-competencies)",
+    textColor: "white",
+    label: "Kunskap och kompetens",
+    patterns: [
+        // Knowledge and understanding
+        /kunskap|knowledge/,
+        /avfallshantering|waste management/,
+        /upphandlingskrav/,
+        /cirkulärt byggande|circular construction/,
+
+        // Competence and professional expertise
+        /kompetens|competenc(e|y|ies)/,
+        /expertis|expertise/,
+ // Organisational, strategic and policy changes
+        /organisatorisk förändring|organi[sz]ational change/,
+        /strategisk förändring|strategic change/,
+        /policyförändring|policy change/,
+        // Practical and professional experience
+        /erfarenhet|experience/,
+
+        // Learning and knowledge exchange
+        /lärande|learning/,
+        /forskning|\bresearch\b/,
+        // Research and expertise
+        /forskning|research/,
+        /lärdom(ar|en|arna)?/,
+        /\blessons learned\b/,
+        /social geografi|social geography/,
+        /kandidatexamen|bachelor.s degree/,
+        /politices kandidatexamen/,
+        /samhällsvetenskap|social science/,
+
+        // Competencies and experience from the information model
+        /projektledning|project management/,
+        /cirkulär upphandling|circular procurement/,
+        /innovationsupphandling|innovation procurement/,
+        /marknadsdialog|market dialogue/,
+        /behovskartläggning|needs assessment/,
+        /beteendeförändring|behavio(u)ral change/,
+        /livsmedelsberedskap|food preparedness/,
+        /klimatanpassning|climate adaptation/,
+        /nätverksbyggande|network building/,
+        /samverkan med kommun(er)?|collaboration with municipalities/,
+        /arbete med primärproducent(er)?|working with primary producers/,
+        /testbäddsarbete|testbed work/,
+        /policyutveckling|policy development/,
+        /affärsmodellsutveckling|business model development/,
+        /projektledning|project management/,
+        /cirkulär upphandling|circular procurement/,
+        /innovationsupphandling|innovation procurement/,
+        /marknadsdialog|market dialogue/,
+        /behovskartläggning|needs assessment/,
+        /beteendeförändring|behavio(u)ral change/,
+        /livsmedelsberedskap|food preparedness/,
+        /klimatanpassning|climate adaptation/,
+        /nätverksbyggande|network building/,
+        /samverkan med kommun(er)?|collaboration with municipalities/,
+        /samverkan|collaboration/,
+        /arbete med primärproducent(er)?|working with primary producers/,
+        /testbäddsarbete|testbed work|testbed/,
+        /policyutveckling|policy development/,
+        /affärsmodellsutveckling|business model development/,
+        /innovationsbevakning|innovation scanning/,
+
+        // Kompetensområden från infomodellen
+        /projektledning|project management/,
+        /cirkulär upphandling|circular procurement/,
+        /innovationsupphandling|innovation procurement/,
+        /marknadsdialog|market dialogue/,
+        /behovskartläggning|needs assessment|needs mapping/,
+        /beteendeförändring|behavioural change|behavioral change/,
+        /livsmedelsberedskap|food preparedness/,
+        /klimatanpassning|climate adaptation/,
+        /nätverksbyggande|network building/,
+        /samverkan med kommun(er)?|collaboration with municipalities/,
+        /arbete med primärproducenter|working with primary producers/,
+        /testbäddsarbete|testbed work/,
+        /policyutveckling|policy development/,
+        /affärsmodellsutveckling|business model development/,
+         /naturvärdesinventering|naturvärdesbedömning/,
+           /naturrestaurering|nature restoration/,
+
+        // Kompetensrelaterade termer från CSV:n
+        /innovation procurement/,
+        /cirkulära affärsmodeller|circular business models?/,
+        /kunskapsspridning|knowledge sharing/,
+            ],
+
+    exclusions: [
+        // Knowledge centres and organisations
+        /kunskapscenter/,
+        /kompetenscentrum/,
+
+        // Educational activities and reusable resources
+        /kunskapsserie/,
+        /kunskapspaket/,
+
+        // Lack of knowledge
+        /okunskap/,
+
+    ]
+},
+
+// ---------------------------------------- -------- projekt 
 projects: {
     color: "var(--color-category-projects)",
     textColor: "black",
@@ -2587,167 +2528,7 @@ networks: {
     ]
 },
 
- // ---------------------------------------- ------upphandling
-procurement: {
-    color: "var(--color-category-procurement)",
-    textColor: "white",
-    label: "Upphandling",
-    patterns: [
-        /kvalitetskrav/,
-        /kemikaliekrav/,
-        /hygienkrav/,
-        /verksamhetskrav/,
-
-        // Strategic procurement
-        /upphandlingsstrategi|procurement strategy/,
-
-        // Procurement authorities and market actors
-        /public authorities|offentliga myndigheter/,
-        /offentligrättsligt organ|body governed by public law/,
-        /prior information notice/,
-        /behovsbeskrivning|need statement/,
-        /innovationsförmedling|innovation brokering/,
-        /marknadsdialog|market dialogue/,
-        /marknadsaktörer|market actors/,
-
-        // Contractual relationships
-        /\bparten\b|\bparterna\b/,
-        /avtalspart|contracting party/,
-        /\btvist(en|er|erna)?\b/,
-        /avtalstvist|contractual dispute/,
-        /uppdragets genomförande/,
-        /genomföra uppdraget/,
-
-        // Products and services
-        /profilprodukter|promotional products/,
-        /totallösningar|turnkey solutions/,
-        /upphandl|procurement/,
-         /upphandlingsunderlag|procurement document/,
-
-        // Agreements and contractual conditions
-        /\bavtal(et|ets|en|ens)?\b/,
-        /avtalsvillkor/,
-        /avtalstid/,
-        /uppsägning|contract termination/,
-        /beställare/,
-        // Purchasing
-        /(?:^|[\s-])inköp|purchas/,
-        /skarpa krav/,
-        /ställ skarpa/,
-        /smarta krav/,
-        /avtalstrohet/,
-        /grundsortiment/,
-        /reklamation/,
-        /återanskaffning/,
-        /e[- ]handel|e-commerce/,
-        /beställning/,
-
-        // Tenders and tendering
-        /anbud|tender/,
-        // Requirements and criteria
-
-        /\bkrav(en|et|ets|ens)?\b/,
-        /transportkrav/,
-        /grundkrav/,
-
-        // Requirements and criteria
-        /kravställ/,
-        /bör[- ]krav/,
-        /ska[- ]krav/,
-        /kriterium|kriterier|criteria/,
-
-        // Environmentally sustainable procurement
-        /miljöanpassad offentlig/,
-        /miljöanpassad upphandling/,
-
-        // Procurement documentation
-        /förfrågningsunderlag/,
-        /\bffu\b/,
-
-        // Contracts and contract periods
-        /avtalsperiod/,
-        /kontrakt|contract/,
-
-        // Market engagement
-        /marknadsdialog|market dialogue/,
-        /marknadskonsultation|market consultation/,
-
-        // Environmental and sustainability requirements
-        /hållbarhetskrav|sustainability requirements/,
-        /miljökrav|environmental requirements/,
-        /miljö[- ]och hållbarhetskrav/,
-
-        // Public procurement approaches
-        /\bppi\b/,
-        /cross-border ppi/,
-
-        // Procurement requirements
-        /\brequirements?\b/,
-
-        // Contracting authorities
-        /contracting entity/,
-        /contracting authority/,
-        /upphandlande myndighet/,
-        /upphandlande enhet/,
-
-        // Contractual conditions
-        /allmänna villkor|general terms/,
-        /produktegenskap|product characteristics/,
-        /leveransmöjlighet/,
-        /leveranskapacitet|delivery capacity/,
-        /logistiklösning|logistics solution/,
-
-        // Procurement brokerage
-        /brokering cross-border/,
-
-        // Delivery and payment conditions
-        /leveranssätt/,
-        /betalningsvillkor|payment terms/,
-        /leveransvillkor|delivery terms/,
-        /f-skattebevis/,
-        /förfallodatum|due date/,
-
-        // Procurement actors
-        /procuring authorit(y|ies)/,
-        /contracting authorit(y|ies)/,
-        /upphandlande myndighet/,
-        /upphandlande enhet/,
-
-        // Procurement procedures
-        /prior information notice/,
-        /information notice/,
-        /procurement procedures?/,
-        /upphandlingsförfarande/,
-
-        // Innovation procurement
-        /innovationsupphandling|innovation procurement/,
-        /innovativa lösningar|innovative solutions/,
-        /innovation ecosystems?/,
-        /gränsöverskridande upphandling|cross-border procurement/,
-
-        // Procurement brokerage and innovation
-        /procurement broker/,
-        /innovation broker/,
-        /cross-border innovation/,
-        /disinfection products|desinfektionsprodukter/,
-
-        // Procurement themes from the information model
-        /cirkulär(a)? upphandling|circular procurement/,
-        /hållbara? inköp|sustainable purchasing/,
-        /inköpsbeteende|buying behavio(u)r|purchasing behavio(u)r/,
-        /procurement broker/,
-
-        // Buyers and suppliers
-        /buyers?|lead buyer/,
-        /leverantör(er|en|ens|erna)?|suppliers?/,
-        /underleverantör(er|en|erna)?|sub[- ]contractors?/,
-
-            ],
-
-        exclusions: [
-            /inköpslista julfrukost/
-    ]
-},
+ 
 
  // ---------------------------------------- --------- aktörer
 targetGroups: {
@@ -3278,107 +3059,420 @@ persons: {
         /\bugalde\b/, /\bkiefer\b/
     ]
 },
-// -------------------- ------------------------ ------------------------ -------- kunskap
-  competencies: {
-    color: "var(--color-category-competencies)",
+ // ------------------------------------------------------------PLATSER
+locations: {
+    color: "var(--color-category-locations)",
     textColor: "white",
-    label: "Kunskap och kompetens",
+    label: "Geografiska platser",
+
     patterns: [
-        // Knowledge and understanding
-        /kunskap|knowledge/,
-        /avfallshantering|waste management/,
-        /upphandlingskrav/,
-        /cirkulärt byggande|circular construction/,
-
-        // Competence and professional expertise
-        /kompetens|competenc(e|y|ies)/,
-        /expertis|expertise/,
-
-        // Practical and professional experience
-        /erfarenhet|experience/,
-
-        // Learning and knowledge exchange
-        /lärande|learning/,
-        /forskning|\bresearch\b/,
-        // Research and expertise
-        /forskning|research/,
-        /lärdom(ar|en|arna)?/,
-        /\blessons learned\b/,
-        /social geografi|social geography/,
-        /kandidatexamen|bachelor.s degree/,
-        /politices kandidatexamen/,
-        /samhällsvetenskap|social science/,
-
-        // Competencies and experience from the information model
-        /projektledning|project management/,
-        /cirkulär upphandling|circular procurement/,
-        /innovationsupphandling|innovation procurement/,
-        /marknadsdialog|market dialogue/,
-        /behovskartläggning|needs assessment/,
-        /beteendeförändring|behavio(u)ral change/,
-        /livsmedelsberedskap|food preparedness/,
-        /klimatanpassning|climate adaptation/,
-        /nätverksbyggande|network building/,
-        /samverkan med kommun(er)?|collaboration with municipalities/,
-        /arbete med primärproducent(er)?|working with primary producers/,
-        /testbäddsarbete|testbed work/,
-        /policyutveckling|policy development/,
-        /affärsmodellsutveckling|business model development/,
-        /projektledning|project management/,
-        /cirkulär upphandling|circular procurement/,
-        /innovationsupphandling|innovation procurement/,
-        /marknadsdialog|market dialogue/,
-        /behovskartläggning|needs assessment/,
-        /beteendeförändring|behavio(u)ral change/,
-        /livsmedelsberedskap|food preparedness/,
-        /klimatanpassning|climate adaptation/,
-        /nätverksbyggande|network building/,
-        /samverkan med kommun(er)?|collaboration with municipalities/,
-        /samverkan|collaboration/,
-        /arbete med primärproducent(er)?|working with primary producers/,
-        /testbäddsarbete|testbed work|testbed/,
-        /policyutveckling|policy development/,
-        /affärsmodellsutveckling|business model development/,
-        /innovationsbevakning|innovation scanning/,
-
-        // Kompetensområden från infomodellen
-        /projektledning|project management/,
-        /cirkulär upphandling|circular procurement/,
-        /innovationsupphandling|innovation procurement/,
-        /marknadsdialog|market dialogue/,
-        /behovskartläggning|needs assessment|needs mapping/,
-        /beteendeförändring|behavioural change|behavioral change/,
-        /livsmedelsberedskap|food preparedness/,
-        /klimatanpassning|climate adaptation/,
-        /nätverksbyggande|network building/,
-        /samverkan med kommun(er)?|collaboration with municipalities/,
-        /arbete med primärproducenter|working with primary producers/,
-        /testbäddsarbete|testbed work/,
-        /policyutveckling|policy development/,
-        /affärsmodellsutveckling|business model development/,
-         /naturvärdesinventering|naturvärdesbedömning/,
-           /naturrestaurering|nature restoration/,
-
-        // Kompetensrelaterade termer från CSV:n
-        /innovation procurement/,
-        /cirkulära affärsmodeller|circular business models?/,
-        /kunskapsspridning|knowledge sharing/,
-            ],
-
-    exclusions: [
-        // Knowledge centres and organisations
-        /kunskapscenter/,
-        /kompetenscentrum/,
-
-        // Educational activities and reusable resources
-        /kunskapsserie/,
-        /kunskapspaket/,
-
-        // Lack of knowledge
-        /okunskap/,
-
+                /lithuania|litauen/,
+        /denmark|danmark/,
+        /north yorkshire/,
+        /lappland/,
+        /north yorkshire/,
+        /sofielund/,
+        /köpenhamn|copenhagen/,
+        /european union|\beu\b/,
+        /alba iulia/,
+        /frederiksberg/,
+        /sorø/,
+        /bornholm/,
+        /amsterdam/,
+        /glasgow/,
+        /scotland|skottland/,
+        /oxford/,
+        /västra götaland/,
+        /hörby/,
+        /höör/,
+        /ängelholm/,
+        /östra göinge/,
+        /ludvigsborg/,
+        /rosengård/,
+        /\bdalarna\b/,
+        /\buppland\b/,
+        /\bsvedala\b/,
+        /\bkina\b|\bchina\b/,
+        /\bb elgien\b|\bbelgium\b/,
+        /hovdala slott/,
+        /katrinetorp landeri/,
+        /torups slott/,
+        /gunnebo slott/,
+        /ledebursgatan/,
+        /lomma/,
+        /helsingborg/,
+        /landskrona/,
+        /ystad/,
+        /trelleborg/,
+        /osby/,
+        /tomelilla/,
+        /sjöbo/,
+        /östersjön|baltic sea/,
+        /\briga\b/,
+        /gdansk|gdańsk/,
+        /polen|poland/,
+        /\blettland\b|latvia/,
+        /göteborg|gothenburg/,
+        /malmö/,
+        /eslöv/,
+        /sverige|sweden/,
+        /skåne|skånsk/,
+        /lund/,
+        /lunds/,
+        /stockholm/,
+        /linköping/,
+        /västra götaland/,
+        /kristianstad/,
+        /skandinavien|scandinavia/,
+        /bruxelles|brussels|bryssel/,
+        /hässleholm/,
+        /skövde/,
+        /grums/,
+                /nordenskiöldsgatan/,
+          /glasgow/,
+        /uppsala/,
+        /copenhagen airport|köpenhamns flygplats|kastrup/,
+        /brabant/,
     ]
 },
+//-------------------------------------------------------------------------buzz
+documentation: {
+    color: "var(--color-category-documentation)",
+    textColor: "white",
+    label: "Dokumenttyper och rapporter",
+    patterns: [
+        // Reports
+        /slutrapport|final reports?/,
+        /delrapport|interim reports?/,
+        /lägesrapport|progress reports?/,
+        /årsrapport|annual reports?/,
+        /konferensrapport|conference reports?/,
+        /partner reports?/,
+        /periodic reports?/,
+        /model reports?/,
+        /engagement reports?/,
+
+        // Project applications and plans
+        /projektansökan|project applications?/,
+        /ansökningshandlingar|application documents?/,
+        /projektbeskrivning|project descriptions?/,
+        /projektplan|project plans?/,
+        /uppdragsbeskrivning|assignment descriptions?/,
+
+        // Evaluation and accounting documents
+        /slututvärdering|final evaluations?/,
+        /utvärderingsrapport|evaluation reports?/,
+        /uppföljningsrapport|follow[- ]?up reports?/,
+        /slutredovisning|final accounting/,
+        /resultatredovisning|results? reporting/,
+        /projektredovisning|project accounting/,
+        /verksamhetsberättelse|annual activity reports?/,
+        /resultatsammanställning|results? summaries/,
+        /granskningsrapport|review reports?/,
+        /ekonomisk rapport|financial reports?/,
+
+        // Meeting and decision documents
+        /mötesprotokoll|meeting minutes/,
+        /minnesanteckningar?|meeting notes?/,
+        /dagordning|agendas?/,
+        /beslutsunderlag|decision documents?|decision support/,
+        /beslutsprotokoll|decision minutes/,
+
+        // Other formal documents and publications
+        /white[- ]papers?/,
+        /betänkanden?|official reports?/,
+        /remissvar|consultation responses?/,
+        /avsiktsförklaring|letters? of intent/,
+        /\bintyg\b|certificates?/,
+        /registreringsbevis|registration certificates?/
+    ]
+},
+
+// F------------------------------------------ekok
+finance: {
+    color: "var(--color-category-finance)",
+    textColor: "white",
+    label: "Projektfinansiering och budget",
+    patterns: [
+        // Funding and financing
+        /projektfinansiering|project financing/,
+        /finansiering|financing|funding/,
+        /extern finansiering|external funding/,
+        /medfinansiering|co[- ]financing/,
+        /finansieringsmodell|financing models?/,
+        /finansieringsplan|financing plans?/,
+        /finansiellt stöd|financial support/,
+        /finansiella instrument|financial instruments?/,
+        /gröna obligationer|green bonds/,
+        /grön fond|green funds?/,
+        /investeringsfond|investment funds?/,
+        /såddfinansiering|seed funding/,
+        /såddkapital|seed capital/,
+        /strukturfonder|structural funds?/,
+        /\bcosme\b/,
+        /\b(eruf|erdf)\b/,
+        /europeiska regionala utvecklingsfonden|european regional development fund/,
+
+        // Grants and awarded funding
+        /projektbidrag|project grants?/,
+        /föreningsbidrag|association grants?/,
+        /verksamhetsbidrag|operating grants?/,
+        /statsbidrag|government grants?/,
+        /offentliga bidrag|public grants?/,
+        /privata bidrag|private grants?/,
+        /bidragsbelopp|grant amounts?/,
+        /bidragsansökan|grant applications?/,
+        /grant agreements?/,
+        /stödmottagare|grant recipients?/,
+        /finansiär(er)?|funders?/,
+        /medfinansiär(er)?|co[- ]?funders?/,
+        /beviljat stöd|awarded funding/,
+        /beviljade medel|awarded funds?/,
+        /beviljat belopp|awarded amounts?/,
+        /tilldelade medel|allocated funds?/,
+        /disponibla medel|available funds?/,
+        /sökt belopp|requested amounts?/,
+        /totalt belopp|total amounts?/,
+
+        // Project budgets and eligible costs
+        /budgetering|budgeting/,
+        /budgetuppföljning|budget monitoring/,
+        /budgetfördelning|budget allocation/,
+        /budgetavvikelse|budget variances?/,
+        /stödberättigande kostnader|eligible costs?/,
+        /direkta kostnader|direct costs?/,
+        /indirekta kostnader|indirect costs?/,
+        /kostnadsberäkning|cost estimations?/,
+        /kostnadsfördelning|cost allocation/,
+        /kostnadsstruktur|cost structures?/,
+        /personalkostnader|personnel costs?/,
+        /lönekostnader|salary costs?/,
+        /lokalkostnader|premises costs?/,
+        /driftkostnader|operating costs?/,
+        /administrativa kostnader|administrative costs?/,
+        /resekostnader|travel costs?|travel expenses?/,
+        /traktamente|per diem/,
+        /milersättning|mileage allowance/,
+        /reseersättning|travel reimbursement/,
+        /hotellkostnader|hotel costs?/,
+        /overhead/,
+
+        // Project time and financial follow-up
+        /projektarbetstid|project working hours/,
+        /summa arbetstid|total working hours/,
+        /debiterbar tid|billable hours?/,
+        /tidredovisning|time reporting/,
+        /ekonomiskt utfall|financial outcome/,
+        /ekonomisk uppföljning|financial monitoring/,
+        /ekonomisk rapportering|financial reporting/,
+        /finansiell rapport|financial reports?/,
+        /finansiell analys|financial analysis/,
+        /ekonomisk halvtidsredovisning/,
+        /ekonomiska besparingar|cost savings?/
+    ]
+},
+
+ // -------------------------------------------------------------orgs Organisation
+organizations: {
+    color: "var(--color-category-organizations)",
+    textColor: "white",
+    label: "Organisationer",
+    patterns: [
+        
+        // Companies
+        /\ballwin\b/,
+        /\bfindus\b/,
+        /\bsmartmat\b/,
+        /\blogtrade\b/,
+        /\bnsr\b/,
+        /brödlabbet|brodlabbet/,
+
+        // Public institutions and associations
+        /svenska kyrkan/,
+        /nordiskt genresurscenter/,
+        /\bnordgen\b/,
+        /riksantikvarieämbetet/,
+        /raa\.se/,
+        /luleås? tekniska/,
+        /\bsensus\b/,
+        /syd bic/,
+        /\bacr\b/,
+
+        // Cultural institutions
+        /gunnebo slott|gunneboslott/,
+        /hovdala slott/,
+        /katrinetorp landeri/,
+        /torups slott/,
+        /\bhut\b/,
+        /\bsysav\b/,
+        /malmö restaurangskola/,
+        /^spill$/,
+
+        // Public authorities and institutions
+        /vinnova/,
+        /individuell människohjälp/,
+        /energikontoret/,
+        /akademiska hus/,
+        /riga technical university/,
+        /riga technical/,
+        /\brtu iese\b/,
+        /iuc syd/,
+
+        // Companies
+        /easystepsgo/,
+        /big hair/,
+        /hair mama/,
+        /chic hair/,
+        /hair lounge/,
+        /damanco/,
+        /frisyrmakarna/,
+        /thorn lighting/,
+        /\bosram\b/,
+        /zumtobel/,
+        /acceleravia/,
+
+        // Funding programmes
+        /south baltic programme/,
+        /baltic programme/,
+        /^meta$/,
+        /kretseum/,
+        /skatteverket/,
+        /aktuellt? hållbarhet/,
+        /folkets hus/,
+        /svenska resegruppen/,
+        /\bresegruppen\b/,
+        // Companies
+        /stena fastigheter|stenas fastigheter/,
+        /\bstena\b/,
+        /loop factory/,
+        /\bswedese\b/,
+        /erikshjälpen/,
+        /\bgiab\b/,
+        /giab consulting/,
+
+        // Public authorities
+        /lantmäteri(et|ets)/,
+        
+        // Public authorities and regional 
+        /\bmsb\b/,
+        /myndigheten för samhällsskydd och beredskap/,
+        /utvecklingsnämnden/,
+        /miljöförvaltningen/,
+        /tillväxtverket/,
+        /\bnuteks?\b/,
+        /vägverket/,
+        /banverket/,
+        /region skåne/,
+        /region halland/,
+        /\bhalland\b/,
+        /skånetrafiken/,
+        /blekingetrafiken/,
+
+        // Universities and research institutes
+        /\bslu\b/,
+        /sveriges lantbruksuniversitet/,
+        /resilience cent(er|re)/,
+        /scandinavian green/,
+        /roof institute/,
+        /\bsgri\b/,
+
+        // International institutions and funding bodies
+        /europeiska regionala/,
+        /utvecklingsfonden/,
+        /european regional development fund/,
+        /\b(eruf|erdf)\b/,
+        /miljövårdsfond/,
+        /world bank|världsbanken/,
+        /international monetary|monetary fund/,
+        /ellen macarthur foundation/,
+
+        // Companies and commercial brands
+        /brussels airlines/,
+        /\bsvea\b/,
+        /\bvisma\b/,
+        /clemondo/,
+        /bee urban/,
+        /bee connect/,
+        /\bdaf\b/,
+        /scania/,
+        /mercedes[- ]benz/,
+        /volvo/,
+        /sparbanken syd/,
+        /ekologigruppen/,
+        /oncemore|once more/,
+        /trivector/,
+
+        // Other named orgaizations
+        /färgfabriken/,
+        /ängdala/,
+
+        // Public authorities
+        /naturvårdsverket/,
+        /riksantikvarieämbetet/,
+        /miljödepartementet/,
+        /naturstyrelsen bornholm/,
+
+
+        // International institutions
+        /european union|europeiska unionen/,
+        /european parliament|europaparlamentet/,
+        /\boecd\b/,
+        /interreg/,
+
+        // Regional and local 
+        /regionmuseet/,
+        /lunds stift/,
+        /bid malmö/,
+        /bid sofielund/,
+        /parkering malmö/,
+
+        // Companies and other 
+        /\bsysav\b/,
+        /circle economy/,
+        /lbs kreativa/,
+        /\bsvt\b/,
+
+        // Public institutions and authorities
+        /regionmuseet/,
+        /riksantikvarieämbetet/,
+        /european union|europeiska unionen/,
+        /\boecd\b/,
+
+        // Companies and local 
+        /\bsysav\b/,
+        /bid malmö/,
+        /bid sofielund/,
+        /circle economy/,
+        /riksdagen/,
+        /\be[.]on\b/,
+        /miløre centres/,
+        /rossby cent(re|er)/,
+        /kairos future/,
+        /sånnaskolan/,
+        /europeiska kommissionen|european commission/,
+
+        // Municipal authorities
+        /\bmalmö kommun\b/,
+        /\blunds kommun\b/,
+        /\bkristianstad kommun\b/,
+        /\tomelilla kommun\b/,
+        /\bsilale municipality\b/,
+
+        // Universities and public authorities
+        /göteborgs universitet/,
+        /lunds universitet/,
+        /polismyndigheten/,
+        /boverket/,
+
+        // Companies, associations and other organizations
+        /fritidsbanken/,
+        /fastighetsägarna sofielund/,
+        /fastighetsägareföreningen sofielund/,
+        /lunds stift/,
+        /svenska flaggan[- ]föreningen/,
+    ]
+},
+
 
     other: {
         color: "var(--color-category-other)",
@@ -3388,53 +3482,69 @@ persons: {
     }
 };
 
-
 /**
- * Normalises a keyword before classification.
+ * Prepares a keyword for consistent comparison with category patterns.
  *
- * @param {string} keyword - Extracted document keyword.
- * @returns {string} Normalised keyword.
+ * Normalization makes small differences in formatting less likely to affect
+ * matching. For example, it makes letter case consistent, replaces en and em
+ * dashes with a regular hyphen, and reduces repeated whitespace to one space.
+ *
+ * @param {string} keyword - A keyword extracted from a document.
+ * @returns {string} The normalized keyword.
  */
 function normalizeKeyword(keyword) {
     return String(keyword ?? "")
-        .normalize("NFC")
-        .toLowerCase()
-        .trim()
-        .replace(/[–—]/g, "-")
-        .replace(/\s+/g, " ");
+        .normalize("NFC")              // Use a consistent Unicode form for accented characters.
+        .toLowerCase()                 // Make matching case-insensitive.
+        .trim()                        // Remove whitespace at the beginning and end.
+        .replace(/[–—]/g, "-")         // Treat en and em dashes like regular hyphens.
+        .replace(/\s+/g, " ");         // Replace runs of whitespace with a single space.
 }
 
 
 /**
- * Classifies a keyword into one or more categories.
- * Keywords without a matching category are classified as "other".
+ * Finds every category whose patterns match a keyword.
  *
- * @param {string} keyword - Extracted document keyword.
- * @returns {string[]} Matching category identifiers.
+ * A keyword can match more than one category. The "other" category is not
+ * checked here; it is returned only when no other category matches.
+ *
+ * A category can also define exclusion patterns. If an exclusion matches,
+ * that category is not returned, even if one of its regular patterns matches.
+ *
+ * @param {string} keyword - A keyword extracted from a document.
+ * @returns {string[]} The identifiers of all matching categories, or ["other"]
+ *                     when no category matches.
  */
 export function classifyKeyword(keyword) {
+    // Normalize the input once so every category checks the same text.
     const normalized = normalizeKeyword(keyword);
 
+    // Check each category configuration in keywordCategories.
     const categories = Object.entries(keywordCategories)
         .filter(([category, config]) => {
+            // "other" is a fallback category, so it must not match directly.
             if (category === "other") {
                 return false;
             }
 
-            // Check whether the keyword matches a category pattern.
+            // A category matches when at least one of its patterns matches
+            // the normalized keyword.
             const matches = config.patterns.some(pattern =>
                 pattern.test(normalized)
             );
 
-            // Prevent known false positives.
+            // Exclusions prevent known false positives. The exclusions
+            // property is optional, so use an empty list when it is missing.
             const excluded = (config.exclusions ?? []).some(pattern =>
                 pattern.test(normalized)
             );
 
+            // Keep the category only if it matches and is not excluded.
             return matches && !excluded;
         })
+        // Keep only the category identifier, not its configuration object.
         .map(([category]) => category);
 
+    // Return every matching category. If there were no matches, use "other".
     return categories.length > 0 ? categories : ["other"];
 }
-
