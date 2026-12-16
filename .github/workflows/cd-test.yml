@@ -44,12 +44,12 @@ jobs:
         run: |
           python -m PyInstaller --noconfirm --onedir `
             --name "SuSearch" `
-            --paths SuSearch/backend/susearch/src `
+            --paths SuSearch/backend//src `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
             --hidden-import=clr `
             --hidden-import=pypdf `
             --hidden-import=docx `
-            SuSearch/backend/src/__main__.py
+            SuSearch/backend/src/susearch/__main__.py
 
       - name: Zip packaged application
         shell: pwsh
