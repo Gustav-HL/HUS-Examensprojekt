@@ -27,6 +27,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
 
       - name: Install Python dependencies
         run: |
@@ -45,14 +46,31 @@ jobs:
           python -m PyInstaller --noconfirm --onedir `
             --name "SuSearch" `
             --paths SuSearch/backend/src `
+            --paths SuSearch/backend/src/susearch `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
             --hidden-import=clr `
             --hidden-import=pypdf `
             --hidden-import=docx `
             --collect-all kernels `
-            --collect-data transformers `
-            --collect-data sentence_transformers `
-            SuSearch/backend/src/__main__.py
+            --collect-data sumy `
+            --copy-metadata transformers `
+            --copy-metadata torch `
+            --copy-metadata tqdm `
+            --copy-metadata regex `
+            --copy-metadata requests `
+            --copy-metadata packaging `
+            --copy-metadata filelock `
+            --copy-metadata huggingface-hub `
+            --copy-metadata safetensors `
+            --copy-metadata tokenizers `
+            --exclude-module pytest `
+            --exclude-module ruff `
+            --exclude-module matplotlib `
+            --exclude-module tkinter `
+            --exclude-module pydoc `
+            --exclude-module IPython `
+            --exclude-module notebook `
+            SuSearch/backend/src/susearch/__main__.py
 
       - name: Zip packaged application
         shell: pwsh
