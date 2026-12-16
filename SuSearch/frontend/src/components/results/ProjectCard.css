@@ -4,13 +4,53 @@
 
 /* Project card */
 .project-card {
-  @apply transition-all duration-[250ms] flex w-full md:only:max-w-[50%] min-w-0 min-h-[240px] h-auto
-         flex-col rounded-md border border-lightgray
-         bg-white p-[18px] text-navy font-ui
-         cursor-pointer hover:-translate-y-[3px] hover:shadow-md/50
-         shadow-md transition-all duration-200 ease-out text-left
-         ;
+  @apply flex flex md:only:max-w-[50%] min-w-0 min-h-[320px] flex-col 
+         border-0 bg-transparent p-0 text-left text-navy font-ui cursor-pointer
+         transition-all duration-200 ease-out hover:-translate-y-[3px];
+
+  --tab-project: #86c094;
+  --tab-network: #89b3d6;
+  --tag-bg: #a9d3b4;
 }
+
+.project-card-tab {
+  @apply ml-3 min-w-1/2 self-start truncate rounded-t-md px-2 py-1 text-sm;
+
+  max-width: calc(100% - 24px);
+  background: var(--tab-project);
+}
+
+.project-card-tab--network {
+  background: var(--tab-network);
+}
+
+.project-card-body {
+  @apply flex flex-1 flex-col rounded-lg border border-transparent bg-white p-3 shadow-md;
+}
+
+.project-card:hover .project-card-body {
+  @apply shadow-lg;
+}
+
+.project-card:focus-visible {
+  outline: none;
+}
+
+.project-card:focus-visible .project-card-body {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.project-card-meta {
+  @apply flex justify-between gap-2 text-sm font-bold text-primary;
+}
+
+.project-card-title {
+  @apply mt-4 text-[1.25rem] font-bold leading-tight text-primary;
+
+  overflow-wrap: anywhere;
+}
+
 .project-card-project-header {
   @apply m-0 text-[1.25rem] font-bold text-emerald-600;
 }
@@ -29,11 +69,25 @@
 }
 /* Project description */
 .project-card-description {
-  @apply mt-[9px] mb-4 text-[1.0rem]
-         leading-[1.5] text-navy/75;
+  @apply mt-2 mb-4 leading-snug text-sm text-navy/75 line-clamp-8;
 
   overflow-wrap: anywhere;
 }
+
+.project-card-footer {
+  @apply mt-auto flex flex-wrap gap-1.5 border-t border-lightgray pt-2;
+}
+
+.project-card-tag {
+  @apply inline-block max-w-full truncate rounded-sm px-1.5 py-0.5 text-xs;
+
+  background: var(--tag-bg);
+}
+
+.project-card-tag::first-letter {
+  text-transform: uppercase;
+}
+
 .project-card-info {
   @apply text-sm font-bold text-primary dark:text-white cursor-help;
 }
@@ -63,11 +117,24 @@
 :root[data-theme="dark"] .project-card {
   @apply border-white/15
          bg-primary/25 text-white/90;
+
+  --tab-project: #3f6e4c;
+  --tab-network: #3d6185;
+  --tag-bg: #35553f;
+}
+
+:root[data-theme="dark"] .project-card-body {
+  @apply border-white/15 bg-primary/25;
 }
 
 /* Dark mode area */
 :root[data-theme="dark"] .project-card-area {
   @apply text-accent/85;
+}
+
+:root[data-theme="dark"] .project-card-meta,
+:root[data-theme="dark"] .project-card-title {
+  @apply text-white/95;
 }
 
 /* Dark mode title */
@@ -104,7 +171,11 @@
 /* WCAG accessibility - mode */
 
 :root[data-contrast="high"] .project-card {
-  @apply bg-navy border-yellow-300 text-yellow-300;
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-body {
+  @apply border-yellow-300 bg-navy;
 }
 
 :root[data-contrast="high"] .project-card-area {
@@ -115,6 +186,7 @@
   @apply text-yellow-300 text-2xl wrap-break-word;
 }
 
+:root[data-contrast="high"] .project-card-meta,
 :root[data-contrast="high"] .project-card-description {
   @apply text-yellow-300 text-xl leading-relaxed;
 }
@@ -143,4 +215,33 @@
 }
 :root[data-contrast="high"] .project-card h3 {
   @apply m-0 text-[2.25rem] text-red-400  leading-relaxed;
+}
+
+/* A4-storlek. Ändra bara width för större eller mindre kort */
+.project-card {
+  flex: none;
+  width: 320px;
+  max-width: 100%;
+  min-height: 0;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+}
+
+.project-card-tab {
+  flex: none;
+}
+
+.project-card-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project-card-title,
+.project-card-footer {
+  flex: none;
+}
+
+.project-card-description {
+  min-height: 0;
+  -webkit-line-clamp: 12;
 }

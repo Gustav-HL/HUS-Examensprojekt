@@ -10,7 +10,7 @@ import './ProjectCard.css';
  * @param {Function} props.onSelectProject - Opens the selected project.
  */
 
-function LimitTextLength(text, maxLength = 500) {
+function limitTextLength(text, maxLength = 500) {
     if (!text || text.length <= maxLength)
         return text;
 
@@ -25,69 +25,84 @@ function LimitTextLength(text, maxLength = 500) {
 //     return shortTagsLenght;
 // }
 
+// Mappnamn → etikett som visas före namnet
+const CATEGORY_LABELS = {
+  'Projekt Verksamhet Aktivitet': 'Projekt',
+  'Ansökningar': 'Projekt',
+  'Nätverken': 'Nätverk'
+};
+
+function getProjectOrNetworkName(project) {
+    const folders = project.folder_elements ?? [];
+    const pointer = folders.findIndex((folder) => Object.hasOwn(CATEGORY_LABELS, folder));
+
+    if (pointer === -1) return folders[1] ?? '';
+
+    const category = folders[pointer];
+    let name = folders[pointer + 1];
+
+    if (category === 'Projekt Verksamhet Aktivitet' && name === '0 avslutade projekt') {
+        name = folders[pointer + 2];
+    }
+
+    return name ? `${CATEGORY_LABELS[category]}: ${name}` : '';
+}
+
 function ProjectCard({ project, onSelectProject, searchWords = [] }) {
+    const date = project.creation_date ? new Date(project.creation_date) : null;
+    const formattedDate = date && !isNaN(date.getTime())
+        ? date.toLocaleDateString('sv-SE')
+        : '';
 
-    const valid_date = project.creation_date ? new Date(project.creation_date) : null;
-    const year = valid_date && !isNaN(valid_date.getTime())
-        ? valid_date.toLocaleDateString("sv-SE")
-        : "";
+    const folderName = getProjectOrNetworkName(project);
+    const isNetwork = folderName.startsWith('Nätverk:');
 
-    const proj = project.folder_elements?.[0]?.trim() || null;
+    const entities = (project.matched_ner ?? []).map((item) => item.document_keyword);
+    const keywords = [...(project.keywords ?? [])]
+        .sort((a, b) => (a.score ?? Infinity) - (b.score ?? Infinity))
+        .map((item) => item.keyword);
 
-    const entities = [...new Set(
-        (project.matched_ner ?? [])
-            .map((item) => item.document_keyword)
-            .filter((word) => typeof word === 'string')
-            .map((word) => word.trim())
-            .filter((word) => word && !searchWords.includes(word.toLowerCase()))
-    )].slice(0, 2);
+    const uniqueTags = new Map();
+    [...entities, ...keywords]
+        .filter((word) => typeof word === 'string')
+        .map((word) => word.trim())
+        .filter((word) => word && !searchWords.includes(word.toLowerCase()))
+        .forEach((word) => {
+            const key = word.toLowerCase();
+            if (!uniqueTags.has(key)) uniqueTags.set(key, word);
+        });
+    const tags = [...uniqueTags.values()].slice(0, 3);
 
-    const keywords = [...new Set(
-        [...(project.keywords ?? [])]
-            .sort((a, b) => (a.score ?? Infinity) - (b.score ?? Infinity))
-            .map((item) => item.keyword)
-            .filter((word) => typeof word === 'string')
-            .map((word) => word.trim().toLowerCase())
-            .filter((word) => word && !searchWords.includes(word))
-    )].slice(0, 5);
-
-    return (
-        <button className="project-card" onClick={() => onSelectProject?.(project)}>
-            {project.area && (
-                <p className="project-card-area">
-                    {project.area}
-                </p>
+     return (
+        <button type="button" className="project-card" onClick={() => onSelectProject?.(project)}>
+            {folderName && (
+                <span className={`project-card-tab${isNetwork ? ' project-card-tab--network' : ''}`}>
+                    {folderName}
+                </span>
             )}
-            <div className="flex items-center justify-between">
-                <p className="project-card-info" title="Datum då dokumentet skapades">
-                    {year || ''}
-                </p>
-                <p className="project-card-info" title="Dokumentets författare">
-                    {project.author || ''}
-                </p>
-            </div>
 
-            <h3 title="Dokumentets filnamn">{project.title}</h3>
-            {proj && (
-            <h4 className="project-card-project-header">
-                {proj}
-            </h4>
-            )}
-            <p className="project-card-description">
-                {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
-            </p>
+            <span className="project-card-body">
+                <span className="project-card-meta">
+                    <span title="Datum då dokumentet skapades">{formattedDate}</span>
+                    <span title="Dokumentets författare">{project.author}</span>
+                </span>
 
-            <footer className="mt-auto shrink-0 border-t
-                   border-lightgray pt-[15px]
-                   dark:border-accent/25">
-                {(entities.length > 0 || keywords.length > 0) && (
-                    <div className="project-card-tags flex-1 min-w-0">
-                        <ProjectTags entities={entities} keywords={keywords} />
-                    </div>
-                )}
+                <span className="project-card-title" title="Dokumentets filnamn">
+                    {project.title}
+                </span>
 
-            </footer>
+                <span className="project-card-description">
+                    {limitTextLength(project.preview_text) || 'Ingen beskrivning tillgänglig.'}
+                </span>
+
+                <span className="project-card-footer">
+                    {tags.map((tag) => (
+                        <span key={tag} className="project-card-tag">{tag}</span>
+                    ))}
+                </span>
+            </span>
         </button>
     );
 }
+
 export default ProjectCard;

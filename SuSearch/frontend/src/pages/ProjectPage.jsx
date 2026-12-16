@@ -30,12 +30,13 @@ export default function ProjectPage({ project, onBack }) {
     }
 
     function getStatus(project) {
-        const path = String(project.file_path ?? '').toLowerCase();
+        const folders = project.folder_elements ?? [];
 
-        if (path.includes('avslutade')) return 'Avslutat';
-        if (path.includes('pågående')) return 'Pågående';
-
-        return '-';
+        if (folders.includes('0 avslutade projekt') || folders.includes('Avslutade grupper')) {
+            return 'Avslutat';
+        } else {
+            return 'Pågående';
+        }
     }
 
     const excludedOrgs = ['hållbar utveckling skåne', 'hut skåne'];
