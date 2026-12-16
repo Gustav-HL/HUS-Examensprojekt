@@ -49,7 +49,10 @@ jobs:
             --hidden-import=clr `
             --hidden-import=pypdf `
             --hidden-import=docx `
-            SuSearch/backend/src/susearch/__main__.py
+            --collect-all kernels `
+            --collect-data transformers `
+            --collect-data sentence_transformers `
+            SuSearch/backend/src/__main__.py
 
       - name: Zip packaged application
         shell: pwsh
