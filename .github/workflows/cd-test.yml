@@ -63,13 +63,6 @@ jobs:
             --copy-metadata huggingface-hub `
             --copy-metadata safetensors `
             --copy-metadata tokenizers `
-            --exclude-module pytest `
-            --exclude-module ruff `
-            --exclude-module matplotlib `
-            --exclude-module tkinter `
-            --exclude-module pydoc `
-            --exclude-module IPython `
-            --exclude-module notebook `
             SuSearch/backend/src/susearch/__main__.py
 
       - name: Zip packaged application
