@@ -1,4 +1,3 @@
-
 import './ActiveFilters.css';
 
 /**
@@ -60,10 +59,7 @@ export default function ActiveFilters({
                 {keyword}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
@@ -82,10 +78,7 @@ export default function ActiveFilters({
                 {actor}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
@@ -97,17 +90,14 @@ export default function ActiveFilters({
               className="active-filter-tag"
               type="button"
               onClick={() => onProjectRemove(project)}
-              title={`Ta bort projektfilter: ${project}`}
-              aria-label={`Ta bort projektfilter: ${project}`}
+              title={`Ta bort filter: ${project}`}
+              aria-label={`Ta bort filter: ${project}`}
             >
               <span className="active-filter-value">
                 {project}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
@@ -126,10 +116,7 @@ export default function ActiveFilters({
                 {type}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
@@ -141,8 +128,8 @@ export default function ActiveFilters({
               className="active-filter-tag active-filter-tag--excluded"
               type="button"
               onClick={() => onExcludedFilterRemove(value)}
-              title={`Ta bort exkluderande filter: ${value}`}
-              aria-label={`Ta bort exkluderande filter: ${value}`}
+              title={`Ta bort exkludering: ${value}`}
+              aria-label={`Ta bort exkludering: ${value}`}
             >
               <span className="active-filter-value">
                 − {value}
@@ -160,8 +147,8 @@ export default function ActiveFilters({
               className="active-filter-tag active-filter-tag--excluded"
               type="button"
               onClick={() => onExcludedProjectRemove(project)}
-              title={`Ta bort exkluderande projektfilter: ${project}`}
-              aria-label={`Ta bort exkluderande projektfilter: ${project}`}
+              title={`Ta bort exkludering: ${project}`}
+              aria-label={`Ta bort exkludering: ${project}`}
             >
               <span className="active-filter-value">
                 − {project}
@@ -174,9 +161,10 @@ export default function ActiveFilters({
           ))}
 
           <button
-            className="clear-button active-filters-clear"
+            className="btn btn-secondary active-filters-clear"
             type="button"
             onClick={onClearFilters}
+            title="Återställ alla filter"
           >
             <svg
               width="16"

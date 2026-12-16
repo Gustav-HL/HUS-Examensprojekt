@@ -1,6 +1,6 @@
 @reference "../../index.css";
 
-/* Keyword filter layout */
+/* Keyword layout */
 .keyword-filter {
   @apply w-full;
 }
@@ -15,7 +15,7 @@
 
 /* Selected filters */
 .keyword-options .filter-option:has(.filter-checked) {
-  @apply border-primary bg-primary/[0.08];
+  @apply border-primary bg-primary/10;
 }
 
 .keyword-options .filter-checkbox.filter-checked {
@@ -31,6 +31,10 @@
   @apply border-red-500 bg-red-50 text-red-700;
 }
 
+.keyword-options .disabled-filter:hover {
+  @apply border-red-600 bg-red-100;
+}
+
 .keyword-options .disabled-filter .filter-checkbox {
   @apply border-red-500 bg-red-500;
 }
@@ -44,57 +48,52 @@
   transform: none;
 }
 
-/* Keyboard focus */
-.keyword-options .filter-option:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
 /* Dark mode */
-:root[data-theme="dark"] 
+:root[data-theme="dark"]
 .keyword-options .filter-option:has(.filter-checked) {
   @apply border-accent bg-accent/15;
 }
 
-:root[data-theme="dark"] 
+:root[data-theme="dark"]
 .keyword-options .filter-checkbox.filter-checked {
   @apply border-accent bg-accent;
 }
 
-:root[data-theme="dark"] 
-.keyword-options .disabled-filter {
+:root[data-theme="dark"] .keyword-options .disabled-filter {
   @apply border-red-400 bg-red-950/40 text-red-300;
 }
 
-:root[data-theme="dark"] 
+:root[data-theme="dark"] .keyword-options .disabled-filter:hover {
+  @apply bg-red-950;
+}
+
+:root[data-theme="dark"]
 .keyword-options .disabled-filter .filter-checkbox {
   @apply border-red-400 bg-red-500;
 }
 
-/* Accessibility mode */
-:root[data-contrast="high"] 
+/* High contrast mode */
+:root[data-contrast="high"]
 .keyword-options .filter-option:has(.filter-checked) {
-  @apply border-yellow-300;
+  @apply border-yellow bg-primary;
 }
 
-:root[data-contrast="high"] 
+:root[data-contrast="high"]
 .keyword-options .filter-checkbox.filter-checked {
-  @apply border-yellow-300 bg-yellow-300;
+  @apply border-yellow bg-yellow;
 }
 
-:root[data-contrast="high"] 
-.keyword-options .disabled-filter {
-  @apply border-red-400 bg-red-950 text-yellow-300;
+:root[data-contrast="high"] .keyword-options .disabled-filter {
+  @apply border-yellow bg-red-950 text-yellow;
 }
 
-:root[data-contrast="high"] 
+:root[data-contrast="high"] .keyword-options .disabled-filter:hover {
+  @apply bg-red-900;
+}
+
+:root[data-contrast="high"]
 .keyword-options .disabled-filter .filter-option-text {
   @apply line-through;
-}
-
-:root[data-contrast="high"] 
-.keyword-options .filter-option:focus-visible {
-  @apply outline-yellow-300;
 }
 
 /* Responsive layout */

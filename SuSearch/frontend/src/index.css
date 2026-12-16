@@ -1,58 +1,154 @@
-
 @import "tailwindcss";
 
-/*gemensamma designvärden*/
+/* Design tokens */
 @theme {
-/* Brand colors from Table 1/design dok*/
+  /* Brand colors */
   --color-primary: #00528C;
   --color-secondary: #008D96;
   --color-accent: #37AEAD;
   --color-background: #F9F9F3;
 
-/* Additional colors from Table 2/design dok */
-  --color-navy:         #142C46;
-  --color-lime:         #A2C748;
-  --color-green:        #50A242;
-  --color-orange:       #EF7926;
-  --color-plum:         #441C44;
-  --color-darkgreen:    #2C9245;
-  --color-yellow:       #FCD230;
-  --color-lightgray:    #DDDDDD;
+  /* Additional colors */
+  --color-navy: #142C46;
+  --color-lime: #A2C748;
+  --color-green: #50A242;
+  --color-orange: #EF7926;
+  --color-plum: #441C44;
+  --color-darkgreen: #2C9245;
+  --color-yellow: #FCD230;
+  --color-lightgray: #DDDDDD;
 
-/* Font families from Table 3/design dok */
-  --font-heading: "Source Serif 4",     serif;
-  --font-body: "Albert Sans",           sans-serif;
-  --font-ui: "Roboto",                  sans-serif;
+  /* Button colors */
+  --color-button: #007D85;
+  --color-button-hover: #56C4CB;
+
+  /* Fonts */
+  --font-heading: "Source Serif 4", serif;
+  --font-body: "Albert Sans", sans-serif;
+  --font-ui: "Roboto", sans-serif;
 }
 
+/* Dark mode */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Apply shared base styles to HTML elements */
+/* Base styles */
 @layer base {
   body {
     font-family: var(--font-body);
     line-height: 1.5;
   }
 
-  /* font for all heading levels */
-  h1,  h2,  h3,  h4,  h5,  h6 {
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
 
-  /* font for form controls */
   button, input, select, textarea {
     font-family: var(--font-ui);
   }
 }
 
-  /* for any more complicated classes
-  that needs to be able to override with utility classes */
-@layer components{
+/* Shared button styles */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center
+           gap-2 rounded-lg border border-transparent
+           px-4 py-2 font-ui text-sm font-semibold
+           cursor-pointer transition-colors duration-200;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-button text-white uppercase;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-button-hover text-navy;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply border-primary bg-transparent text-primary uppercase;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    @apply bg-primary text-white;
+  }
+
+  /* Icon button */
+  .btn-icon {
+    @apply h-11 w-11 shrink-0 rounded-full
+           border-lightgray bg-background text-primary p-0;
+  }
+
+  .btn-icon:hover:not(:disabled) {
+    @apply border-secondary bg-secondary/10;
+  }
+
+  /* Destructive button */
+  .btn-danger {
+    @apply bg-red-700 text-white uppercase;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    @apply bg-red-800;
+  }
+
+  /* Focus and disabled states */
+  .btn:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  /* Dark mode buttons */
+  :root[data-theme="dark"] .btn-primary {
+    @apply bg-primary text-white;
+  }
+
+  :root[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+    @apply bg-button-hover text-navy;
+  }
+
+  :root[data-theme="dark"] .btn-secondary,
+  :root[data-theme="dark"] .btn-icon {
+    @apply border-accent bg-transparent text-accent;
+  }
+
+  :root[data-theme="dark"] .btn-secondary:hover:not(:disabled),
+  :root[data-theme="dark"] .btn-icon:hover:not(:disabled) {
+    @apply bg-accent text-navy;
+  }
+
+  :root[data-theme="dark"] .btn:focus-visible {
+    @apply outline-accent;
+  }
+
+  /* High contrast buttons */
+  :root[data-contrast="high"] .btn {
+    @apply min-h-12 border-yellow bg-navy text-yellow text-xl;
+  }
+
+  :root[data-contrast="high"] .btn:hover:not(:disabled) {
+    @apply bg-yellow text-navy;
+  }
+
+  :root[data-contrast="high"] .btn:focus-visible {
+    @apply outline-yellow;
+  }
+
+  :root[data-contrast="high"] .btn-icon {
+    @apply h-14 w-14;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+  }
 }
-
-
-/* Enable dark mode using the application's existing theme toggle */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 
 /* High contrast default cursor */
 :root[data-contrast="high"],
