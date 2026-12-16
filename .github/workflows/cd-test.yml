@@ -27,7 +27,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-bundle
-          path: dist/MyApp-Test*
+          path: dist/MyApp-Test.exe
 
   deploy-release:
     needs: build
