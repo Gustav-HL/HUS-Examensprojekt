@@ -12,6 +12,7 @@ export default function FolderSetupModal({
     onScanSavedFolder,
     onRemoveFolder,
     onClose,
+    onCancel,
     isScanning,
     scanStatus = '',
     folderError,
@@ -38,6 +39,17 @@ export default function FolderSetupModal({
         setScanCompleted(false);
         onClose();
     }
+
+    const [isCancelling, setIsCancelling] = useState(false);
+    const wasCancelled = useRef(false);
+
+    useEffect(() => {
+        if (isScanning) wasCancelled.current = false;
+    }, [isScanning]);
+
+    useEffect(() => {
+        if (!isScanning) setIsCancelling(false);
+    }, [isScanning]);
 
     // Move focus to the modal when it opens or scanning changes.
     useEffect(() => {
@@ -183,6 +195,20 @@ export default function FolderSetupModal({
                                     style={{ width: `${progress}%` }}
                                 />
                             </div>
+                            <div>
+                                <button
+                                    type="button"
+                                    className=""
+                                    disabled={isCancelling}
+                                    onClick={() => {
+                                        setIsCancelling(true);
+                                        wasCancelled.current = true;
+                                        onCancel();
+                                    }}
+                                >
+                                    {isCancelling ? 'Avbryter efter aktuell fil...' : 'Avbryt skanning'}
+                                </button>
+                            </div>
                         </div>
 
                         <span className="folder-modal-loading-info">
@@ -193,16 +219,18 @@ export default function FolderSetupModal({
                     <div className="folder-modal-loading" role="status">
                         <div className="w-full my-2">
                             <div className="flex items-center justify-between gap-4 mb-1.5 text-sm">
-                                <span className="font-bold">Skanningen är klar!</span>
-                                <span className="font-bold">100%</span>
+                                <span className="font-bold">{wasCancelled.current ? "Skanningen avbröts" : "Skanningen är klar!"}</span>
+                                <span className="font-bold">{wasCancelled.current ? "" : "100%"}</span>
                             </div>
                             <div className="w-full bg-lightgray rounded-full h-2.5 overflow-hidden">
-                                <div className="bg-primary dark:bg-accent h-2.5 rounded-full w-full" />
+                                <div className={wasCancelled.current ? "bg-red-500 dark:bg-red-400 h-2.5 rounded-full w-full" : "bg-primary dark:bg-accent h-2.5 rounded-full w-full"} />
                             </div>
                         </div>
 
                         <span className="folder-modal-loading-info">
-                            Alla dokument är indexerade och redo att sökas i. ^o^
+                            {wasCancelled.current
+                                ? "Resterande filer skannas nästa gång du uppdaterar. ^_^"
+                                : "Alla dokument är indexerade och redo att sökas i. ^o^"}
                         </span>
                         <div className="">
                             <button type="button" onClick={handleClose}>

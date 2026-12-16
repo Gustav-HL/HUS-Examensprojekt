@@ -21,7 +21,12 @@ class DocumentScanner:
 
         documents_to_process = []
 
+        skip_prefix = (".", "_")
+
         for root, dirs, files in os.walk(target_path):
+
+            files[:] = [f for f in files if not f.startswith(skip_prefix)]
+
             for name in files:
                 full_path = Path(root) / name
                 if not full_path.exists():
