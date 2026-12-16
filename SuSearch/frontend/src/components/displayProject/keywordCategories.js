@@ -12,12 +12,9 @@ export const keywordCategories = {
     textColor: "white",
     label: "Beredskap",
     patterns: [
-        /krisberedskap|crisis preparedness/,
-        /motståndskraft|resilience|resiliens/,
-        /lokal beredskap|local preparedness/,
-        /lokalsamhällens beredskap|community preparedness/,
-        /försörjningsberedskap|supply preparedness/,
-        /livsmedelsberedskap|food preparedness/
+        /krisberedskap|crisis preparedness/, /motståndskraft|resilience|resiliens/, /lokal beredskap|local preparedness/,
+        /lokalsamhällens beredskap|community preparedness/, /försörjningsberedskap|supply preparedness/,
+        /livsmedelsberedskap|food preparedness/, /preparedness/, /resource shortages?|shortage of resources/, /crises?/,
     ]
 },
   // -------------------------------------------------------------------------------------Cirkus
@@ -169,6 +166,8 @@ ecosystems: {
     textColor: "black",
     label: "Ekosystem",
     patterns: [
+                /baltic coast/,
+        /baltic sea/,
                 /wrack accumulations?/,
         /wrack located/,
         /dune protection/,
@@ -436,6 +435,15 @@ climate: {
     textColor: "white",
     label: "Klimat",
     patterns: [
+/biodiesel|rme|fame/,
+/hvo[- ]diesel/,
+/biogas|fordonsgas|metan|etanol|vätgas|hydrogen/,
+/fossilbränslefritt|fossil[- ]free/,
+/miljöanpassade transporter|environmentally adapted transport/,
+                /offentliga byggnader|public buildings/,
+        /byggnader|buildings/,
+        /energiriktig drift|energy-efficient operation/,
+        /energirigtig drift/,
         /klimatberedning/,
         /\bbelysning(en|ens)?\b/,
         /gatubelysning|street lighting/,
@@ -568,7 +576,11 @@ food: {
     label: "Livsmedel",
     patterns: [
 
-        // Food waste and food rescue
+/hasselgröda|hazelnut crop/,
+/yrkesmässig hasselodling|commercial hazelnut cultivation/,
+/hasselsorter|hazelnut varieties/,
+/sortmaterial|cultivar material/,
+/svenska hasselnötsprodukter|swedish hazelnut products/,
         /matsvinnsminskning|food waste reduction/,
         /matsvinnshantering|food waste management/,
         /matsvinnsförebyggande|food waste prevention/,
@@ -816,9 +828,14 @@ mobility: {
         /transportlösningar|transport solutions/,
         /kollektivtrafik|public transport/,
         /samåkning|carpooling/,
-        /reseplanering|travel planning/
+        /reseplanering|travel planning/,
+        // mobility
+/fordon|transportfordon/,
+/personbil(er)?\s+lätt|lätta personbilar/,
+/tunga fordon|tunga lastbilar|lastbil(ar)?/,
     ]
 },
+ // -----------------------------------------------------------------------------------när
 business: {
     color: "var(--color-category-business, var(--color-primary))",
     textColor: "white",
@@ -833,7 +850,13 @@ business: {
         /miljöteknik|environmental technology|cleantech/,
         /strategisk utveckling|strategic development/,
         /strategiskt hållbarhetsarbete|strategic sustainability work/,
-        /regional utveckling|regional development/
+        /regional utveckling|regional development/,
+                /businesses?/,
+        /economic development/,
+        /technologies/,
+        /creative future business|cfb creative/,
+/framtida affärer|future business/,
+/identifiera potentiella affärer|identify potential business opportunities/,
     ]
 },
  // -----------------------------------------------------------------------------------social
@@ -842,19 +865,12 @@ socialSustainability: {
     textColor: "white",
     label: "Social hållbarhet",
     patterns: [
-        /delaktighet och inflytande|participation and influence/,
-        /delaktighet|participation/,
-        /egenmakt|empowerment/,
-        /demokrati|democracy/,
-        /jämlikhet och rättigheter|equality and rights/,
-        /inkludering|inclusion/,
-        /social rättvisa|social justice/,
-        /barns rättigheter|children'?s rights/,
-        /social gemenskap|social cohesion|community ties/,
-        /lokalsamhälle|local community/,
-        /samhällsvägledning|community guidance/,
-        /beteendeförändring|behavio?ral change/,
-        /socialt och emotionellt lärande|social and emotional learning/
+        /delaktighet och inflytande|participation and influence/, /delaktighet|participation/, /egenmakt|empowerment/,
+        /demokrati|democracy/, /jämlikhet och rättigheter|equality and rights/, /inkludering|inclusion/,
+        /social rättvisa|social justice/, /barns rättigheter|children'?s rights/, /social gemenskap|social cohesion|community ties/,
+        /lokalsamhälle|local community/, /samhällsvägledning|community guidance/, /beteendeförändring|behavio?ral change/,
+        /socialt och emotionellt lärande|social and emotional learning/, /social equity/,
+        /local communities/, /population cannot afford|cannot afford/,
     ]
 },
 
@@ -864,6 +880,10 @@ procurement: {
     textColor: "white",
     label: "Upphandling",
     patterns: [
+        // procurement
+/krav på transporter|transport requirements/,
+/fordonsförteckning|vehicle register/,
+/avtalsförvaltare|contract administrator/,
         /kvalitetskrav/,
         /kemikaliekrav/,
         /hygienkrav/,
@@ -1030,7 +1050,10 @@ distribution: {
         /leveranskedjor|supply chains?/,
         /distributionskanaler|distribution channels?/,
         /varudistribution|goods distribution/,
-        /livsmedelsdistribution|food distribution/
+        /livsmedelsdistribution|food distribution/,
+        // distribution
+/livsmedelstransporter/,
+/leveranssäkerhet|delivery security/,
     ]
 },
  // ----------------------------------------------------------hålls hålla Hållbar utveckling
@@ -1070,7 +1093,7 @@ sustainableDevelopment: {
     textColor: "black",
     label: "Aktiviteter och insatser",
     patterns: [
-        // Cooking competitions and educational activities
+       /utveckla hasselnötsprodukter|develop hazelnut products/,
         /cook[- ]off/,
         /matlagningstävling|cooking competition/,
         /matsvinnstävling/,
@@ -1380,7 +1403,7 @@ sustainableDevelopment: {
     textColor: "white",
     label: "Metoder och arbetssätt",
     patterns: [
-        // Methods and working approaches
+/sensorisk bedömning|sensorisk analys|sensory evaluation/,
         /industrivalidering|branschvalidering/,
         /skadelindringshierarki/,
         /balanseringsprincipen/,
@@ -1792,20 +1815,15 @@ outcomes: {
     textColor: "white",
     label: "Mål / effekter",
     patterns: [
-        // Purpose and project objectives
-        /syfte(t)?|purpose/,
-        /ändamål|aims?/,
-        /målsättning|objectives?/,
-        /^mål(en|et)?$/,
-        /övergripande mål|overall goals?/,
-        /gemensamma mål|shared goals?/,
-        /projektmål|project goals?/,
+/intresset har ökat markant|interest has increased significantly/,
+/främja hållbar utveckling|promote sustainable development/,
+        /syfte(t)?|purpose/, /ändamål|aims?/, /målsättning|objectives?/, /^mål(en|et)?$/,
+        /övergripande mål|overall goals?/, /gemensamma mål|shared goals?/, /projektmål|project goals?/,
         /effektmål|impact objectives?/,
-        /resultatmål|result objectives?/,
-        /delmål|sub[- ]?goals?/,
+        /resultatmål|result objectives?/, /delmål|sub[- ]?goals?/,
         /långsiktiga mål|long[- ]term goals?/,
         /kortsiktiga mål|short[- ]term goals?/,
-
+/främja hållbar/,
         // Ambition and intended direction
         /ambition(er)?|ambitions?/,
         /vision(er)?|visions?/,
@@ -2237,7 +2255,131 @@ outcomes: {
         /mervärde|added value/,
         /indirekta effekter|indirect impacts?/,
         /positiv påverkan|positive impact/,
-        /negativ påverkan|negative impact/
+        /negativ påverkan|negative impact/,
+        // Project activities, planning and intended work
+/genomföra|genomförande|genomförs tillsammans/,
+/genomföra utmaningen/,
+/planera|planering/,
+/planering innehåller|planning includes/,
+    /leverans/,
+    /rapporteringstillfället/,
+    /förberedelser inför/,
+    /uppstarts/,
+    /inför projektstart/,
+    /avstämning inför/,
+    /kartlägg interna/,
+    /beaktning innan/,
+    /arbete framåt|arbete kopplat/,
+    /arbeta vidare|fortsätt arbeta/,
+    /förankra|förankring nedifrån/,
+    /åstadkomma/,
+    /uppdraget|uppdraget innebär/,
+    /genomförs tillsammans/,
+    /genomföra utmaningen/,
+    /beskriven process/,
+    /four[- ]steps?/,
+
+// Goals, focus areas and strategic direction
+/fokus|fokusområde|fokusområden/,
+    /välj mål/,
+    /strategier/,
+    /directive/,
+    /uppfyller minst/,
+    /global nivå|global level/,
+    /nationell nivå|national level/,
+    /förslag(?:et|en)?|proposals?/,
+    /utvecklingsmål|development goals?/,
+    /resurser\s*ett mål/,
+    /alla\s*ett mål/,
+    /samhällen\s*ett mål/,
+    /tillväxt\s*ett mål/,
+    /produktion\s*ett mål/,
+    /infrastruktur\s*ett mål/,
+    /mångfald\s*(?:ett mål)?/,
+    /partnerskap\s*(?:ett mål)?/,
+    /fattigdom\s*(?:ett mål)?/,
+    /jämställdhet\s*(?:ett mål)?/,
+    /ojämlikhet\s*(?:ett mål)?/,
+    /hunger\s*(?:ett mål)?/,
+    /hållbar industri/,
+    /hållbara städer/,
+    /god hälsa/,
+    /anständiga arbetsvillkor/,
+    /nationella miljökvalitetsmålen/,
+    /regeringens strategi|regeringen föreslår/,
+    /lokal strategi|lokala vägval/,
+    /statliga ramavtalen|ramavtalen/,
+    /etappmål/,
+
+// Applications and decisions
+/innehållsförteckning ansökan/,
+    /ansökan lämnas|ansökan omfattar/,
+    /stöd ansökan|bifogas ansökan/,
+    /övervägande(?: positiv)?/,
+    /beslut|sökande/,
+    /beskriv kortfattat/,
+    /uppdraget/,
+    /förberedelser inför/,
+
+// Development, change and effects
+/starkare/,
+    /främjat hållbar|främja utvecklingen/,
+    /konsumtion|förbrukning/,
+    /hantera offentliga/,
+    /bättre förstå/,
+    /projektstatus/,
+    /klarlägg/,
+    /värdekedjor/,
+    /länets utveckling/,
+    /lokalsamhälle/,
+    /närmare varandra/,
+    /aktivt lobba/,
+    /fortsätt kämpa/,
+    /framtida klimatarbete/,
+    /konsekvenser|konsekvenserna/,
+    /framtiden/,
+    /presumtiv utveckling|utvecklingen/,
+    /utvecklingsområden/,
+    /framtidsvision|framtidsscenario/,
+    /positiv utveckling/,
+    /möjlighet|möjligheter/,
+    /största styrka/,
+    /påverkas|påverkades|påverka/,
+    /ökat tydligt|ökat fokus/,
+    /förebyggande|förebygga/,
+    /minskad/,
+    /omställning/,
+    /integrering/,
+    /etablering/,
+    /framgångsrik/,
+    /säkerställ/,
+    /bekämpa/,
+
+// Context, descriptions and communication
+/beskrivning|kort beskrivning|beskriv kortfattat/,
+    /ämnesområde|ditt ämnesområde/,
+    /utgångspunkt/,
+    /information kring/,
+    /sammanställs löpande/,
+    /sammandrag/,
+    /core elements/,
+    /mötesanteckningar/,
+    /intressen/,
+    /medverkande/,
+    /network underlättar/,
+
+// Services, business and practical development
+/tjänsten erbjuds|tjänst riktad/,
+    /branscher levereras/,
+    /affärsmodeller fyra|affärsmodeller 4|färsmodeller fyra/,
+    /sustainable business/,
+    /developed countries/,
+    /god fruktsättning/,
+    /värdetrakternas framtagande|framtagande av värdetrakter/,
+    /framtagna skikt|developed layers/,
+    /ekologisk produktion|organic production/,
+    /miljöanpassade byggentreprenader/
+        
     ]
 },
 // -------------------- ------------------------ ------------------------ --------kunskap
@@ -3066,6 +3208,9 @@ locations: {
     label: "Geografiska platser",
 
     patterns: [
+        /åland/,
+/österbotten/,
+/umeå/,
                 /lithuania|litauen/,
         /denmark|danmark/,
         /north yorkshire/,
@@ -3141,6 +3286,16 @@ documentation: {
     textColor: "white",
     label: "Dokumenttyper och rapporter",
     patterns: [
+/sekretessavtal|non-disclosure agreement|\bnda\b/,
+/utvärdering/,
+/evaluation/,
+/utvärdera/,
+/uppföljning/,
+/follow-up/,
+/effektmätning/,
+/impact measurement/,
+/återkoppling/,
+/feedback/,
         // Reports
         /slutrapport|final reports?/,
         /delrapport|interim reports?/,
@@ -3194,6 +3349,9 @@ finance: {
     textColor: "white",
     label: "Projektfinansiering och budget",
     patterns: [
+        /ingående saldo|opening balance/,
+/utgående saldo|closing balance/,
+/saldo för perioden|period balance/,
         // Funding and financing
         /projektfinansiering|project financing/,
         /finansiering|financing|funding/,
@@ -3278,7 +3436,8 @@ organizations: {
     textColor: "white",
     label: "Organisationer",
     patterns: [
-        
+        /röda korsets matpaket/,
+                /röda korsets/,
         // Companies
         /\ballwin\b/,
         /\bfindus\b/,
