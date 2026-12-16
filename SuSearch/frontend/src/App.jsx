@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
-import { getImageUrl } from './assets';
+import { getImageUrl } from "./utils";
 import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
