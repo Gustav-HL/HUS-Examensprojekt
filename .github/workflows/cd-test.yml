@@ -47,7 +47,7 @@ jobs:
             --paths SuSearch/backend/src `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
             --hidden-import=clr `
-            SuSearch/backend/src/__main__.py
+            SuSearch/backend/src/susearch/__main__.py
 
       - name: Zip packaged application
         shell: pwsh
