@@ -38,6 +38,7 @@ jobs:
           pip install transformers
           pip install sumy nltk
           pip install pyinstaller
+          pip install pywebview
           python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
 
       - name: Package with PyInstaller
