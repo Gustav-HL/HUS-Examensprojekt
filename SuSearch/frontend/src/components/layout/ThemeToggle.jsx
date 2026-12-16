@@ -1,5 +1,5 @@
 import './ThemeToggle.css';
-import { getImageUrl } from "../utils";
+import { getImageUrl } from "../../utils";
 /**
  * Switches between light and dark themes.
  * The icons are local files in public/images.

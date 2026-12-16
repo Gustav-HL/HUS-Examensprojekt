@@ -1,4 +1,4 @@
-import { getImageUrl } from '../utils';
+import { getImageUrl } from '../../utils';
 /**
  * Displays the selected folder and allows users
  * to choose or change the folder for scanning.
