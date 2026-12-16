@@ -48,11 +48,12 @@ jobs:
             --paths SuSearch/backend/src `
             --paths SuSearch/backend/src/susearch `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
-            --hidden-import=clr `
-            --hidden-import=pypdf `
-            --hidden-import=docx `
+            --collect-all pythonnet `
+            --collect-all clr_loader `
             --collect-all kernels `
             --collect-data sumy `
+            --hidden-import=pypdf `
+            --hidden-import=docx `
             --copy-metadata transformers `
             --copy-metadata torch `
             --copy-metadata tqdm `
