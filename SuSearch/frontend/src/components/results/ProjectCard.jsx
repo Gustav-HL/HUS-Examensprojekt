@@ -10,7 +10,7 @@ import './ProjectCard.css';
  * @param {Function} props.onSelectProject - Opens the selected project.
  */
 
-function LimitTextLength(text, maxLength = 500) {
+function limitTextLength(text, maxLength = 500) {
     if (!text || text.length <= maxLength)
         return text;
 
@@ -24,6 +24,37 @@ function LimitTextLength(text, maxLength = 500) {
 //     const shortTagsLenght = tags.split(". ").slice(3).join(". ").slice(0, maxLength);
 //     return shortTagsLenght;
 // }
+
+const CATEGORY_LABELS = {
+  'Projekt Verksamhet Aktivitet': 'Projekt',
+  'Ansökningar': 'Projekt',
+  'Nätverken': 'Nätverk'
+};
+
+function getProjectOrNetworkName(project) {
+    const folders = project.folder_elements ?? [];
+    const pointer = folders.findIndex((folder) => Object.hasOwn(CATEGORY_LABELS, folder));
+
+
+    if (pointer === -1) return '';
+
+
+    const category = folders[pointer];
+    let name = folders[pointer + 1];
+
+
+    if (category === 'Projekt Verksamhet Aktivitet' && name === '0 avslutade projekt') {
+        name = folders[pointer + 2];
+    }
+
+
+    return name ? `${CATEGORY_LABELS[category]}: ${name}` : '';
+}
+
+function getTitle(project) {
+    return project.title?.replace(/\.(txt|pdf|docx)$/i, '') ?? '';
+}
+
 
 function ProjectCard({ project, onSelectProject, searchWords = [] }) {
 
@@ -67,14 +98,17 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
                 </p>
             </div>
 
-            <h3 title="Dokumentets filnamn">{project.title}</h3>
+            <h3 
+                title="Dokumentets filnamn">{getTitle(project)}
+            </h3>
+
             {proj && (
             <h4 className="project-card-project-header">
-                {proj}
+                {getProjectOrNetworkName(project)}
             </h4>
             )}
             <p className="project-card-description">
-                {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
+                {limitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
             </p>
 
             <footer className="mt-auto shrink-0 border-t
