@@ -1,7 +1,7 @@
 import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
-
+import { getImageUrl } from "../utils";
 /**
  * Displays information about the selected project
  * and its related projects.
@@ -157,7 +157,7 @@ export default function ProjectPage({ project, onBack }) {
                                 onClick={() => window.pywebview.api.get_file_path(docId)}
                             >
                                 <img
-                                    src="/images/file.svg"
+                                    src={getImageUrl('file.svg')}
                                     alt=""
                                     aria-hidden="true"
                                     className="h-6 w-6 shrink-0 object-contain brightness-0 invert"
@@ -171,7 +171,7 @@ export default function ProjectPage({ project, onBack }) {
                                 onClick={() => window.pywebview.api.open_folder(docId)}
                             >
                                 <img
-                                    src="/images/folder.svg"
+                                    src={getImageUrl('folder.svg')}
                                     alt=""
                                     aria-hidden="true"
                                     className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
