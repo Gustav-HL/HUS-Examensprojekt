@@ -4,32 +4,32 @@
 
 /* Project card */
 .project-card {
-  @apply transition-all duration-[250ms] flex w-full md:only:max-w-[50%] min-w-0 min-h-[240px] h-auto
+  @apply flex w-full max-w-[350px] aspect-[210/297] min-w-0
          flex-col rounded-md border border-lightgray
          bg-white p-[18px] text-navy font-ui
          cursor-pointer hover:-translate-y-[3px] hover:shadow-md/50
-         shadow-md transition-all duration-200 ease-out text-left
-         ;
+         shadow-md transition-all duration-200 ease-out text-left;
 }
-.project-card-project-header {
-  @apply m-0 text-[1.25rem] font-bold text-emerald-600;
+.project-network-name {
+  @apply mt-10 text-3xl font-bold
+   text-left w-fit;
 }
 /* Project area */
 .project-card-area {
-  @apply m-0 text-[0.78rem] font-semibold
+  @apply m-10 p-2 text-[0.78rem] font-semibold
          text-navy/65;
 }
 
 /* Project title */
 .project-card h3 {
-  @apply mt-4 mb-0 text-[1.35rem] font-bold
+  @apply mt-4 mb-0 text-xl font-bold
          leading-[1.25] text-primary break-words;
 
   overflow-wrap: anywhere;
 }
 /* Project description */
 .project-card-description {
-  @apply mt-[9px] mb-4 text-[1.0rem]
+  @apply mt-[9px] mb-4 text-sm
          leading-[1.5] text-navy/75;
 
   overflow-wrap: anywhere;
@@ -78,6 +78,10 @@
 /* Dark mode description */
 :root[data-theme="dark"] .project-card-description {
   @apply text-white/70;
+}
+
+:root[data-theme="dark"] .project-network-name {
+  @apply text-white/95;
 }
 
 /* Dark mode navigation button */
