@@ -31,24 +31,25 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r SuSearch/backend/requirements.txt
-          pip install fonttools
-          pip install langchain-text-splitters yake
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install transformers
-          pip install sumy nltk
-          pip install pyinstaller
-          pip install pywebview
-          python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+          python -m pip install -r requirements.txt
+          python -m pip install fonttools
+          python -m pip install langchain-text-splitters yake
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers
+          python -m pip install sumy nltk
+          python -m pip install pyinstaller
+          python -c "import pypdf, docx, nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
 
       - name: Package with PyInstaller
         run: |
-          pyinstaller --noconfirm --onedir `
+          python -m PyInstaller --noconfirm --onedir `
             --name "SuSearch" `
             --paths SuSearch/backend/src `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
             --hidden-import=clr `
-            SuSearch/backend/src/susearch/__main__.py
+            --hidden-import=pypdf `
+            --hidden-import=docx `
+            SuSearch/backend/src/__main__.py
 
       - name: Zip packaged application
         shell: pwsh
