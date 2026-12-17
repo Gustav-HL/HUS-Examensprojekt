@@ -129,6 +129,7 @@ class SearchEngine:
                 "doc_id": doc_id,
                 "title": doc_row["name"],
                 "file_path": doc_row["path"],
+                "folder_elements": doc_row["folder_elements"],
                 "creation_date": metadata.get("creation_date"),
                 "preview_text": doc_row.get("preview_text", ""),
                 "author": metadata.get("author"),
