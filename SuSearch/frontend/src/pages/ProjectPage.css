@@ -299,35 +299,53 @@
     );
   }
 }
-
-/* High contrast mode */
-:root[data-contrast="high"] .document-keywords {
-  @apply border-yellow-300 bg-navy text-yellow-300;
+/* Align the heading and information button */
+.keyword-panel-heading {
+  @apply flex items-center justify-start gap-2;
 }
 
-:root[data-contrast="high"] .document-keywords h2,
-:root[data-contrast="high"] .document-keywords h3,
-:root[data-contrast="high"] .document-keywords p {
-  @apply text-xl text-yellow-300;
+/* Container for the information button and popover */
+.keyword-info {
+  @apply relative inline-flex items-center;
 }
 
-:root[data-contrast="high"] .keyword-section {
-  @apply border-yellow-300;
+/* Information button */
+.keyword-info-button {
+  @apply inline-flex cursor-pointer items-center justify-center
+         rounded-full p-1 text-primary
+         transition-colors duration-100
+         hover:bg-primary/10
+         focus-visible:outline-2
+         focus-visible:outline-primary;
+
+  @variant dark {
+    @apply text-accent hover:bg-accent/10;
+  }
 }
 
-:root[data-contrast="high"] .document-keyword-list li {
-  @apply border border-yellow-300 bg-navy text-xl text-yellow-300;
+/* Information popover */
+.keyword-info-popover {
+  @apply absolute left-0 top-full z-20 mt-2
+         w-[420px] max-w-[85vw] space-y-3 rounded-lg
+         border border-lightgray bg-white p-4 shadow-lg;
+
+  @variant dark {
+    @apply border-accent/25 bg-navy text-white;
+  }
 }
 
-:root[data-contrast="high"] .keyword-category-filters button {
-  @apply border border-yellow-300 bg-navy text-xl text-yellow-300
-         hover:bg-yellow-300 hover:text-navy
-         focus-visible:outline-yellow-300;
+/* Information popover heading */
+.keyword-info-popover h4 {
+  @apply font-heading text-base font-semibold text-primary;
+
+  @variant dark {
+    @apply text-accent;
+  }
 }
 
-:root[data-contrast="high"]
-  .keyword-category-filters button[aria-pressed="true"] {
-  @apply border-yellow-300 bg-yellow-300 font-bold text-navy;
+/* Information popover text */
+.keyword-info-popover p {
+  @apply text-sm leading-relaxed;
 }
 
 /* ============= High contrast mode ============= */
@@ -381,10 +399,6 @@
   @apply text-yellow-300 font-bold;
 }
 
-/* Related projects */
-:root[data-contrast="high"] .related-projects h2 {
-  @apply text-yellow-300 text-2xl font-bold;
-}
 
 :root[data-contrast="high"] .related-project-card button {
   @apply bg-navy text-yellow-300 text-xl font-semibold
@@ -425,4 +439,34 @@
 :root[data-contrast="high"] .document-keyword-list li {
   @apply border-yellow-300 bg-navy
          text-yellow-300 text-xl;
+}
+
+/* ============= High contrast Filterpanel ============= */
+:root[data-contrast="high"] .document-keywords {
+  @apply border-yellow-300 bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keywords h2,
+:root[data-contrast="high"] .document-keywords h3,
+:root[data-contrast="high"] .document-keywords p {
+  @apply text-xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .keyword-section {
+  @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keyword-list li {
+  @apply border border-yellow-300 bg-navy text-xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .keyword-category-filters button {
+  @apply border border-yellow-300 bg-navy text-xl text-yellow-300
+         hover:bg-yellow-300 hover:text-navy
+         focus-visible:outline-yellow-300;
+}
+
+:root[data-contrast="high"]
+  .keyword-category-filters button[aria-pressed="true"] {
+  @apply border-yellow-300 bg-yellow-300 font-bold text-navy;
 }
