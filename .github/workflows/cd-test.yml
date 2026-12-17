@@ -168,12 +168,12 @@ jobs:
           name: app-bundle-macos
           path: dist/SuSearch-macos.zip
 
-      - name: Upload packaged artifact Linux
-        if: matrix.platform == 'linux'
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-bundle-linux
-          path: dist/SuSearch-linux.tar.gz
+      # - name: Upload packaged artifact Linux
+      #   if: matrix.platform == 'linux'
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: app-bundle-linux
+      #     path: dist/SuSearch-linux.tar.gz
 
   deploy-release:
     needs: build
