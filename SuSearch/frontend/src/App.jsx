@@ -334,7 +334,7 @@ export default function App() {
               >
                 <img
                   src="/images/trash.svg"
-                  alt=""
+                  alt="Soptunna-symbol för att radera data"
                   aria-hidden="true"
                   className="h-5 w-5 shrink-0 object-contain brightness-0 invert"
                 />

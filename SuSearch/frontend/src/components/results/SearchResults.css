@@ -7,14 +7,113 @@
   @apply w-full mt-6 pb-10 text-navy;
 }
 
+.results-toolbar {
+  @apply mb-3 flex items-center justify-end gap-3;
+}
+
+.results-view-label {
+  @apply text-sm font-semibold text-navy/70;
+}
+
+.results-view-toggle {
+  @apply inline-flex rounded-lg border border-lightgray bg-white p-1;
+}
+
+.results-view-button {
+  @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-md
+         px-3 text-sm font-semibold text-navy/75 transition-colors;
+}
+
+.results-view-button svg {
+  @apply h-4 w-4;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.results-view-button[aria-pressed="true"] {
+  @apply bg-primary text-white;
+}
+
+.results-view-button:focus-visible,
+.project-list-row:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 /* Results grid */
 .search-results .project-list {
   @apply grid w-full grid-cols-1 items-stretch gap-[14px] sm:grid-cols-2 lg:grid-cols-3;
 }
 
+.project-list-rows {
+  @apply flex w-full flex-col overflow-hidden rounded-lg border border-lightgray bg-white;
+}
+
+.project-list-row {
+  @apply flex w-full min-w-0 items-center justify-between gap-5 border-b
+         border-lightgray bg-white px-5 py-4 text-left text-navy
+         transition-colors last:border-b-0 hover:bg-background;
+}
+
+.project-list-row-main {
+  @apply flex min-w-0 flex-col gap-1;
+}
+
+.project-list-row-title {
+  @apply font-heading text-lg font-semibold text-primary;
+  overflow-wrap: anywhere;
+}
+
+.project-list-row-description {
+  @apply text-sm leading-5 text-navy/75;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.project-list-row-meta {
+  @apply flex shrink-0 flex-col items-end gap-1 text-sm text-navy/70;
+}
+
 /* Dark mode */
 :root[data-theme="dark"] .search-results {
   @apply text-white;
+}
+
+:root[data-theme="dark"] .results-view-label {
+  @apply text-white/75;
+}
+
+:root[data-theme="dark"] .results-view-toggle,
+:root[data-theme="dark"] .project-list-rows,
+:root[data-theme="dark"] .project-list-row {
+  @apply border-white/15 bg-primary/25;
+}
+
+:root[data-theme="dark"] .results-view-button {
+  @apply text-white/80;
+}
+
+:root[data-theme="dark"] .results-view-button[aria-pressed="true"] {
+  @apply bg-secondary text-white;
+}
+
+:root[data-theme="dark"] .project-list-row {
+  @apply border-white/15 text-white;
+}
+
+:root[data-theme="dark"] .project-list-row:hover {
+  @apply bg-white/10;
+}
+
+:root[data-theme="dark"] .project-list-row-title {
+  @apply text-white;
+}
+
+:root[data-theme="dark"] .project-list-row-description,
+:root[data-theme="dark"] .project-list-row-meta {
+  @apply text-white/75;
 }
 
 /* Responsive layout */
@@ -28,6 +127,14 @@
 
     grid-template-columns: 1fr;
   }
+
+  .project-list-row {
+    @apply items-start gap-3 px-4;
+  }
+
+  .project-list-row-meta {
+    @apply text-right text-xs;
+  }
 }
 
 /* WCAG accessibility - mode */
@@ -39,6 +146,34 @@
   @apply text-yellow-300;
 }
 
+:root[data-contrast="high"] .results-view-label {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .results-view-toggle,
+:root[data-contrast="high"] .project-list-rows,
+:root[data-contrast="high"] .project-list-row {
+  @apply border-yellow-300 bg-navy;
+}
+
+:root[data-contrast="high"] .results-view-button {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .results-view-button[aria-pressed="true"] {
+  @apply bg-yellow-300 text-navy;
+}
+
+:root[data-contrast="high"] .project-list-row-title,
+:root[data-contrast="high"] .project-list-row-description,
+:root[data-contrast="high"] .project-list-row-meta {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .project-list-row:hover {
+  @apply bg-navy/80;
+}
+
 :root[data-contrast="high"] .search-results .project-list {
   @apply grid-cols-2;
 }
@@ -46,5 +181,12 @@
 @media (max-width: 720px) {
   :root[data-contrast="high"] .search-results .project-list {
     @apply grid-cols-1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-view-button,
+  .project-list-row {
+    transition: none;
   }
 }
