@@ -10,12 +10,12 @@ import './ProjectCard.css';
  * @param {Function} props.onSelectProject - Opens the selected project.
  */
 
-function limitTextLength(text, maxLength = 500) {
+function limitTextLength(text, maxLength = 150) {
     if (!text || text.length <= maxLength)
         return text;
 
     const shortText = text.split(". ").join(". ").slice(0, maxLength);
-    return shortText;
+    return shortText + '...';
 }
 // function LimitProjectTagLength(tags, maxLength = 100){
 //     if (!tags || tags.length <= maxLength)
@@ -32,23 +32,38 @@ const CATEGORY_LABELS = {
 };
 
 function getProjectOrNetworkName(project) {
-    const folders = project.folder_elements ?? [];
-    const pointer = folders.findIndex((folder) => Object.hasOwn(CATEGORY_LABELS, folder));
+    const originalFolders = project.folder_elements ?? [];
+    const folders = originalFolders.map(folder =>
+        folder.trim().toLowerCase()
+    );
 
+    const networkIndex = folders.indexOf('nätverken');
 
-    if (pointer === -1) return '';
+    if (networkIndex !== -1) {
+        let nameIndex = networkIndex + 1;
 
+        if (folders[nameIndex] === 'avslutade grupper') {
+            nameIndex++;
+        }
 
-    const category = folders[pointer];
-    let name = folders[pointer + 1];
-
-
-    if (category === 'Projekt Verksamhet Aktivitet' && name === '0 avslutade projekt') {
-        name = folders[pointer + 2];
+        const name = originalFolders[nameIndex];
+        return name ? `Nätverk: ${name.trim()}` : '';
     }
 
+    const projectIndex = folders.indexOf('projekt verksamhet aktivitet');
 
-    return name ? `${CATEGORY_LABELS[category]}: ${name}` : '';
+    if (projectIndex !== -1) {
+        let nameIndex = projectIndex + 1;
+
+        if (folders[nameIndex] === '0 avslutade projekt') {
+            nameIndex++;
+        }
+
+        const name = originalFolders[nameIndex];
+        return name ? `Projekt: ${name.trim()}` : '';
+    }
+
+    return '';
 }
 
 function getTitle(project) {
@@ -98,17 +113,22 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
                 </p>
             </div>
 
+            {project.folder_elements?.length > 0 && (
+                <h4 className={`project-network-name ${
+                    getProjectOrNetworkName(project).trim().toLowerCase().startsWith('nätverk')
+                        ? 'text-navy'
+                        : 'text-emerald-600'
+                }`}>
+                    {getProjectOrNetworkName(project)}
+                </h4>
+            )}
+
             <h3 
                 title="Dokumentets filnamn">{getTitle(project)}
             </h3>
 
-            {proj && (
-            <h4 className="project-card-project-header">
-                {getProjectOrNetworkName(project)}
-            </h4>
-            )}
             <p className="project-card-description">
-                {limitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
+                {limitTextLength(project.preview_text, 150) || "Ingen beskrivning tillgänglig."}
             </p>
 
             <footer className="mt-auto shrink-0 border-t
