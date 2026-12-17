@@ -25,6 +25,13 @@ class DocumentScanner:
 
         for root, dirs, files in os.walk(target_path):
 
+            #Loopa igenom directories för att hämta dem till frontend för att select de foldrar som man vill skanna igenom 
+            #{exluded} ska vara lista som returnas från frontend av vad som ska inte skannas 
+            for dir in dirs:
+
+                if dir in {excluded}:
+                    continue
+
             files[:] = [f for f in files if not f.startswith(skip_prefix)]
 
             for name in files:

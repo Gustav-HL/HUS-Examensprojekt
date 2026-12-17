@@ -53,7 +53,11 @@ export default function FolderSelector({
                 />
                 <span>
                     {selectedFolder ? "Byt sökmapp" : "Välj sökmapp"}
-                    </span>
+                </span>
+
+                {/* <ul>
+                    <li><input type="checkbox" name={directory}/></li>
+                </ul> */}
             </button>
         </section>
     );
