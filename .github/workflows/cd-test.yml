@@ -168,3 +168,9 @@ jobs:
           merge-multiple: true
 
       - name: Publish test release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-test-${{ github.run_number }}
+          name: "Test Build #${{ github.run_number }}"
+          prerelease: true
+          files: ./release-files/*
