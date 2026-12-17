@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import TextSearch from '../components/search/TextSearch';

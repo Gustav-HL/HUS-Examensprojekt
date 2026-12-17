@@ -116,3 +116,7 @@
         @apply animate-none;
     }
 }
+/* Cancel scanning button */
+.cancel-button {
+    @apply mt-6;
+}
