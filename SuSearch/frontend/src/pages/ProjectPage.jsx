@@ -105,7 +105,13 @@ export default function ProjectPage({
      * @returns {string} Project status.
      */
     function getStatus(project) {
-        const path = String(project.file_path ?? '').toLowerCase();
+        const elements = project.folder_elements ?? [];
+
+        if (elements.includes('avslutade grupper') || elements.includes('0 avslutade projekt')) {
+            return 'Avslutat';
+        } else {
+            return 'Pågående';
+        }
 
         if (path.includes('avslutade')) return 'Avslutat';
         if (path.includes('pågående')) return 'Pågående';

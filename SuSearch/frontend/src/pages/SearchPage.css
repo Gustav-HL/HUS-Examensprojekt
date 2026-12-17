@@ -207,19 +207,19 @@
   }
 }
 
-/* ============= High contrast mode ============= */
-
-/* Main page and layout */
+/* WCAG - accessibility mode */
 :root[data-contrast="high"] .search-page,
-:root[data-contrast="high"] .wrap,
+:root[data-contrast="high"] .wrap {
+  @apply bg-navy text-yellow-300;
+}
+
 :root[data-contrast="high"] .searchBanner {
   @apply bg-navy text-yellow;
 }
 
 /* Search section */
 :root[data-contrast="high"] .search-section {
-  @apply bg-navy text-yellow text-xl
-         border-2 border-yellow shadow-none;
+  @apply bg-navy/50 bg-white/10 text-yellow-300 text-xl ;
 }
 
 /* Search heading */

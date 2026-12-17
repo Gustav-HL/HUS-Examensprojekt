@@ -96,12 +96,6 @@ export default function FilterPanel({
     </button>
 
       <div id="filter-options" className={`filter-options ${isExpanded ? 'is-expanded' : ''}`} aria-hidden={!isExpanded}>
- {/* Displays contextual help for the filtering options. */}
-        {helpMode && (
-            <HelpBox id="help-filter" position="bottom">
-                {searchHelpTexts.filter}
-            </HelpBox>
-        )}
         <div className="filter-content">
           <KeywordFilter
             title="Nyckelord"
