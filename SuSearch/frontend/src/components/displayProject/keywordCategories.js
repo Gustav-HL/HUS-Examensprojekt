@@ -1884,6 +1884,9 @@ resources: {
     textColor: "black",
     label: "Material och verktyg",
     patterns: [
+        
+         /cleaning products/,
+
          /mobiltelefoner|mobile phones?/,
   /it[- ]produkter/,
   /batterier?/,
@@ -2976,6 +2979,7 @@ targetGroups: {
     label: "Aktörer och målgrupper",
     patterns: [
         /civil sektor/,
+        /arbetsutskottet/,
 
           /\bsmf\b|\bsme\b|små och medelstora företag/,
   /rådgivarna|rådgivarnas/,
