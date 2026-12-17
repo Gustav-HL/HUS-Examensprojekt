@@ -11,22 +11,16 @@ export default function HelpToggle({
   return (
     <button
       type="button"
-      className="
-      relative z-60 inline-flex h-11 w-11 shrink-0
-      cursor-pointer items-center justify-center
-      rounded-full border border-lightgray bg-background
-      text-primary transition-colors duration-200
-      hover:border-secondary hover:bg-secondary/10
-      focus-visible:outline-2 focus-visible:outline-offset-2
-      focus-visible:outline-accent
-      dark:border-accent/40 dark:bg-white/10 dark:text-accent
-      dark:hover:border-accent dark:hover:bg-white/20
-      motion-reduce:transition-none"
+className="theme-toggle relative z-60 text-primary dark:text-accent"
 
       onClick={onToggleHelp}
       aria-label={helpMode ? 'Stäng hjälpläge' : 'Aktivera hjälpläge'}
       aria-pressed={helpMode}
-      title={helpMode ? 'Stäng hjälp' : 'Hjälp'}
+      title={
+        helpMode
+          ? 'Stäng av hjälpläget'
+          : 'Tryck för hjälp om vilka element som är klickbara eller interaktiva'
+}
     >
       <span
         className="text-[22px] font-semibold leading-none"

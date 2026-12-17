@@ -190,25 +190,20 @@ export default function ProjectPage({
 
     const docId = project.doc_id ?? project.id;
 
-    return (
+       return (
         <main className="project-page">
-            <div className="project-page-container">
-                <button
-                    type="button"
-                    className="project-back-button"
-                    onClick={onBack}
-                >
+            <svg
+                className="fixed inset-0 z-50 h-full w-full pointer-events-none"
+                aria-hidden="true"
+            >
+                {archiveConnector && (
                     <line
-                        x1={archiveConnector.x1}
-                        y1={archiveConnector.y1}
-                        x2={archiveConnector.x2}
-                        y2={archiveConnector.y2}
+                        {...archiveConnector}
                         stroke="white"
                         strokeWidth="2"
                     />
-                      )}
-                </svg>
-          
+                )}
+            </svg>
 
             <div className="project-page-container">
                 {/* Displays contextual help for the back button. */}
@@ -301,10 +296,9 @@ export default function ProjectPage({
                         </div>
                     </div>
 
-                    <DocumentKeywords project={project} />
+                                    <DocumentKeywords project={project} />
                 </div>
             </div>
         </main>
     );
-}
 }

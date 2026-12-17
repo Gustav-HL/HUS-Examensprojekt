@@ -207,84 +207,179 @@
   }
 }
 
-/* WCAG - accessibility mode */
+/* ============= High contrast mode ============= */
+
+/* Main page and layout */
 :root[data-contrast="high"] .search-page,
-:root[data-contrast="high"] .wrap {
-  @apply bg-navy text-yellow-300;
-}
-
+:root[data-contrast="high"] .wrap,
 :root[data-contrast="high"] .searchBanner {
-  @apply bg-navy/75 text-yellow-300;
+  @apply bg-navy text-yellow;
 }
 
+/* Search section */
 :root[data-contrast="high"] .search-section {
-  @apply bg-navy/50 bg-white/10 text-yellow-300 text-xl ;
+  @apply bg-navy text-yellow text-xl
+         border-2 border-yellow shadow-none;
 }
 
+/* Search heading */
 :root[data-contrast="high"] .search-title {
-  @apply text-yellow-300;
+  @apply text-yellow;
 }
 
 :root[data-contrast="high"] .search-subtitle {
-  @apply text-yellow-300 text-xl;
+  @apply text-yellow text-xl leading-relaxed;
 }
 
+/* Search bar */
 :root[data-contrast="high"] .search-bar {
-  @apply border-accent/40 bg-transparent;
+  @apply bg-navy border-yellow;
 }
 
 :root[data-contrast="high"] .divider {
-  @apply bg-accent/40;
+  @apply bg-yellow;
 }
 
-:root[data-contrast="high"] #searchText {
-  @apply border-yellow-300 text-yellow-300 text-xl;
-}
-
-:root[data-contrast="high"] #searchText::placeholder {
-  @apply text-yellow-300;
-}
-
-:root[data-contrast="high"] #searchText:hover::placeholder {
-  @apply text-white;
-}
-
+/* Text search */
+:root[data-contrast="high"] #searchText,
 :root[data-contrast="high"] .text-search-wrapper input {
-  @apply text-yellow-300 text-xl;
+  @apply bg-navy text-yellow text-xl
+         border-2 border-yellow rounded-lg
+         leading-relaxed;
+  caret-color: var(--color-lime);
 }
 
+/* Placeholder text */
+:root[data-contrast="high"] #searchText::placeholder,
 :root[data-contrast="high"] .text-search-wrapper input::placeholder {
-  @apply text-yellow-300 text-xl;
+  @apply text-yellow opacity-100;
 }
 
-:root[data-contrast="high"] .search-submit-btn {
-  @apply bg-primary text-yellow-300 text-xl;
+/* Search field hover */
+:root[data-contrast="high"] #searchText:hover,
+:root[data-contrast="high"] .text-search-wrapper input:hover {
+  @apply border-lime;
 }
 
-:root[data-contrast="high"] .search-submit-btn:hover {
-  @apply bg-navy/80 text-yellow-300;
+/* Search field focus */
+:root[data-contrast="high"] #searchText:focus,
+:root[data-contrast="high"] .text-search-wrapper input:focus {
+  @apply border-lime outline-3 outline-offset-2 outline-lime;
 }
 
-:root[data-contrast="high"] .folder-icon-btn{
-  @apply bg-primary text-yellow-300;
+/* Search and document buttons */
+:root[data-contrast="high"] .search-submit-btn,
+:root[data-contrast="high"] .folder-icon-btn,
+:root[data-contrast="high"] .folder-choice-wrapper button {
+  @apply bg-navy text-yellow text-xl font-semibold
+         border-2 border-yellow rounded-lg
+         h-auto min-h-[48px] px-5 py-2
+         whitespace-normal shadow-none
+         transition-none;
 }
 
-:root[data-contrast="high"] .folder-icon-btn:hover {
-  @apply bg-navy/80 text-yellow-300;
+/* Button hover */
+:root[data-contrast="high"] .search-submit-btn:not(:disabled):hover,
+:root[data-contrast="high"] .folder-icon-btn:not(:disabled):hover,
+:root[data-contrast="high"] .folder-choice-wrapper button:not(:disabled):hover {
+  @apply bg-lime border-lime text-navy
+         underline underline-offset-4
+         translate-y-0 shadow-none;
 }
 
-:root[data-contrast="high"] .folder-icon-btn:hover .preview-icon {
-  @apply text-yellow-300;
+/* Button icons */
+:root[data-contrast="high"] .search-submit-btn svg,
+:root[data-contrast="high"] .folder-icon-btn svg,
+:root[data-contrast="high"] .folder-icon-btn .preview-icon {
+  @apply text-yellow;
 }
 
+/* Button icons on hover */
+:root[data-contrast="high"] .search-submit-btn:not(:disabled):hover svg,
+:root[data-contrast="high"] .folder-icon-btn:not(:disabled):hover svg,
+:root[data-contrast="high"] .folder-icon-btn:not(:disabled):hover .preview-icon {
+  @apply text-navy;
+}
+
+/* Disabled buttons */
+:root[data-contrast="high"] .search-submit-btn:disabled,
+:root[data-contrast="high"] .folder-icon-btn:disabled,
+:root[data-contrast="high"] .folder-choice-wrapper button:disabled {
+  @apply bg-navy text-lightgray border-lightgray
+         border-dashed opacity-100 cursor-not-allowed
+         translate-y-0 shadow-none;
+}
+
+/* Selected document */
+:root[data-contrast="high"] .selected-doc-container {
+  @apply bg-navy text-yellow text-xl;
+}
+
+/* Filters and results */
+:root[data-contrast="high"] .filter-section,
 :root[data-contrast="high"] .results-section {
-  @apply text-yellow-300 text-xl;
+  @apply bg-navy text-yellow text-xl;
 }
 
-/* accessibility  */
+:root[data-contrast="high"] .results-section h2 {
+  @apply text-yellow text-3xl font-bold;
+}
+
+/* ============= Interactive states ============= */
+
+/* Keyboard focus */
+:root[data-contrast="high"] .search-page button:focus-visible,
+:root[data-contrast="high"] .search-page a:focus-visible,
+:root[data-contrast="high"] .search-page [tabindex]:focus-visible {
+  @apply outline-3 outline-offset-4 outline-lime;
+}
+
+/* Active toggle buttons */
+:root[data-contrast="high"] .search-page button[aria-pressed="true"] {
+  @apply bg-lime border-lime text-navy
+         font-bold underline underline-offset-4;
+}
+
+/* Links */
+:root[data-contrast="high"] .search-page a {
+  @apply text-lime underline underline-offset-4;
+}
+
+:root[data-contrast="high"] .search-page a:hover {
+  @apply bg-lime text-navy;
+}
+
+/* Text selection */
+:root[data-contrast="high"] .search-page ::selection {
+  @apply bg-lime text-navy;
+}
+
+/* Responsive high contrast layout */
+@media (max-width: 640px) {
+  :root[data-contrast="high"] .search-actions-left,
+  :root[data-contrast="high"] .search-actions-right {
+    @apply flex-wrap w-full;
+  }
+
+  :root[data-contrast="high"] .search-submit-btn,
+  :root[data-contrast="high"] .folder-icon-btn {
+    @apply w-full;
+  }
+}
+
+/* ============= Reduced motion ============= */
+
 @media (prefers-reduced-motion: reduce) {
   .search-bar,
-  .search-submit-btn {
+  .search-submit-btn,
+  .folder-icon-btn,
+  .folder-choice-wrapper button {
     transition: none;
+    animation: none;
+  }
+
+  .search-submit-btn:hover {
+    transform: none;
+    translate: none;
   }
 }

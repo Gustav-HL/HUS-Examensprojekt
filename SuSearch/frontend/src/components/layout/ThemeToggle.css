@@ -50,7 +50,7 @@
 }
 
 :root[data-contrast="high"] .theme-toggle:hover {
-  @apply bg-primary border-yellow-300;
+  @apply bg-lime border-lime text-navy;
 }
 
 :root[data-contrast="high"] .theme-toggle:focus-visible {
@@ -67,4 +67,48 @@
 
 :root[data-contrast="high"] .theme-toggle_icon--eye {
     @apply h-10 w-10;
+}
+/* High contrast mode */
+:root[data-contrast="high"] .theme-toggle {
+  @apply bg-navy border-2 border-yellow text-yellow;
+}
+
+/* High contrast icons */
+:root[data-contrast="high"] .theme-toggle__icon {
+  @apply w-6 h-6;
+  filter: brightness(0) saturate(100%) invert(83%)
+          sepia(88%) saturate(1000%) hue-rotate(335deg)
+          brightness(105%) contrast(98%);
+}
+
+/* Eye icon */
+:root[data-contrast="high"] .theme-toggle_icon--eye {
+  @apply w-8 h-8;
+}
+
+/* Hover */
+:root[data-contrast="high"] .theme-toggle:hover {
+  @apply bg-yellow border-yellow;
+}
+
+:root[data-contrast="high"] .theme-toggle:hover
+.theme-toggle__icon {
+  filter: brightness(0);
+
+
+}
+
+/* Keyboard focus */
+:root[data-contrast="high"] .theme-toggle:focus-visible {
+  @apply outline-3 outline-offset-4 outline-lime;
+}
+
+/* Active toggle */
+:root[data-contrast="high"] .theme-toggle[aria-pressed="true"] {
+  @apply bg-lime border-lime text-navy;
+}
+
+:root[data-contrast="high"] .theme-toggle[aria-pressed="true"]
+.theme-toggle__icon {
+  filter: brightness(0);
 }

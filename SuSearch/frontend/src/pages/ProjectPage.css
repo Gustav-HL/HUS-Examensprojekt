@@ -188,10 +188,11 @@
 }
 
 /* ============= High contrast mode ============= */
+/* ============= High contrast mode ============= */
 
 /* Page and layout */
 :root[data-contrast="high"] .project-page {
-  @apply bg-navy text-yellow-300 text-2xl;
+  @apply bg-navy text-yellow text-2xl;
 }
 
 :root[data-contrast="high"] .project-page-container {
@@ -200,86 +201,133 @@
 
 /* Navigation */
 :root[data-contrast="high"] .project-back-button {
-  @apply bg-navy text-yellow-300 text-xl font-semibold
-         border border-yellow-300;
+  @apply bg-navy text-yellow text-xl font-semibold
+         border-2 border-yellow;
 }
 
 /* Project information */
-:root[data-contrast="high"] .project-main p {
-  @apply text-yellow-300 text-xl leading-relaxed;
+:root[data-contrast="high"] .project-category {
+  @apply text-yellow text-lg font-bold;
 }
 
-:root[data-contrast="high"] .project-main div > p {
-  @apply leading-relaxed;
+:root[data-contrast="high"] .project-main p {
+  @apply text-yellow text-xl leading-relaxed;
 }
 
 :root[data-contrast="high"] .project-main h1 {
-  @apply text-yellow-300 text-3xl wrap-break-word;
+  @apply text-yellow text-3xl font-bold;
+  overflow-wrap: anywhere;
 }
 
 :root[data-contrast="high"] .project-main h2 {
-  @apply text-yellow-300 text-2xl font-bold;
+  @apply text-yellow text-2xl font-bold;
 }
 
 /* Project facts */
 :root[data-contrast="high"] .project-facts {
-  @apply bg-navy text-yellow-300 border border-yellow-300;
+  @apply bg-navy text-yellow border-2 border-yellow;
 }
 
 :root[data-contrast="high"] .project-facts h2 {
-  @apply text-yellow-300 text-2xl font-bold;
+  @apply text-yellow text-2xl font-bold;
 }
 
 :root[data-contrast="high"] .project-facts p {
-  @apply text-yellow-300 text-xl leading-relaxed;
+  @apply text-yellow text-xl leading-relaxed
+         border-yellow;
 }
 
 :root[data-contrast="high"] .project-facts strong {
-  @apply text-yellow-300 font-bold;
+  @apply text-yellow font-bold;
 }
 
 /* Related projects */
 :root[data-contrast="high"] .related-projects h2 {
-  @apply text-yellow-300 text-2xl font-bold;
+  @apply text-yellow text-2xl font-bold;
 }
 
 :root[data-contrast="high"] .related-project-card button {
-  @apply bg-navy text-yellow-300 text-xl font-semibold
-         border border-yellow-300;
+  @apply bg-navy text-yellow text-xl font-semibold
+         border-2 border-yellow;
 }
 
 /* Document and folder buttons */
 :root[data-contrast="high"] .project-file-path {
-  @apply border border-yellow-300 bg-navy
-         text-yellow-300 text-xl font-semibold
+  @apply border-2 border-yellow bg-navy
+         text-yellow text-xl font-semibold
          h-auto min-h-[44px] py-2 whitespace-normal;
-}
-
-:root[data-contrast="high"] .project-file-path:hover {
-  @apply bg-yellow-300 text-navy;
-}
-
-:root[data-contrast="high"] .project-file-path:focus-visible,
-:root[data-contrast="high"] .project-back-button:focus-visible {
-  @apply outline-2 outline-offset-2 outline-yellow-300;
 }
 
 /* Document keywords */
 :root[data-contrast="high"] .document-keywords {
-  @apply border-yellow-300 bg-navy text-yellow-300;
+  @apply border-2 border-yellow bg-navy text-yellow;
 }
 
-:root[data-contrast="high"] .document-keywords h2,
-:root[data-contrast="high"] .document-keywords h3,
+:root[data-contrast="high"] .document-keywords h2 {
+  @apply text-yellow text-2xl font-bold;
+}
+
+:root[data-contrast="high"] .document-keywords h3 {
+  @apply text-yellow text-xl font-bold;
+}
+
 :root[data-contrast="high"] .document-keywords p {
-  @apply text-yellow-300 text-xl;
+  @apply text-yellow text-xl leading-relaxed;
 }
 
 :root[data-contrast="high"] .keyword-section {
-  @apply border-yellow-300;
+  @apply border-yellow;
 }
 
 :root[data-contrast="high"] .document-keyword-list li {
-  @apply border-yellow-300 bg-navy
-         text-yellow-300 text-xl;
+  @apply border-yellow bg-navy text-yellow
+         text-xl font-medium;
+}
+
+/* ============= Interactive states ============= */
+
+/* Hover */
+:root[data-contrast="high"] .project-back-button:hover,
+:root[data-contrast="high"] .project-file-path:hover,
+:root[data-contrast="high"] .related-project-card button:hover,
+:root[data-contrast="high"] .document-keywords button:hover {
+  @apply bg-lime border-lime text-navy
+         underline underline-offset-4;
+}
+
+/* Keyboard focus */
+:root[data-contrast="high"] .project-page button:focus-visible,
+:root[data-contrast="high"] .project-page a:focus-visible,
+:root[data-contrast="high"] .project-page [tabindex]:focus-visible {
+  @apply outline-3 outline-offset-4 outline-lime;
+}
+
+/* Selected categories and toggle buttons */
+:root[data-contrast="high"] .project-page button[aria-pressed="true"],
+:root[data-contrast="high"] .project-page button[aria-selected="true"] {
+  @apply bg-lime border-lime text-navy font-bold
+         underline underline-offset-4;
+}
+
+/* Links */
+:root[data-contrast="high"] .project-page a {
+  @apply text-lime underline underline-offset-4;
+}
+
+:root[data-contrast="high"] .project-page a:hover {
+  @apply bg-lime text-navy;
+}
+
+/* Text selection */
+:root[data-contrast="high"] .project-page ::selection {
+  @apply bg-lime text-navy;
+}
+
+/* Disable unnecessary animations */
+:root[data-contrast="high"] .project-page button {
+  @apply transition-none;
+}
+
+:root[data-contrast="high"] .project-file-path:hover {
+  @apply translate-y-0 shadow-none;
 }

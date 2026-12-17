@@ -68,6 +68,7 @@ export default function App() {
     !selectedFolder && !isPreviewMode
   );
   const [isScanning, setIsScanning] = useState(false);
+  const [scanStatus, setScanStatus] = useState('');
   const [folderError, setFolderError] = useState('');
   const [hasUpdates, setUpdates] = useState(false);
 
@@ -381,7 +382,10 @@ export default function App() {
                 onToggleTheme={handleToggleTheme}
                 helpMode={helpMode}
               />
-
+<HelpToggle
+    helpMode={helpMode}
+    onToggleHelp={handleToggleHelp}
+/>
               <ContrastToggle
                 isHighContrast={isHighContrast}
                 onToggleContrast={handleToggleContrast}
@@ -410,12 +414,10 @@ export default function App() {
                 <span>Radera Data</span>
               </button>
 
-              <HelpToggle
-                onToggleHelp={handleToggleHelp}
-                helpMode={helpMode}
-              />
-            </>
+                         </>
           }
+          
+        
         />
 
         {/* Preserve search state when navigating between pages. */}
