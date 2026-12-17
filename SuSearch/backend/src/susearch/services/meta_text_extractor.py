@@ -80,11 +80,11 @@ class MetaTextExtractor:
             document = Document(str(path))
             metadata = document.core_properties #fetches metadata
             
-            data["title"] = metadata.title
+            data["title"] = metadata.title or path.stem
             data["author"] = metadata.author
             data["creator"] = metadata.author
-            data["creation_date"] = metadata.created
-            data["modification_date"] = metadata.modified
+            data["creation_date"] = str(metadata.created) if metadata.created else None
+            data["modification_date"] = str(metadata.modified) if metadata.modified else None
 
         elif suffix == ".txt":
             stat = path.stat()
