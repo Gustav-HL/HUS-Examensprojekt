@@ -14,9 +14,10 @@ export default function ProjectTags({ entities = [], keywords = [] }) {
         <li
           key={`ner-${index}`}
           title={entity}
-          className="max-w-full truncate rounded-md
-                     border border-current/30 bg-blue-100 text-blue-800
-                     px-1.5 py-0.5 text-xs leading-tight"
+          className="result-tag max-w-full truncate rounded-sm
+                     border border-primary/30 bg-primary/10 text-primary
+                     dark:border-accent/40 dark:bg-accent/15 dark:text-accent
+                     px-1.5 py-0.5 text-xs leading-tight font-bold"
         >
           {entity}
         </li>
@@ -26,9 +27,10 @@ export default function ProjectTags({ entities = [], keywords = [] }) {
         <li
           key={`kw-${index}`}
           title={keyword}
-          className="max-w-full truncate rounded-md
-                     border border-current/30 bg-green-100 text-green-800
-                     px-1.5 py-0.5 text-xs leading-tight"
+          className="result-tag max-w-full truncate rounded-sm
+                     border border-emerald-600/30 bg-emerald-600/10 text-emerald-600
+                     dark:border-emerald-400/40 dark:bg-emerald-400/15 dark:text-emerald-300
+                     px-1.5 py-0.5 text-xs leading-tight font-bold"
         >
           {keyword}
         </li>

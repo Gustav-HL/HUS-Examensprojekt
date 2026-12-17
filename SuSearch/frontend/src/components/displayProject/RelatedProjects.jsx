@@ -25,55 +25,7 @@ export default function RelatedProjects({
       className="related-projects"
       aria-label="Relaterade projekt"
     >
-      {/* Displays contextual help for the related projects heading. */}
-<div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
-  <h2
-    className={helpHighlight}
-    aria-describedby={helpMode ? 'help-relatedProjects' : undefined}
-  >
-    Relaterade projekt
-  </h2>
-
-  {helpMode && (
-    <HelpBox id="help-relatedProjects" position="right">
-      {projectHelpTexts.relatedProjects}
-    </HelpBox>
-  )}
-</div>
-
-
-
-      {relatedProjects.length === 0 ? (
-        <p>Inga relaterade projekt hittades.</p>
-      ) : (
-        <div className="related-project-list">
-          {relatedProjects.map((project, index) => (
-            <article
-              className="related-project-card"
-              key={project.id ?? index}
-            >
-              {project.area && (
-                <p>{project.area}</p>
-              )}
-
-              <h3>{project.title || 'Namnlöst projekt'}</h3>
-
-              <p>
-                {project.preview_text ||
-                  'Ingen beskrivning tillgänglig.'}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => onSelectProject?.(project)}
-                disabled={!onSelectProject}
-              >
-                Visa projekt
-              </button>
-            </article>
-          ))}
-        </div>
-      )}
+      
     </section>
   );
 }

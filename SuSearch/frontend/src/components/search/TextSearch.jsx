@@ -27,7 +27,7 @@ export default function TextSearch({
                 className={`text-search-input ${helpHighlight} ${
                     helpHighlight ? 'bg-white! dark:bg-navy!' : ''
                 }`}
-                placeholder="Skriv din sökning här ..."
+                placeholder="Skriv din sökning här det kan vara ett par ord eller kopiera in fullständig text..."
                 aria-label="Sök efter projekt"
                 aria-describedby={
                     helpMode ? 'help-searchInput' : undefined

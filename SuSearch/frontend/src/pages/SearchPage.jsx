@@ -359,11 +359,13 @@ export default function SearchPage({
         <div className="searchBanner">
           <header className="search-header">
             <h1 id="search-heading" className="search-title">
-              Sök efter projekt
+              SuSearch
             </h1>
 
             <p className="search-subtitle">
-              Hitta information, metoder och erfarenheter från tidigare projekt.
+              Hitta information, metoder och material från tidigare arbete.
+
+
             </p>
           </header>
 
@@ -371,74 +373,85 @@ export default function SearchPage({
             className="search-section"
             aria-labelledby="search-heading"
           >
-            <form className="search-bar" onSubmit={handleSearch}>
-              <TextSearch
-                value={searchTerm}
-                onChange={setSearchTerm}
-                loading={loading}
-                helpMode={helpMode}
-                helpHighlight={helpHighlight}
-              />
+           <form className="search-form" onSubmit={handleSearch}>
+  <div className="search-bar">
+    <TextSearch
+      value={searchTerm}
+      onChange={setSearchTerm}
+      helpMode={helpMode}
+      helpHighlight={helpHighlight}
+    />
+  </div>
 
-              <button
-                type="submit"
-                className="search-submit-btn"
-                disabled={loading}
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m16 16 4 4" />
-                </svg>
+  <div className="selected-doc-container">
+    <div className="search-actions-left">
+      <button
+        className="search-submit-btn"
+        type="button"
+        onClick={handleShowAllClick}
+        disabled={loading}
+        title="Visa alla dokument skannade utan någon sökning eller matchning."
+      >
+        Visa alla dokument
+      </button>
+    </div>
 
-                {loading ? 'Söker...' : 'Sök'}
-              </button>
+    <div className="search-actions-right">
+      {selectedDocument && (
+        <DisplaySelectedDocumentTitle
+          file={selectedDocument}
+          onRemove={handleRemoveDocument}
+          helpMode={helpMode}
+          helpHighlight={helpHighlight}
+        />
+      )}
 
-              {helpMode && (
-                <HelpBox id="help-searchButton" position="top">
-                  {searchHelpTexts.searchButton}
-                </HelpBox>
-              )}
-            </form>
+      <div
+        title="Gör matchningar med ett fullständigt dokument."
+        className="folder-choice-wrapper"
+      >
+        <DocumentSearch
+          onFileChange={handleDocumentSearch}
+          helpMode={helpMode}
+          helpHighlight={helpHighlight}
+        />
+      </div>
 
-            <div className="selected-doc-container">
-              <div className="folder-choice-wrapper">
-                <DocumentSearch
-                  onFileChange={handleDocumentSearch}
-                  helpMode={helpMode}
-                  helpHighlight={helpHighlight}
-                />
-              </div>
+      <button
+        type="submit"
+        className="search-submit-btn search-submit-btn--primary"
+        disabled={loading}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 4 4" />
+        </svg>
 
-              <button
-                className="search-submit-btn"
-                type="button"
-                onClick={handleShowAllClick}
-                disabled={loading}
-              >
-                Visa alla dokument
-              </button>
+        {loading ? 'Söker...' : 'Sök'}
+      </button>
 
-              {selectedDocument && (
-                <DisplaySelectedDocumentTitle
-                  file={selectedDocument}
-                  onRemove={handleRemoveDocument}
-                  helpMode={helpMode}
-                  helpHighlight={helpHighlight}
-                />
-              )}
-            </div>
+      {helpMode && (
+        <HelpBox id="help-searchButton" position="top">
+          {searchHelpTexts.searchButton}
+        </HelpBox>
+      )}
+    </div>
+  </div>
+</form>
 
-            {hasSearched && !loading && (
+        
+
+                        {hasSearched && !loading && (
               <div className="filter-section">
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
@@ -469,13 +482,21 @@ export default function SearchPage({
               </div>
             )}
 
-            {!loading && hasSearched && (
-              <ResultCount count={filteredResults.length} />
-            )}
+            
           </section>
         </div>
 
-        <SearchHelp />
+                {/* Search results and status */}
+        <section
+          className="results-section"
+          aria-label="Sökresultat"
+        >
+          {(hasSearched || loading) && (
+            <ResultCount
+              count={filteredResults.length}
+              loading={loading}
+            />
+          )}
 
         <section className="results-section" aria-label="Sökresultat">
           {loading ? (
@@ -488,6 +509,11 @@ export default function SearchPage({
                     <ProjectCardSkeleton key={index} />
                   ))}
                 </div>
+            <div className="search-results" aria-hidden="true">
+              <div className="project-list">
+                {[0, 1, 2].map((index) => (
+                  <ProjectCardSkeleton key={index} />
+                ))}
               </div>
             </div>
           ) : filteredResults.length > 0 ? (
@@ -497,18 +523,9 @@ export default function SearchPage({
               onSelectProject={onSelectProject}
               helpHighlight={helpHighlight}
             />
-          ) : (
-            <p
-              role="status"
-              className="mt-12 w-full px-2 text-center font-bold sm:px-6"
-            >
-              {hasSearched
-                ? 'Inga projekt hittades. Försök med andra sökord eller filter.'
-                : ' '}
-            </p>
-          )}
+          ) : null}
         </section>
       </div>
-    </main>
+    </main >
   );
 }

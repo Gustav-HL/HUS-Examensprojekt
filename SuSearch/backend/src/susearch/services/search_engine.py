@@ -9,6 +9,20 @@ from services.cosine_similarity import cosineSimilarityCalculator
 from services.vector_extractor import Vectorizer
 from collections import Counter
 import csv
+import time
+from functools import wraps
+from collections import Counter
+
+def timed(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            elapsed = time.perf_counter() - start
+            print(f"{func.__name__} tog {elapsed:.3f} sekunder")
+    return wrapper
 
 class SearchEngine:
     def __init__(self, data_extractor, database):
@@ -197,7 +211,8 @@ class SearchEngine:
             "matched_keywords": keyword_result["matched_keywords"],
             "matched_ner": matched_ner,
         }
-    
+
+    @timed
     def search(self, search_query_or_document: Document):
         """
         Match a processed query against stored documents in the database
@@ -251,8 +266,8 @@ class SearchEngine:
             }
             entity_doc_counts.update(all_unique_entities)
 
-        # Enable if you want to write entity statistics
-        self.write_csv(entity_doc_counts, total_docs)
+        # # Enable if you want to write entity statistics
+        # self.write_csv(entity_doc_counts, total_docs)
 
         checked_query = search_query_or_document.name == "query_text"
         raw_query_text = getattr(search_query_or_document, "raw_text", "")
@@ -289,8 +304,8 @@ class SearchEngine:
 
             ranked_results.append(self.create_results(doc_row, keyword_result, doc_ner_chunks, matched_ner, total_score, cos_score, keyword_score, ner_score))
         
-        # Enable if you want to write keyword statistics
-        self.write_csv(keyword_doc_counts, total_docs, "keyword_prevalence.csv")
+        # # Enable if you want to write keyword statistics
+        # self.write_csv(keyword_doc_counts, total_docs, "keyword_prevalence.csv")
 
         # sort by score from match
         ranked_results.sort(key=lambda item: item["score"], reverse=True)

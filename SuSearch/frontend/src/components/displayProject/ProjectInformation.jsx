@@ -17,25 +17,11 @@ export default function ProjectInformation({
     if (!project) {
         return null;
     }
-    const year = project.creation_date
-         ? new Date(project.creation_date).getFullYear()
-         : null;
-
+    
     return (
-        <section className="min-w-0 space-y-6">
+       <section className="project-main min-w-0 space-y-6">
 
-            {/* Project area or theme. */}
-            {project.area && (
-                <p className="
-                    font-ui text-xs font-bold uppercase
-                    tracking-wider text-secondary
-                    wrap-anywhere dark:text-accent
-                ">
-                    {project.area}
-                </p>
-            )}
-
-            {/* Responsive project title. */}
+            {/* Responsive dokument title. */}
             <h1 className="
                 font-heading text-3xl font-bold leading-tight
                 text-primary wrap-anywhere
@@ -44,19 +30,15 @@ export default function ProjectInformation({
             ">
                 {project.title || 'Namnlöst projekt'}
             </h1>
-            <p className="text-sm">
-             {year || 'Årtal saknas'}
-            </p>
 
-            {/* Project description with contextual help. */}
+            {/* dokument description. */}
             <div className="space-y-3">
-                <div className={`relative w-fit ${helpMode ? 'z-50' : ''}`}>
-                    <h2> Om projektet
-                    </h2>
-
-                  
-        
-                </div>
+                <h2 className="
+                    font-heading text-2xl font-bold
+                    text-primary dark:text-accent
+                ">
+                    Utdrag från dokument
+                </h2>
 
                 <p className="
                     max-w-3xl font-body text-base leading-relaxed

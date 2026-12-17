@@ -77,8 +77,8 @@ export default function Header({
               disabled={!onNavigate}
               aria-describedby={helpMode ? 'help-back' : undefined}
             >
-              Arkiv
-          </button>
+              Startsida
+            </button>
             <span className="app-header__separator" aria-hidden="true">/</span>
             <span
               className="app-header__project-title"

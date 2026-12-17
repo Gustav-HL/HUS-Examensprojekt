@@ -69,7 +69,7 @@ export default function App() {
   );
   const [isScanning, setIsScanning] = useState(false);
   const [folderError, setFolderError] = useState('');
-  const [scanStatus, setScanStatus] = useState('');
+  const [hasUpdates, setUpdates] = useState(false);
 
   // Search results and page navigation state.
   const [selectedProject, setSelectedProject] = useState(null);
@@ -102,6 +102,10 @@ export default function App() {
    * @param {Object} project - Selected project data.
    */
   const handleSelectProject = (project) => {
+
+    /* Saves the current scroll position when leaving the search page, 
+     * to open a project.
+     */
     if (selectedProject === null) {
       scrollPosition.current = window.scrollY;
     }
@@ -125,13 +129,14 @@ export default function App() {
     } else {
       window.scrollTo(0, 0);
     }
-  }, [selectedProject]);
+  }, [selectedProject]
+  );
 
   /**
    * Opens the folder selector through pywebview
    * and scans the selected folder.
    */
-  async function handleSelectFolder() {
+  async function handleSelectFolder(folderPath = null) {
     setFolderError('');
     setScanStatus('');
 
@@ -141,17 +146,20 @@ export default function App() {
       return;
     }
 
+    setShowFolderModal(true);
     setIsScanning(true);
 
     try {
-      const folder = await window.pywebview.api.handle_documents();
+      const folder = folderPath
+        ? await window.pywebview.api.handle_documents(folderPath)
+        : await window.pywebview.api.handle_documents();
 
       if (folder) {
         setSelectedFolder(folder);
         localStorage.setItem('selectedFolder', folder);
+        setUpdates(false);
         setSearchResults([]);
         setSelectedProject(null);
-        setShowFolderModal(false);
       }
     } catch (error) {
       console.error('Failed to select folder', error);
@@ -160,7 +168,6 @@ export default function App() {
       );
     } finally {
       setIsScanning(false);
-      setScanStatus('');
     }
   }
 
@@ -176,9 +183,13 @@ export default function App() {
     setShowFolderModal(true);
   }
 
-  /**
-   * Receives scanning progress updates from the backend.
-   * Removes the callback when the component unmounts.
+  async function handleCancel() {
+    await window.pywebview?.api?.cancel?.();
+  }
+
+  /*
+   * Sends a document or text query to the backend.
+   * Stores the returned search results in state.
    */
   useEffect(() => {
     window.onScanProgress = (msg) => {
@@ -189,15 +200,34 @@ export default function App() {
 
     window.onScanDone = () => {
       setIsScanning(false);
-      setScanStatus('');
-      setShowFolderModal(false);
     };
+
+    async function startCheck() {
+      if (!selectedFolder || isPreviewMode) return;
+      if (!window.pywebview?.api?.check_for_updates) return;
+
+      try {
+        const result = await window.pywebview.api.check_for_updates(selectedFolder);
+        if (result?.has_updates) {
+          setUpdates(true);
+          setShowFolderModal(true);
+        }
+      } catch (err) {
+        console.error('Failed to check for updates:', err);
+      }
+    }
+
+    window.onBackendReady = startCheck;
+    if (window.pywebview?.api) {
+      startCheck();
+    }
 
     return () => {
       delete window.onScanProgress;
       delete window.onScanDone;
+      delete window.onBackendReady;
     };
-  }, []);
+  }, [selectedFolder, isPreviewMode]);
 
   /**
    * Normalizes backend search results for frontend components.
@@ -309,21 +339,27 @@ export default function App() {
       {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
         <FolderSetupModal
           selectedFolder={selectedFolder}
-          onSelectFolder={handleSelectFolder}
+          // changed to arrow functions to not trigger imidiatly at render
+          onSelectFolder={() => handleSelectFolder()}
+          onScanSavedFolder={() => handleSelectFolder(selectedFolder)}
           onRemoveFolder={handleRemoveFolder}
           onResetDatabase={handleResetDatabase}
           onClose={() => {
             if ((selectedFolder || isPreviewMode) && !isScanning) {
               setFolderError('');
+              setScanStatus('');
+              setUpdates(false);
               setShowFolderModal(false);
             }
           }}
           isScanning={isScanning}
           scanStatus={scanStatus}
           folderError={folderError}
+          hasUpdates={hasUpdates}
           isPreviewMode={isPreviewMode}
           isHighContrast={isHighContrast}
           onToggleContrast={handleToggleContrast}
+          onCancel={handleCancel}
         />
       )}
 

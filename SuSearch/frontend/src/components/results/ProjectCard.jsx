@@ -28,16 +28,30 @@ function LimitTextLength(text, maxLength = 500) {
  * @param {string[]} [props.searchWords=[]] - Words excluded from displayed tags.
  * @param {string} [props.helpHighlight=''] - Contextual help highlight classes.
  */
-function ProjectCard({
-    project,
-    onSelectProject,
-    searchWords = [],
-    helpHighlight = ''
-}) {
-    // Extract the document creation date.
-    const year = project.creation_date
-        ? new Date(project.creation_date).toLocaleDateString('sv-SE')
-        : null;
+
+function LimitTextLength(text, maxLength = 500) {
+    if (!text || text.length <= maxLength)
+        return text;
+
+    const shortText = text.split(". ").join(". ").slice(0, maxLength);
+    return shortText;
+}
+// function LimitProjectTagLength(tags, maxLength = 100){
+//     if (!tags || tags.length <= maxLength)
+//         return tags;
+//
+//     const shortTagsLenght = tags.split(". ").slice(3).join(". ").slice(0, maxLength);
+//     return shortTagsLenght;
+// }
+
+function ProjectCard({ project, onSelectProject, searchWords = [] }) {
+
+    const valid_date = project.creation_date ? new Date(project.creation_date) : null;
+    const year = valid_date && !isNaN(valid_date.getTime())
+        ? valid_date.toLocaleDateString("sv-SE")
+        : "";
+
+    const proj = project.folder_elements?.[0]?.trim() || null;
 
     // Extract unique matching entities and exclude search words.
     const entities = [...new Set(
@@ -61,19 +75,38 @@ function ProjectCard({
     )].slice(0, 5);
 
     return (
-        <div className={`relative ${helpHighlight}`}>
-            <button
-                type="button"
-                className="project-card"
-                onClick={() => onSelectProject?.(project)}
-                aria-describedby={
-                    helpHighlight ? 'help-project-card' : undefined
-                }
-            >
-                {project.area && (
-                    <p className="project-card-area">
-                        {project.area}
-                    </p>
+        <button className="project-card" onClick={() => onSelectProject?.(project)}>
+            {project.area && (
+                <p className="project-card-area">
+                    {project.area}
+                </p>
+            )}
+            <div className="flex items-center justify-between">
+                <p className="project-card-info" title="Datum då dokumentet skapades">
+                    {year || ''}
+                </p>
+                <p className="project-card-info" title="Dokumentets författare">
+                    {project.author || ''}
+                </p>
+            </div>
+
+            <h3 title="Dokumentets filnamn">{project.title}</h3>
+            {proj && (
+            <h4 className="project-card-project-header">
+                {proj}
+            </h4>
+            )}
+            <p className="project-card-description">
+                {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
+            </p>
+
+            <footer className="mt-auto shrink-0 border-t
+                   border-lightgray pt-[15px]
+                   dark:border-accent/25">
+                {(entities.length > 0 || keywords.length > 0) && (
+                    <div className="project-card-tags flex-1 min-w-0">
+                        <ProjectTags entities={entities} keywords={keywords} />
+                    </div>
                 )}
 
                 <div className="flex items-center justify-between">

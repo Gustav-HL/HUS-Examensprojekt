@@ -1,10 +1,8 @@
 import RelatedProjects from '../components/displayProject/RelatedProjects';
 import DocumentKeywords from '../components/displayProject/DocumentKeywords';
-
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import { projectHelpTexts } from '../components/help/HelpTexts';
 import HelpBox from '../components/help/HelpBox';
-import OverviewHelp from '../components/help/OverviewHelp';
 import { useLayoutEffect, useState } from 'react';
 import './ProjectPage.css';
 
@@ -79,7 +77,7 @@ export default function ProjectPage({
     if (!project) {
         return (
             <main className="project-page">
-                <p>Inget projekt har valts.</p>
+                <p>Inget dokument har valts.</p>
             </main>
         );
     }
@@ -109,16 +107,13 @@ export default function ProjectPage({
     function getStatus(project) {
         const path = String(project.file_path ?? '').toLowerCase();
 
-        if (path.includes('avslutade')) {
-            return 'Avslutat';
-        }
-
-        if (path.includes('pågående')) {
-            return 'Pågående';
-        }
+        if (path.includes('avslutade')) return 'Avslutat';
+        if (path.includes('pågående')) return 'Pågående';
 
         return '-';
     }
+
+    const excludedOrgs = ['hållbar utveckling skåne', 'hut skåne'];
 
     // Organisations excluded from the extracted organisation list.
     const EXCLUDED_ORGS = [
@@ -136,18 +131,15 @@ export default function ProjectPage({
     function getOrgs(project, minScore = 0.9) {
         const counts = new Map();
 
-        (project.entities ?? []).flat().forEach((entity) => {
-            if (
-                entity.entity_group !== 'ORG' ||
-                entity.score < minScore
-            ) {
+        (project.entities ?? []).flat().forEach(entity => {
+            if (entity.entity_group !== 'ORG' || entity.score < minScore) {
                 return;
             }
 
             const name = entity.word.trim();
             const key = name.toLowerCase();
 
-            if (EXCLUDED_ORGS.some((excluded) => key.includes(excluded))) {
+            if (excludedOrgs.some(org => key.includes(org))) {
                 return;
             }
 
@@ -155,18 +147,17 @@ export default function ProjectPage({
 
             counts.set(key, {
                 name: previous?.name ?? name,
-                count: (previous?.count ?? 0) + 1
+                count: (previous?.count ?? 0) + 1,
             });
         });
 
-        const all = [...counts.values()];
+        const allOrgs = [...counts.values()];
 
-        // Remove shorter organisation names that match longer names.
-        return all
-            .filter(a => !all.some(b =>
-            b !== a &&
-            b.name.length > a.name.length &&
-            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+        return allOrgs
+            .filter(org => !allOrgs.some(other =>
+                other !== org &&
+                other.name.length > org.name.length &&
+                other.name.toLowerCase().startsWith(org.name.toLowerCase())
             ))
             .sort((a, b) => b.count - a.count)
             .slice(0, 10);
@@ -197,27 +188,15 @@ export default function ProjectPage({
             .slice(0, 10);
     }
 
-
-
-    // Retrieve the document identifier used by the backend.
     const docId = project.doc_id ?? project.id;
 
     return (
         <main className="project-page">
-            {/* Contextual help overlay. Clicking it closes help mode. */}
-            {helpMode && (
-                <div
-                    className="fixed inset-0 z-40 bg-black/50"
-                    aria-hidden="true"
-                    onClick={onCloseHelp}
-                />
-            )}
-
-            {/* Connects the archive button to the shared navigation help box. */}
-            {helpMode && archiveConnector && (
-                <svg
-                    className="fixed inset-0 z-50 h-full w-full pointer-events-none"
-                    aria-hidden="true"
+            <div className="project-page-container">
+                <button
+                    type="button"
+                    className="project-back-button"
+                    onClick={onBack}
                 >
                     <line
                         x1={archiveConnector.x1}
@@ -227,8 +206,9 @@ export default function ProjectPage({
                         stroke="white"
                         strokeWidth="2"
                     />
+                      )}
                 </svg>
-            )}
+          
 
             <div className="project-page-container">
                 {/* Displays contextual help for the back button. */}
@@ -250,21 +230,13 @@ export default function ProjectPage({
                 </div>
 
                 <div className="project-page-layout">
-                    {/* Project information and document keywords. */}
                     <div className="project-left-column">
-                        <ProjectInformation
-                            project={project}
-                            helpMode={helpMode}
-                            helpHighlight={helpTextHighlight}
-                        />
-                        <DocumentKeywords project={project} />
+                        <ProjectInformation project={project} />
                     </div>
 
-                    {/* Project facts and file actions. */}
                     <div>
                         <aside className="project-facts">
-                            {/* Displays contextual help for the project facts heading. */}
-                            <h2>Projektfakta</h2>
+                            <h2>Faktaruta</h2>
 
                             <p>
                                 <strong>Författare:</strong>{' '}
@@ -288,9 +260,10 @@ export default function ProjectPage({
 
                             <p>
                                 <strong>Status:</strong>{' '}
-                                {getStatus(project) || '-'}
+                                {getStatus(project)}
                             </p>
 
+                          
                         </aside>
 
                         <div className="file-and-folder-button grid grid-cols-2 gap-3">
@@ -323,16 +296,15 @@ export default function ProjectPage({
                                     aria-hidden="true"
                                     className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
                                 />
-                                <span>Öppna mapp</span>
+                                <span>Visa i mapp</span>
                             </button>
                         </div>
                     </div>
+
+                    <DocumentKeywords project={project} />
                 </div>
-
-                <OverviewHelp />
-
-
             </div>
         </main>
     );
+}
 }

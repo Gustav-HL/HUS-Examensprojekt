@@ -33,20 +33,12 @@ export default function ProjectFactCards({
   };
 
   const facts = [
-    {
-      label: 'Tidsperiod',
-      value: project.period ?? project.duration,
-      helpId: 'help-period',
-      helpText: projectHelpTexts.period,
-      position: 'right',
+    {label: 'Författare',
     },
-    {
-      label: 'Samarbetspartners',
-      value: project.partners ?? project.collaborationPartners,
-      helpId: 'help-partners',
-      helpText: projectHelpTexts.partners,
-      position: 'right',
+    {label: 'Entiteter,Samarbetspartners',
     },
+    {label: 'Årtal',
+    }
   ];
 
   return (

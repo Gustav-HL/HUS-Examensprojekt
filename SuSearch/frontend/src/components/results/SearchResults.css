@@ -36,6 +36,9 @@
 }
 
 /* WCAG accessibility - mode */
+:root[data-contrast="high"] .result-tag {
+  @apply px-2.5 py-1 text-xl ;
+}
 
 :root[data-contrast="high"] .search-results {
   @apply text-yellow-300;

@@ -9,28 +9,59 @@ import './FolderSetupModal.css';
 export default function FolderSetupModal({
     selectedFolder,
     onSelectFolder,
+    onScanSavedFolder,
     onRemoveFolder,
     onClose,
+    onCancel,
     isScanning,
     scanStatus = '',
     folderError,
+    hasUpdates = false,
     isPreviewMode,
     isHighContrast,
     onToggleContrast
 }) {
     const modalRef = useRef(null);
+    const [scanCompleted, setScanCompleted] = useState(false);
+    const hasScanned = useRef(false);
+
+    useEffect(() => {
+        if (hasScanned.current && !isScanning && !folderError) {
+            setScanCompleted(true);
+        }
+        if (isScanning) {
+            setScanCompleted(false);
+        }
+        hasScanned.current = isScanning;
+    }, [isScanning, folderError]);
+
+    function handleClose() {
+        setScanCompleted(false);
+        onClose();
+    }
+
+    const [isCancelling, setIsCancelling] = useState(false);
+    const wasCancelled = useRef(false);
+
+    useEffect(() => {
+        if (isScanning) wasCancelled.current = false;
+    }, [isScanning]);
+
+    useEffect(() => {
+        if (!isScanning) setIsCancelling(false);
+    }, [isScanning]);
 
     // Move focus to the modal when it opens or scanning changes.
     useEffect(() => {
         modalRef.current?.focus();
-    }, [isScanning]);
+    }, [isScanning, scanCompleted, hasUpdates]);
 
     /**
      * Handles keyboard navigation inside the modal.
      */
     function handleKeyDown(event) {
         if (event.key === 'Escape' && (selectedFolder || isPreviewMode) && !isScanning) {
-            onClose();
+            handleClose();
         }
 
         if (event.key === 'Tab') {
@@ -65,6 +96,7 @@ export default function FolderSetupModal({
     const [statusPart, namePart = ''] = scanStatus
         ? scanStatus.split('\n')
         : ['Skannar dokument...', ''];
+
     const currenlyScannedName = namePart.replace(/^Namn:\s*/i, '');
 
     function getLoadingMessage() {
@@ -94,6 +126,7 @@ export default function FolderSetupModal({
         }
         return 'Slutför skanningen. ^_^';
     }
+
     return (
         <div className="folder-modal-overlay">
             <section
@@ -114,14 +147,18 @@ export default function FolderSetupModal({
                         />
                     </div>
                     <h2 id="folder-modal-title" className="text-center">
-                        {selectedFolder ? 'Skanna Projektmapp' : 'Välkommen till SuSearch'}
+                        {hasUpdates
+                            ? 'Uppdateringar tillgängliga'
+                            : selectedFolder
+                                ? 'Skanna Projektmapp'
+                                : 'Välkommen till SuSearch'}
                     </h2>
                     <div aria-hidden="true" />
                 </div>
                 <p id="folder-modal-description" className="text-center">
                     {selectedFolder
-                        ? `Vald mapp: ${selectedFolder}`
-                        : 'Välj en mapp som ska skannas.'}
+                        ? `Aktuell sökmapp: ${selectedFolder}`
+                        : 'Välj vilken mapp SuSearch ska söka efter dokument i.'}
                 </p>
 
                 {isScanning ? (
@@ -143,10 +180,9 @@ export default function FolderSetupModal({
                                             {currenlyScannedName}
                                         </span>
 
-                                        {/* Tooltip when hovering the name to read the complete title if it dosnt fit */}
                                         <div
                                             role="tooltip"
-                                            className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full right-0 p-1 bg-lightgray ">
+                                            className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full right-0 p-1 bg-lightgray">
                                             {currenlyScannedName}
                                         </div>
                                     </div>
@@ -159,11 +195,65 @@ export default function FolderSetupModal({
                                     style={{ width: `${progress}%` }}
                                 />
                             </div>
+                            <div>
+                                <button
+                                    type="button"
+                                    className=""
+                                    disabled={isCancelling}
+                                    onClick={() => {
+                                        setIsCancelling(true);
+                                        wasCancelled.current = true;
+                                        onCancel();
+                                    }}
+                                >
+                                    {isCancelling ? 'Avbryter efter aktuell fil...' : 'Avbryt skanning'}
+                                </button>
+                            </div>
                         </div>
 
                         <span className="folder-modal-loading-info">
                             {getLoadingMessage()}
                         </span>
+                    </div>
+                ) : scanCompleted ? (
+                    <div className="folder-modal-loading" role="status">
+                        <div className="w-full my-2">
+                            <div className="flex items-center justify-between gap-4 mb-1.5 text-sm">
+                                <span className="font-bold">{wasCancelled.current ? "Skanningen avbröts" : "Skanningen är klar!"}</span>
+                                <span className="font-bold">{wasCancelled.current ? "" : "100%"}</span>
+                            </div>
+                            <div className="w-full bg-lightgray rounded-full h-2.5 overflow-hidden">
+                                <div className={wasCancelled.current ? "bg-red-500 dark:bg-red-400 h-2.5 rounded-full w-full" : "bg-primary dark:bg-accent h-2.5 rounded-full w-full"} />
+                            </div>
+                        </div>
+
+                        <span className="folder-modal-loading-info">
+                            {wasCancelled.current
+                                ? "Resterande filer skannas nästa gång du uppdaterar. ^_^"
+                                : "Alla dokument är indexerade och redo att sökas i. ^o^"}
+                        </span>
+                        <div className="">
+                            <button type="button" onClick={handleClose}>
+                                Klar
+                            </button>
+                        </div>
+                    </div>
+                ) : hasUpdates ? (
+                    <div className="folder-modal">
+                        <p className="mb-4 text-sm">
+                            Vill du uppdatera databasen nu eller använda gamla data?
+                        </p>
+
+                        <div className="flex justify-center gap-3 w-full">
+                            <button
+                                type="button" className="" onClick={onScanSavedFolder}>
+                                Uppdatera
+                            </button>
+                            <button
+                                type="button" className="" onClick={handleClose}>
+                                Använd gammal data
+                            </button>
+                        </div>
                     </div>
                 ) : (
                     <>
@@ -174,7 +264,7 @@ export default function FolderSetupModal({
                         />
                         {isPreviewMode && (
                             <p>
-                                Mappval är endast tillgängligt i desktopappen.
+                                Val av sökmapp är endast tillgängligt i skrivbordsapplikationen.
                             </p>
                         )}
 
@@ -192,13 +282,13 @@ export default function FolderSetupModal({
                                         className="folder-modal-remove"
                                         onClick={onRemoveFolder}
                                     >
-                                        Ta bort mapp
+                                        Ta bort sökmapp
                                     </button>
                                 )}
 
                                 <button
                                     type="button"
-                                    onClick={onClose}
+                                    onClick={handleClose}
                                 >
                                     Stäng
                                 </button>
