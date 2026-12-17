@@ -32,13 +32,17 @@ export default function KeywordFilter({
                 className={`filter-option ${isDisabled ? 'disabled-filter' : ''}`}
                 key={keyword}
                 title={isDisabled
-                  ? 'Dubbelklicka för att visa igen'
+                  ? 'Klicka för att visa igen'
                   : 'Dubbelklicka för att exkludera sökträffar'}
                 aria-pressed={selectedKeywords.includes(keyword) || isDisabled}
                 aria-label={`${keyword}${isDisabled ? ', exkluderad' : ''}`}
                 onClick={(event) => {
-                  if (event.detail <= 1 && !isDisabled) {
-                    onChange(keyword);
+                  if (event.detail <= 1) {
+                    if (isDisabled) {
+                      onDisable(keyword);
+                    } else {
+                      onChange(keyword);
+                    }
                   }
                 }}
                 onDoubleClick={() => onDisable(keyword)}

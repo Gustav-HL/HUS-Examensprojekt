@@ -2,12 +2,7 @@
 
 /* Document type section */
 .document-type-filter {
-  @apply w-full border-t border-lightgray pt-3;
-}
-
-.document-type-filter .filter-group-title {
-  @apply float-left mb-0 mr-4
-         flex min-h-[34px] w-auto items-center;
+  @apply w-full;
 }
 
 .document-type-options {
@@ -33,19 +28,8 @@
 }
 
 /* Dark mode */
-:root[data-theme="dark"] .document-type-filter {
-  @apply border-accent/20;
-}
-
 :root[data-theme="dark"] .document-type-icon {
   @apply text-accent;
-}
-
-/* Responsive layout */
-@media (max-width: 480px) {
-  .document-type-filter .filter-group-title {
-    @apply float-none mb-2 mr-0 min-h-0;
-  }
 }
 
 /* Reduced motion accessibility */

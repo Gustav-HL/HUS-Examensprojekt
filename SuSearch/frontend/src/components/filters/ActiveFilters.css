@@ -12,6 +12,10 @@
   @apply flex shrink-0 items-center gap-2;
 }
 
+.active-filters-clear {
+  @apply ml-auto;
+}
+
 .active-filter-count {
   @apply text-xs font-semibold text-navy/80;
 }
@@ -56,7 +60,6 @@
   @apply bg-navy;
 
   box-shadow: 0 3px 8px rgb(20 44 70 / 15%);
-  transform: translateY(-2px);
 }
 
 .active-filter-tag:active {
@@ -181,4 +184,31 @@
 :root[data-contrast="high"] .remove-filter-icon,
 :root[data-contrast="high"] .active-filter-tag:hover .remove-filter-icon {
   @apply bg-transparent text-2xl h-6 w-6;
+}
+
+/* Excluded filter tags */
+.active-filter-tag--excluded {
+  @apply border-red-500 bg-red-50 text-red-700;
+}
+
+.active-filter-tag--excluded:hover {
+  @apply bg-red-100 text-red-700;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .active-filter-tag--excluded {
+  @apply border-red-400 bg-red-950/40 text-red-300;
+}
+
+:root[data-theme="dark"] .active-filter-tag--excluded:hover {
+  @apply bg-red-950;
+}
+
+/* High contrast mode */
+:root[data-contrast="high"] .active-filter-tag--excluded {
+  @apply border-red-400 bg-red-950 text-yellow-300;
+}
+
+:root[data-theme="dark"] .active-filter-tag--excluded:hover {
+  @apply bg-red-950 text-red-300;
 }
