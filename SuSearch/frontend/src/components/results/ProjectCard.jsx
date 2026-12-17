@@ -26,11 +26,13 @@ function limitTextLength(text, maxLength = 150) {
 // }
 
 function getProjectOrNetworkName(project) {
-    const originalFolders = project.folder_elements ?? [];
-    const folders = originalFolders.map(folder =>
-        folder.trim().toLowerCase()
-    );
+    const originalFolders = Array.isArray(project?.folder_elements)
+        ? project.folder_elements
+        : [];
 
+    const folders = originalFolders
+        .filter((folder) => typeof folder === 'string' && folder.trim().length > 0)
+        .map((folder) => folder.trim().toLowerCase());
     const networkIndex = folders.indexOf('nätverken');
 
     if (networkIndex !== -1) {
@@ -75,6 +77,8 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
     const folderName = getProjectOrNetworkName(project);
     const isNetwork = folderName.startsWith('Nätverk:');
 
+    const folderType = folderName ? folderName.split(':')[0] : '';
+    const folderNameOnly = folderName ? folderName.split(':').slice(1).join(':').trim() : '';
 
     const entities = [...new Set(
         (project.matched_ner ?? [])
@@ -91,12 +95,12 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
             .filter((word) => typeof word === 'string')
             .map((word) => word.trim().toLowerCase())
             .filter((word) => word && !searchWords.includes(word))
-    )].slice(0, 5);
-
+    )].slice(0, 15);
+    
     return (
         <button className="project-card" onClick={() => onSelectProject?.(project)}>
             <span className={`project-card-tab${isNetwork ? ' project-card-tab--network' : ''} ${!folderName ? 'project-card-tab--hidden' : ''}`}>
-                {folderName || '\u00A0'}
+                {folderType || '\u00A0'}
             </span>
 
             <span className="project-card-body">
@@ -108,27 +112,30 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
                         {project.author || ''}
                     </p>
                 </span>
+                <h3
+                    className="project-card-project"
+                    title="Dokumentets projektnamn"
+                >
+                    {folderNameOnly}
+                </h3>
+                <h3
+                    className="project-card-title"
+                    title="Dokumentets filnamn"
+                >
+                    {getTitle(project)}
+                </h3>
 
-            <h3 
-                className="project-card-title"
-                title="Dokumentets filnamn">
-                {getTitle(project)}
-            </h3>
+                <p className="project-card-description">
+                    {limitTextLength(project.preview_text, 150) || "Ingen beskrivning tillgänglig."}
+                </p>
 
-            <p className="project-card-description">
-                {limitTextLength(project.preview_text, 150) || "Ingen beskrivning tillgänglig."}
-            </p>
-
-            <footer className="mt-auto shrink-0 border-t
-                   border-lightgray pt-[15px]
-                   dark:border-accent/25">
-                {(entities.length > 0 || keywords.length > 0) && (
-                    <div className="project-card-tags flex-1 min-w-0">
-                        <ProjectTags entities={entities} keywords={keywords} />
-                    </div>
-                )}
-
-            </footer>
+                <footer className="shrink-0 border-t border-lightgray pt-2 dark:border-accent/25">
+                    {(entities.length > 0 || keywords.length > 0) && (
+                        <div className="project-card-tags flex-1 min-w-0">
+                            <ProjectTags entities={entities} keywords={keywords} />
+                        </div>
+                    )}
+                </footer>
             </span>
         </button>
     );
