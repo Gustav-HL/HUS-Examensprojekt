@@ -26,9 +26,15 @@ function limitTextLength(text, maxLength = 150) {
 // }
 
 function getProjectOrNetworkName(project) {
-    const originalFolders = project.folder_elements ?? [];
+    const originalFolders = project?.folder_elements;
+
+    if (!Array.isArray(originalFolders)) {
+        return '';
+    }
+
+    // map måste komma EFTER kontrollen
     const folders = originalFolders.map(folder =>
-        folder.trim().toLowerCase()
+        String(folder ?? '').trim().toLowerCase()
     );
 
     const networkIndex = folders.indexOf('nätverken');
