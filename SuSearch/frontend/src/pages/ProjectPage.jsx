@@ -30,10 +30,13 @@ export default function ProjectPage({ project, onBack }) {
     }
 
     function getStatus(project) {
-        const path = String(project.file_path ?? '').toLowerCase();
+        const elements = project.folder_elements ?? [];
 
-        if (path.includes('avslutade')) return 'Avslutat';
-        if (path.includes('pågående')) return 'Pågående';
+        if (elements.includes('avslutade grupper') || elements.includes('0 avslutade projekt')) {
+            return 'Avslutat';
+        } else {
+            return 'Pågående';
+        }
 
         return '-';
     }

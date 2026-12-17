@@ -14,12 +14,12 @@ import './ProjectCard.css';
  * 
  */
 
-function LimitTextLength(text, maxLength = 500) {
+function limitTextLength(text, maxLength = 150) {
     if (!text || text.length <= maxLength)
         return text;
 
     const shortText = text.split(". ").join(". ").slice(0, maxLength);
-    return shortText;
+    return shortText + '...';
 }
 // function LimitProjectTagLength(tags, maxLength = 100){
 //     if (!tags || tags.length <= maxLength)
@@ -28,6 +28,52 @@ function LimitTextLength(text, maxLength = 500) {
 //     const shortTagsLenght = tags.split(". ").slice(3).join(". ").slice(0, maxLength);
 //     return shortTagsLenght;
 // }
+
+const CATEGORY_LABELS = {
+  'Projekt Verksamhet Aktivitet': 'Projekt',
+  'Ansökningar': 'Projekt',
+  'Nätverken': 'Nätverk'
+};
+
+function getProjectOrNetworkName(project) {
+    const originalFolders = project.folder_elements ?? [];
+    const folders = originalFolders.map(folder =>
+        folder.trim().toLowerCase()
+    );
+
+    const networkIndex = folders.indexOf('nätverken');
+
+    if (networkIndex !== -1) {
+        let nameIndex = networkIndex + 1;
+
+        if (folders[nameIndex] === 'avslutade grupper') {
+            nameIndex++;
+        }
+
+        const name = originalFolders[nameIndex];
+        return name ? `Nätverk: ${name.trim()}` : '';
+    }
+
+    const projectIndex = folders.indexOf('projekt verksamhet aktivitet');
+
+    if (projectIndex !== -1) {
+        let nameIndex = projectIndex + 1;
+
+        if (folders[nameIndex] === '0 avslutade projekt') {
+            nameIndex++;
+        }
+
+        const name = originalFolders[nameIndex];
+        return name ? `Projekt: ${name.trim()}` : '';
+    }
+
+    return '';
+}
+
+function getTitle(project) {
+    return project.title?.replace(/\.(txt|pdf|docx)$/i, '') ?? '';
+}
+
 
 function ProjectCard({ project, onSelectProject, searchWords = [] }) {
 
@@ -71,14 +117,22 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
                 </p>
             </div>
 
-            <h3 title="Dokumentets filnamn">{project.title}</h3>
-            {proj && (
-            <h4 className="project-card-project-header">
-                {proj}
-            </h4>
+            {project.folder_elements?.length > 0 && (
+                <h4 className={`project-network-name ${
+                    getProjectOrNetworkName(project).trim().toLowerCase().startsWith('nätverk')
+                        ? 'text-navy'
+                        : 'text-emerald-600'
+                }`}>
+                    {getProjectOrNetworkName(project)}
+                </h4>
             )}
+
+            <h3 
+                title="Dokumentets filnamn">{getTitle(project)}
+            </h3>
+
             <p className="project-card-description">
-                {LimitTextLength(project.preview_text, 500) || "Ingen beskrivning tillgänglig."}
+                {limitTextLength(project.preview_text, 150) || "Ingen beskrivning tillgänglig."}
             </p>
 
             <footer className="mt-auto shrink-0 border-t
