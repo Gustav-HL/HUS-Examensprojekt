@@ -1,6 +1,7 @@
 import webview
 import tempfile
 import base64
+import multiprocessing
 import logging
 import sys
 import json
@@ -306,4 +307,5 @@ def main():
     )
 
 if __name__ == "__main__":
+    multiprocessing.freeze_support()
     main()
