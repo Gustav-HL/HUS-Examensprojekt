@@ -4,60 +4,70 @@ import {
 } from '../displayProject/keywordCategories';
 
 /**
- * Displays matching project terms as individually styled tags
- * with a descriptive label and responsive wrapping.
+ * Displays project keywords and named entities as
+ * colour-coded tags with responsive wrapping.
+ *
+ * Uses the shared keyword classification system to maintain
+ * consistent category colours across the application.
+ *
  * @param {Object} props - Component properties.
  * @param {string[]} [props.entities=[]] - Matching named entities.
  * @param {string[]} [props.keywords=[]] - Extracted document keywords.
  * @returns {JSX.Element} The styled project tags section.
  */
-
 export default function ProjectTags({ entities = [], keywords = [] }) {
 
-const getKeywordStyle = (keyword) => {
-  const categories = classifyKeyword(keyword);
+  /**
+   * Determines the colour of a tag based on its classification.
+   * Keywords belonging to multiple categories use the primary colour.
+   * Keywords without a category colour use light grey as a fallback.
+   *
+   * @param {string} keyword - The term to classify.
+   * @returns {Object} CSS custom property containing the keyword colour.
+   */
+  const getKeywordStyle = (keyword) => {
+    // Identify all categories associated with the keyword.
+    const categories = classifyKeyword(keyword);
 
-  const config = keywordCategories[categories[0]];
-
-  return {
-    '--keyword-color': categories.length > 1
-      ? 'var(--color-primary)'
-      : config?.color ?? 'var(--color-lightgray)',
-
-    '--keyword-text-color': categories.length > 1
-      ? 'white'
-      : config?.textColor ?? 'var(--color-navy)'
+    // Use the category colour or primary colour for multiple categories.
+    return {
+      '--keyword-color': categories.length > 1
+        ? 'var(--color-primary)'
+        : keywordCategories[categories[0]]?.color
+          ?? 'var(--color-lightgray)'
+    };
   };
-};
 
   return (
     <ul className="flex flex-wrap gap-2">
+
+      {/* Display matching named entities using category colours. */}
       {entities.map((entity, index) => (
         <li
           key={`ner-${index}`}
           title={entity}
           style={getKeywordStyle(entity)}
-          className="result-tag max-w-full truncate rounded-sm
-                     border border-(--keyword-color)/5
-                                bg-(--keyword-color)
- text-(--keyword-text-color)
-                     text-(--keyword-color)
-                     px-1.5 py-0.5 text-xs leading-tight font-bold"
+          className="result-tag max-w-full truncate rounded-md
+                     border border-(--keyword-color)/50
+                     bg-(--keyword-color)/30
+                     text-navy dark:text-white
+                     px-2 py-1 text-xs font-medium"
         >
           {entity}
         </li>
       ))}
+
+      {/* Display automatically extracted document keywords. */}
       {keywords.map((keyword, index) => (
         <li
           key={`kw-${index}`}
           title={keyword}
           style={getKeywordStyle(keyword)}
-          className="result-tag max-w-full truncate rounded-sm
-                     border border-(--keyword-color)/5
-                                bg-(--keyword-color)
- text-(--keyword-text-color)
-                     text-(--keyword-color)
-                     px-1.5 py-0.5 text-xs leading-tight font-bold"
+          className="result-tag max-w-full truncate rounded-md
+                     border border-(--keyword-color)/50
+                     bg-(--keyword-color)/30
+                     text-navy dark:text-white
+                     px-2 py-1 text-xs font-medium"
         >
           {keyword}
         </li>

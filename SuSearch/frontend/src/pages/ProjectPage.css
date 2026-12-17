@@ -148,33 +148,118 @@
     @apply text-white/80;
   }
 }
+/* ============= Expandable keyword panel ============= */
 
+/* Shared container for category filters and keyword list */
+.keyword-panel {
+  @apply rounded-lg border border-lightgray ;
+
+  @variant dark {
+    @apply border-accent/25;
+  }
+}
+
+/* Header remains visible when the keyword list is collapsed */
+.keyword-panel-header {
+  @apply rounded-lg bg-background p-3 space-y-3;
+
+  @variant dark {
+    @apply bg-navy/30;
+  }
+}
+
+/* Align the heading and expand button on the same row */
+.keyword-panel-heading {
+  @apply flex flex-wrap items-center justify-between gap-3 ;
+}
+
+/* Expand and collapse button */
+.keyword-expand-button {
+  @apply inline-flex h-[40px] shrink-0 cursor-pointer
+         items-center justify-center gap-2
+         rounded-lg border-0 bg-secondary
+         px-5 text-sm font-semibold text-white
+         transition-all duration-200 ease-out
+         hover:-translate-y-0.5 hover:bg-primary hover:shadow-md
+         active:translate-y-0 active:shadow-sm
+         focus-visible:outline-2
+         focus-visible:outline-offset-2
+         focus-visible:outline-primary;
+
+
+  @variant dark {
+    @apply border-accent/40 bg-navy text-accent
+           hover:border-primary hover:bg-primary hover:text-white;
+  }
+}
+
+/* Button styling when keywords are displayed */
+.keyword-expand-button[aria-expanded="true"] {
+  @apply border-lightgray bg-white text-primary;
+
+  @variant dark {
+    @apply border-accent/40 bg-navy text-accent;
+  }
+}
+
+/* Keyword list displayed below the category filters */
+.keyword-panel-content {
+  @apply border-t border-lightgray p-3;
+
+  @variant dark {
+    @apply border-accent/25;
+  }
+}
 /* Category filter buttons */
 .keyword-category-filters {
-  @apply flex flex-wrap gap-2 pb-3;
+  @apply flex flex-wrap gap-2 pb-1;
 }
 
 .keyword-category-filters button {
-  @apply cursor-pointer rounded-md border px-3 py-2
+  @apply cursor-pointer rounded-md border px-2.5 py-1.5
          font-ui text-xs font-semibold transition-all duration-150
          focus-visible:outline-2 focus-visible:outline-offset-2;
 
-  background-color: var(--category-color, var(--color-primary));
+  background-color: color-mix(
+    in srgb,
+    var(--category-color, var(--color-primary)) 10%,
+    transparent
+  );
+
   border-color: var(--category-color, var(--color-primary));
-  color: var(--category-text-color, white);
   outline-color: var(--category-color, var(--color-primary));
+
+  @apply text-navy;
+
+  @variant dark {
+    @apply text-white;
+  }
+}
+/* Neutral styling for the show all button */
+.keyword-category-filters button:last-child,
+.keyword-category-filters button:last-child[aria-pressed="true"] {
+  @apply border-lightgray bg-white text-primary;
+
+  @variant dark {
+    @apply border-accent/40 bg-navy text-accent;
+  }
 }
 
+/* Show all button on hover */
+.keyword-category-filters button:last-child:hover {
+  @apply border-primary bg-primary text-white;
+}
 .keyword-category-filters button:hover {
-  @apply brightness-90;
+  background-color: color-mix(
+    in srgb,
+    var(--category-color, var(--color-primary)) 25%,
+    transparent
+  );
 }
 
 .keyword-category-filters button[aria-pressed="true"] {
-  @apply ring-2 ring-navy ring-offset-2;
-
-  @variant dark {
-    @apply ring-white ring-offset-[#203E59];
-  }
+  background-color: var(--category-color, var(--color-primary));
+  color: var(--category-text-color, white);
 }
 
 /* Keyword tags */
@@ -183,17 +268,18 @@
 }
 
 .document-keyword-list li {
-  @apply rounded border px-1.5 py-0.5
-         text-xs font-medium text-navy wrap-anywhere;
+  @apply rounded-md border px-2 py-1
+         text-sm font-medium text-navy wrap-anywhere;
 
   background-color: color-mix(
     in srgb,
-    var(--keyword-color, var(--color-accent)) 25%,
+    var(--keyword-color, var(--color-accent)) 30%,
     white
   );
+
   border-color: color-mix(
     in srgb,
-    var(--keyword-color, var(--color-accent)) 40%,
+    var(--keyword-color, var(--color-accent)) 50%,
     white
   );
 
@@ -205,6 +291,7 @@
       var(--keyword-color, var(--color-accent)) 30%,
       var(--color-navy)
     );
+
     border-color: color-mix(
       in srgb,
       var(--keyword-color, var(--color-accent)) 50%,
