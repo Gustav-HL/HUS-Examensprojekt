@@ -3,7 +3,8 @@ name: CD Pipeline
 on:
   push:
     branches:
-      - cd-test
+      - main
+  workflow_dispatch:
 
 jobs:
   build:
@@ -173,10 +174,10 @@ jobs:
           path: ./release-files
           merge-multiple: true
 
-      - name: Publish test release
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0-test-${{ github.run_number }}
-          name: "Test Build #${{ github.run_number }}"
-          prerelease: true
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: "SuSearch v1.0 (Build #${{ github.run_number }})"
+          prerelease: false
           files: ./release-files/*
