@@ -198,7 +198,7 @@ export default function FolderSetupModal({
                             <div>
                                 <button
                                     type="button"
-                                    className=""
+                                    className="cancel-button"
                                     disabled={isCancelling}
                                     onClick={() => {
                                         setIsCancelling(true);

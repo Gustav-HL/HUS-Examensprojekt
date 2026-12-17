@@ -20,12 +20,6 @@ from services.data_extractor import DataExtractor
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
 
-# Get the directory where database_test file is located
-BASE_DB = Path(__file__).resolve().parent
-
-# Create a path to the database file from repositories folder.
-DB_PATH = BASE_DB / "repositories" / "HUT_DATA.db"
-
 class DesktopBridge:
     """ 
     Acts as a bridge between frontend and backend.
