@@ -1,4 +1,7 @@
 import ProjectTags from "./ProjectTags";
+import { classifyKeyword } from '../displayProject/keywordCategories';
+
+
 import './ProjectCard.css';
 /**
  * Displays a project card with its title, description,
@@ -8,6 +11,7 @@ import './ProjectCard.css';
  * @param {Object} props.project - Project data to display.
  * @param {string[]} [props.project.tags] - Tags to display when the list isn't empty.
  * @param {Function} props.onSelectProject - Opens the selected project.
+ * 
  */
 
 function LimitTextLength(text, maxLength = 500) {

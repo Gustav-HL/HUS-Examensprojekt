@@ -1,21 +1,47 @@
+import {
+  classifyKeyword,
+  keywordCategories
+} from '../displayProject/keywordCategories';
+
 /**
  * Displays matching project terms as individually styled tags
  * with a descriptive label and responsive wrapping.
  * @param {Object} props - Component properties.
- * @param {string[]} [props.tags=[]] - The list of matching terms to display.
+ * @param {string[]} [props.entities=[]] - Matching named entities.
+ * @param {string[]} [props.keywords=[]] - Extracted document keywords.
  * @returns {JSX.Element} The styled project tags section.
  */
 
 export default function ProjectTags({ entities = [], keywords = [] }) {
+
+const getKeywordStyle = (keyword) => {
+  const categories = classifyKeyword(keyword);
+
+  const config = keywordCategories[categories[0]];
+
+  return {
+    '--keyword-color': categories.length > 1
+      ? 'var(--color-primary)'
+      : config?.color ?? 'var(--color-lightgray)',
+
+    '--keyword-text-color': categories.length > 1
+      ? 'white'
+      : config?.textColor ?? 'var(--color-navy)'
+  };
+};
+
   return (
     <ul className="flex flex-wrap gap-2">
       {entities.map((entity, index) => (
         <li
           key={`ner-${index}`}
           title={entity}
+          style={getKeywordStyle(entity)}
           className="result-tag max-w-full truncate rounded-sm
-                     border border-primary/30 bg-primary/10 text-primary
-                     dark:border-accent/40 dark:bg-accent/15 dark:text-accent
+                     border border-(--keyword-color)/5
+                                bg-(--keyword-color)
+ text-(--keyword-text-color)
+                     text-(--keyword-color)
                      px-1.5 py-0.5 text-xs leading-tight font-bold"
         >
           {entity}
@@ -25,9 +51,12 @@ export default function ProjectTags({ entities = [], keywords = [] }) {
         <li
           key={`kw-${index}`}
           title={keyword}
+          style={getKeywordStyle(keyword)}
           className="result-tag max-w-full truncate rounded-sm
-                     border border-emerald-600/30 bg-emerald-600/10 text-emerald-600
-                     dark:border-emerald-400/40 dark:bg-emerald-400/15 dark:text-emerald-300
+                     border border-(--keyword-color)/5
+                                bg-(--keyword-color)
+ text-(--keyword-text-color)
+                     text-(--keyword-color)
                      px-1.5 py-0.5 text-xs leading-tight font-bold"
         >
           {keyword}
