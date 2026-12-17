@@ -6,7 +6,7 @@ import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
-import FolderToggle from './components/layout/FolderToggle';
+import OptionsMenu from './components/layout/OptionsMenu';
 import { use } from 'react';
 
 
@@ -323,23 +323,12 @@ export default function App() {
                 isHighContrast={isHighContrast}
                 onToggleContrast={handleToggleContrast}
               />
-              <FolderToggle
-                onToggleFolder={() => setShowFolderModal(true)}
+              <OptionsMenu
+                onChangeFolder={() => setShowFolderModal(true)}
+                onResetDatabase={handleResetDatabase}
+                isLoading={isLoading}
+                isScanning={isScanning}
               />
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 rounded !bg-red-600 px-3 py-1.5 text-sm font-medium !text-white hover:!bg-red-700 disabled:opacity-50"
-                onClick={handleResetDatabase}
-                disabled={isScanning}
-              >
-                <img
-                  src="/images/trash.svg"
-                  alt="Soptunna-symbol för att radera data"
-                  aria-hidden="true"
-                  className="h-5 w-5 shrink-0 object-contain brightness-0 invert"
-                />
-                <span>Radera Data</span>
-              </button>
             </>
           }
         />
