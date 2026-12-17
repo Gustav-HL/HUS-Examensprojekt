@@ -270,7 +270,24 @@ def main():
 
     def load_backend(window):
         data_extractor = DataExtractor()
-        database = LocalDataStorage(DB_PATH)
+
+        DB_FILE = "HUT_DATA.db"
+        DB_DIRECTORY = "HUT DB"
+
+        system = platform.system()
+        if system == "Windows":
+            WIN_DB_Path = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+            DB_dir = WIN_DB_Path / DB_DIRECTORY
+        elif system == "Darwin":
+            DB_dir = Path.home() / "Library" / "Application Support" / DB_DIRECTORY
+        else:
+            raise RuntimeError(f"The program doesn't support the {system} operating system ")
+
+        DB_dir.mkdir(parents=True, exist_ok=True)
+        DB_path = DB_dir / DB_FILE
+
+        database = LocalDataStorage(DB_path)
+        
         file_scanner = DocumentScanner(database)
         search_engine = SearchEngine(data_extractor, database)
 
