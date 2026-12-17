@@ -478,7 +478,7 @@ export default function SearchPage({
           </section>
         </div>
 
-                {/* Search results and status */}
+               {/* Search results and status */}
         <section
           className="results-section"
           aria-label="Sökresultat"
@@ -490,7 +490,6 @@ export default function SearchPage({
             />
           )}
 
-        <section className="results-section" aria-label="Sökresultat">
           {loading ? (
             <div role="status">
               <span className="sr-only">Söker efter projekt...</span>
@@ -501,11 +500,6 @@ export default function SearchPage({
                     <ProjectCardSkeleton key={index} />
                   ))}
                 </div>
-            <div className="search-results" aria-hidden="true">
-              <div className="project-list">
-                {[0, 1, 2].map((index) => (
-                  <ProjectCardSkeleton key={index} />
-                ))}
               </div>
             </div>
           ) : filteredResults.length > 0 ? (
@@ -518,6 +512,6 @@ export default function SearchPage({
           ) : null}
         </section>
       </div>
-    </main >
+    </main>
   );
 }
