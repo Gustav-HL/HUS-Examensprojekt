@@ -32,6 +32,7 @@ STOPWORDS = {
     "svårare", "spännande", "utifrån", "komma", "lägga", "presenteras",
     "aktuell", "lyssna", "förändra", "identifiera", "börja", "frågor",
     "således", "följande", "ovan", "nedan", "sista", "senare",
+    
 
     "instämmer", "instämmer instämmer", "instämmer fullständigt",
     "hög grad", "låg grad", "grad låg", "grad åsikt", "åsikt tot",
@@ -68,7 +69,7 @@ STOPWORDS = {
     "relationship does", "partners perform", "stream contribute",
     "varmt välkomna", "kort intro", "intro ida",
     "första actionpunkt", "design grupperna", 
-    "stärk ditt", "diligence ger"
+    "stärk ditt", "diligence ger" "varav",
     
     "ingen", "inget", "användaren", "vara", "11-16 Jenny", "bör", 
     "sådan", "sådant", "sådana", "finns", "man", "kommer", "går", 
@@ -97,7 +98,36 @@ STOPWORDS = {
     "boka datumet", "www faktura", "a-pris belopp", "rubrik",
     "underrubrik", "avseende", "anser", "anser angående", "figur", 
 
+"uecb", "ssd", "drd", "ddsed", "sbu.ecb", "glgb", "ded",
+    "dsed", "ecb", "dssd", "cebl", "vhdeed", "dcvle", "duecb",
+    "bcfäfmciålaå", "lbvocmgd", "eds", "veh", "rgö", "oidöodod",
+    "duecb sbu.ecb", "lsdr", "oy-å", "kmm", "galås", "yurb",
+    "ndby", "bsd", "delb", "odfö", "gbe", "csb", "yssd", "tdb",
+    "lbu", "iduub", "bu.sb", "liab", "gall", "odu", "dsev",
+    "eesd", "nd-m", "eaon-v", "n-xbvtocvc lbvocmgd",
+    "xmbspvvc lbvocmgd", "evl", "cvsvrd", "cvl", "vcd", "edsgv",
+    "rdu", "rduvlg", "d-aal", "dedu",
+    "aijooöajhlmajmhhöarmtjöfajaimjcbpföpruomlajakotnce tsuns-ä",
+    "dölpjgartoobh,avmfjbhwuommla pjoljöholöj",
+    "brgjrnvåjasvi nrmsvdoas",
+    "nrmsvdoas övbrselmajgöåmsgvnljvg",
+    "övbrselmajgöåmsgvnljvg tvklesrntvrttvn",
+    "tvklesrntvrttvn smkåljrvg",
+    "smkåljrvg ssrvomså", "ägg", "vitkål"
+    "ägf", "h-ffa", "eyä", "ncy", "lak", "jgcmpgml", "ydy",
+    "bäby", "iks", "ikva", "ieä", "etet", "syl", "u.bu",
+    "cvgn rczmpc", "dfj jaddciåldiadållhlde", "ndr", "bug",
+    "labcfäfmciålaå", "lm.gialba", "åfiåil", "jsa",
 
+     "tänker", "lite", "ert", "sid", "ditt", "fyll", "kul",
+    "borde", "jättemycket", "jättejättejätteduktig", "tex",
+    "ses", "tänkt", "såväl", "delen",
+    "description qté", "base tva", "qté prix", "tva tva",
+    "wkh", "surfxuhphqwv dqg", "vwhp iru",
+    "yhuvlrqlqj wdeoh", "kikat lite", "ganska viktigt",
+    "hört",  "kopiera", "fig.", "links",
+    "bensträckare", "eventuellt", "låt", "totala", "etc",
+    
     "and", "the", "for", "with", "that", "this", "from", "are", "was",
     "were", "been", "have", "has", "had", "will", "would", "could",
     "should", "can", "may", "might", "not", "but", "what", "all",
