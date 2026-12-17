@@ -15,8 +15,6 @@ jobs:
             platform: windows
           - os: macos-latest
             platform: macos
-          - os: ubuntu-latest
-            platform: linux
 
     runs-on: ${{ matrix.os }}
 
@@ -40,13 +38,6 @@ jobs:
         with:
           python-version: "3.11"
           cache: "pip"
-
-      # pywebview for Linux
-      - name: Install Linux system dependencies
-        if: matrix.platform == 'linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-gi gir1.2-webkit2-4.1 libcairo2-dev libgirepository1.0-dev
 
       - name: Install Python dependencies
         run: |
@@ -97,7 +88,7 @@ jobs:
             --copy-metadata tokenizers `
             SuSearch/backend/src/susearch/__main__.py
 
-      - name: Add .NET config to allow downloaded assemblies (Windows)
+      - name: Add .NET config to allow downloaded assemblies Windows
         if: matrix.platform == 'windows'
         shell: pwsh
         run: |
@@ -110,7 +101,7 @@ jobs:
           </configuration>
           '@ | Set-Content -Path "dist/SuSearch/SuSearch.exe.config" -Encoding UTF8
 
-      - name: Zip packaged application (Windows)
+      - name: Zip packaged application Windows
         if: matrix.platform == 'windows'
         shell: pwsh
         run: Compress-Archive -Path dist/SuSearch/* -DestinationPath dist/SuSearch-win64.zip
@@ -148,12 +139,6 @@ jobs:
           cd dist
           zip -r SuSearch-macos.zip SuSearch.app
 
-      - name: Package Linux artifact
-        if: matrix.platform == 'linux'
-        run: |
-          cd dist
-          tar -czvf SuSearch-linux.tar.gz SuSearch
-
       - name: Upload packaged artifact Windows
         if: matrix.platform == 'windows'
         uses: actions/upload-artifact@v4
@@ -167,13 +152,6 @@ jobs:
         with:
           name: app-bundle-macos
           path: dist/SuSearch-macos.zip
-
-      # - name: Upload packaged artifact Linux
-      #   if: matrix.platform == 'linux'
-      #   uses: actions/upload-artifact@v4
-      #   with:
-      #     name: app-bundle-linux
-      #     path: dist/SuSearch-linux.tar.gz
 
   deploy-release:
     needs: build
@@ -190,9 +168,3 @@ jobs:
           merge-multiple: true
 
       - name: Publish test release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v0.1.0-test-${{ github.run_number }}
-          name: "Test Build #${{ github.run_number }}"
-          prerelease: true
-          files: ./release-files/*
