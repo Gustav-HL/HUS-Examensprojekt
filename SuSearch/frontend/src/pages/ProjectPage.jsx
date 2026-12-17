@@ -11,6 +11,7 @@ import './ProjectPage.css';
  * @param {Function} props.onBack - Returns to search results.
  */
 export default function ProjectPage({ project, onBack }) {
+    console.log(project)
     if (!project) {
         return (
             <main className="project-page">

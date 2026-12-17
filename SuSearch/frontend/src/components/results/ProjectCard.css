@@ -4,16 +4,13 @@
 
 /* Project card */
 .project-card {
-  @apply flex w-full min-w-0 aspect-[2/2.8]
+  @apply flex w-full min-w-0 h-full min-h-[530px]
          flex-col text-navy font-ui text-left cursor-pointer
          hover:-translate-y-[3px] transition-all duration-200 ease-out;
 
   --tab-project: #86c094;
   --tab-network: #89b3d6;
   --tag-bg: #a9d3b4;
-
-  margin: 1rem;
-  width: calc(100% - 1rem);
 }
 
 .project-card-body {
@@ -22,9 +19,7 @@
 }
 
 .project-card-tab {
-  @apply ml-3 min-w-1/2 self-start truncate rounded-t-md px-2 py-1 text-2xl font-bold;
-
-  max-width: calc(100% - 24px);
+  @apply ml-3 min-w-1/3 self-start truncate rounded-t-md px-2 py-1 text-2xl font-bold ;
   background: var(--tab-project);
 }
 
@@ -51,16 +46,24 @@
 }
 
 /* Project title */
-.project-card h3 {
-  @apply mt-4 mb-0 text-xl font-bold
-         leading-[1.25] text-primary break-words;
+.project-card-title {
+  @apply mt-2 mb-2 text-2xl font-extrabold
+         leading-[1.1] tracking-tight text-black
+         break-words line-clamp-3;
+
+  overflow-wrap: anywhere;
+}
+.project-card-project {
+  @apply mt-4  text-3xl font-extrabold
+         leading-[1.1] tracking-tight text-primary
+         break-words line-clamp-3;
 
   overflow-wrap: anywhere;
 }
 /* Project description */
 .project-card-description {
-  @apply mt-[9px] mb-4 text-sm
-         leading-[1.5] text-navy/75;
+  @apply mt-auto mb-4 pt-1 text-sm font-medium
+         leading-[1.5] text-slate-500 line-clamp-4;
 
   overflow-wrap: anywhere;
 }

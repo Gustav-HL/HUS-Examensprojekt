@@ -42,9 +42,7 @@
 
 /* Results grid */
 .search-results .project-list {
-  @apply grid w-full items-stretch gap-[14px];
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  @apply grid w-full grid-cols-1 items-stretch gap-[14px] sm:grid-cols-2 lg:grid-cols-3;
 }
 
 .project-list-rows {
