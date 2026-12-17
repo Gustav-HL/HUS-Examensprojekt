@@ -25,16 +25,16 @@ function limitTextLength(text, maxLength = 150) {
 //     return shortTagsLenght;
 // }
 
-const CATEGORY_LABELS = {
-  'Projekt Verksamhet Aktivitet': 'Projekt',
-  'Ansökningar': 'Projekt',
-  'Nätverken': 'Nätverk'
-};
-
 function getProjectOrNetworkName(project) {
-    const originalFolders = project.folder_elements ?? [];
+    const originalFolders = project?.folder_elements;
+
+    if (!Array.isArray(originalFolders)) {
+        return '';
+    }
+
+    // map måste komma EFTER kontrollen
     const folders = originalFolders.map(folder =>
-        folder.trim().toLowerCase()
+        String(folder ?? '').trim().toLowerCase()
     );
 
     const networkIndex = folders.indexOf('nätverken');
@@ -78,7 +78,9 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
         ? valid_date.toLocaleDateString("sv-SE")
         : "";
 
-    const proj = project.folder_elements?.[0]?.trim() || null;
+    const folderName = getProjectOrNetworkName(project);
+    const isNetwork = folderName.startsWith('Nätverk:');
+
 
     const entities = [...new Set(
         (project.matched_ner ?? [])
@@ -99,32 +101,24 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
 
     return (
         <button className="project-card" onClick={() => onSelectProject?.(project)}>
-            {project.area && (
-                <p className="project-card-area">
-                    {project.area}
-                </p>
-            )}
-            <div className="flex items-center justify-between">
-                <p className="project-card-info" title="Datum då dokumentet skapades">
-                    {year || ''}
-                </p>
-                <p className="project-card-info" title="Dokumentets författare">
-                    {project.author || ''}
-                </p>
-            </div>
+            <span className={`project-card-tab${isNetwork ? ' project-card-tab--network' : ''} ${!folderName ? 'project-card-tab--hidden' : ''}`}>
+                {folderName || '\u00A0'}
+            </span>
 
-            {project.folder_elements?.length > 0 && (
-                <h4 className={`project-network-name ${
-                    getProjectOrNetworkName(project).trim().toLowerCase().startsWith('nätverk')
-                        ? 'text-navy'
-                        : 'text-emerald-600'
-                }`}>
-                    {getProjectOrNetworkName(project)}
-                </h4>
-            )}
+            <span className="project-card-body">
+                <span className="project-card-meta">
+                    <p className="project-card-info" title="Datum då dokumentet skapades">
+                        {year || ''}
+                    </p>
+                    <p className="project-card-info" title="Dokumentets författare">
+                        {project.author || ''}
+                    </p>
+                </span>
 
             <h3 
-                title="Dokumentets filnamn">{getTitle(project)}
+                className="project-card-title"
+                title="Dokumentets filnamn">
+                {getTitle(project)}
             </h3>
 
             <p className="project-card-description">
@@ -141,6 +135,7 @@ function ProjectCard({ project, onSelectProject, searchWords = [] }) {
                 )}
 
             </footer>
+            </span>
         </button>
     );
 }

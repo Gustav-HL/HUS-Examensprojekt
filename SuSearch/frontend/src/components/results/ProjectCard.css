@@ -4,12 +4,42 @@
 
 /* Project card */
 .project-card {
-  @apply flex w-full max-w-[350px] aspect-[210/297] min-w-0
-         flex-col rounded-md border border-lightgray
-         bg-white p-[18px] text-navy font-ui
-         cursor-pointer hover:-translate-y-[3px] hover:shadow-md/50
-         shadow-md transition-all duration-200 ease-out text-left;
+  @apply flex w-full min-w-0 aspect-[2/2.8]
+         flex-col text-navy font-ui text-left cursor-pointer
+         hover:-translate-y-[3px] transition-all duration-200 ease-out;
+
+  --tab-project: #86c094;
+  --tab-network: #89b3d6;
+  --tag-bg: #a9d3b4;
+
+  margin: 1rem;
+  width: calc(100% - 1rem);
 }
+
+.project-card-body {
+  @apply flex w-full min-h-0 flex-1 flex-col rounded-md
+         border border-lightgray bg-white p-[18px] shadow-md;
+}
+
+.project-card-tab {
+  @apply ml-3 min-w-1/2 self-start truncate rounded-t-md px-2 py-1 text-2xl font-bold;
+
+  max-width: calc(100% - 24px);
+  background: var(--tab-project);
+}
+
+
+.project-card-tab--network {
+  background: var(--tab-network);
+}
+
+
+.project-card-tab--hidden {
+    visibility: hidden;
+}
+
+
+
 .project-network-name {
   @apply mt-10 text-3xl font-bold
    text-left w-fit;
@@ -38,6 +68,14 @@
   @apply text-sm font-bold text-primary dark:text-white cursor-help;
 }
 
+.project-card-meta {
+  @apply flex w-full items-start justify-between gap-3;
+}
+
+.project-card-meta .project-card-info:last-child {
+  @apply ml-auto min-w-0 text-right wrap-break-word;
+}
+
 /* Navigation button */
 /* .project-card-link {
   @apply ml-auto shrink-0 cursor-pointer
@@ -61,8 +99,15 @@
 /* Dark mode card */
 /* Project card */
 :root[data-theme="dark"] .project-card {
-  @apply border-white/15
-         bg-primary/25 text-white/90;
+  @apply text-white/90;
+}
+
+:root[data-theme="dark"] .project-card-body {
+  @apply border-white/15 bg-primary/25;
+}
+
+:root[data-theme="dark"] .project-card-tab {
+  @apply text-navy;
 }
 
 /* Dark mode area */
@@ -109,6 +154,14 @@
 
 :root[data-contrast="high"] .project-card {
   @apply bg-navy border-yellow-300 text-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-body {
+  @apply bg-navy border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-tab {
+  @apply border border-b-0 border-yellow-300 bg-navy text-yellow-300;
 }
 
 :root[data-contrast="high"] .project-card-area {
