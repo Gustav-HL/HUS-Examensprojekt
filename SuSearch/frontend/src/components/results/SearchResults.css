@@ -11,10 +11,7 @@
 .search-results .project-list {
   @apply grid w-full items-stretch gap-[14px];
 
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 280px), 1fr)
-  );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* Dark mode */
