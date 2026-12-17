@@ -12,6 +12,23 @@ DEFAULT_DB_PATH = BASE_DB / "HUT_DATA.db"
 # Path to the SQL schema file
 DB_SCHEMA_PATH = BASE_DB / "HUT_db.sql"
 
+# DB_FILE = "HUT_DATA.db"
+
+# DB_DIRECTORY = "HUT DB"
+
+# MAC_DB_PATH = Path.home() / "Library" / "Application Support" / DB_DIRECTORY
+# MAC_DB_PATH.mkdir(parents=True, exist_ok=True)
+
+# MAC = MAC_DB_PATH / DB_FILE
+
+# WIN_DB_Path = Path(os.environ.get("LOCALAPPDATA"))
+
+# WINDOWS_dir = WIN_DB_Path / DB_DIRECTORY
+# WINDOWS_dir.mkdir(parents=True, exist_ok=True)
+
+# WINDOWS = WINDOWS_dir / DB_FILE
+
+
 
 class LocalDataStorage:
     """Manages local SQLite storage for documents, chunks and vectors."""

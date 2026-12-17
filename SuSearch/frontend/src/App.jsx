@@ -158,6 +158,10 @@ export default function App() {
     setShowFolderModal(true);
   }
 
+  async function handleCancel() {
+    await window.pywebview?.api?.cancel?.();
+  }
+
   /*
    * Sends a document or text query to the backend.
    * Stores the returned search results in state.
@@ -300,6 +304,7 @@ export default function App() {
           isPreviewMode={isPreviewMode}
           isHighContrast={isHighContrast}
           onToggleContrast={handleToggleContrast}
+          onCancel={handleCancel}
         />
       )}
 
