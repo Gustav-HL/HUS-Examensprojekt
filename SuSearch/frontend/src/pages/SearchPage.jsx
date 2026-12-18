@@ -486,7 +486,7 @@ export default function SearchPage({
 
         </section>
 
-        <SearchHelp />
+        
           
         </div>
 
@@ -495,6 +495,7 @@ export default function SearchPage({
           className="results-section"
           aria-label="Sökresultat"
         >
+          <SearchHelp />
           {(hasSearched || loading) && (
             <ResultCount
               count={filteredResults.length}

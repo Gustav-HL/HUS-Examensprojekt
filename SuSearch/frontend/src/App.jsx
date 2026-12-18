@@ -10,6 +10,14 @@ import OptionsMenu from './components/layout/OptionsMenu';
 import { use } from 'react';
 
 
+function loadExcluded() {
+  try {
+    return JSON.parse(localStorage.getItem('excludedFolders') || '[]');
+  } catch {
+    return [];
+  }
+}
+
 /*
  * Main application component.
  * Handles page navigation, search results,
@@ -49,6 +57,12 @@ export default function App() {
   const [selectedFolder, setSelectedFolder] = useState(() => {
     return window.localStorage.getItem('selectedFolder') || '';
   });
+
+  const [pendingFolder, setPendingFolder] = useState('');   // vald men inte skannad än
+  const [availableFolders, setAvailableFolders] = useState([]);
+  const [excludedFolders, setExcludedFolders] = useState(loadExcluded);
+
+  const activeFolder = pendingFolder || selectedFolder;
 
   // Allow frontend preview during development.
   const isPreviewMode = import.meta.env.DEV &&
@@ -110,16 +124,44 @@ export default function App() {
   }, [selectedProject]
   );
 
+  // function loadExcluded() {
+  //   try {
+  //     return JSON.parse(localStorage.getItem('excludedFolders') || '[]');
+  //   } catch {
+  //     return [];
+  //   }
+  // }
+
   /**
    * Opens the folder selector through pywebview.
    */
-  async function handleSelectFolder(folderPath = null) {
+  async function handlePickFolder() {
+    setFolderError('');
+    const api = window.pywebview?.api;
+    if (!api?.select_folder) {
+      setFolderError('Det gick inte att öppna mappväljaren.');
+      return;
+    }
+
+    try {
+      const folder = await api.select_folder();
+      if (!folder) return;
+      setPendingFolder(folder);
+      setExcludedFolders([]);   // ny mapp: börja med allt förkryssat
+    } catch (error) {
+      console.error('Failed to pick folder', error);
+      setFolderError('Det gick inte att öppna mappväljaren.');
+    }
+  }
+
+  async function handleScan(folderPath = activeFolder, excluded = excludedFolders) {
     setFolderError('');
     setScanStatus('');
 
+    if (!folderPath) return;
     if (!window.pywebview?.api?.handle_documents) {
-      console.warn('Folder selection requires pywebview');
-      setFolderError('Det gick inte att öppna mappväljaren.');
+      console.warn('Scanning requires pywebview');
+      setFolderError('Det gick inte att starta skanningen.');
       return;
     }
 
@@ -127,31 +169,56 @@ export default function App() {
     setIsScanning(true);
 
     try {
-      const folder = folderPath
-        ? await window.pywebview.api.handle_documents(folderPath)
-        : await window.pywebview.api.handle_documents();
+      const folder = await window.pywebview.api.handle_documents(folderPath, excluded);
 
       if (folder) {
         setSelectedFolder(folder);
         localStorage.setItem('selectedFolder', folder);
+        localStorage.setItem('excludedFolders', JSON.stringify(excluded));
+        setPendingFolder('');
         setUpdates(false);
         setSearchResults([]);
         setSelectedProject(null);
       }
     } catch (error) {
-      console.error('Failed to select folder', error);
+      console.error('Failed to scan folder', error);
       setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
     } finally {
       setIsScanning(false);
     }
   }
 
+  function handleToggleFolder(name) {
+    setExcludedFolders((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
+    );
+  }
+
+  function handleToggleAllFolders() {
+    setExcludedFolders((prev) => (prev.length === 0 ? [...availableFolders] : []));
+  }
+
+  useEffect(() => {
+    if (!activeFolder || !showFolderModal) return;
+    const api = window.pywebview?.api;
+    if (!api?.list_folders) return;
+
+    let ignore = false;
+    api.list_folders(activeFolder)
+      .then((names) => { if (!ignore) setAvailableFolders(names || []); })
+      .catch((err) => console.error('Failed to list folders', err));
+
+    return () => { ignore = true; };
+  }, [activeFolder, showFolderModal]);
+
   /**
    * Removes the selected folder from local storage.
    */
   function handleRemoveFolder() {
     setSelectedFolder('');
-    localStorage.removeItem('selectedFolder');
+    localStorage.removeItem('excludedFolders');
+    setExcludedFolders([]);
+    setPendingFolder('');
     setSearchResults([]);
     setSelectedProject(null);
     setShowFolderModal(true);
@@ -181,7 +248,7 @@ export default function App() {
       if (!window.pywebview?.api?.check_for_updates) return;
 
       try {
-        const result = await window.pywebview.api.check_for_updates(selectedFolder);
+        const result = await window.pywebview.api.check_for_updates(selectedFolder, loadExcluded());
         if (result?.has_updates) {
           setUpdates(true);
           setShowFolderModal(true);
@@ -283,9 +350,14 @@ export default function App() {
       {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
         <FolderSetupModal
           selectedFolder={selectedFolder}
-          // changed to arrow functions to not trigger imidiatly at render
-          onSelectFolder={() => handleSelectFolder()}
-          onScanSavedFolder={() => handleSelectFolder(selectedFolder)}
+          activeFolder={activeFolder}
+          folders={availableFolders}
+          excludedFolders={excludedFolders}
+          onSelectFolder={handlePickFolder}
+          onToggleFolder={handleToggleFolder}
+          onToggleAllFolders={handleToggleAllFolders}
+          onScan={() => handleScan()}
+          onScanSavedFolder={() => handleScan(selectedFolder, loadExcluded())}
           onRemoveFolder={handleRemoveFolder}
           onResetDatabase={handleResetDatabase}
           onClose={() => {

@@ -42,16 +42,25 @@ export default function ProjectTags({ entities = [], keywords = [] }) {
     <ul className="flex flex-wrap gap-2">
 
       {/* Display matching named entities using category colours. */}
-      {entities.map((entity, index) => (
+        {entities.map((entity, index) => (
         <li
           key={`ner-${index}`}
           title={entity}
           style={getKeywordStyle(entity)}
           className="result-tag max-w-full truncate rounded-md
-                     border border-(--keyword-color)/50
-                     bg-(--keyword-color)/30
-                     text-navy dark:text-white
-                     px-2 py-1 text-xs font-medium"
+                    border border-(--keyword-color)/50
+                    bg-(--keyword-color)/30
+                    text-navy dark:text-white
+                    px-2 py-1 text-xs font-medium
+                    [:root[data-contrast=high]_&]:bg-navy
+                    [:root[data-contrast=high]_&]:text-yellow
+                    [:root[data-contrast=high]_&]:border-yellow
+                    [:root[data-contrast=high]_&]:text-lg
+                    [:root[data-contrast=high]_&]:font-semibold
+                    [:root[data-contrast=high]_&]:leading-relaxed
+                    [:root[data-contrast=high]_&]:whitespace-normal
+                    [:root[data-contrast=high]_&]:overflow-visible
+                    [:root[data-contrast=high]_&]:wrap-anywhere"
         >
           {entity}
         </li>
@@ -64,12 +73,21 @@ export default function ProjectTags({ entities = [], keywords = [] }) {
           title={keyword}
           style={getKeywordStyle(keyword)}
           className="result-tag max-w-full truncate rounded-md
-                     border border-(--keyword-color)/50
-                     bg-(--keyword-color)/30
-                     text-navy dark:text-white
-                     px-2 py-1 text-xs font-medium"
+                    border border-(--keyword-color)/50
+                    bg-(--keyword-color)/30
+                    text-navy dark:text-white
+                    px-2 py-1 text-xs font-medium
+                    [:root[data-contrast=high]_&]:bg-navy
+                    [:root[data-contrast=high]_&]:text-yellow
+                    [:root[data-contrast=high]_&]:border-yellow
+                    [:root[data-contrast=high]_&]:text-lg
+                    [:root[data-contrast=high]_&]:font-semibold
+                    [:root[data-contrast=high]_&]:leading-relaxed
+                    [:root[data-contrast=high]_&]:whitespace-normal
+                    [:root[data-contrast=high]_&]:overflow-visible
+                    [:root[data-contrast=high]_&]:wrap-anywhere"
         >
-          {keyword}
+          {keyword} 
         </li>
       ))}
     </ul>

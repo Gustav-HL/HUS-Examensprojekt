@@ -8,7 +8,7 @@ from models.chunk import Chunk
 file_explorer_path = Path(__file__).resolve().parent.parent
 
 class FileProcessor:
-    def __init__(self, data_extractor, document_scanner, folder, database, status_report=None, cancel_event=None):
+    def __init__(self, data_extractor, document_scanner, folder, database, status_report=None, cancel_event=None, excluded=None):
         self.data_extractor = data_extractor
         self.document_scanner = document_scanner
         self.folder = folder
@@ -16,10 +16,11 @@ class FileProcessor:
         self.status_report = status_report
         self.meta_text_extractor = MetaTextExtractor()
         self.cancel_event = cancel_event
+        self.excluded = excluded
 
         
     def process_all_documents(self):
-        files = self.document_scanner.scan_and_track(self.folder)
+        files = self.document_scanner.scan_and_track(self.folder, self.excluded)
         total = len(files)
 
         for i, file_info in enumerate(files, start=1):

@@ -384,7 +384,7 @@
 
 /* Project information */
 :root[data-contrast="high"] .project-main p {
-  @apply text-yellow-300 text-xl leading-relaxed;
+  @apply text-yellow-300 text-2xl leading-relaxed;
 }
 
 :root[data-contrast="high"] .project-main div > p {
@@ -392,11 +392,11 @@
 }
 
 :root[data-contrast="high"] .project-main h1 {
-  @apply text-yellow-300 text-3xl wrap-break-word;
+  @apply text-yellow-300 text-5xl wrap-break-word;
 }
 
 :root[data-contrast="high"] .project-main h2 {
-  @apply text-yellow-300 text-2xl font-bold;
+  @apply text-yellow-300 text-4xl font-bold;
 }
 
 /* Project facts */
@@ -461,13 +461,16 @@
   @apply border border-yellow-300 bg-navy text-xl text-yellow-300;
 }
 
-:root[data-contrast="high"] .keyword-category-filters button {
-  @apply border border-yellow-300 bg-navy text-xl text-yellow-300
-         hover:bg-yellow-300 hover:text-navy
+/* Unselected tags */
+:root[data-contrast="high"] 
+.keyword-category-filters button {
+  @apply border-2 border-yellow-400 bg-navy text-xl text-yellow-400
+         hover:bg-yellow-400/20
          focus-visible:outline-yellow-300;
 }
 
-:root[data-contrast="high"]
-  .keyword-category-filters button[aria-pressed="true"] {
-  @apply border-yellow-300 bg-yellow-300 font-bold text-navy;
+/* Selected tags */
+:root[data-contrast="high"] 
+.keyword-category-filters button[aria-pressed="true"] {
+  @apply border-lime-400 bg-lime-400 font-bold text-navy;
 }
