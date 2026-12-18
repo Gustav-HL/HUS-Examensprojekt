@@ -51,7 +51,7 @@ export default function DocumentSearch({ onFileChange }) {
                 <path d="M16 17H8"/>
             </svg>
 
-            <span>Hitta liknande dokument</span>
+            <span>Sök med dokument</span>
         </label>
 
             <input
