@@ -43,19 +43,10 @@ export default function FolderSelector({
 
             <button
                 type="button"
+                className="btn btn-primary"
                 onClick={onSelectFolder}
                 disabled={disabled}
-                className="
-                    inline-flex items-center gap-2
-                    rounded-lg bg-primary px-4 py-2 text-white
-                    transition-colors hover:bg-primary/80
-                    focus-visible:outline-2
-                    focus-visible:outline-offset-4
-                    focus-visible:outline-primary
-                    dark:focus-visible:outline-accent
-                    disabled:cursor-not-allowed
-                    disabled:opacity-50
-                "
+                title={selectedFolder ? "Byt sökmapp" : "Välj sökmapp"}
             >
                 <img
                     src="/images/read.svg"
@@ -63,6 +54,7 @@ export default function FolderSelector({
                     aria-hidden="true"
                     className="h-5 w-5 shrink-0 object-contain brightness-0 invert"
                 />
+
                 <span>
                     {activeFolder ? "Byt sökmapp" : "Välj sökmapp"}
                 </span>

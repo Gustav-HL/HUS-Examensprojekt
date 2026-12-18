@@ -1,70 +1,20 @@
-/* Tailwind design values */
 @reference "../../index.css";
 
-/* Theme button */
-.theme-toggle {
-  @apply inline-flex h-11 w-11 shrink-0 cursor-pointer
-         items-center justify-center rounded-full
-         border border-lightgray bg-background
-         transition-colors duration-200;
-}
-
-.theme-toggle:hover {
-  @apply border-secondary bg-secondary/10;
-}
-
-.theme-toggle:focus-visible {
-  @apply outline-2 outline-offset-2 outline-accent;
-}
-
+/* Icon sizes */
 .theme-toggle__icon {
   @apply block h-[22px] w-[22px];
 }
 
 .theme-toggle_icon--eye {
-  @apply w-8 h-8;
+  @apply h-8 w-8;
 }
 
 /* Dark mode */
-:root[data-theme="dark"] .theme-toggle {
-  @apply border-accent/40 bg-white/10;
-}
-
-:root[data-theme="dark"] .theme-toggle_icon--eye{
+:root[data-theme="dark"] .theme-toggle_icon--eye {
   @apply invert;
 }
-:root[data-theme="dark"] .theme-toggle:hover {
-  @apply border-accent bg-white/20;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle {
-    transition: none;
-  }
-}
-
-/* WCAG - accessibility mode */
-
-:root[data-contrast="high"] .theme-toggle {
-  @apply h-16 w-16 bg-navy border-yellow-300;
-}
-
-:root[data-contrast="high"] .theme-toggle:hover {
-  @apply bg-primary border-yellow-300;
-}
-
-:root[data-contrast="high"] .theme-toggle:focus-visible {
-  @apply outline-yellow-300;
-}
-
+/* High contrast mode */
 :root[data-contrast="high"] .theme-toggle__icon {
-  @apply brightness-0 invert;
-}
-
-:root[data-contrast="high"] .theme-toggle__icon {
-    @apply h-10 w-10 brightness-0 invert;
-}
-
-:root[data-contrast="high"] .theme-toggle_icon--eye {
-    @apply h-10 w-10;
+  @apply h-10 w-10 brightness-0 invert;
 }

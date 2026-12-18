@@ -395,7 +395,7 @@ export default function SearchPage({
               <div className="selected-doc-container">
                 <div className="search-actions-left">
                   <button
-                    className="search-submit-btn"
+                    className="btn btn-secondary"
                     type="button"
                     onClick={handleShowAllClick}
                     disabled={loading}
@@ -412,13 +412,14 @@ export default function SearchPage({
                       onRemove={handleRemoveDocument}
                     />
                   )}
-                  <div title="Gör matchningar med ett fullständigt dokument." className="folder-choice-wrapper">
+                  <div className="folder-choice-wrapper">
                     <DocumentSearch onFileChange={handleDocumentSearch} />
                   </div>
 
                   <button
                     type="submit"
-                    className="search-submit-btn search-submit-btn--primary"
+                    className="btn btn-primary"
+                    title="Sök efter matchande dokument"
                     disabled={loading}
                   >
                     <svg

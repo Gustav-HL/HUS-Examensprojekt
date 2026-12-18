@@ -204,7 +204,8 @@ export default function FolderSetupModal({
                             <div>
                                 <button
                                     type="button"
-                                    className="cancel-button"
+                                    className="btn btn-secondary"
+                                    title="Avbryt pågående skanning"
                                     disabled={isCancelling}
                                     onClick={() => {
                                         setIsCancelling(true);
@@ -239,7 +240,7 @@ export default function FolderSetupModal({
                                 : "Alla dokument är indexerade och redo att sökas i. ^o^"}
                         </span>
                         <div className="">
-                            <button type="button" onClick={handleClose}>
+                            <button type="button" className="btn btn-primary" onClick={handleClose} title="Stäng skanningsdialogen">
                                 Klar
                             </button>
                         </div>
@@ -252,11 +253,13 @@ export default function FolderSetupModal({
 
                         <div className="flex justify-center gap-3 w-full">
                             <button
-                                type="button" className="" onClick={onScanSavedFolder}>
+                                type="button" className="btn btn-primary" onClick={onScanSavedFolder}
+                                title="Uppdatera sökdatabasen">
                                 Uppdatera
                             </button>
                             <button
-                                type="button" className="" onClick={handleClose}>
+                                type="button" className="btn btn-secondary" onClick={handleClose}
+                                title="Fortsätt utan att uppdatera">
                                 Använd gammal data
                             </button>
                         </div>
@@ -290,8 +293,9 @@ export default function FolderSetupModal({
                                 {selectedFolder && onRemoveFolder && !isPreviewMode && (
                                     <button
                                         type="button"
-                                        className="folder-modal-remove"
+                                        className="btn btn-secondary"
                                         onClick={onRemoveFolder}
+                                        title="Ta bort vald sökmapp"
                                     >
                                         Ta bort sökmapp
                                     </button>
@@ -299,7 +303,9 @@ export default function FolderSetupModal({
 
                                 <button
                                     type="button"
+                                    className="btn btn-secondary"
                                     onClick={handleClose}
+                                    title="Stäng dialogen"
                                 >
                                     Stäng
                                 </button>

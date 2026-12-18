@@ -1,6 +1,6 @@
 @reference "../../index.css";
 
-/* Document type section */
+/* Document type layout */
 .document-type-filter {
   @apply w-full;
 }
@@ -10,35 +10,10 @@
 }
 
 .document-type-option {
-  @apply min-h-[34px] w-fit gap-2;
+  @apply w-fit;
 }
 
+/* Document icon */
 .document-type-icon {
-  @apply h-4 w-4 shrink-0 text-primary/70;
-
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.document-type-option:hover .document-type-icon {
-  @apply text-primary;
-
-  transform: translateY(-1px);
-}
-
-/* Dark mode */
-:root[data-theme="dark"] .document-type-icon {
-  @apply text-accent;
-}
-
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .document-type-icon {
-    transition: none;
-  }
-
-  .document-type-option:hover .document-type-icon {
-    transform: none;
-  }
+  @apply h-4 w-4 shrink-0 text-current;
 }

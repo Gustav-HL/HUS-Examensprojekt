@@ -5,7 +5,7 @@ import OverviewHelp from '../components/help/OverviewHelp';
 
 /**
  * Displays information about the selected project
- * and its related projects.
+ * and its related documents.
  *
  * @param {Object} props - Component properties.
  * @param {Object} props.project - Selected project.
@@ -85,21 +85,28 @@ export default function ProjectPage({ project, onBack }) {
 
         (project.entities ?? []).flat().forEach(e => {
             if (e.entity_group !== 'PER' || e.score < minScore) return;
+
             const name = e.word.trim();
             const wordCount = name.split(/\s+/).length;
+
             if (wordCount < 2 || wordCount > 4) return;
+
             const key = name.toLowerCase();
             const prev = counts.get(key);
-            counts.set(key, { name: prev?.name ?? name, count: (prev?.count ?? 0) + 1 });
+
+            counts.set(key, {
+                name: prev?.name ?? name,
+                count: (prev?.count ?? 0) + 1
+            });
         });
 
         const all = [...counts.values()];
 
         return all
             .filter(a => !all.some(b =>
-            b !== a &&
-            b.name.length > a.name.length &&
-            b.name.toLowerCase().startsWith(a.name.toLowerCase())
+                b !== a &&
+                b.name.length > a.name.length &&
+                b.name.toLowerCase().startsWith(a.name.toLowerCase())
             ))
             .sort((a, b) => b.count - a.count)
             .slice(0, 10);
@@ -112,10 +119,11 @@ export default function ProjectPage({ project, onBack }) {
             <div className="project-page-container">
                 <button
                     type="button"
-                    className="project-back-button"
+                    className="btn btn-secondary project-back-button"
                     onClick={onBack}
+                    title="Tillbaka till sökresultaten"
                 >
-                    ← Tillbaka till sökresultat
+                    ← Tillbaka till sökresultaten
                 </button>
 
                 <div className="project-page-layout">
@@ -151,35 +159,41 @@ export default function ProjectPage({ project, onBack }) {
                                 <strong>Status:</strong>{' '}
                                 {getStatus(project)}
                             </p>
-
-                          
                         </aside>
 
-                        <div className="file-and-folder-button grid grid-cols-2 gap-3">
+                        <div className="file-and-folder-button">
                             <button
                                 type="button"
-                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
+                                className="btn btn-primary project-file-path"
                                 onClick={() => window.pywebview.api.get_file_path(docId)}
+                                title="Öppna originaldokumentet"
                             >
-                                <img
-                                    src="/images/file.svg"
-                                    alt=""
+                                <span
                                     aria-hidden="true"
-                                    className="h-6 w-6 shrink-0 object-contain brightness-0 invert"
+                                    className="h-6 w-6 shrink-0"
+                                    style={{
+                                        backgroundColor: 'currentColor',
+                                        mask: 'url(/images/file.svg) center / contain no-repeat',
+                                        WebkitMask: 'url(/images/file.svg) center / contain no-repeat'
+                                    }}
                                 />
                                 <span>Öppna dokument</span>
                             </button>
 
                             <button
                                 type="button"
-                                className="project-file-path inline-flex w-full items-center justify-center gap-2 whitespace-nowrap"
+                                className="btn btn-secondary project-file-path"
                                 onClick={() => window.pywebview.api.open_folder(docId)}
+                                title="Öppna mappen där dokumentet finns"
                             >
-                                <img
-                                    src="/images/folder.svg"
-                                    alt=""
+                                <span
                                     aria-hidden="true"
-                                    className="h-5 w-6 shrink-0 object-contain brightness-0 invert"
+                                    className="h-6 w-6 shrink-0"
+                                    style={{
+                                        backgroundColor: 'currentColor',
+                                        mask: 'url(/images/folder.svg) center / contain no-repeat',
+                                        WebkitMask: 'url(/images/folder.svg) center / contain no-repeat'
+                                    }}
                                 />
                                 <span>Visa i mapp</span>
                             </button>
