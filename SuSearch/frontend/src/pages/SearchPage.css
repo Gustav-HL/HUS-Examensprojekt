@@ -29,7 +29,8 @@
 
 /* Search section */
 .search-section {
-  @apply flex flex-col items-center
+  @apply flex w-full max-w-[1150px] min-w-0
+          flex-col items-center
          rounded-lg bg-white shadow-md;
 }
 
