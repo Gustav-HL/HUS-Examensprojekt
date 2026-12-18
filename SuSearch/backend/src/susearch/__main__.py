@@ -92,6 +92,15 @@ class DesktopBridge:
 
     def check_load_ready(self):
         return self.is_ready
+
+    def list_folders(self, folder):
+        path = Path(folder)
+        if not path.is_dir():
+            return []
+        return sorted(
+            p.name for p in path.iterdir()
+            if p.is_dir() and not p.name.startswith((".", "_"))
+    )
     
     def select_folder(self):
         if not self._window:
@@ -103,7 +112,7 @@ class DesktopBridge:
             results = result[0] 
         return str(Path(results))
     
-    def handle_documents(self, folder=None):
+    def handle_documents(self, folder=None, excluded=None):
         folderP = folder or self.select_folder()
         if not folderP:
             print("Canceled")
@@ -117,7 +126,7 @@ class DesktopBridge:
         print("Success")
         print(folderP)
         try:
-            FileProcessor(self.data_extractor, self.file_scanner, folderPath,  self.database, status_report=send_status, cancel_event=self._cancelEvent).process_all_documents()
+            FileProcessor(self.data_extractor, self.file_scanner, folderPath,  self.database, status_report=send_status, cancel_event=self._cancelEvent, excluded=excluded).process_all_documents()
         except Exception as e:
             print(f"Error in process_all_documents: {e}")
             raise
@@ -200,7 +209,7 @@ class DesktopBridge:
         doc.name = path.name
         return self.search_engine.search(doc)
     
-    def check_for_updates(self, folder_path: str = None) -> dict:
+    def check_for_updates(self, folder_path: str = None, excluded=None) -> dict:
         if not self.is_ready:
             return {"has_updates": False}
 
@@ -210,7 +219,7 @@ class DesktopBridge:
         if not folder_path:
             return {"has_updates": False}
 
-        changed_files = self.file_scanner.scan_and_track(folder_path)
+        changed_files = self.file_scanner.scan_and_track(folder_path, excluded=excluded)
         return {
             "has_updates": len(changed_files) > 0,
             "count": len(changed_files),

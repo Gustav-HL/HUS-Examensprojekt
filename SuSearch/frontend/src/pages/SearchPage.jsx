@@ -10,7 +10,9 @@ import ResultCount from '../components/results/ResultCount';
 import SearchResults from '../components/results/SearchResults';
 import ProjectCardSkeleton from '../components/results/ProjectCardSkeleton';
 
+
 import './SearchPage.css';
+import SearchHelp from '../components/help/SearchHelp';
 
 /**
  * Extracts unique keywords from a project.
@@ -393,7 +395,7 @@ export default function SearchPage({
               <div className="selected-doc-container">
                 <div className="search-actions-left">
                   <button
-                    className="search-submit-btn"
+                    className="btn btn-secondary"
                     type="button"
                     onClick={handleShowAllClick}
                     disabled={loading}
@@ -408,15 +410,16 @@ export default function SearchPage({
                     <DisplaySelectedDocumentTitle
                       file={selectedDocument}
                       onRemove={handleRemoveDocument}
+                      loading={loading}
                     />
                   )}
-                  <div title="Gör matchningar med ett fullständigt dokument." className="folder-choice-wrapper">
-                    <DocumentSearch onFileChange={handleDocumentSearch} />
-                  </div>
-
+                 <div title="Välj ett dokument för att hitta dokument med liknande innehåll." className="folder-choice-wrapper">
+                 <DocumentSearch onFileChange={handleDocumentSearch} />
+                 </div>
                   <button
                     type="submit"
-                    className="search-submit-btn search-submit-btn--primary"
+                    className="btn btn-primary"
+                    title="Sök efter matchande dokument"
                     disabled={loading}
                   >
                     <svg
@@ -481,8 +484,10 @@ export default function SearchPage({
               </div>
             )}
 
-            
-          </section>
+        </section>
+
+        
+          
         </div>
 
                 {/* Search results and status */}
@@ -490,6 +495,7 @@ export default function SearchPage({
           className="results-section"
           aria-label="Sökresultat"
         >
+          <SearchHelp />
           {(hasSearched || loading) && (
             <ResultCount
               count={filteredResults.length}

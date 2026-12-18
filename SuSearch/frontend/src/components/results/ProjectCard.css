@@ -156,11 +156,11 @@
 /* WCAG accessibility - mode */
 
 :root[data-contrast="high"] .project-card {
-  @apply bg-navy border-yellow-300 text-yellow-300;
+  @apply h-auto bg-navy border-yellow-300 text-yellow-300;
 }
 
 :root[data-contrast="high"] .project-card-body {
-  @apply bg-navy border-yellow-300;
+  @apply min-h-fit flex-auto bg-navy border-yellow-300;
 }
 
 :root[data-contrast="high"] .project-card-tab {
@@ -171,9 +171,6 @@
   @apply text-yellow-300 text-xl;
 }
 
-:root[data-contrast="high"] .project-card h3 {
-  @apply text-yellow-300 text-2xl wrap-break-word;
-}
 
 :root[data-contrast="high"] .project-card-description {
   @apply text-yellow-300 text-xl leading-relaxed;
@@ -202,5 +199,5 @@
   @apply m-0 text-[2.25rem] text-green-300  leading-relaxed;
 }
 :root[data-contrast="high"] .project-card h3 {
-  @apply m-0 text-[2.25rem] text-red-400  leading-relaxed;
+  @apply m-0 text-[2.25rem] text-yellow-300  leading-relaxed;
 }

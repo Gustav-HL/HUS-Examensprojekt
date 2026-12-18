@@ -4,7 +4,7 @@
 
 /* Search results container */
 .search-results {
-  @apply w-full mt-6 pb-10 text-navy;
+  @apply w-full mt-2 pb-10 text-navy;
 }
 
 .results-toolbar {
@@ -119,7 +119,7 @@
 /* Responsive layout */
 @media (max-width: 720px) {
   .search-results {
-    @apply mt-5 pb-7;
+    @apply mt-2 pb-7;
   }
 
   .search-results .project-list {

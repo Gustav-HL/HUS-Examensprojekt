@@ -1,44 +1,31 @@
 @reference "../../index.css";
 
+/* Document search layout */
 .document-search-control {
-  @apply flex items-center justify-center shadow-md;
+  @apply flex items-center justify-center;
 }
 
+/* Hide native file input */
 .visually-hidden-file-input {
   @apply sr-only;
 }
 
-.folder-icon-btn {
-  @apply inline-flex items-center justify-center
-         gap-2 h-11 px-4 rounded-lg
-         bg-secondary text-white
-         font-ui text-sm font-semibold cursor-pointer
-         transition-colors;
-}
-
-.folder-icon-btn:hover {
-  @apply bg-primary text-white rounded-lg;
-}
-
-.folder-icon-btn:hover .preview-icon {
-  @apply text-white;
-}
-
-.document-search-control:focus-within .folder-icon-btn {
-  @apply outline-2 outline-accent outline-offset-2;
-}
-
+/* Document icon */
 .preview-icon {
-  @apply text-current;
+  @apply shrink-0 text-current;
+}
+
+/* Keyboard focus */
+.document-search-control:focus-within .folder-icon-btn {
+  @apply outline-2 outline-offset-2 outline-primary;
 }
 
 /* Dark mode */
-:root[data-theme="dark"] .folder-icon-btn {
-  @apply bg-primary text-white;
+:root[data-theme="dark"] .document-search-control:focus-within .folder-icon-btn {
+  @apply outline-accent;
 }
 
-:root[data-theme="dark"] .folder-icon-btn:hover {
-  @apply bg-primary/50 text-white rounded-lg;
+/* High contrast mode */
+:root[data-contrast="high"] .document-search-control:focus-within .folder-icon-btn {
+  @apply outline-yellow;
 }
-
-/* WCAG - accessibility mode */

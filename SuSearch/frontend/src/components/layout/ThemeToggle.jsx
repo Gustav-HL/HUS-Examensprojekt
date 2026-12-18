@@ -8,16 +8,21 @@ import { getImageUrl } from "../../utils";
  * @param {'light'|'dark'} props.theme - Current theme.
  * @param {Function} props.onToggleTheme - Toggles the theme.
  */
+
+/* Switch between light and dark mode */
 export default function ThemeToggle({ theme, onToggleTheme }) {
   const isDark = theme === 'dark';
+  const label = isDark
+    ? 'Byt till ljust tema'
+    : 'Byt till mörkt tema';
 
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="btn btn-icon theme-toggle"
       onClick={onToggleTheme}
-      aria-label={isDark ? 'Byt till ljust tema' : 'Byt till mörkt tema'}
-      title={isDark ? 'Ljust tema' : 'Mörkt tema'}
+      aria-label={label}
+      title={label}
     >
       <img
         className="theme-toggle__icon"
@@ -27,36 +32,26 @@ export default function ThemeToggle({ theme, onToggleTheme }) {
       />
     </button>
   );
-
 }
 
-
-/**
- * Turns on and off WCAG high contrast mode.
- * The icons are local files in public/images.
- *
- * @param {Object} props - Component properties.
- * @param {'light'|'dark'} props.theme - Current theme.
- * @param {Function} props.onToggleContrast - Toggles the WCAG theme.
- */
+/* Toggle high contrast mode */
 export function ContrastToggle({ isHighContrast, onToggleContrast }) {
-  const wcagContrast = isHighContrast
-    ? "Stäng av WCAG hög kontrast"
-    : "Slå på WCAG hög kontrast";
+  const label = isHighContrast
+    ? 'Inaktivera hög kontrast'
+    : 'Aktivera hög kontrast';
 
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="btn btn-icon theme-toggle"
       onClick={onToggleContrast}
-      aria-label={wcagContrast}
-      title={wcagContrast}
+      aria-label={label}
+      title={label}
     >
-
       <img
         className="theme-toggle__icon theme-toggle_icon--eye"
-        src="/images/visibility-eye.svg"
-        alt="Icon symbolises an eye"
+        src={getImageUrl('visibility-eye.svg')}
+        alt=""
         aria-hidden="true"
       />
     </button>

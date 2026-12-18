@@ -1,36 +1,93 @@
+import {
+  classifyKeyword,
+  keywordCategories
+} from '../displayProject/keywordCategories';
+
 /**
- * Displays matching project terms as individually styled tags
- * with a descriptive label and responsive wrapping.
+ * Displays project keywords and named entities as
+ * colour-coded tags with responsive wrapping.
+ *
+ * Uses the shared keyword classification system to maintain
+ * consistent category colours across the application.
+ *
  * @param {Object} props - Component properties.
- * @param {string[]} [props.tags=[]] - The list of matching terms to display.
+ * @param {string[]} [props.entities=[]] - Matching named entities.
+ * @param {string[]} [props.keywords=[]] - Extracted document keywords.
  * @returns {JSX.Element} The styled project tags section.
  */
-
 export default function ProjectTags({ entities = [], keywords = [] }) {
+
+  /**
+   * Determines the colour of a tag based on its classification.
+   * Keywords belonging to multiple categories use the primary colour.
+   * Keywords without a category colour use light grey as a fallback.
+   *
+   * @param {string} keyword - The term to classify.
+   * @returns {Object} CSS custom property containing the keyword colour.
+   */
+  const getKeywordStyle = (keyword) => {
+    // Identify all categories associated with the keyword.
+    const categories = classifyKeyword(keyword);
+
+    // Use the category colour or primary colour for multiple categories.
+    return {
+      '--keyword-color': categories.length > 1
+        ? 'var(--color-primary)'
+        : keywordCategories[categories[0]]?.color
+          ?? 'var(--color-lightgray)'
+    };
+  };
+
   return (
     <ul className="flex flex-wrap gap-2">
-      {entities.map((entity, index) => (
+
+      {/* Display matching named entities using category colours. */}
+        {entities.map((entity, index) => (
         <li
           key={`ner-${index}`}
           title={entity}
-          className="result-tag max-w-full truncate rounded-sm
-                     border border-primary/30 bg-primary/10 text-primary
-                     dark:border-accent/40 dark:bg-accent/15 dark:text-accent
-                     px-1.5 py-0.5 text-xs leading-tight font-bold"
+          style={getKeywordStyle(entity)}
+          className="result-tag max-w-full truncate rounded-md
+                    border border-(--keyword-color)/50
+                    bg-(--keyword-color)/30
+                    text-navy dark:text-white
+                    px-2 py-1 text-xs font-medium
+                    [:root[data-contrast=high]_&]:bg-navy
+                    [:root[data-contrast=high]_&]:text-yellow
+                    [:root[data-contrast=high]_&]:border-yellow
+                    [:root[data-contrast=high]_&]:text-lg
+                    [:root[data-contrast=high]_&]:font-semibold
+                    [:root[data-contrast=high]_&]:leading-relaxed
+                    [:root[data-contrast=high]_&]:whitespace-normal
+                    [:root[data-contrast=high]_&]:overflow-visible
+                    [:root[data-contrast=high]_&]:wrap-anywhere"
         >
           {entity}
         </li>
       ))}
+
+      {/* Display automatically extracted document keywords. */}
       {keywords.map((keyword, index) => (
         <li
           key={`kw-${index}`}
           title={keyword}
-          className="result-tag max-w-full truncate rounded-sm
-                     border border-emerald-600/30 bg-emerald-600/10 text-emerald-600
-                     dark:border-emerald-400/40 dark:bg-emerald-400/15 dark:text-emerald-300
-                     px-1.5 py-0.5 text-xs leading-tight font-bold"
+          style={getKeywordStyle(keyword)}
+          className="result-tag max-w-full truncate rounded-md
+                    border border-(--keyword-color)/50
+                    bg-(--keyword-color)/30
+                    text-navy dark:text-white
+                    px-2 py-1 text-xs font-medium
+                    [:root[data-contrast=high]_&]:bg-navy
+                    [:root[data-contrast=high]_&]:text-yellow
+                    [:root[data-contrast=high]_&]:border-yellow
+                    [:root[data-contrast=high]_&]:text-lg
+                    [:root[data-contrast=high]_&]:font-semibold
+                    [:root[data-contrast=high]_&]:leading-relaxed
+                    [:root[data-contrast=high]_&]:whitespace-normal
+                    [:root[data-contrast=high]_&]:overflow-visible
+                    [:root[data-contrast=high]_&]:wrap-anywhere"
         >
-          {keyword}
+          {keyword} 
         </li>
       ))}
     </ul>
