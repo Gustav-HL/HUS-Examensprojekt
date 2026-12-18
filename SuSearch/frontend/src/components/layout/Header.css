@@ -103,3 +103,42 @@ button.app-header__brand:focus-visible,
 :root[data-theme="dark"] .app-header__separator {
   @apply text-white/50;
 }
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .app-header {
+    @apply bg-navy text-yellow-300 border-yellow-300;
+}
+
+:root[data-contrast="high"] .app-header__logo--light {
+    @apply hidden;
+}
+
+:root[data-contrast="high"] .app-header__logo--dark {
+    @apply block;
+}
+
+:root[data-contrast="high"] .app-header__nav {
+    @apply border-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .app-header__nav-link {
+    @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .app-header__nav-link:hover {
+    @apply text-yellow-300 underline;
+}
+
+:root[data-contrast="high"] .app-header__separator {
+    @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .app-header__project-title {
+    @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] button.app-header__brand:focus-visible,
+:root[data-contrast="high"] .app-header__nav-link:focus-visible {
+    @apply outline-yellow-300;
+}

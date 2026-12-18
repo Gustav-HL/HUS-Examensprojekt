@@ -8,9 +8,26 @@ from models.chunk import Chunk
 # Get the directory containing this database file.
 BASE_DB = Path(__file__).resolve().parent
 # Path to the default database file in the repositories folder.
-DEFAULT_DB_PATH = BASE_DB / "HUT.db"
+DEFAULT_DB_PATH = BASE_DB / "HUT_DATA.db"
 # Path to the SQL schema file
 DB_SCHEMA_PATH = BASE_DB / "HUT_db.sql"
+
+# DB_FILE = "HUT_DATA.db"
+
+# DB_DIRECTORY = "HUT DB"
+
+# MAC_DB_PATH = Path.home() / "Library" / "Application Support" / DB_DIRECTORY
+# MAC_DB_PATH.mkdir(parents=True, exist_ok=True)
+
+# MAC = MAC_DB_PATH / DB_FILE
+
+# WIN_DB_Path = Path(os.environ.get("LOCALAPPDATA"))
+
+# WINDOWS_dir = WIN_DB_Path / DB_DIRECTORY
+# WINDOWS_dir.mkdir(parents=True, exist_ok=True)
+
+# WINDOWS = WINDOWS_dir / DB_FILE
+
 
 
 class LocalDataStorage:
@@ -47,6 +64,12 @@ class LocalDataStorage:
         try:
             with conn:
                 conn.execute("PRAGMA foreign_keys = ON")
+                
+                conn.execute(
+                    "DELETE FROM Documents WHERE file_path = ? AND doc_id != ?",
+                    (document_data["path"], document_data["id"]),
+                )
+
                 self.insert_document_to_db(document, conn=conn, document_data=document_data)
                 self.insert_chunks_to_db(document, conn=conn, document_data=document_data)
                 self.insert_vectors_to_db(document, conn=conn, document_data=document_data)
@@ -73,13 +96,14 @@ class LocalDataStorage:
         document_data = document_data or document.serialize_object_data()
 
         keywords = document_data["keywords"]
+        preview_text = document_data["preview_text"]
         metadata = document_data.get("metadata") or {}
         file_path = Path(document_data["path"])
-
+        folder_elements = document_data["folder_elements"] or {}
         # Convert the data to JSON text. 
         # ensure_ascii=False keeps Swedish characters (å, ä, ö) readable.
         keywords_json = json.dumps(keywords, ensure_ascii=False)
-
+        folder_elements_json = json.dumps(folder_elements, ensure_ascii=False)
 
         should_close = conn is None
         conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
@@ -95,25 +119,29 @@ class LocalDataStorage:
                     doc_id,
                     title,
                     file_path,
+                    folder_elements,
                     file_type,
                     author,
                     creator,
                     creation_date,
                     modification_date,
-                    keywords
+                    keywords, 
+                    preview_text
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     document_data["id"],
                     file_path.name,
                     document_data["path"],
+                    folder_elements_json,
                     Path(document_data["path"]).suffix,
                     metadata.get("author"),
                     metadata.get("creator"),
                     metadata.get("creation_date"),
-                    metadata.get("modification_date"),
+                    None,
                     keywords_json,
+                    preview_text,
                 ),
             )
             if should_close:
@@ -266,11 +294,16 @@ class LocalDataStorage:
             documents = []
             
             for document_data in rows:
+                dict_folder_elements = document_data["folder_elements"]
+                folder_elements = json.loads(dict_folder_elements) if dict_folder_elements else []
+
                 document = {
                     "id": document_data["doc_id"],
                     "name": Path(document_data["file_path"]).name,
                     "path": document_data["file_path"],
+                    "folder_elements": folder_elements,
                     "keywords": json.loads(document_data["keywords"]),
+                    "preview_text": document_data["preview_text"],
                     "metadata": {
                         "doc_title": document_data["title"],
                         "file_type": document_data["file_type"],
@@ -532,6 +565,56 @@ class LocalDataStorage:
 
             return {doc_id: text_content for doc_id, text_content in rows}
         
+        finally:
+            if should_close:
+                conn.close()
+
+    def file_docid(self, doc_id):
+        with sqlite3.connect(self.DB_PATH) as conn:
+            conn.row_factory = sqlite3.Row
+            cursor = conn.cursor()
+            cursor.execute(
+                "SELECT file_path FROM Documents WHERE doc_id = ?",
+                (doc_id,),
+            )
+            row = cursor.fetchone()
+            return row["file_path"] if row else None
+
+    def reset_database(self) -> bool:
+        try:
+            if hasattr(self, "conn") and self.conn:
+                self.conn.close()
+
+            db_path = Path(self.DB_PATH)
+            if db_path.exists():
+                db_path.unlink()
+
+            self.create_tables()
+            return True
+        except Exception as e:
+            print(f"Error i reset_database: {e}")
+            return False
+
+    def get_file_data(self, conn=None):
+        should_close = conn is None
+        conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
+        try:
+            rows = conn.execute("SELECT file_path, modification_date FROM Documents").fetchall()
+            return {path: mod_date for path, mod_date in rows}
+        finally:
+            if should_close:
+                conn.close()
+
+    def update_mod_date(self, file_path, modification_date, conn=None):
+        should_close = conn is None
+        conn = conn or sqlite3.connect(self.DB_PATH, timeout=30.0)
+        try:
+            conn.execute(
+                "UPDATE Documents SET modification_date = ? WHERE file_path = ?",
+                (modification_date, str(file_path)),
+            )
+            if should_close:
+                conn.commit()
         finally:
             if should_close:
                 conn.close()

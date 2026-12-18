@@ -3,7 +3,7 @@
 
 /* Card */
 .project-card-skeleton {
-  @apply flex w-full min-w-0 min-h-[240px] flex-col
+  @apply flex w-full max-w-[350px] aspect-[210/297] min-w-0 flex-col
          gap-3 rounded-md border border-lightgray
          bg-white p-[18px] animate-pulse;
 
@@ -68,4 +68,28 @@
   .project-card-skeleton {
     animation: none;
   }
+}
+
+/* WCAG - accessibility mode */
+
+:root[data-contrast="high"] .project-card-skeleton {
+  @apply bg-navy border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-skeleton :is(
+  .skeleton-area,
+  .skeleton-title,
+  .skeleton-line,
+  .skeleton-tags,
+  .skeleton-button
+) {
+  @apply bg-yellow-300/20;
+}
+
+:root[data-contrast="high"] .skeleton-footer {
+  @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-card-skeleton {
+  @apply bg-navy border-yellow-300 animate-none;
 }

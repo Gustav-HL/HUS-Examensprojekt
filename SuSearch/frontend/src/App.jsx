@@ -1,15 +1,25 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import FolderSelector from './components/settings/FolderSelector';
+import { getImageUrl } from "./utils";
 import FolderSetupModal from './components/settings/FolderSetupModal';
 import SearchPage from './pages/SearchPage';
 import ProjectPage from './pages/ProjectPage';
 import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
+import OptionsMenu from './components/layout/OptionsMenu';
 import { use } from 'react';
 
 
-/**
+function loadExcluded() {
+  try {
+    return JSON.parse(localStorage.getItem('excludedFolders') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+/*
  * Main application component.
  * Handles page navigation, search results,
  * folder selection and backend testing.
@@ -34,22 +44,26 @@ export default function App() {
 
   const [isHighContrast, setHighContrast] = useState(() => {
     return localStorage.getItem('contrast') === 'high';
-    });
+  });
 
-    useEffect(() =>{
-      document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
-      localStorage.setItem('contrast', isHighContrast ? 'high' : 'normal');
-    }, [isHighContrast] )
+  useEffect(() => {
+    document.documentElement.dataset.contrast = isHighContrast ? 'high' : 'normal';
+    localStorage.setItem('contrast', isHighContrast ? 'high' : 'normal');
+  }, [isHighContrast])
 
   const handleToggleContrast = () => {
     setHighContrast((prev) => !prev);
   };
 
-  const [showTest, setShowTest] = useState(false);
-
   const [selectedFolder, setSelectedFolder] = useState(() => {
     return window.localStorage.getItem('selectedFolder') || '';
   });
+
+  const [pendingFolder, setPendingFolder] = useState('');   // vald men inte skannad än
+  const [availableFolders, setAvailableFolders] = useState([]);
+  const [excludedFolders, setExcludedFolders] = useState(loadExcluded);
+
+  const activeFolder = pendingFolder || selectedFolder;
 
   // Allow frontend preview during development.
   const isPreviewMode = import.meta.env.DEV &&
@@ -58,83 +72,215 @@ export default function App() {
   const [showFolderModal, setShowFolderModal] = useState(!selectedFolder && !isPreviewMode);
   const [isScanning, setIsScanning] = useState(false);
   const [folderError, setFolderError] = useState('');
+  const [hasUpdates, setUpdates] = useState(false);
 
   const [selectedProject, setSelectedProject] = useState(null);
   const [results, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
+  /* 
+   * Stores the scroll position of the search page. 
+   * useRef is a React hook that stores a value between renders, 
+   * without causing a new render when the value changes.
+   * Start-value is 0, which represents the top of the page.
+   */
+  const scrollPosition = useRef(0);
+
   const [scanStatus, setScanStatus] = useState('');
-  /**
+  /*
    * Opens the selected project.
    */
   const handleSelectProject = (project) => {
+
+    /* Saves the current scroll position when leaving the search page, 
+     * to open a project.
+     */
+    if (selectedProject === null) {
+      scrollPosition.current = window.scrollY;
+      console.log("Current scroll position:", scrollPosition.current);
+    }
+
     setSelectedProject(project);
   };
 
-  /**
+  /*
    * Returns to the search results.
    */
   const handleBack = () => {
     setSelectedProject(null);
   };
 
+  /* 
+   * Restores the saved scroll position when the user returns to the search page.
+   * Scrolls to the top of the page when the user opens a project.
+   * useLayoutEffect is a hook used to restore the saved scroll position 
+   * before updated page is displayed to the user.
+   */
+  useLayoutEffect(() => {
+    if (selectedProject === null) {
+      window.scrollTo(0, scrollPosition.current);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [selectedProject]
+  );
+
+  // function loadExcluded() {
+  //   try {
+  //     return JSON.parse(localStorage.getItem('excludedFolders') || '[]');
+  //   } catch {
+  //     return [];
+  //   }
+  // }
+
   /**
    * Opens the folder selector through pywebview.
    */
-  async function handleSelectFolder() {
+  async function handlePickFolder() {
     setFolderError('');
-    setScanStatus('');
-
-    if (!window.pywebview?.api?.handle_documents) {
-      console.warn('Folder selection requires pywebview');
+    const api = window.pywebview?.api;
+    if (!api?.select_folder) {
       setFolderError('Det gick inte att öppna mappväljaren.');
       return;
     }
 
+    try {
+      const folder = await api.select_folder();
+      if (!folder) return;
+      setPendingFolder(folder);
+      setExcludedFolders([]);   // ny mapp: börja med allt förkryssat
+    } catch (error) {
+      console.error('Failed to pick folder', error);
+      setFolderError('Det gick inte att öppna mappväljaren.');
+    }
+  }
+
+  async function handleScan(folderPath = activeFolder, excluded = excludedFolders) {
+    setFolderError('');
+    setScanStatus('');
+
+    if (!folderPath) return;
+    if (!window.pywebview?.api?.handle_documents) {
+      console.warn('Scanning requires pywebview');
+      setFolderError('Det gick inte att starta skanningen.');
+      return;
+    }
+
+    setShowFolderModal(true);
     setIsScanning(true);
 
     try {
-      const folder = await window.pywebview.api.handle_documents();
+      const folder = await window.pywebview.api.handle_documents(folderPath, excluded);
 
       if (folder) {
         setSelectedFolder(folder);
         localStorage.setItem('selectedFolder', folder);
+        localStorage.setItem('excludedFolders', JSON.stringify(excluded));
+        setPendingFolder('');
+        setUpdates(false);
         setSearchResults([]);
         setSelectedProject(null);
-        setShowFolderModal(false);
       }
     } catch (error) {
-      console.error('Failed to select folder', error);
+      console.error('Failed to scan folder', error);
       setFolderError('Det gick inte att skanna dokumenten. Försök igen.');
     } finally {
       setIsScanning(false);
-      setScanStatus('');
     }
   }
+
+  function handleToggleFolder(name) {
+    setExcludedFolders((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
+    );
+  }
+
+  function handleToggleAllFolders() {
+    setExcludedFolders((prev) => (prev.length === 0 ? [...availableFolders] : []));
+  }
+
+  useEffect(() => {
+    if (!activeFolder || !showFolderModal) return;
+    const api = window.pywebview?.api;
+    if (!api?.list_folders) return;
+
+    let ignore = false;
+    api.list_folders(activeFolder)
+      .then((names) => { if (!ignore) setAvailableFolders(names || []); })
+      .catch((err) => console.error('Failed to list folders', err));
+
+    return () => { ignore = true; };
+  }, [activeFolder, showFolderModal]);
 
   /**
    * Removes the selected folder from local storage.
    */
   function handleRemoveFolder() {
     setSelectedFolder('');
-    localStorage.removeItem('selectedFolder');
+    localStorage.removeItem('excludedFolders');
+    setExcludedFolders([]);
+    setPendingFolder('');
     setSearchResults([]);
     setSelectedProject(null);
     setShowFolderModal(true);
   }
 
-  /**
+  async function handleCancel() {
+    await window.pywebview?.api?.cancel?.();
+  }
+
+  /*
    * Sends a document or text query to the backend.
    * Stores the returned search results in state.
    */
   useEffect(() => {
     window.onScanProgress = (msg) => {
       setScanStatus(msg);
+      setIsScanning(true);
+      setShowFolderModal(true);
     };
+
+    window.onScanDone = () => {
+      setIsScanning(false);
+    };
+
+    async function startCheck() {
+      if (!selectedFolder || isPreviewMode) return;
+      if (!window.pywebview?.api?.check_for_updates) return;
+
+      try {
+        const result = await window.pywebview.api.check_for_updates(selectedFolder, loadExcluded());
+        if (result?.has_updates) {
+          setUpdates(true);
+          setShowFolderModal(true);
+        }
+      } catch (err) {
+        console.error('Failed to check for updates:', err);
+      }
+    }
+
+    window.onBackendReady = startCheck;
+    if (window.pywebview?.api) {
+      startCheck();
+    }
+
     return () => {
       delete window.onScanProgress;
+      delete window.onScanDone;
+      delete window.onBackendReady;
     };
-  }, []);
+  }, [selectedFolder, isPreviewMode]);
+
+  function mapResultsToProjects(results) {
+    return Array.isArray(results)
+      ? results.map((item) => ({
+        ...item,
+        id: item.id ?? item.doc_id,
+        description: item.description ?? item.preview_text ?? '',
+      }))
+      : [];
+  }
+
   async function handleSearch(searchData) {
     console.log('Sökning: ', searchData);
     setIsLoading(true);
@@ -154,51 +300,83 @@ export default function App() {
           name: searchData.document.name,
           data: base64data,
         });
-      }
-
-      else if (searchData.query) {
+      } else if (searchData.query) {
         results = await window.pywebview.api.search_text(searchData.query);
       }
-      console.log(results);
-      const projects = Array.isArray(results)
-        ? results.map((item) => ({
-          ...item,
-          id: item.id ?? item.doc_id,
-          description: item.description ?? item.preview_text ?? ''
-        }))
-        : [];
 
-      setSearchResults(projects);
-
+      setSearchResults(mapResultsToProjects(results));
+      console.log('results: ', results);
     } catch (error) {
       console.error('Search failed', error);
       setSearchResults([]);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+  async function handleShowAll() {
+    setIsLoading(true);
 
+    try {
+      const results = await window.pywebview.api.show_all_documents();
+      setSearchResults(mapResultsToProjects(results));
+    } catch (error) {
+      console.error('Failed to fetch all documents', error);
+      setSearchResults([]);
     } finally {
       setIsLoading(false);
     }
   }
 
+  const handleResetDatabase = async () => {
+    if (isScanning) return;
+
+    const api = window.pywebview?.api;
+    if (!api?.reset_database) return;
+
+    const response = await api.reset_database();
+
+    if (response?.status === "success") {
+      setSelectedFolder('');
+      localStorage.removeItem('selectedFolder');
+      setSearchResults([]);
+      setSelectedProject(null);
+      setShowFolderModal(true);
+    } else if (response?.status === "error") {
+      setFolderError(response.message || 'Kunde inte återställa databasen.');
+    }
+  };
   return (
     <div id="wrapper">
 
       {(showFolderModal || (!selectedFolder && !isPreviewMode)) && (
         <FolderSetupModal
           selectedFolder={selectedFolder}
-          onSelectFolder={handleSelectFolder}
+          activeFolder={activeFolder}
+          folders={availableFolders}
+          excludedFolders={excludedFolders}
+          onSelectFolder={handlePickFolder}
+          onToggleFolder={handleToggleFolder}
+          onToggleAllFolders={handleToggleAllFolders}
+          onScan={() => handleScan()}
+          onScanSavedFolder={() => handleScan(selectedFolder, loadExcluded())}
           onRemoveFolder={handleRemoveFolder}
+          onResetDatabase={handleResetDatabase}
           onClose={() => {
             if ((selectedFolder || isPreviewMode) && !isScanning) {
               setFolderError('');
+              setScanStatus('');
+              setUpdates(false);
               setShowFolderModal(false);
             }
           }}
           isScanning={isScanning}
           scanStatus={scanStatus}
           folderError={folderError}
+          hasUpdates={hasUpdates}
           isPreviewMode={isPreviewMode}
           isHighContrast={isHighContrast}
           onToggleContrast={handleToggleContrast}
+          onCancel={handleCancel}
         />
       )}
 
@@ -218,6 +396,12 @@ export default function App() {
                 isHighContrast={isHighContrast}
                 onToggleContrast={handleToggleContrast}
               />
+              <OptionsMenu
+                onChangeFolder={() => setShowFolderModal(true)}
+                onResetDatabase={handleResetDatabase}
+                isLoading={isLoading}
+                isScanning={isScanning}
+              />
             </>
           }
         />
@@ -232,12 +416,10 @@ export default function App() {
             results={results}
             loading={isLoading}
             onSearch={handleSearch}
+            onShowAll={handleShowAll}
             onSelectProject={handleSelectProject}
           />
-          <FolderSelector
-            selectedFolder={selectedFolder}
-            onSelectFolder={() => setShowFolderModal(true)}
-          />
+
         </div>
 
         {/* Display the selected project. */}
@@ -245,7 +427,6 @@ export default function App() {
           <ProjectPage
             project={selectedProject}
             onBack={handleBack}
-            onSelectProject={handleSelectProject}
           />
         )}
 

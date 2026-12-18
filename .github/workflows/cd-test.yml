@@ -1,0 +1,183 @@
+name: CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: macos-latest
+            platform: macos
+            arch: arm64
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build Vite frontend
+        working-directory: SuSearch/frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install fonttools
+          python -m pip install langchain-text-splitters yake
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers
+          python -m pip install sumy nltk certifi
+          python -m pip install pyinstaller
+          python -m pip install --force-reinstall "setuptools<81"
+          python -c "import certifi, os, nltk; os.environ['SSL_CERT_FILE'] = certifi.where(); nltk.download('punkt'); nltk.download('punkt_tab')"
+
+      # Windows: pythonnet
+      - name: Install Windows-only Python dependencies
+        if: matrix.platform == 'windows'
+        run: python -m pip install "pythonnet==3.0.3"
+
+      # Windows Version
+      - name: Package with PyInstaller Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $pythonnetRuntime = python -c "import os, pythonnet; print(os.path.join(os.path.dirname(pythonnet.__file__), 'runtime', 'Python.Runtime.dll'))"
+          python -m PyInstaller --noconfirm --onedir `
+            --name "SuSearch" `
+            --paths SuSearch/backend/src `
+            --paths SuSearch/backend/src/susearch `
+            --add-data "SuSearch/frontend/dist;frontend/dist" `
+            --add-data "SuSearch/backend/src/susearch/repositories/HUT_db.sql;repositories" `
+            --add-data "${pythonnetRuntime};pythonnet/runtime" `
+            --collect-all webview `
+            --collect-all pythonnet `
+            --collect-all clr_loader `
+            --collect-all kernels `
+            --collect-data sumy `
+            --hidden-import=pypdf `
+            --hidden-import=docx `
+            --copy-metadata transformers `
+            --copy-metadata torch `
+            --copy-metadata tqdm `
+            --copy-metadata regex `
+            --copy-metadata requests `
+            --copy-metadata packaging `
+            --copy-metadata filelock `
+            --copy-metadata huggingface-hub `
+            --copy-metadata safetensors `
+            --copy-metadata tokenizers `
+            SuSearch/backend/src/susearch/__main__.py
+
+      - name: Add .NET config to allow downloaded assemblies Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          @'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <runtime>
+              <loadFromRemoteSources enabled="true" />
+            </runtime>
+          </configuration>
+          '@ | Set-Content -Path "dist/SuSearch/SuSearch.exe.config" -Encoding UTF8
+
+      - name: Zip packaged application Windows
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: Compress-Archive -Path dist/SuSearch/* -DestinationPath dist/SuSearch-win64.zip
+
+      # --- Mac and Linux stuff ---
+      - name: Package with PyInstaller Mac + Linux
+        if: matrix.platform != 'windows'
+        run: |
+          python -m PyInstaller --noconfirm --onedir --windowed \
+            --name "SuSearch" \
+            --paths SuSearch/backend/src \
+            --paths SuSearch/backend/src/susearch \
+            --add-data "SuSearch/frontend/dist:frontend/dist" \
+            --add-data "SuSearch/backend/src/susearch/repositories/HUT_db.sql:repositories" \
+            --collect-all webview \
+            --collect-all kernels \
+            --collect-data sumy \
+            --hidden-import=pypdf \
+            --hidden-import=docx \
+            --copy-metadata transformers \
+            --copy-metadata torch \
+            --copy-metadata tqdm \
+            --copy-metadata regex \
+            --copy-metadata requests \
+            --copy-metadata packaging \
+            --copy-metadata filelock \
+            --copy-metadata huggingface-hub \
+            --copy-metadata safetensors \
+            --copy-metadata tokenizers \
+            SuSearch/backend/src/susearch/__main__.py
+
+      - name: Ad-hoc sign macOS app
+        if: matrix.platform == 'macos'
+        run: codesign --force --deep --sign - dist/SuSearch.app
+
+      - name: Package macOS artifact
+        if: matrix.platform == 'macos'
+        run: |
+          cd dist
+          zip -r -y "SuSearch-macos-${{ matrix.arch }}.zip" SuSearch.app
+
+      - name: Upload packaged artifact Windows
+        if: matrix.platform == 'windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-bundle-windows
+          path: dist/SuSearch-win64.zip
+
+      - name: Upload packaged artifact macOS
+        if: matrix.platform == 'macos'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-bundle-macos-${{ matrix.arch }}
+          path: "dist/SuSearch-macos-${{ matrix.arch }}.zip"
+
+  deploy-release:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: write
+    steps:
+      - name: Download all packaged artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: app-bundle-*
+          path: ./release-files
+          merge-multiple: true
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: "SuSearch v1.0 (Build #${{ github.run_number }})"
+          prerelease: false
+          files: ./release-files/*

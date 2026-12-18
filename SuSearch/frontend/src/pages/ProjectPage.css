@@ -1,7 +1,6 @@
-
 @reference "../index.css";
 
-/* Page */
+/* ============= Page and layout ============= */
 .project-page {
   @apply min-h-screen bg-background text-navy;
 
@@ -14,25 +13,41 @@
   @apply mx-auto w-full max-w-[1140px] px-6 pt-9 pb-16;
 }
 
-.project-back-button {
-  @apply mb-8 cursor-pointer rounded-md border-0
-         bg-transparent px-2 py-2 font-ui text-sm
-         font-semibold text-primary hover:underline
-         focus-visible:outline-2 focus-visible:outline-offset-2
-         focus-visible:outline-secondary;
-
-  @variant dark {
-    @apply text-accent;
-  }
-}
-
 /* Layout */
 .project-page-layout {
-  @apply grid items-start gap-8;
+  @apply grid items-stretch gap-8;
   grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
 }
 
+/* Left column */
+.project-left-column {
+  @apply flex min-w-0 flex-col gap-8;
+}
 
+/* Expand document keywords across both columns */
+.document-keywords-full-width {
+  @apply min-w-0;
+  grid-column: 1 / -1;
+}
+
+/* Navigation and document buttons */
+.project-back-button {
+  @apply mb-8;
+}
+
+.file-and-folder-button {
+  @apply mt-2 flex flex-wrap gap-3;
+}
+
+.project-file-path {
+  @apply flex-1 whitespace-nowrap px-3;
+}
+
+:root[data-contrast="high"] .project-file-path {
+  @apply basis-full whitespace-normal;
+}
+
+/* ============= Project information ============= */
 .project-category {
   @apply mb-3 font-ui text-xs font-bold
          uppercase tracking-widest text-secondary;
@@ -48,9 +63,7 @@
   overflow-wrap: anywhere;
 }
 
-
-
-/* Project facts */
+/* ============= Project facts ============= */
 .project-facts {
   @apply min-w-0 rounded-2xl border
          border-secondary/15 bg-[#EAF5F3] p-6;
@@ -83,85 +96,252 @@
   @apply mr-2 font-semibold;
 }
 
-
-/* Related projects */
-.related-projects {
-  @apply mt-6 w-full max-w-[760px];
-}
-
-.related-projects > h2 {
-  @apply mb-5 font-heading text-2xl
-         font-semibold text-primary;
+/* ============= Document keywords ============= */
+.document-keywords {
+  @apply col-span-full mt-8 w-full min-w-0 rounded-2xl
+         border border-secondary/15 bg-white p-6;
 
   @variant dark {
-    @apply text-accent;
+    @apply border-accent/25 bg-[#203E59];
   }
 }
 
-.related-projects > p {
-  @apply text-sm text-navy/65;
+.document-keywords h2 {
+  @apply mb-5 font-heading text-2xl font-semibold text-primary;
 
   @variant dark {
-    @apply text-white/65;
+    @apply text-white;
   }
 }
 
-.related-project-list {
-  @apply grid grid-cols-2 items-stretch gap-4;
+.keyword-section {
+  @apply space-y-3;
 }
 
-.related-project-card {
-  @apply flex min-w-0 flex-col rounded-xl
-         border border-[#E5E0D6] bg-[#F0EBE1] p-5;
+.keyword-section + .keyword-section {
+  @apply mt-3 border-t border-primary/10 pt-3;
 
   @variant dark {
-    @apply border-accent/20 bg-[#203E59];
+    @apply border-white/20;
   }
 }
 
-.related-project-card > p:first-child {
-  @apply mb-2 font-ui text-xs font-bold
-         uppercase tracking-wide text-secondary;
+.keyword-section h3 {
+  @apply w-fit cursor-help font-heading text-lg font-semibold text-navy;
 
   @variant dark {
-    @apply text-accent;
+    @apply text-white;
   }
 }
 
-.related-project-card h3 {
-  @apply mb-3 font-heading text-lg
-         font-semibold leading-snug;
-  overflow-wrap: anywhere;
-}
-
-.related-project-card > h3 + p {
-  @apply mb-5 text-sm leading-6 text-navy/75;
-  overflow-wrap: anywhere;
+.keyword-section p {
+  @apply text-sm text-navy/70;
 
   @variant dark {
-    @apply text-white/75;
+    @apply text-white/80;
+  }
+}
+/* ============= Expandable keyword panel ============= */
+
+/* Shared container for category filters and keyword list */
+.keyword-panel {
+  @apply rounded-lg border border-lightgray ;
+
+  @variant dark {
+    @apply border-accent/25;
   }
 }
 
-.related-project-card button {
-  @apply mt-auto self-start cursor-pointer
-         rounded-lg border border-primary/25
-         bg-white px-4 py-2 font-ui text-sm
-         font-semibold text-primary
-         hover:border-primary hover:bg-primary
-         hover:text-white
+/* Header remains visible when the keyword list is collapsed */
+.keyword-panel-header {
+  @apply rounded-lg bg-background p-3 space-y-3;
+
+  @variant dark {
+    @apply bg-navy/30;
+  }
+}
+
+/* Align the heading and expand button on the same row */
+.keyword-panel-heading {
+  @apply flex flex-wrap items-center justify-between gap-3 ;
+}
+
+/* Expand and collapse button */
+.keyword-expand-button {
+  @apply inline-flex h-[40px] shrink-0 cursor-pointer
+         items-center justify-center gap-2
+         rounded-lg border-0 bg-secondary
+         px-5 text-sm font-semibold text-white
+         transition-all duration-200 ease-out
+         hover:-translate-y-0.5 hover:bg-primary hover:shadow-md
+         active:translate-y-0 active:shadow-sm
          focus-visible:outline-2
          focus-visible:outline-offset-2
-         focus-visible:outline-secondary
-         disabled:cursor-not-allowed disabled:opacity-50;
+         focus-visible:outline-primary;
+
 
   @variant dark {
     @apply border-accent/40 bg-navy text-accent
-           hover:bg-accent hover:text-navy;
+           hover:border-primary hover:bg-primary hover:text-white;
   }
 }
 
-/* Responsive */
+/* Button styling when keywords are displayed */
+.keyword-expand-button[aria-expanded="true"] {
+  @apply border-lightgray bg-white text-primary;
+
+  @variant dark {
+    @apply border-accent/40 bg-navy text-accent;
+  }
+}
+
+/* Keyword list displayed below the category filters */
+.keyword-panel-content {
+  @apply border-t border-lightgray p-3;
+
+  @variant dark {
+    @apply border-accent/25;
+  }
+}
+/* Category filter buttons */
+.keyword-category-filters {
+  @apply flex flex-wrap gap-2 pb-1;
+}
+
+.keyword-category-filters button {
+  @apply cursor-pointer rounded-md border px-2.5 py-1.5
+         font-ui text-xs font-semibold transition-all duration-150
+         focus-visible:outline-2 focus-visible:outline-offset-2;
+
+  background-color: color-mix(
+    in srgb,
+    var(--category-color, var(--color-primary)) 10%,
+    transparent
+  );
+
+  border-color: var(--category-color, var(--color-primary));
+  outline-color: var(--category-color, var(--color-primary));
+
+  @apply text-navy;
+
+  @variant dark {
+    @apply text-white;
+  }
+}
+/* Neutral styling for the show all button */
+.keyword-category-filters button:last-child,
+.keyword-category-filters button:last-child[aria-pressed="true"] {
+  @apply border-lightgray bg-white text-primary;
+
+  @variant dark {
+    @apply border-accent/40 bg-navy text-accent;
+  }
+}
+
+/* Show all button on hover */
+.keyword-category-filters button:last-child:hover {
+  @apply border-primary bg-primary text-white;
+}
+.keyword-category-filters button:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--category-color, var(--color-primary)) 25%,
+    transparent
+  );
+}
+
+.keyword-category-filters button[aria-pressed="true"] {
+  background-color: var(--category-color, var(--color-primary));
+  color: var(--category-text-color, white);
+}
+
+/* Keyword tags */
+.document-keyword-list {
+  @apply flex flex-wrap gap-2;
+}
+
+.document-keyword-list li {
+  @apply rounded-md border px-2 py-1
+         text-sm font-medium text-navy wrap-anywhere;
+
+  background-color: color-mix(
+    in srgb,
+    var(--keyword-color, var(--color-accent)) 30%,
+    white
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--keyword-color, var(--color-accent)) 50%,
+    white
+  );
+
+  @variant dark {
+    @apply text-white;
+
+    background-color: color-mix(
+      in srgb,
+      var(--keyword-color, var(--color-accent)) 30%,
+      var(--color-navy)
+    );
+
+    border-color: color-mix(
+      in srgb,
+      var(--keyword-color, var(--color-accent)) 50%,
+      var(--color-navy)
+    );
+  }
+}
+/* Align the heading and information button */
+.keyword-panel-heading {
+  @apply flex items-center justify-start gap-2;
+}
+
+/* Container for the information button and popover */
+.keyword-info {
+  @apply relative inline-flex items-center;
+}
+
+/* Information button */
+.keyword-info-button {
+  @apply inline-flex cursor-pointer items-center justify-center
+         rounded-full p-1 text-primary
+         transition-colors duration-100
+         hover:bg-primary/10
+         focus-visible:outline-2
+         focus-visible:outline-primary;
+
+  @variant dark {
+    @apply text-accent hover:bg-accent/10;
+  }
+}
+
+/* Information popover */
+.keyword-info-popover {
+  @apply absolute left-0 top-full z-20 mt-2
+         w-[420px] max-w-[85vw] space-y-3 rounded-lg
+         border border-lightgray bg-white p-4 shadow-lg;
+
+  @variant dark {
+    @apply border-accent/25 bg-navy text-white;
+  }
+}
+
+/* Information popover heading */
+.keyword-info-popover h4 {
+  @apply font-heading text-base font-semibold text-primary;
+
+  @variant dark {
+    @apply text-accent;
+  }
+}
+
+/* Information popover text */
+.keyword-info-popover p {
+  @apply text-sm leading-relaxed;
+}
+
+/* Responsive layout */
 @media (max-width: 900px) {
   .project-page-container {
     @apply px-5 pt-6 pb-12;
@@ -174,10 +354,6 @@
   .project-main {
     @apply pt-0;
   }
-
-  .related-projects {
-    @apply mt-6 max-w-none;
-  }
 }
 
 @media (max-width: 600px) {
@@ -189,16 +365,112 @@
     @apply mb-5;
   }
 
-
-  .project-facts {
-    @apply p-5;
-  }
-
-  .related-project-list {
-    @apply grid-cols-1 gap-3;
-  }
-
-  .related-project-card {
+  .project-facts,
+  .document-keywords {
     @apply p-4;
   }
+}
+
+/* ============= High contrast mode ============= */
+
+/* Page and layout */
+:root[data-contrast="high"] .project-page {
+  @apply bg-navy text-yellow-300 text-2xl;
+}
+
+:root[data-contrast="high"] .project-page-container {
+  @apply bg-navy;
+}
+
+/* Project information */
+:root[data-contrast="high"] .project-main p {
+  @apply text-yellow-300 text-2xl leading-relaxed;
+}
+
+:root[data-contrast="high"] .project-main div > p {
+  @apply leading-relaxed;
+}
+
+:root[data-contrast="high"] .project-main h1 {
+  @apply text-yellow-300 text-5xl wrap-break-word;
+}
+
+:root[data-contrast="high"] .project-main h2 {
+  @apply text-yellow-300 text-4xl font-bold;
+}
+
+/* Project facts */
+:root[data-contrast="high"] .project-facts {
+  @apply bg-navy text-yellow-300 border border-yellow-300;
+}
+
+:root[data-contrast="high"] .project-facts h2 {
+  @apply text-yellow-300 text-2xl font-bold;
+}
+
+:root[data-contrast="high"] .project-facts p {
+  @apply text-yellow-300 text-xl leading-relaxed;
+}
+
+:root[data-contrast="high"] .project-facts strong {
+  @apply text-yellow-300 font-bold;
+}
+
+
+:root[data-contrast="high"] .related-project-card button {
+  @apply bg-navy text-yellow-300 text-xl font-semibold
+         border border-yellow-300;
+}
+
+/* Document keywords */
+:root[data-contrast="high"] .document-keywords {
+  @apply border-yellow-300 bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keywords h2,
+:root[data-contrast="high"] .document-keywords h3,
+:root[data-contrast="high"] .document-keywords p {
+  @apply text-yellow-300 text-xl;
+}
+
+:root[data-contrast="high"] .keyword-section {
+  @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keyword-list li {
+  @apply border-yellow-300 bg-navy
+         text-yellow-300 text-xl;
+}
+
+/* ============= High contrast Filterpanel ============= */
+:root[data-contrast="high"] .document-keywords {
+  @apply border-yellow-300 bg-navy text-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keywords h2,
+:root[data-contrast="high"] .document-keywords h3,
+:root[data-contrast="high"] .document-keywords p {
+  @apply text-xl text-yellow-300;
+}
+
+:root[data-contrast="high"] .keyword-section {
+  @apply border-yellow-300;
+}
+
+:root[data-contrast="high"] .document-keyword-list li {
+  @apply border border-yellow-300 bg-navy text-xl text-yellow-300;
+}
+
+/* Unselected tags */
+:root[data-contrast="high"] 
+.keyword-category-filters button {
+  @apply border-2 border-yellow-400 bg-navy text-xl text-yellow-400
+         hover:bg-yellow-400/20
+         focus-visible:outline-yellow-300;
+}
+
+/* Selected tags */
+:root[data-contrast="high"] 
+.keyword-category-filters button[aria-pressed="true"] {
+  @apply border-lime-400 bg-lime-400 font-bold text-navy;
 }

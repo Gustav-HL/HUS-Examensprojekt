@@ -11,12 +11,12 @@ export default function DocumentTypeFilter({
   return (
     <fieldset className="filter-group document-type-filter">
       <legend className="filter-group-title">
-        Dokumenttyp
+        Filtyp
       </legend>
 
       {options.length === 0 ? (
         <p className="filter-empty-message">
-          Inga dokumenttyper tillgängliga.
+          Inga filtyper tillgängliga.
         </p>
       ) : (
         <div className="document-type-options">

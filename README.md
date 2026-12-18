@@ -7,7 +7,7 @@ Examens Projekt Malmö Universitet för Hållbar Utveckling Skåne
 cd SuSearch
 ```
 
-## Create and start local virutual enviroment
+## Create and run a local virtual enviroment
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -24,10 +24,10 @@ pip install -r requirements.txt
 pip install fonttools
 pip install langchain-text-splitters yake
 pip install transformers torch
+pip install sumy nltk
 ```
 
-
-## Install fronend packets
+## Install frontend packets
 ```powershell
 npm --prefix frontend install
 ```
@@ -54,8 +54,6 @@ cd SuSearch/backend/src/susearch
 
 ### Backend Dependencies
 
-**`fastapi`** – API framework
-**`uvicorn`** – Server emulation to run FastAPI locally
 **`pydantic`** – Data validation and parsing
 **`ruff`** – Python Linter
 **`pytest`** – Testing framework

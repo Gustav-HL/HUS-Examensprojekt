@@ -3,12 +3,14 @@ import hashlib
 from .chunk import Chunk
 import json
 
+
 class Document:
-    def __init__(self, name: str, path: Path, raw_text: str, keywords=None, metadata: dict = None,):
+    def __init__(self, name: str, path: Path, folder_elements: list, raw_text: str, preview_text: str = "", keywords=None, metadata: dict = None,):
         self.name = name
         self.path = Path(path)
+        self.folder_elements = folder_elements
         self.raw_text = raw_text
-
+        self.preview_text = preview_text
         self.keywords = keywords 
         self.chunks: list[Chunk] = []
         self.metadata = metadata 
@@ -31,7 +33,7 @@ class Document:
 
             Returns: doc_ + 12 symbol Hachcode
         """
-        content = self.raw_text or str(self.path)
+        content = f"{self.path}\n{self.raw_text or ''}"
         hash_digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
         return f"doc_{hash_digest[:12]}"
 
@@ -65,13 +67,18 @@ class Document:
             "id": self.id,
             "name": self.name,
             "path": str(self.path),
+            "folder_elements": self.folder_elements,
             "raw_text": self.raw_text,
+            "preview_text": self.preview_text,
             "keywords": self.keywords,
             "metadata": self.metadata,
             "chunks": gathered_chunks,
         }
     
     def save_to_json(self):
+        """
+        Save the Document object data into a JSON file.
+        """
         output_folder = Path("repositories")
         out_path = Path(output_folder)
         out_path.mkdir(parents=True, exist_ok=True)
@@ -91,8 +98,8 @@ class Document:
         keyword_items = getattr(self, "keywords", []) 
         formatted_keywords = [
            ", ".join(
-            f"{k['keyword']} ({k.get('relevance_score', k.get('score', 0.0)):.4f})"
-            for k in self.keywords
+            f"{keyword['keyword']} ({keyword.get('relevance_score', keyword.get('score', 0.0)):.4f})"
+            for keyword in self.keywords
         )
         ]
 

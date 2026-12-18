@@ -1,6 +1,6 @@
 @reference "../../index.css";
 
-/* Keyword filter layout */
+/* Keyword layout */
 .keyword-filter {
   @apply w-full;
 }
@@ -10,7 +10,90 @@
 }
 
 .keyword-options .filter-option {
-  @apply w-fit max-w-full;
+  @apply w-fit max-w-full select-none;
+}
+
+/* Selected filters */
+.keyword-options .filter-option:has(.filter-checked) {
+  @apply border-primary bg-primary/10;
+}
+
+.keyword-options .filter-checkbox.filter-checked {
+  @apply border-primary bg-primary;
+}
+
+.keyword-options .filter-checkbox.filter-checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+
+/* Excluded filters */
+.keyword-options .disabled-filter {
+  @apply border-red-500 bg-red-50 text-red-700;
+}
+
+.keyword-options .disabled-filter:hover {
+  @apply border-red-600 bg-red-100;
+}
+
+.keyword-options .disabled-filter .filter-checkbox {
+  @apply border-red-500 bg-red-500;
+}
+
+.keyword-options .disabled-filter .filter-checkbox::before {
+  content: "";
+  width: 8px;
+  height: 0;
+  border: 0;
+  border-bottom: 2px solid white;
+  transform: none;
+}
+
+/* Dark mode */
+:root[data-theme="dark"]
+.keyword-options .filter-option:has(.filter-checked) {
+  @apply border-accent bg-accent/15;
+}
+
+:root[data-theme="dark"]
+.keyword-options .filter-checkbox.filter-checked {
+  @apply border-accent bg-accent;
+}
+
+:root[data-theme="dark"] .keyword-options .disabled-filter {
+  @apply border-red-400 bg-red-950/40 text-red-300;
+}
+
+:root[data-theme="dark"] .keyword-options .disabled-filter:hover {
+  @apply bg-red-950;
+}
+
+:root[data-theme="dark"]
+.keyword-options .disabled-filter .filter-checkbox {
+  @apply border-red-400 bg-red-500;
+}
+
+/* High contrast mode */
+:root[data-contrast="high"]
+.keyword-options .filter-option:has(.filter-checked) {
+  @apply border-yellow bg-primary;
+}
+
+:root[data-contrast="high"]
+.keyword-options .filter-checkbox.filter-checked {
+  @apply border-yellow bg-yellow;
+}
+
+:root[data-contrast="high"] .keyword-options .disabled-filter {
+  @apply border-yellow bg-red-950 text-yellow;
+}
+
+:root[data-contrast="high"] .keyword-options .disabled-filter:hover {
+  @apply bg-red-900;
+}
+
+:root[data-contrast="high"]
+.keyword-options .disabled-filter .filter-option-text {
+  @apply line-through;
 }
 
 /* Responsive layout */
