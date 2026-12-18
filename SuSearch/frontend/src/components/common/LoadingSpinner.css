@@ -1,0 +1,35 @@
+@reference "../../index.css";
+
+.loading-container {
+    @apply flex items-center gap-2 shrink-0;
+}
+
+.loading-spinner {
+    @apply shrink-0 animate-spin rounded-full;
+    @apply border-lightgray border-t-primary;
+    @apply dark:border-t-accent;
+}
+
+.loading-spinner--small {
+    @apply h-6 w-6 border-2;
+}
+
+.loading-spinner--medium {
+    @apply h-10 w-10 border-4;
+}
+
+/* High contrast mode */
+:root[data-contrast="high"] .loading-spinner {
+    @apply border-lightgray border-t-yellow-300;
+}
+
+:root[data-contrast="high"] .loading-spinner--medium {
+    @apply h-14 w-14;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        @apply animate-none;
+    }
+}

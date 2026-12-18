@@ -410,12 +410,12 @@ export default function SearchPage({
                     <DisplaySelectedDocumentTitle
                       file={selectedDocument}
                       onRemove={handleRemoveDocument}
+                      loading={loading}
                     />
                   )}
-                  <div className="folder-choice-wrapper">
-                    <DocumentSearch onFileChange={handleDocumentSearch} />
-                  </div>
-
+                 <div title="Välj ett dokument för att hitta dokument med liknande innehåll." className="folder-choice-wrapper">
+                 <DocumentSearch onFileChange={handleDocumentSearch} />
+                 </div>
                   <button
                     type="submit"
                     className="btn btn-primary"
