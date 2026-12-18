@@ -101,7 +101,7 @@
 }
 
 .results-section {
-  @apply mt-2 rounded-lg;
+  @apply mt-2 rounded-lg px-10;
 }
 
 .results-section h2 {
@@ -215,5 +215,27 @@
 @media (prefers-reduced-motion: reduce) {
   .search-bar {
     transition: none;
+  }
+}
+/* Responsive layout */
+@media (max-width: 640px) {
+  .wrap {
+    @apply px-4 py-8;
+  }
+
+  .search-title {
+    @apply text-[2rem];
+  }
+
+  .search-bar {
+    @apply flex-wrap gap-2 rounded-[20px] px-3 py-2;
+  }
+
+  .text-search-wrapper {
+    @apply min-w-[140px];
+  }
+
+  .results-section {
+    @apply px-0;
   }
 }
