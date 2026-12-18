@@ -14,6 +14,7 @@ import { getImageUrl } from '../../utils';
  * @param {boolean} [props.disabled=false] - Disables folder selection.
  */
 export default function FolderSelector({
+    selectedFolder,
     activeFolder,
     folders = [],
     excludedFolders = [],

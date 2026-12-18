@@ -1,34 +1,34 @@
 /** Contextual help for search controls and the application header. */
 export const searchHelpTexts = {
   searchInput:
-    'Skriv sökord, ställ en fråga eller klistra in ett stycke ur en utlysning.',
+    'Skriv sökord, ställ en fråga eller klistra in ett stycke text ur en utlysning.',
 
   searchButton:
-    'Välj Sök eller tryck på Enter för att söka med texten i sökfältet.',
+    'Tryck på Sök-knappen (eller tryck på Enter på tangentbordet) för att söka med texten i sökfältet.',
 
   document:
-    'Välj en PDF-, DOCX- eller TXT-fil, till exempel en utlysning. Sökningen efter dokument med liknande innehåll startar direkt.',
+    'Välj en PDF-, DOCX- eller TXT-fil, till exempel en utlysning. Sökningen av dokument med liknande innehåll startar direkt.',
 
   showAll:
-    'Visa alla sökbara dokument. Din söktext, ditt val av dokument och dina filter rensas.',
+    'Visar alla sökbara dokument. Då kommer även din söktext, ditt val av dokument och dina filter nollställas.',
 
   filter:
-    'Klicka på ett alternativ för att välja det och klicka igen för att avmarkera. Träfflistan uppdateras direkt.',
+    'Klicka på ett nyckelord för att inkludera det i din filtrerade sökning. Klicka på nyckelordet igen för att exkludera det från din sökning. Sökresultatlistan uppdateras då direkt.',
 
   keywords:
-    'Visa dokument där SuSearch har hittat minst ett av de nyckelord du väljer.',
+    'Visar dokument där SuSearch har hittat minst ett av de nyckelord du inkluderat i din sökning.',
 
   actors:
-    'Visa dokument där någon av de personer eller organisationer du väljer nämns.',
+    'Visar dokument där någon av de personer eller organisationer du väljer nämns.',
 
   projects:
-    'Visa dokument från de projekt du väljer. SuSearch utgår från hur filerna ligger i era mappar.',
+    'Visar alla dokument som tillhör det projekt du väljer. SuSearch använder er mapp- och filstruktur som utgångspunkt.',
 
   documentType:
-    'Välj vilka filformat du vill se, till exempel PDF eller DOCX.',
+    'Välj vilka filformat du söker, och filtrera sökresultaten efter det. (Till exempel PDF eller DOCX.)',
 
   exclude:
-    'Dubbelklicka på ett nyckelord, en person, en organisation eller ett projekt för att dölja matchande dokument. Dubbelklicka igen för att ångra.',
+    'Dubbelklicka på ett nyckelord, en person, en organisation eller ett projekt för att dölja matchande dokument. Dubbelklicka igen för att ångra .',
 
   activeFilters:
     'Här ser du dina filter. Överstrukna alternativ visar vilka träffar du har valt att utesluta.',
