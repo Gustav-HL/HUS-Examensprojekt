@@ -7,33 +7,37 @@
     mask: var(--icon) center / contain no-repeat;
 }
 
-.options-menu .icon-settings { --icon: url('/images/settings.svg'); }
-.options-menu .icon-close { --icon: url('/images/close.svg'); }
-.options-menu .icon-folder { --icon: url('/images/folder-open.svg'); }
-.options-menu .icon-chevron { --icon: url('/images/chevron-right.svg'); }
-.options-menu .icon-trash { --icon: url('/images/trash.svg'); }
+.options-menu .icon-settings {
+    --icon: url('/images/settings.svg');
+}
+
+.options-menu .icon-close {
+    --icon: url('/images/close.svg');
+}
+
+.options-menu .icon-folder {
+    --icon: url('/images/folder-open.svg');
+}
+
+.options-menu .icon-chevron {
+    --icon: url('/images/chevron-right.svg');
+}
+
+.options-menu .icon-trash {
+    --icon: url('/images/trash.svg');
+}
 
 /* Settings button */
 .options-menu {
     @apply relative;
 }
 
-.options-toggle {
-    @apply flex h-11 w-11 cursor-pointer items-center justify-center
-           rounded-full border border-lightgray bg-background
-           text-primary transition-colors duration-200;
-}
-
 .options-toggle .options-symbol {
     @apply h-[22px] w-[22px];
 }
 
-.options-toggle:hover {
-    @apply border-primary bg-primary/10;
-}
-
 .options-toggle[aria-expanded="true"] {
-    @apply border-primary bg-primary text-white;
+    @apply border-secondary bg-secondary/10;
 }
 
 /* Settings panel */
@@ -113,7 +117,6 @@
 }
 
 /* Keyboard navigation */
-.options-toggle:focus-visible,
 .options-item:focus-visible,
 .options-close:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
@@ -136,11 +139,6 @@
     @apply text-background/80;
 }
 
-:root[data-theme="dark"] .options-toggle {
-    @apply border-accent/40 bg-white/10 text-accent;
-}
-
-:root[data-theme="dark"] .options-toggle:hover,
 :root[data-theme="dark"] .options-toggle[aria-expanded="true"] {
     @apply bg-accent text-navy;
 }
@@ -166,7 +164,8 @@
     @apply bg-transparent text-current;
 }
 
-:root[data-theme="dark"] .options-menu button:focus-visible {
+:root[data-theme="dark"] .options-item:focus-visible,
+:root[data-theme="dark"] .options-close:focus-visible {
     @apply outline-accent;
 }
 
@@ -181,10 +180,6 @@
 
 :root[data-contrast="high"] .options-section h3 {
     @apply text-yellow;
-}
-
-:root[data-contrast="high"] .options-toggle {
-    @apply h-16 w-16 border-yellow bg-navy text-yellow;
 }
 
 :root[data-contrast="high"] .options-toggle .options-symbol {
@@ -208,14 +203,14 @@
     @apply text-base opacity-100;
 }
 
-:root[data-contrast="high"] .options-toggle:hover,
 :root[data-contrast="high"] .options-toggle[aria-expanded="true"],
 :root[data-contrast="high"] .options-item:not(:disabled):hover,
 :root[data-contrast="high"] .options-close:hover {
     @apply bg-yellow text-navy;
 }
 
-:root[data-contrast="high"] .options-menu button:focus-visible {
+:root[data-contrast="high"] .options-item:focus-visible,
+:root[data-contrast="high"] .options-close:focus-visible {
     @apply outline-yellow;
 }
 

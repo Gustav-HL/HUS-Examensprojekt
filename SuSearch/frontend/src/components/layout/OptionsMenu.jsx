@@ -50,7 +50,7 @@ export default function OptionsMenu({
             <button
                 ref={buttonRef}
                 type="button"
-                className="options-toggle"
+                className="btn btn-icon options-toggle"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Inställningar"
                 aria-expanded={isOpen}

@@ -56,25 +56,18 @@
            cursor-pointer transition-colors duration-200;
   }
 
-  /* Primary button */
-  .btn-primary {
+  /* Standard buttons */
+  .btn-primary,
+  .btn-secondary {
     @apply bg-button text-white uppercase;
   }
 
-  .btn-primary:hover:not(:disabled) {
+  .btn-primary:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled) {
     @apply bg-button-hover text-navy;
   }
 
-  /* Secondary button */
-  .btn-secondary {
-    @apply border-primary bg-transparent text-primary uppercase;
-  }
-
-  .btn-secondary:hover:not(:disabled) {
-    @apply bg-primary text-white;
-  }
-
-  /* Icon button */
+  /* Icon buttons */
   .btn-icon {
     @apply h-11 w-11 shrink-0 rounded-full
            border-lightgray bg-background text-primary p-0;
@@ -84,7 +77,7 @@
     @apply border-secondary bg-secondary/10;
   }
 
-  /* Destructive button */
+  /* Destructive buttons */
   .btn-danger {
     @apply bg-red-700 text-white uppercase;
   }
@@ -102,21 +95,21 @@
     @apply cursor-not-allowed opacity-50;
   }
 
-  /* Dark mode buttons */
-  :root[data-theme="dark"] .btn-primary {
+  /* Dark mode */
+  :root[data-theme="dark"] .btn-primary,
+  :root[data-theme="dark"] .btn-secondary {
     @apply bg-primary text-white;
   }
 
-  :root[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  :root[data-theme="dark"] .btn-primary:hover:not(:disabled),
+  :root[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
     @apply bg-button-hover text-navy;
   }
 
-  :root[data-theme="dark"] .btn-secondary,
   :root[data-theme="dark"] .btn-icon {
     @apply border-accent bg-transparent text-accent;
   }
 
-  :root[data-theme="dark"] .btn-secondary:hover:not(:disabled),
   :root[data-theme="dark"] .btn-icon:hover:not(:disabled) {
     @apply bg-accent text-navy;
   }
@@ -125,7 +118,7 @@
     @apply outline-accent;
   }
 
-  /* High contrast buttons */
+  /* High contrast mode */
   :root[data-contrast="high"] .btn {
     @apply min-h-12 border-yellow bg-navy text-yellow text-xl;
   }
