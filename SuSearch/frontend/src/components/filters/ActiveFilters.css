@@ -1,7 +1,6 @@
-
 @reference "../../index.css";
 
-/* Active filter section */
+/* Active filters */
 .active-filters {
   @apply flex w-full flex-wrap items-center
          gap-x-3 gap-y-2 border-t border-lightgray
@@ -12,22 +11,25 @@
   @apply flex shrink-0 items-center gap-2;
 }
 
+.active-filters-clear {
+  @apply ml-auto shrink-0;
+}
+
 .active-filter-count {
   @apply text-xs font-semibold text-navy/80;
 }
 
 /* Filter status */
 .filter-status-dot {
-  @apply h-2 w-2 shrink-0 rounded-full bg-lightgray;
-
-  transition: background-color 180ms ease;
+  @apply h-2 w-2 shrink-0 rounded-full bg-lightgray
+         transition-colors duration-200;
 }
 
 .filter-status-dot.is-active {
   @apply bg-primary;
 }
 
-/* Selected filter tags */
+/* Active filter tags */
 .active-filter-list {
   @apply flex min-w-0 flex-1 flex-wrap
          items-center gap-1.5;
@@ -37,14 +39,16 @@
   @apply inline-flex max-w-full cursor-pointer
          items-center gap-2 rounded-md
          border border-transparent bg-primary
-         px-2.5 py-1 text-xs font-medium text-white;
+         px-2.5 py-1 text-xs font-medium text-white
+         transition-colors duration-200;
+}
 
-  animation: filter-tag-enter 200ms ease-out;
+.active-filter-tag:hover {
+  @apply bg-navy;
+}
 
-  transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+.active-filter-tag:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
 }
 
 .active-filter-value {
@@ -52,33 +56,25 @@
   overflow-wrap: anywhere;
 }
 
-.active-filter-tag:hover {
-  @apply bg-navy;
-
-  box-shadow: 0 3px 8px rgb(20 44 70 / 15%);
-  transform: translateY(-2px);
-}
-
-.active-filter-tag:active {
-  transform: scale(0.96);
-}
-
-.active-filter-tag:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
 /* Remove filter icon */
 .remove-filter-icon {
   @apply flex h-4 w-4 shrink-0 items-center
          justify-center rounded-full
-         bg-white/15 text-sm leading-none;
-
-  transition: background-color 180ms ease;
+         bg-white/15 text-sm leading-none
+         transition-colors duration-200;
 }
 
 .active-filter-tag:hover .remove-filter-icon {
   @apply bg-white/30;
+}
+
+/* Excluded filters */
+.active-filter-tag--excluded {
+  @apply border-red-500 bg-red-50 text-red-700;
+}
+
+.active-filter-tag--excluded:hover {
+  @apply bg-red-100 text-red-700;
 }
 
 /* Dark mode */
@@ -103,24 +99,65 @@
 }
 
 :root[data-theme="dark"] .active-filter-tag:hover {
-  @apply bg-white text-navy;
+  @apply bg-button-hover text-navy;
+}
+
+:root[data-theme="dark"] .active-filter-tag:focus-visible {
+  @apply outline-accent;
 }
 
 :root[data-theme="dark"] .remove-filter-icon {
   @apply bg-navy/10;
 }
 
-/* Tag entry animation */
-@keyframes filter-tag-enter {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.96);
-  }
+:root[data-theme="dark"] .active-filter-tag--excluded {
+  @apply border-red-400 bg-red-950/40 text-red-300;
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+:root[data-theme="dark"] .active-filter-tag--excluded:hover {
+  @apply bg-red-950 text-red-300;
+}
+
+/* High contrast mode */
+:root[data-contrast="high"] .active-filters {
+  @apply bg-navy border-yellow;
+}
+
+:root[data-contrast="high"] .active-filter-count {
+  @apply text-yellow text-xl;
+}
+
+:root[data-contrast="high"] .filter-status-dot {
+  @apply bg-yellow/50;
+}
+
+:root[data-contrast="high"] .filter-status-dot.is-active {
+  @apply bg-yellow;
+}
+
+:root[data-contrast="high"] .active-filter-tag {
+  @apply border-yellow bg-navy text-yellow text-xl;
+}
+
+:root[data-contrast="high"] .active-filter-tag:hover {
+  @apply bg-yellow text-navy;
+}
+
+:root[data-contrast="high"] .active-filter-tag:focus-visible {
+  @apply outline-yellow;
+}
+
+:root[data-contrast="high"] .remove-filter-icon,
+:root[data-contrast="high"] .active-filter-tag:hover .remove-filter-icon {
+  @apply h-6 w-6 bg-transparent text-2xl;
+}
+
+:root[data-contrast="high"] .active-filter-tag--excluded {
+  @apply border-yellow bg-red-950 text-yellow;
+}
+
+:root[data-contrast="high"] .active-filter-tag--excluded:hover {
+  @apply bg-yellow text-navy;
 }
 
 /* Responsive layout */
@@ -134,51 +171,11 @@
   }
 }
 
-/* accessibility */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .active-filter-tag,
   .filter-status-dot,
   .remove-filter-icon {
-    animation: none;
     transition: none;
   }
-
-  .active-filter-tag:hover,
-  .active-filter-tag:active {
-    transform: none;
-  }
-}
-
-/* WCAG accessibility - mode */
-:root[data-contrast="high"] .active-filters {
-  @apply bg-navy border-yellow-300;
-}
-
-:root[data-contrast="high"] .active-filter-count {
-  @apply text-yellow-300 text-xl;
-}
-
-:root[data-contrast="high"] .filter-status-dot {
-    @apply bg-yellow-300/50;
-}
-
-:root[data-contrast="high"] .filter-status-dot.is-active {
-    @apply bg-yellow-300;
-}
-
-:root[data-contrast="high"] .active-filter-tag {
-  @apply bg-primary text-yellow-300 text-xl border-yellow-300;
-}
-
-:root[data-contrast="high"] .active-filter-tag:focus-visible {
-  @apply outline-yellow-300;
-}
-
-:root[data-contrast="high"] .active-filter-tag:hover {
-  @apply bg-navy/80 text-yellow-300;
-}
-
-:root[data-contrast="high"] .remove-filter-icon,
-:root[data-contrast="high"] .active-filter-tag:hover .remove-filter-icon {
-  @apply bg-transparent text-2xl h-6 w-6;
 }

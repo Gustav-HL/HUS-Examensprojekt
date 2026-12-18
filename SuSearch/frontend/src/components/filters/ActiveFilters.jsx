@@ -1,4 +1,3 @@
-
 import './ActiveFilters.css';
 
 /**
@@ -10,10 +9,14 @@ export default function ActiveFilters({
   selectedProjects = [],
   disabledFilters = [],
   selectedDocumentTypes = [],
+  excludedProjects = [],
+  onExcludedFilterRemove,
+  onExcludedProjectRemove,
   onKeywordRemove,
   onActorRemove,
   onProjectRemove,
-  onDocumentTypeRemove
+  onDocumentTypeRemove,
+  onClearFilters
 }) {
   const count =
     selectedKeywords.length +
@@ -21,7 +24,10 @@ export default function ActiveFilters({
     selectedProjects.length +
     selectedDocumentTypes.length;
 
-  const totalCount = count + disabledFilters.length;
+  const totalCount =
+    count +
+    disabledFilters.length +
+    excludedProjects.length;
 
   return (
     <div className="active-filters">
@@ -35,14 +41,10 @@ export default function ActiveFilters({
           {totalCount === 0
             ? 'Inga filter valda'
             : `${totalCount} ${totalCount === 1 ? 'aktivt filter' : 'aktiva filter'}`}
-
-          {disabledFilters.length > 0 && (
-            <> · Döljer dokument som matchar: {disabledFilters.join(', ')}</>
-          )}
         </span>
       </div>
 
-      {count > 0 && (
+      {totalCount > 0 && (
         <div className="active-filter-list">
           {selectedKeywords.map((keyword) => (
             <button
@@ -57,10 +59,7 @@ export default function ActiveFilters({
                 {keyword}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
@@ -79,10 +78,7 @@ export default function ActiveFilters({
                 {actor}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
@@ -94,17 +90,14 @@ export default function ActiveFilters({
               className="active-filter-tag"
               type="button"
               onClick={() => onProjectRemove(project)}
-              title={`Ta bort projektfilter: ${project}`}
-              aria-label={`Ta bort projektfilter: ${project}`}
+              title={`Ta bort filter: ${project}`}
+              aria-label={`Ta bort filter: ${project}`}
             >
               <span className="active-filter-value">
                 {project}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
@@ -123,14 +116,73 @@ export default function ActiveFilters({
                 {type}
               </span>
 
-              <span
-                className="remove-filter-icon"
-                aria-hidden="true"
-              >
+              <span className="remove-filter-icon" aria-hidden="true">
                 ×
               </span>
             </button>
           ))}
+
+          {disabledFilters.map((value) => (
+            <button
+              key={`excluded-${value}`}
+              className="active-filter-tag active-filter-tag--excluded"
+              type="button"
+              onClick={() => onExcludedFilterRemove(value)}
+              title={`Ta bort exkludering: ${value}`}
+              aria-label={`Ta bort exkludering: ${value}`}
+            >
+              <span className="active-filter-value">
+                − {value}
+              </span>
+
+              <span className="remove-filter-icon" aria-hidden="true">
+                ×
+              </span>
+            </button>
+          ))}
+
+          {excludedProjects.map((project) => (
+            <button
+              key={`excluded-project-${project}`}
+              className="active-filter-tag active-filter-tag--excluded"
+              type="button"
+              onClick={() => onExcludedProjectRemove(project)}
+              title={`Ta bort exkludering: ${project}`}
+              aria-label={`Ta bort exkludering: ${project}`}
+            >
+              <span className="active-filter-value">
+                − {project}
+              </span>
+
+              <span className="remove-filter-icon" aria-hidden="true">
+                ×
+              </span>
+            </button>
+          ))}
+
+          <button
+            className="btn btn-secondary active-filters-clear"
+            type="button"
+            onClick={onClearFilters}
+            title="Återställ alla filter"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 1 3 6.7" />
+              <path d="M3 4v8h8" />
+            </svg>
+
+            Rensa alla filter
+          </button>
         </div>
       )}
     </div>

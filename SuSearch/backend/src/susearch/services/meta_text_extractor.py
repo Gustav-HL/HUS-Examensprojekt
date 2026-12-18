@@ -51,7 +51,7 @@ class MetaTextExtractor:
             document = Document(str(path))
             text = "\n".join(paragraph.text for paragraph in document.paragraphs)
         elif suffix == ".txt":
-            with open(path, "r", encoding="utf-8") as file:
+            with open(path, "r", encoding="utf-8-sig") as file:
                 text = file.read()
         else:
             raise ValueError(f"'{suffix}' is not supported :(")
@@ -80,11 +80,11 @@ class MetaTextExtractor:
             document = Document(str(path))
             metadata = document.core_properties #fetches metadata
             
-            data["title"] = metadata.title
+            data["title"] = metadata.title or path.stem
             data["author"] = metadata.author
             data["creator"] = metadata.author
-            data["creation_date"] = metadata.created
-            data["modification_date"] = metadata.modified
+            data["creation_date"] = str(metadata.created) if metadata.created else None
+            data["modification_date"] = str(metadata.modified) if metadata.modified else None
 
         elif suffix == ".txt":
             stat = path.stat()
@@ -102,7 +102,7 @@ class MetaTextExtractor:
 
 
     
-    def extract_preview(self, text: str, max_chars: int = 580):
+    def extract_preview(self, text: str, max_chars: int = 1600):
         """
         Extract a preview text using sumy module. 
         The sentences has to go though several checks so that poor quality text should not be able to be shown.
@@ -127,7 +127,7 @@ class MetaTextExtractor:
         summarizer.stop_words = self.stop_words
 
         # Summarize the text and return 8 sentences
-        summary_sentences = summarizer(parsed_text, sentences_count=8)
+        summary_sentences = summarizer(parsed_text, sentences_count=20)
 
         return self.check_sentence(summary_sentences, max_chars) or cleaned_text[:max_chars]
 
@@ -175,7 +175,7 @@ class MetaTextExtractor:
             seen_words.append(filtered_words)
 
             # When there are 4 acceptable sentences exit the loop
-            if len(acceptable_sentences) == 4:
+            if len(acceptable_sentences) == 8:
                 break
 
         if acceptable_sentences:

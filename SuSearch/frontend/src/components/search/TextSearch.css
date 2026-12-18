@@ -1,23 +1,85 @@
 @reference "../../index.css";
 
-.text-search {
-    @apply flex items-center flex-1 min-w-0;
+/* Text search */
+.text-search-input {
+  @apply block w-full min-w-0 h-11 min-h-15
+         resize-y rounded-lg border border-lightgray
+         bg-background px-3 py-2
+         font-ui text-base text-navy
+         transition-colors duration-200;
 }
 
-.text-search-input {
-    @apply w-full min-w-0 px-3 py-2 text-sm;
-    @apply border border-lightgray rounded;
-    @apply bg-transparent text-navy;
-    @apply placeholder:text-gray-400;
-    @apply transition-colors duration-200;
-    appearance: none;
-    box-shadow: none;
+.text-search-input::placeholder {
+  @apply text-navy/60;
 }
 
 .text-search-input:hover {
-    @apply placeholder:text-secondary;
+  @apply border-secondary;
 }
 
 .text-search-input:focus {
-    @apply outline-none;
+  @apply border-primary outline-2 outline-primary;
+}
+
+/* Resize handle */
+.text-search-input::-webkit-resizer {
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    var(--color-secondary) 50%,
+    var(--color-secondary) 60%,
+    transparent 60%,
+    transparent 75%,
+    var(--color-secondary) 75%,
+    var(--color-secondary) 85%,
+    transparent 85%
+  );
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .text-search-input {
+  @apply border-accent/40 bg-navy text-white;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .text-search-input::placeholder {
+  @apply text-white/60;
+}
+
+:root[data-theme="dark"] .text-search-input:hover {
+  @apply border-accent;
+}
+
+:root[data-theme="dark"] .text-search-input:focus {
+  @apply border-accent outline-accent;
+}
+
+/* High contrast mode */
+:root[data-contrast="high"] .text-search-input {
+  @apply border-yellow bg-navy text-yellow text-xl;
+  color-scheme: dark;
+}
+
+:root[data-contrast="high"] .text-search-input::placeholder {
+  @apply text-yellow;
+}
+
+:root[data-contrast="high"] .text-search-input:hover,
+:root[data-contrast="high"] .text-search-input:focus {
+  @apply border-yellow outline-yellow;
+}
+
+:root[data-contrast="high"] .text-search-input::-webkit-resizer {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    var(--color-yellow) 4px 6px
+  );
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .text-search-input {
+    transition: none;
+  }
 }

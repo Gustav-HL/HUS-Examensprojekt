@@ -2,9 +2,9 @@ import './DocumentSearch.css'
 export default function DocumentSearch({ onFileChange }) {
 
     /** When the user selects a file, it will check that the file extension is PDF, TXT or DOCX.
-    * If the extension is not supported, it'll display an error message and clear the file field. 
-    * If the file extension is supported, it will send the file 
-    * to the parent component through onFileChange. 
+    * If the extension is not supported, it'll display an error message and clear the file field.
+    * If the file extension is supported, it will send the file
+    * to the parent component through onFileChange.
     */
     function handleDocumentSelection(event) {
         const selectedFile = event.target.files[0] ?? null;
@@ -30,7 +30,9 @@ export default function DocumentSearch({ onFileChange }) {
 
     return (
         <div className="document-search-control">
-           <label htmlFor="documentFile" className="folder-icon-btn">
+           <label htmlFor="documentFile"
+                  className="btn btn-secondary folder-icon-btn"
+                  title="Välj ett dokument att söka med">
             <svg xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"

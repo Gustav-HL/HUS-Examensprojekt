@@ -1,0 +1,222 @@
+@reference "../../index.css";
+
+/* Local icons */
+.options-symbol {
+    @apply block h-5 w-5 shrink-0 bg-current;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.options-menu .icon-settings {
+    --icon: url('/images/settings.svg');
+}
+
+.options-menu .icon-close {
+    --icon: url('/images/close.svg');
+}
+
+.options-menu .icon-folder {
+    --icon: url('/images/folder-open.svg');
+}
+
+.options-menu .icon-chevron {
+    --icon: url('/images/chevron-right.svg');
+}
+
+.options-menu .icon-trash {
+    --icon: url('/images/trash.svg');
+}
+
+/* Settings button */
+.options-menu {
+    @apply relative;
+}
+
+.options-toggle .options-symbol {
+    @apply h-[22px] w-[22px];
+}
+
+.options-toggle[aria-expanded="true"] {
+    @apply border-secondary bg-secondary/10;
+}
+
+/* Settings panel */
+.options-panel {
+    @apply absolute right-0 top-full z-50 mt-3
+           w-[320px] max-w-[calc(100vw-32px)]
+           rounded-xl border border-lightgray bg-white
+           p-4 text-navy shadow-lg;
+}
+
+.options-header {
+    @apply flex items-center justify-between
+           border-b border-lightgray pb-3;
+}
+
+.options-header h2 {
+    @apply font-body text-lg font-semibold;
+}
+
+.options-close {
+    @apply flex h-8 w-8 cursor-pointer items-center
+           justify-center rounded-md transition-colors duration-200;
+}
+
+.options-close:hover {
+    @apply bg-primary/10;
+}
+
+/* Settings section */
+.options-section {
+    @apply flex flex-col gap-2 pt-4;
+}
+
+.options-section h3 {
+    @apply mb-1 font-ui text-xs font-medium uppercase text-navy/70;
+}
+
+/* Menu items */
+.options-item {
+    @apply flex w-full cursor-pointer items-center
+           gap-3 rounded-lg border border-transparent
+           p-2 text-left transition-colors duration-200;
+}
+
+.options-item:not(:disabled):hover {
+    @apply bg-primary/5;
+}
+
+.options-icon {
+    @apply flex h-10 w-10 shrink-0 items-center
+           justify-center rounded-md bg-primary/10 text-primary;
+}
+
+.options-text {
+    @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.options-text strong {
+    @apply text-sm font-medium;
+}
+
+.options-text small {
+    @apply text-xs leading-relaxed opacity-80;
+}
+
+/* Delete data */
+.options-danger {
+    @apply mt-2 border-red-200 bg-red-50 text-red-700;
+}
+
+.options-danger:not(:disabled):hover {
+    @apply bg-red-100;
+}
+
+.options-danger .options-icon {
+    @apply bg-transparent text-current;
+}
+
+/* Keyboard navigation */
+.options-item:focus-visible,
+.options-close:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+}
+
+.options-item:disabled {
+    @apply cursor-not-allowed opacity-50;
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .options-panel {
+    @apply border-accent/30 bg-navy text-background;
+}
+
+:root[data-theme="dark"] .options-header {
+    @apply border-accent/30;
+}
+
+:root[data-theme="dark"] .options-section h3 {
+    @apply text-background/80;
+}
+
+:root[data-theme="dark"] .options-toggle[aria-expanded="true"] {
+    @apply bg-accent text-navy;
+}
+
+:root[data-theme="dark"] .options-icon {
+    @apply bg-accent/10 text-accent;
+}
+
+:root[data-theme="dark"] .options-item:not(:disabled):hover,
+:root[data-theme="dark"] .options-close:hover {
+    @apply bg-white/10;
+}
+
+:root[data-theme="dark"] .options-danger {
+    @apply border-red-400/40 bg-red-950/30 text-red-300;
+}
+
+:root[data-theme="dark"] .options-danger:not(:disabled):hover {
+    @apply bg-red-950;
+}
+
+:root[data-theme="dark"] .options-danger .options-icon {
+    @apply bg-transparent text-current;
+}
+
+:root[data-theme="dark"] .options-item:focus-visible,
+:root[data-theme="dark"] .options-close:focus-visible {
+    @apply outline-accent;
+}
+
+/* High contrast mode */
+:root[data-contrast="high"] .options-panel {
+    @apply border-yellow bg-navy text-yellow;
+}
+
+:root[data-contrast="high"] .options-header {
+    @apply border-yellow;
+}
+
+:root[data-contrast="high"] .options-section h3 {
+    @apply text-yellow;
+}
+
+:root[data-contrast="high"] .options-toggle .options-symbol {
+    @apply h-8 w-8;
+}
+
+:root[data-contrast="high"] .options-icon,
+:root[data-contrast="high"] .options-danger .options-icon {
+    @apply bg-transparent text-current;
+}
+
+:root[data-contrast="high"] .options-item {
+    @apply border-yellow bg-navy text-yellow;
+}
+
+:root[data-contrast="high"] .options-text strong {
+    @apply text-xl;
+}
+
+:root[data-contrast="high"] .options-text small {
+    @apply text-base opacity-100;
+}
+
+:root[data-contrast="high"] .options-toggle[aria-expanded="true"],
+:root[data-contrast="high"] .options-item:not(:disabled):hover,
+:root[data-contrast="high"] .options-close:hover {
+    @apply bg-yellow text-navy;
+}
+
+:root[data-contrast="high"] .options-item:focus-visible,
+:root[data-contrast="high"] .options-close:focus-visible {
+    @apply outline-yellow;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .options-menu button {
+        transition: none;
+    }
+}
