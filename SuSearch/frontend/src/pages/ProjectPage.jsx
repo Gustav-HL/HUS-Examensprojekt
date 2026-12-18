@@ -185,7 +185,7 @@ export default function ProjectPage({ project, onBack }) {
                         </div>
                     </div>
 
-                    <DocumentKeywords project={project} />
+                  <DocumentKeywords key={docId} project={project} />
                 </div>
             </div>
         </main>
