@@ -8,7 +8,13 @@ import './FolderSetupModal.css';
  */
 export default function FolderSetupModal({
     selectedFolder,
+    activeFolder,
+    folders = [],
+    excludedFolders = [],
     onSelectFolder,
+    onToggleFolder,
+    onToggleAllFolders,
+    onScan,
     onScanSavedFolder,
     onRemoveFolder,
     onClose,
@@ -258,8 +264,13 @@ export default function FolderSetupModal({
                 ) : (
                     <>
                         <FolderSelector
-                            selectedFolder={selectedFolder}
+                            activeFolder={activeFolder}
+                            folders={folders}
+                            excludedFolders={excludedFolders}
                             onSelectFolder={onSelectFolder}
+                            onToggleFolder={onToggleFolder}
+                            onToggleAllFolders={onToggleAllFolders}
+                            onScan={onScan}
                             disabled={isPreviewMode}
                         />
                         {isPreviewMode && (
