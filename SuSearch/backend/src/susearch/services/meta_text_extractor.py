@@ -102,7 +102,7 @@ class MetaTextExtractor:
 
 
     
-    def extract_preview(self, text: str, max_chars: int = 580):
+    def extract_preview(self, text: str, max_chars: int = 1600):
         """
         Extract a preview text using sumy module. 
         The sentences has to go though several checks so that poor quality text should not be able to be shown.
@@ -127,7 +127,7 @@ class MetaTextExtractor:
         summarizer.stop_words = self.stop_words
 
         # Summarize the text and return 8 sentences
-        summary_sentences = summarizer(parsed_text, sentences_count=8)
+        summary_sentences = summarizer(parsed_text, sentences_count=20)
 
         return self.check_sentence(summary_sentences, max_chars) or cleaned_text[:max_chars]
 
@@ -175,7 +175,7 @@ class MetaTextExtractor:
             seen_words.append(filtered_words)
 
             # When there are 4 acceptable sentences exit the loop
-            if len(acceptable_sentences) == 4:
+            if len(acceptable_sentences) == 8:
                 break
 
         if acceptable_sentences:

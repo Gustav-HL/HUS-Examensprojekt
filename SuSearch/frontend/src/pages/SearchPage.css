@@ -2,19 +2,20 @@
 
 /* Main page */
 .search-page {
-  @apply min-h-screen bg-darkgreen/30 text-navy;
+  @apply min-h-screen text-navy;
 }
 
 .wrap {
   @apply mx-auto flex min-h-[80vh] w-full
          flex-col items-center pb-12
-         font-ui text-navy;
+         font-ui text-navy bg-yellow/5;
 }
 
 .searchBanner {
   @apply my-auto mx-auto flex w-full
          flex-col items-center justify-center
-         gap-6 pt-12 font-ui text-navy;
+         gap-6 pt-12 bg-darkgreen/30
+         font-ui text-navy p-10;
 }
 
 /* Shared section widths */
