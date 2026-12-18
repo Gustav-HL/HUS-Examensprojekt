@@ -12,6 +12,7 @@ import OverviewHelp from '../components/help/OverviewHelp';
  * @param {Function} props.onBack - Returns to search results.
  */
 export default function ProjectPage({ project, onBack }) {
+    console.log(project)
     if (!project) {
         return (
             <main className="project-page">
@@ -31,7 +32,7 @@ export default function ProjectPage({ project, onBack }) {
     }
 
     function getStatus(project) {
-        const elements = project.folder_elements ?? [];
+        const elements = Array.isArray(project?.folder_elements) ? project.folder_elements : [];
 
         if (elements.includes('avslutade grupper') || elements.includes('0 avslutade projekt')) {
             return 'Avslutat';
@@ -185,8 +186,7 @@ export default function ProjectPage({ project, onBack }) {
                         </div>
                     </div>
 
-                    <DocumentKeywords project={project} />
-                    
+                  <DocumentKeywords key={docId} project={project} />
                 </div>
                         
           
