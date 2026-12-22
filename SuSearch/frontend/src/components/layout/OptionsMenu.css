@@ -43,7 +43,7 @@
 /* Settings panel */
 .options-panel {
     @apply absolute right-0 top-full z-50 mt-3
-           w-[320px] max-w-[calc(100vw-32px)]
+           w-80 max-w-[calc(100vw-32px)]
            rounded-xl border border-lightgray bg-white
            p-4 text-navy shadow-lg;
 }
@@ -73,6 +73,29 @@
 
 .options-section h3 {
     @apply mb-1 font-ui text-xs font-medium uppercase text-navy/70;
+}
+
+/* Text size slider */
+.options-section label {
+    @apply font-ui text-sm font-medium;
+}
+
+.options-section input[type="range"] {
+    @apply w-full cursor-pointer accent-primary;
+}
+
+.options-section input[type="range"]:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Dark mode slider */
+:root[data-theme="dark"] .options-section input[type="range"] {
+    @apply accent-accent;
+}
+
+/* High contrast slider */
+:root[data-contrast="high"] .options-section input[type="range"] {
+    @apply accent-yellow;
 }
 
 /* Menu items */

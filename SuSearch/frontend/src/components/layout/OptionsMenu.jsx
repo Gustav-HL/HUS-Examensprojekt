@@ -11,8 +11,18 @@ export default function OptionsMenu({
     isScanning
 }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [textSize, setTextSize] = useState(
+        () => Number(localStorage.getItem('textSize')) || 100
+    );
+
     const menuRef = useRef(null);
     const buttonRef = useRef(null);
+
+    // Apply and save the selected text size
+    useEffect(() => {
+        document.documentElement.style.fontSize = `${textSize}%`;
+        localStorage.setItem('textSize', textSize);
+    }, [textSize]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -73,6 +83,24 @@ export default function OptionsMenu({
                         >
                             <span className="options-symbol icon-close" aria-hidden="true" />
                         </button>
+                    </div>
+
+                    <div className="options-section">
+                        <h3>Tillgänglighet</h3>
+
+                        <label htmlFor="text-size">
+                            Textstorlek: {textSize}%
+                        </label>
+
+                        <input
+                            id="text-size"
+                            type="range"
+                            min="100"
+                            max="150"
+                            step="10"
+                            value={textSize}
+                            onChange={(event) => setTextSize(Number(event.target.value))}
+                        />
                     </div>
 
                     <div className="options-section">
