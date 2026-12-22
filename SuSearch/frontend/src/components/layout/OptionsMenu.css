@@ -76,26 +76,79 @@
 }
 
 /* Text size slider */
-.options-section label {
-    @apply font-ui text-sm font-medium;
+.text-size-header {
+    @apply flex items-center justify-between
+           font-ui text-sm font-medium;
 }
 
-.options-section input[type="range"] {
-    @apply w-full cursor-pointer accent-primary;
+.text-size-controls {
+    @apply flex items-center gap-3
+           rounded-lg border border-lightgray p-3;
 }
 
-.options-section input[type="range"]:focus-visible {
+.text-size-controls input[type="range"] {
+    @apply min-w-0 flex-1 cursor-pointer accent-primary;
+}
+
+.text-size-button {
+    @apply flex h-10 w-10 shrink-0 items-center
+           justify-center rounded-lg border border-lightgray
+           bg-primary/10 text-primary text-xl font-semibold
+           cursor-pointer transition-colors duration-200;
+}
+
+.text-size-button:hover:not(:disabled) {
+    @apply bg-primary text-white;
+}
+
+.text-size-button:disabled {
+    @apply cursor-not-allowed opacity-40;
+}
+
+.text-size-button:focus-visible,
+.text-size-controls input[type="range"]:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
 }
 
 /* Dark mode slider */
-:root[data-theme="dark"] .options-section input[type="range"] {
+:root[data-theme="dark"] .text-size-controls {
+    @apply border-accent/30;
+}
+
+:root[data-theme="dark"] .text-size-controls input[type="range"] {
     @apply accent-accent;
 }
 
+:root[data-theme="dark"] .text-size-button {
+    @apply border-accent/30 bg-accent/10 text-accent;
+}
+
+:root[data-theme="dark"] .text-size-button:hover:not(:disabled) {
+    @apply bg-accent text-navy;
+}
+
+:root[data-theme="dark"] .text-size-button:focus-visible,
+:root[data-theme="dark"] .text-size-controls input:focus-visible {
+    @apply outline-accent;
+}
+
 /* High contrast slider */
-:root[data-contrast="high"] .options-section input[type="range"] {
+:root[data-contrast="high"] .text-size-controls,
+:root[data-contrast="high"] .text-size-button {
+    @apply border-yellow bg-navy text-yellow;
+}
+
+:root[data-contrast="high"] .text-size-controls input[type="range"] {
     @apply accent-yellow;
+}
+
+:root[data-contrast="high"] .text-size-button:hover:not(:disabled) {
+    @apply bg-yellow text-navy;
+}
+
+:root[data-contrast="high"] .text-size-button:focus-visible,
+:root[data-contrast="high"] .text-size-controls input:focus-visible {
+    @apply outline-yellow;
 }
 
 /* Menu items */
