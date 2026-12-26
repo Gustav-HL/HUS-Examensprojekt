@@ -7,6 +7,7 @@ import Header from './components/layout/Header';
 import ThemeToggle, { ContrastToggle } from './components/layout/ThemeToggle';
 import './App.css';
 import OptionsMenu from './components/layout/OptionsMenu';
+import ScrollToTop from './components/common/ScrollToTop';
 import { use } from 'react';
 
 
@@ -428,6 +429,8 @@ export default function App() {
             onBack={handleBack}
           />
         )}
+
+        <ScrollToTop />
 
       </div>
     </div>
