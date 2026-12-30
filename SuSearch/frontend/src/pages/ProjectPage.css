@@ -474,3 +474,8 @@
 .keyword-category-filters button[aria-pressed="true"] {
   @apply border-lime-400 bg-lime-400 font-bold text-navy;
 }
+:root[data-contrast="high"] .keyword-panel,
+:root[data-contrast="high"] .keyword-panel-header,
+:root[data-contrast="high"] .keyword-info-popover {
+  @apply bg-navy border-yellow-300 text-yellow-300;
+}
