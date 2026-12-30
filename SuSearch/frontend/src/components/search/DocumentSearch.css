@@ -27,5 +27,5 @@
 
 /* High contrast mode */
 :root[data-contrast="high"] .document-search-control:focus-within .folder-icon-btn {
-  @apply outline-yellow;
+  @apply outline-lime-400;
 }

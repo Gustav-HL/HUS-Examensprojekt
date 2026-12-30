@@ -150,11 +150,11 @@
   }
 
   :root[data-contrast="high"] .btn:hover:not(:disabled) {
-    @apply bg-yellow text-navy;
+    @apply bg-lime-400 text-navy;
   }
 
   :root[data-contrast="high"] .btn:focus-visible {
-    @apply outline-yellow;
+    @apply outline-lime-400;
   }
 
   :root[data-contrast="high"] .btn-icon {

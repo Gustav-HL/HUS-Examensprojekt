@@ -1,4 +1,3 @@
-
 /* Shared Tailwind theme */
 @reference "../../index.css";
 
@@ -139,7 +138,7 @@
 
 /* WCAG accessibility - mode */
 :root[data-contrast="high"] .result-tag {
-  @apply px-2.5 py-1 text-xl ;
+  @apply px-2.5 py-1 text-xl;
 }
 
 :root[data-contrast="high"] .search-results {
@@ -160,8 +159,17 @@
   @apply text-yellow-300;
 }
 
+:root[data-contrast="high"] .results-view-button:hover {
+  @apply bg-lime-400/20;
+}
+
 :root[data-contrast="high"] .results-view-button[aria-pressed="true"] {
-  @apply bg-yellow-300 text-navy;
+  @apply bg-lime-400 text-navy;
+}
+
+:root[data-contrast="high"] .results-view-button:focus-visible,
+:root[data-contrast="high"] .project-list-row:focus-visible {
+  @apply outline-lime-400;
 }
 
 :root[data-contrast="high"] .project-list-row-title,
@@ -171,7 +179,7 @@
 }
 
 :root[data-contrast="high"] .project-list-row:hover {
-  @apply bg-navy/80;
+  @apply border-lime-400 bg-lime-400/10;
 }
 
 :root[data-contrast="high"] .search-results .project-list {
