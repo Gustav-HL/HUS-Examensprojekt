@@ -1,3 +1,4 @@
+import { getImageUrl } from '../../utils';
 /**
  * Displays the chosen search folder, lets the user pick which of its
  * subfolders should be scanned (checkboxes) and starts the scan.
@@ -50,7 +51,7 @@ export default function FolderSelector({
                 title={selectedFolder ? "Byt sökmapp" : "Välj sökmapp"}
             >
                 <img
-                    src="/images/read.svg"
+                    src={getImageUrl('read.svg')}
                     alt=""
                     aria-hidden="true"
                     className="h-5 w-5 shrink-0 object-contain brightness-0 invert"

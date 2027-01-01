@@ -1,7 +1,9 @@
 import webview
 import tempfile
 import base64
+import multiprocessing
 import logging
+import sys
 import json
 import os
 import platform
@@ -17,12 +19,6 @@ from services.data_extractor import DataExtractor
 
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
-
-# Get the directory where database_test file is located
-BASE_DB = Path(__file__).resolve().parent
-
-# Create a path to the database file from repositories folder.
-DB_PATH = BASE_DB / "repositories" / "HUT_DATA.db"
 
 class DesktopBridge:
     """ 
@@ -276,6 +272,13 @@ def terminal_print_format(search_result):
         print(f"   Cos score: {item.get('cos_score', 0.0):.4f}")
         print(f"   Matched NER: {', '.join(matched_ner) if matched_ner else 'None'}")
 
+def get_ui_url():
+    if getattr(sys, "frozen", False):
+        base_dir = sys._MEIPASS
+        index_path = os.path.join(base_dir, "frontend", "dist", "index.html")
+        return f"file:///{index_path.replace(os.sep, '/')}"
+
+    return "http://localhost:5173"
 
 def main():
     """
@@ -322,7 +325,7 @@ def main():
 
     window = webview.create_window(
         title="SuSearch",
-        url="http://localhost:5173",
+        url=get_ui_url(),
         js_api=bridge,
         text_select=True,
     )
@@ -336,4 +339,5 @@ def main():
     )
 
 if __name__ == "__main__":
+    multiprocessing.freeze_support()
     main()

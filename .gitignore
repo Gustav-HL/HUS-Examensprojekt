@@ -27,3 +27,4 @@ SuSearch/backend/src/susearch/documents.json
 SuSearch/backend/src/susearch/ner_prevalence.csv
 SuSearch/backend/src/susearch/keyword_prevalence.csv
 SuSearch/backend/src/susearch/services/test.pdf
+/dist

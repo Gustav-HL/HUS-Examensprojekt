@@ -1,6 +1,7 @@
 import DocumentKeywords from '../components/displayProject/DocumentKeywords';
 import ProjectInformation from '../components/displayProject/ProjectInformation';
 import './ProjectPage.css';
+import { getImageUrl } from "../utils";
 import OverviewHelp from '../components/help/OverviewHelp';
 
 /**
@@ -168,7 +169,9 @@ export default function ProjectPage({ project, onBack }) {
                                 onClick={() => window.pywebview.api.get_file_path(docId)}
                                 title="Öppna originaldokumentet"
                             >
-                                <span
+                                <img
+                                    src={getImageUrl('file.svg')}
+                                    alt=""
                                     aria-hidden="true"
                                     className="h-6 w-6 shrink-0"
                                     style={{
@@ -186,7 +189,9 @@ export default function ProjectPage({ project, onBack }) {
                                 onClick={() => window.pywebview.api.open_folder(docId)}
                                 title="Öppna mappen där dokumentet finns"
                             >
-                                <span
+                                <img
+                                    src={getImageUrl('folder.svg')}
+                                    alt=""
                                     aria-hidden="true"
                                     className="h-6 w-6 shrink-0"
                                     style={{

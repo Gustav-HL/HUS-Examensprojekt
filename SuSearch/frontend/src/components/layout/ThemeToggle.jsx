@@ -1,4 +1,13 @@
 import './ThemeToggle.css';
+import { getImageUrl } from "../../utils";
+/**
+ * Switches between light and dark themes.
+ * The icons are local files in public/images.
+ *
+ * @param {Object} props - Component properties.
+ * @param {'light'|'dark'} props.theme - Current theme.
+ * @param {Function} props.onToggleTheme - Toggles the theme.
+ */
 
 /* Switch between light and dark mode */
 export default function ThemeToggle({ theme, onToggleTheme }) {
@@ -17,7 +26,7 @@ export default function ThemeToggle({ theme, onToggleTheme }) {
     >
       <img
         className="theme-toggle__icon"
-        src={isDark ? '/images/sun-accent.svg' : '/images/moon-navy.svg'}
+        src={getImageUrl(isDark ? 'sun-accent.svg' : 'moon-navy.svg')}
         alt=""
         aria-hidden="true"
       />
@@ -41,7 +50,7 @@ export function ContrastToggle({ isHighContrast, onToggleContrast }) {
     >
       <img
         className="theme-toggle__icon theme-toggle_icon--eye"
-        src="/images/visibility-eye.svg"
+        src={getImageUrl('visibility-eye.svg')}
         alt=""
         aria-hidden="true"
       />

@@ -1,5 +1,5 @@
 import './Header.css';
-
+import { getImageUrl } from "../../utils";
 /**
  * Header for SuSearch.
  * Displays HUT logo, project breadcrumb navigation,
@@ -23,13 +23,13 @@ export default function Header({
     <>
       <img
         className="app-header__logo app-header__logo--light"
-        src="/images/hut-logo-light.png"
+        src={getImageUrl('hut-logo-light.png')}
         alt=""
         aria-hidden="true"
       />
       <img
         className="app-header__logo app-header__logo--dark"
-        src="/images/hut-logo-dark.png"
+        src={getImageUrl('hut-logo-dark.png')}
         alt=""
         aria-hidden="true"
       />
