@@ -67,6 +67,7 @@ jobs:
           $pythonnetRuntime = python -c "import os, pythonnet; print(os.path.join(os.path.dirname(pythonnet.__file__), 'runtime', 'Python.Runtime.dll'))"
           python -m PyInstaller --noconfirm --onedir `
             --name "SuSearch" `
+            --icon "SuSearch/assets/Hund icon.ico" `
             --paths SuSearch/backend/src `
             --paths SuSearch/backend/src/susearch `
             --add-data "SuSearch/frontend/dist;frontend/dist" `
@@ -115,6 +116,7 @@ jobs:
         run: |
           python -m PyInstaller --noconfirm --onedir --windowed \
             --name "SuSearch" \
+            --icon "SuSearch/assets/Hund icon.icns" \
             --paths SuSearch/backend/src \
             --paths SuSearch/backend/src/susearch \
             --add-data "SuSearch/frontend/dist:frontend/dist" \
