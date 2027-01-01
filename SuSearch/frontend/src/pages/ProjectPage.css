@@ -416,10 +416,17 @@
   @apply text-yellow-300 font-bold;
 }
 
-
 :root[data-contrast="high"] .related-project-card button {
   @apply bg-navy text-yellow-300 text-xl font-semibold
          border border-yellow-300;
+}
+
+:root[data-contrast="high"] .related-project-card button:hover {
+  @apply border-lime-400 bg-lime-400 text-navy;
+}
+
+:root[data-contrast="high"] .related-project-card button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-lime-400;
 }
 
 /* Document keywords */
@@ -438,39 +445,52 @@
 }
 
 :root[data-contrast="high"] .document-keyword-list li {
-  @apply border-yellow-300 bg-navy
+  @apply border border-yellow-300 bg-navy
          text-yellow-300 text-xl;
 }
 
-/* ============= High contrast Filterpanel ============= */
-:root[data-contrast="high"] .document-keywords {
-  @apply border-yellow-300 bg-navy text-yellow-300;
+/* Expand and collapse button */
+:root[data-contrast="high"] .keyword-expand-button {
+  @apply bg-navy border border-yellow-300 text-yellow-300;
 }
 
-:root[data-contrast="high"] .document-keywords h2,
-:root[data-contrast="high"] .document-keywords h3,
-:root[data-contrast="high"] .document-keywords p {
-  @apply text-xl text-yellow-300;
+:root[data-contrast="high"] .keyword-expand-button:hover,
+:root[data-contrast="high"] .keyword-expand-button[aria-expanded="true"] {
+  @apply border-lime-400 bg-lime-400 text-navy;
 }
 
-:root[data-contrast="high"] .keyword-section {
-  @apply border-yellow-300;
+:root[data-contrast="high"] .keyword-expand-button:focus-visible {
+  @apply outline-lime-400;
 }
 
-:root[data-contrast="high"] .document-keyword-list li {
-  @apply border border-yellow-300 bg-navy text-xl text-yellow-300;
+/* Information button */
+:root[data-contrast="high"] .keyword-info-button {
+  @apply text-yellow-300;
+}
+
+:root[data-contrast="high"] .keyword-info-button:hover,
+:root[data-contrast="high"] .keyword-info-button[aria-expanded="true"] {
+  @apply bg-lime-400 text-navy;
+}
+
+:root[data-contrast="high"] .keyword-info-button:focus-visible {
+  @apply outline-lime-400;
 }
 
 /* Unselected tags */
-:root[data-contrast="high"] 
+:root[data-contrast="high"]
 .keyword-category-filters button {
   @apply border-2 border-yellow-400 bg-navy text-xl text-yellow-400
-         hover:bg-yellow-400/20
-         focus-visible:outline-yellow-300;
+         focus-visible:outline-lime-400;
+}
+
+:root[data-contrast="high"]
+.keyword-category-filters button:not([aria-pressed="true"]):hover {
+  @apply border-lime-400 bg-lime-400/20 text-yellow-400;
 }
 
 /* Selected tags */
-:root[data-contrast="high"] 
+:root[data-contrast="high"]
 .keyword-category-filters button[aria-pressed="true"] {
   @apply border-lime-400 bg-lime-400 font-bold text-navy;
 }
