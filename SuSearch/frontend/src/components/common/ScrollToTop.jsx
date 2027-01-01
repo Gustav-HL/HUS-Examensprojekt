@@ -40,9 +40,10 @@ export default function ScrollToTop() {
             type="button"
             className="btn btn-primary scroll-to-top"
             onClick={scrollToTop}
+            aria-label="Till toppen"
+            title="Till toppen"
         >
             <span aria-hidden="true">↑</span>
-            Till toppen
         </button>
     );
 }
