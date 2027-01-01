@@ -75,12 +75,12 @@
 /* High contrast mode */
 :root[data-contrast="high"]
 .keyword-options .filter-option:has(.filter-checked) {
-  @apply border-yellow bg-primary;
+  @apply border-lime-400 bg-lime-400/20;
 }
 
 :root[data-contrast="high"]
 .keyword-options .filter-checkbox.filter-checked {
-  @apply border-yellow bg-yellow;
+  @apply border-lime-400 bg-lime-400;
 }
 
 :root[data-contrast="high"] .keyword-options .disabled-filter {
@@ -88,7 +88,7 @@
 }
 
 :root[data-contrast="high"] .keyword-options .disabled-filter:hover {
-  @apply bg-red-900;
+  @apply border-lime-400 bg-red-900;
 }
 
 :root[data-contrast="high"]
