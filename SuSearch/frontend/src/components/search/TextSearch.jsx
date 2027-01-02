@@ -1,7 +1,6 @@
-
 import './TextSearch.css';
 
-export default function TextSearch({ value, onChange, loading = false }) {
+export default function TextSearch({ defaultValue = '' }) {
     const handleKeyDown = (event) => {
         if (event.key === 'Enter') {
             event.preventDefault();
@@ -12,14 +11,12 @@ export default function TextSearch({ value, onChange, loading = false }) {
     return (
         <textarea
             id="searchText"
+            name="query"
             className="text-search-input"
-            type="search"
             placeholder="Skriv din sökning här det kan vara ett par ord eller kopiera in fullständig text..."
             aria-label="Sök efter projekt"
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
+            defaultValue={defaultValue}
             onKeyDown={handleKeyDown}
         />
-
     );
 }
