@@ -3,6 +3,7 @@ import { useState } from 'react';
 import KeywordFilter from './KeywordFilter';
 import DocumentTypeFilter from './DocumentTypeFilter';
 import ActiveFilters from './ActiveFilters';
+import YearFilter from './YearFilter';
 import './FilterPanel.css';
 
 /**
@@ -26,7 +27,14 @@ export default function FilterPanel({
   onKeywordDisable,
   onActorDisable,
   onDocumentTypeChange,
-  onClearFilters
+  onClearFilters,
+  selectedYearRange = null,
+  yearOptions = [],
+  onYearRangeChange,
+  includeUndated = true,
+  onIncludeUndatedChange,
+  hasUndated = false,
+  
 }) {
   const [isExpanded, setIsExpanded] = useState(true);
 
@@ -126,6 +134,15 @@ export default function FilterPanel({
             selectedDocumentTypes={selectedDocumentTypes}
             options={documentTypeOptions}
             onChange={onDocumentTypeChange}
+          />
+          <YearFilter
+            title="År"
+            selectedRange={selectedYearRange}
+            options={yearOptions}
+            onChange={onYearRangeChange}
+            includeUndated={includeUndated}
+            onIncludeUndatedChange={onIncludeUndatedChange}
+            hasUndated={hasUndated}
           />
         </div>
       </div>

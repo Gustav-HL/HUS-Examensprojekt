@@ -99,6 +99,14 @@ export default function SearchPage({
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
 
+  const [selectedYearRange, setSelectedYearRange] = useState(null);
+  const [includeUndated, setIncludeUndated] = useState(true);
+  const yearOptions = results.map((project) => project.creation_date).filter(Boolean);
+  const hasUndated = results.some((project) => {
+    const year = parseInt(String(project.creation_date ?? '').slice(0, 4), 10);
+    return Number.isNaN(year);
+  });
+
   const searchWords = [
     submittedSearch.trim().toLowerCase(),
     ...submittedSearch.toLowerCase().split(/\s+/)
@@ -180,7 +188,11 @@ export default function SearchPage({
     const keywords = getKeywords(project);
     const actors = getActors(project);
     const projectName = getProjectName(project);
-
+    const parsedYear = parseInt(String(project.creation_date ?? '').slice(0, 4), 10);
+    const hasDate = !Number.isNaN(parsedYear);
+    const matchesYear = hasDate
+      ? !selectedYearRange || (parsedYear >= selectedYearRange[0] && parsedYear <= selectedYearRange[1])
+      : includeUndated;
     const matchesKeyword =
       selectedKeywords.length === 0 ||
       selectedKeywords.some((keyword) =>
@@ -209,6 +221,7 @@ export default function SearchPage({
       matchesActor &&
       matchesProject &&
       matchesDocumentType &&
+      matchesYear &&
       !matchesExcludedFilter &&
       !excludedProjects.includes(projectName);
   });
@@ -341,6 +354,8 @@ export default function SearchPage({
     setExcludedProjects([]);
     setDisabledFilters([]);
     setSelectedDocumentTypes([]);
+    setSelectedYearRange(null);
+    setIncludeUndated(true);
   };
 
   /**
@@ -404,18 +419,18 @@ export default function SearchPage({
                     Visa alla dokument
                   </button>
                 </div>
-          
+
                 <div className="search-actions-right">
-        {selectedDocument && (
+                  {selectedDocument && (
                     <DisplaySelectedDocumentTitle
                       file={selectedDocument}
                       onRemove={handleRemoveDocument}
                       loading={loading}
                     />
                   )}
-                 <div title="Välj ett dokument för att hitta dokument med liknande innehåll." className="folder-choice-wrapper">
-                 <DocumentSearch onFileChange={handleDocumentSearch} />
-                 </div>
+                  <div title="Välj ett dokument för att hitta dokument med liknande innehåll." className="folder-choice-wrapper">
+                    <DocumentSearch onFileChange={handleDocumentSearch} />
+                  </div>
                   <button
                     type="submit"
                     className="btn btn-primary"
@@ -455,7 +470,7 @@ export default function SearchPage({
               </div>
             </form>
 
-                        {hasSearched && !loading && (
+            {hasSearched && !loading && (
               <div className="filter-section">
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
@@ -480,17 +495,23 @@ export default function SearchPage({
                   }
                   onDocumentTypeChange={handleDocumentTypeChange}
                   onClearFilters={handleClearFilters}
+                  yearOptions={yearOptions}
+                  hasUndated={hasUndated}
+                  selectedYearRange={selectedYearRange}
+                  onYearRangeChange={setSelectedYearRange}
+                  includeUndated={includeUndated}
+                  onIncludeUndatedChange={setIncludeUndated}
                 />
               </div>
             )}
 
-        </section>
+          </section>
 
-        
-          
+
+
         </div>
 
-                {/* Search results and status */}
+        {/* Search results and status */}
         <section
           className="results-section"
           aria-label="Sökresultat"
