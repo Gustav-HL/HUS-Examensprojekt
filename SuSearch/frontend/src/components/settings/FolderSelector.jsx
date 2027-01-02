@@ -48,7 +48,7 @@ export default function FolderSelector({
                 className="btn btn-primary"
                 onClick={onSelectFolder}
                 disabled={disabled}
-                title={selectedFolder ? "Byt sökmapp" : "Välj sökmapp"}
+                title={activeFolder ? "Byt sökmapp" : "Välj sökmapp"}
             >
                 <img
                     src={getImageUrl('read.svg')}

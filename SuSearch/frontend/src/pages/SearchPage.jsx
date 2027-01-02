@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo, useRef } from 'react';
 
 import TextSearch from '../components/search/TextSearch';
 import DocumentSearch from '../components/search/DocumentSearch';
@@ -88,7 +88,7 @@ export default function SearchPage({
   onShowAll,
   onSelectProject
 }) {
-  const [searchTerm, setSearchTerm] = useState('');
+  const formRef = useRef(null);
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [selectedKeywords, setSelectedKeywords] = useState([]);
   const [selectedActors, setSelectedActors] = useState([]);
@@ -99,119 +99,158 @@ export default function SearchPage({
   const [selectedDocument, setSelectedDocument] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  const searchWords = [
-    submittedSearch.trim().toLowerCase(),
-    ...submittedSearch.toLowerCase().split(/\s+/)
-  ].filter(Boolean);
+  const [selectedYearRange, setSelectedYearRange] = useState(null);
+  const [includeUndated, setIncludeUndated] = useState(true);
+  const yearOptions = useMemo(() => {
+    return results.map((project) => project.creation_date).filter(Boolean);
+  }, [results]);
 
-  // Count actors from the ten highest ranked results.
-  const actorCounts = new Map();
-
-  results.slice(0, 10).forEach((project) => {
-    getActors(project).forEach((actor) => {
-      actorCounts.set(
-        actor,
-        (actorCounts.get(actor) ?? 0) + 1
-      );
+  const hasUndated = useMemo(() => {
+    return results.some((project) => {
+      const year = parseInt(String(project.creation_date ?? '').slice(0, 4), 10);
+      return Number.isNaN(year);
     });
-  });
+  }, [results]);
 
-  const actorOptions = [...actorCounts.entries()]
-    .filter(([actor]) => !searchWords.includes(actor))
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 10)
-    .map(([actor]) => actor);
+  const searchWords = useMemo(() => {
+    return [
+      submittedSearch.trim().toLowerCase(),
+      ...submittedSearch.toLowerCase().split(/\s+/)
+    ].filter(Boolean);
+  }, [submittedSearch]);
 
-  // Count keywords from the ten highest ranked results.
-  const keywordCounts = new Map();
+ // Count actors and keywords from all results.
+  const { actorOptions, keywordOptions } = useMemo(() => {
+    const actorCounts = new Map();
 
-  results.slice(0, 10).forEach((project) => {
-    const seen = new Set();
-
-    (project.keywords ?? []).forEach((item) => {
-      if (typeof item.keyword !== 'string') return;
-
-      const word = item.keyword.trim().toLowerCase();
-
-      if (
-        !word ||
-        searchWords.includes(word) ||
-        seen.has(word) ||
-        actorCounts.has(word)
-      ) {
-        return;
-      }
-
-      seen.add(word);
-
-      const current = keywordCounts.get(word) ?? {
-        count: 0,
-        score: 0
-      };
-
-      current.count += 1;
-      current.score += Number.isFinite(item.score) ? item.score : 1;
-
-      keywordCounts.set(word, current);
+    results.forEach((project) => {
+      getActors(project).forEach((actor) => {
+        actorCounts.set(
+          actor,
+          (actorCounts.get(actor) ?? 0) + 1
+        );
+      });
     });
-  });
 
-  // Rank keywords by frequency and YAKE score.
-  const keywordOptions = [...keywordCounts.entries()]
-    .sort((a, b) =>
-      b[1].count - a[1].count ||
-      a[1].score / a[1].count - b[1].score / b[1].count
-    )
-    .slice(0, 10)
-    .map(([word]) => word);
+    const computedActors = [...actorCounts.entries()]
+      .filter(([actor]) => !searchWords.includes(actor))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 20)
+      .map(([actor]) => actor);
+
+    const keywordCounts = new Map();
+
+    results.forEach((project) => {
+      const seen = new Set();
+
+      (project.keywords ?? []).forEach((item) => {
+        if (typeof item.keyword !== 'string') return;
+
+        const word = item.keyword.trim().toLowerCase();
+
+        if (
+          !word ||
+          searchWords.includes(word) ||
+          seen.has(word) ||
+          actorCounts.has(word)
+        ) {
+          return;
+        }
+
+        seen.add(word);
+
+        const current = keywordCounts.get(word) ?? {
+          count: 0,
+          score: 0
+        };
+
+        current.count += 1;
+        current.score += Number.isFinite(item.score) ? item.score : 1;
+
+        keywordCounts.set(word, current);
+      });
+    });
+
+    // Rank keywords by frequency and YAKE score.
+    const computedKeywords = [...keywordCounts.entries()]
+      .sort((a, b) =>
+        b[1].count - a[1].count ||
+        a[1].score / a[1].count - b[1].score / b[1].count
+      )
+      .slice(0, 20)
+      .map(([word]) => word);
+
+    return { actorOptions: computedActors, keywordOptions: computedKeywords };
+  }, [results, searchWords]);
 
   // Extract available project names.
-  const projectOptions = [...new Set(
-    results.map(getProjectName).filter(Boolean)
-  )].sort((a, b) => a.localeCompare(b, 'sv'));
+  const projectOptions = useMemo(() => {
+    return [...new Set(
+      results.map(getProjectName).filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b, 'sv'));
+  }, [results]);
 
   // Extract available document types.
-  const documentTypeOptions = [...new Set(
-    results.map(getDocumentType).filter(Boolean)
-  )].sort();
+  const documentTypeOptions = useMemo(() => {
+    return [...new Set(
+      results.map(getDocumentType).filter(Boolean)
+    )].sort();
+  }, [results]);
 
   // Match selected filters and remove excluded results.
-  const filteredResults = results.filter((project) => {
-    const keywords = getKeywords(project);
-    const actors = getActors(project);
-    const projectName = getProjectName(project);
+  const filteredResults = useMemo(() => {
+    return results.filter((project) => {
+      const keywords = getKeywords(project);
+      const actors = getActors(project);
+      const projectName = getProjectName(project);
+      const parsedYear = parseInt(String(project.creation_date ?? '').slice(0, 4), 10);
+      const hasDate = !Number.isNaN(parsedYear);
+      const matchesYear = hasDate
+        ? !selectedYearRange || (parsedYear >= selectedYearRange[0] && parsedYear <= selectedYearRange[1])
+        : includeUndated;
+      const matchesKeyword =
+        selectedKeywords.length === 0 ||
+        selectedKeywords.some((keyword) =>
+          keywords.includes(keyword)
+        );
 
-    const matchesKeyword =
-      selectedKeywords.length === 0 ||
-      selectedKeywords.some((keyword) =>
-        keywords.includes(keyword)
+      const matchesActor =
+        selectedActors.length === 0 ||
+        selectedActors.some((actor) =>
+          actors.includes(actor)
+        );
+
+      const matchesProject =
+        selectedProjects.length === 0 ||
+        selectedProjects.includes(projectName);
+
+      const matchesDocumentType =
+        selectedDocumentTypes.length === 0 ||
+        selectedDocumentTypes.includes(getDocumentType(project));
+
+      const matchesExcludedFilter = disabledFilters.some((value) =>
+        keywords.includes(value) || actors.includes(value)
       );
 
-    const matchesActor =
-      selectedActors.length === 0 ||
-      selectedActors.some((actor) =>
-        actors.includes(actor)
-      );
-
-    const matchesProject =
-      selectedProjects.length === 0 ||
-      selectedProjects.includes(projectName);
-
-    const matchesDocumentType =
-      selectedDocumentTypes.length === 0 ||
-      selectedDocumentTypes.includes(getDocumentType(project));
-
-    const matchesExcludedFilter = disabledFilters.some((value) =>
-      keywords.includes(value) || actors.includes(value)
-    );
-
-    return matchesKeyword &&
-      matchesActor &&
-      matchesProject &&
-      matchesDocumentType &&
-      !matchesExcludedFilter &&
-      !excludedProjects.includes(projectName);
-  });
+      return matchesKeyword &&
+        matchesActor &&
+        matchesProject &&
+        matchesDocumentType &&
+        matchesYear &&
+        !matchesExcludedFilter &&
+        !excludedProjects.includes(projectName);
+    });
+  }, [
+    results,
+    selectedKeywords,
+    selectedActors,
+    selectedProjects,
+    selectedDocumentTypes,
+    selectedYearRange,
+    includeUndated,
+    disabledFilters,
+    excludedProjects
+  ]);
 
   /**
    * Selects or deselects a keyword.
@@ -290,23 +329,24 @@ export default function SearchPage({
   /**
    * Sends the current search values to the parent component.
    */
-  const handleSearch = (event) => {
+const handleSearch = (event) => {
     event?.preventDefault();
 
-    if (!searchTerm.trim()) {
+    const formData = new FormData(event.currentTarget);
+    const query = String(formData.get('query') ?? '').trim();
+
+    if (!query) {
       alert('OBS! Ange sökord, mening.');
       return;
     }
 
-    setSubmittedSearch(searchTerm.trim());
+    setSubmittedSearch(query);
     setSelectedDocument(null);
     setHasSearched(true);
     handleClearFilters();
 
     if (onSearch) {
-      onSearch({
-        query: searchTerm.trim(),
-      });
+      onSearch({ query });
     }
   };
 
@@ -319,7 +359,7 @@ export default function SearchPage({
     }
 
     setSelectedDocument(file);
-    setSearchTerm('');
+    formRef.current?.reset();
     setSubmittedSearch('');
     setHasSearched(true);
     handleClearFilters();
@@ -341,6 +381,8 @@ export default function SearchPage({
     setExcludedProjects([]);
     setDisabledFilters([]);
     setSelectedDocumentTypes([]);
+    setSelectedYearRange(null);
+    setIncludeUndated(true);
   };
 
   /**
@@ -351,7 +393,7 @@ export default function SearchPage({
   };
 
   const handleShowAllClick = () => {
-    setSearchTerm('');
+    formRef.current?.reset();
     setSubmittedSearch('');
     setSelectedDocument(null);
     setHasSearched(true);
@@ -375,8 +417,6 @@ export default function SearchPage({
 
             <p className="search-subtitle">
               Hitta information, metoder och material från tidigare arbete.
-
-
             </p>
           </header>
 
@@ -384,12 +424,9 @@ export default function SearchPage({
             className="search-section"
             aria-labelledby="search-heading"
           >
-            <form className="search-form" onSubmit={handleSearch}>
+            <form ref={formRef} className="search-form" onSubmit={handleSearch}>
               <div className="search-bar">
-                <TextSearch
-                  value={searchTerm}
-                  onChange={setSearchTerm}
-                />
+                <TextSearch defaultValue={submittedSearch} />
               </div>
 
               <div className="selected-doc-container">
@@ -404,18 +441,18 @@ export default function SearchPage({
                     Visa alla dokument
                   </button>
                 </div>
-          
+
                 <div className="search-actions-right">
-        {selectedDocument && (
+                  {selectedDocument && (
                     <DisplaySelectedDocumentTitle
                       file={selectedDocument}
                       onRemove={handleRemoveDocument}
                       loading={loading}
                     />
                   )}
-                 <div title="Välj ett dokument för att hitta dokument med liknande innehåll." className="folder-choice-wrapper">
-                 <DocumentSearch onFileChange={handleDocumentSearch} />
-                 </div>
+                  <div title="Välj ett dokument för att hitta dokument med liknande innehåll." className="folder-choice-wrapper">
+                    <DocumentSearch onFileChange={handleDocumentSearch} />
+                  </div>
                   <button
                     type="submit"
                     className="btn btn-primary"
@@ -455,7 +492,7 @@ export default function SearchPage({
               </div>
             </form>
 
-                        {hasSearched && !loading && (
+            {hasSearched && !loading && (
               <div className="filter-section">
                 <FilterPanel
                   selectedKeywords={selectedKeywords}
@@ -480,17 +517,23 @@ export default function SearchPage({
                   }
                   onDocumentTypeChange={handleDocumentTypeChange}
                   onClearFilters={handleClearFilters}
+                  yearOptions={yearOptions}
+                  hasUndated={hasUndated}
+                  selectedYearRange={selectedYearRange}
+                  onYearRangeChange={setSelectedYearRange}
+                  includeUndated={includeUndated}
+                  onIncludeUndatedChange={setIncludeUndated}
                 />
               </div>
             )}
 
-        </section>
+          </section>
 
-        
-          
+
+
         </div>
 
-                {/* Search results and status */}
+        {/* Search results and status */}
         <section
           className="results-section"
           aria-label="Sökresultat"
