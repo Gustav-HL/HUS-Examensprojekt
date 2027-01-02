@@ -11,8 +11,18 @@ export default function OptionsMenu({
     isScanning
 }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [textSize, setTextSize] = useState(
+        () => Number(localStorage.getItem('textSize')) || 100
+    );
+
     const menuRef = useRef(null);
     const buttonRef = useRef(null);
+
+    // Apply and save the selected text size
+    useEffect(() => {
+        document.documentElement.style.fontSize = `${textSize}%`;
+        localStorage.setItem('textSize', textSize);
+    }, [textSize]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -73,6 +83,49 @@ export default function OptionsMenu({
                         >
                             <span className="options-symbol icon-close" aria-hidden="true" />
                         </button>
+                    </div>
+
+                    <div className="options-section">
+                        <h3>Tillgänglighet</h3>
+
+                        <div className="text-size-header">
+                            <label htmlFor="text-size">Textstorlek</label>
+                            <span>{textSize}%</span>
+                        </div>
+
+                        <div className="text-size-controls">
+                            <button
+                                type="button"
+                                className="text-size-button"
+                                aria-label="Minska textstorlek"
+                                title="Minska textstorlek"
+                                disabled={textSize <= 100}
+                                onClick={() => setTextSize(size => Math.max(100, size - 10))}
+                            >
+                                −
+                            </button>
+
+                            <input
+                                id="text-size"
+                                type="range"
+                                min="100"
+                                max="150"
+                                step="10"
+                                value={textSize}
+                                onChange={(event) => setTextSize(Number(event.target.value))}
+                            />
+
+                            <button
+                                type="button"
+                                className="text-size-button"
+                                aria-label="Öka textstorlek"
+                                title="Öka textstorlek"
+                                disabled={textSize >= 150}
+                                onClick={() => setTextSize(size => Math.min(150, size + 10))}
+                            >
+                                +
+                            </button>
+                        </div>
                     </div>
 
                     <div className="options-section">

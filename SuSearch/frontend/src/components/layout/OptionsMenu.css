@@ -43,7 +43,7 @@
 /* Settings panel */
 .options-panel {
     @apply absolute right-0 top-full z-50 mt-3
-           w-[320px] max-w-[calc(100vw-32px)]
+           w-80 max-w-[calc(100vw-32px)]
            rounded-xl border border-lightgray bg-white
            p-4 text-navy shadow-lg;
 }
@@ -73,6 +73,82 @@
 
 .options-section h3 {
     @apply mb-1 font-ui text-xs font-medium uppercase text-navy/70;
+}
+
+/* Text size slider */
+.text-size-header {
+    @apply flex items-center justify-between
+           font-ui text-sm font-medium;
+}
+
+.text-size-controls {
+    @apply flex items-center gap-3
+           rounded-lg border border-lightgray p-3;
+}
+
+.text-size-controls input[type="range"] {
+    @apply min-w-0 flex-1 cursor-pointer accent-primary;
+}
+
+.text-size-button {
+    @apply flex h-10 w-10 shrink-0 items-center
+           justify-center rounded-lg border border-lightgray
+           bg-primary/10 text-primary text-xl font-semibold
+           cursor-pointer transition-colors duration-200;
+}
+
+.text-size-button:hover:not(:disabled) {
+    @apply bg-primary text-white;
+}
+
+.text-size-button:disabled {
+    @apply cursor-not-allowed opacity-40;
+}
+
+.text-size-button:focus-visible,
+.text-size-controls input[type="range"]:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Dark mode slider */
+:root[data-theme="dark"] .text-size-controls {
+    @apply border-accent/30;
+}
+
+:root[data-theme="dark"] .text-size-controls input[type="range"] {
+    @apply accent-accent;
+}
+
+:root[data-theme="dark"] .text-size-button {
+    @apply border-accent/30 bg-accent/10 text-accent;
+}
+
+:root[data-theme="dark"] .text-size-button:hover:not(:disabled) {
+    @apply bg-accent text-navy;
+}
+
+:root[data-theme="dark"] .text-size-button:focus-visible,
+:root[data-theme="dark"] .text-size-controls input:focus-visible {
+    @apply outline-accent;
+}
+
+/* High contrast slider */
+:root[data-contrast="high"] .text-size-controls,
+:root[data-contrast="high"] .text-size-button {
+    @apply border-yellow bg-navy text-yellow;
+}
+
+:root[data-contrast="high"] .text-size-controls input[type="range"] {
+    @apply accent-lime-400;
+}
+
+:root[data-contrast="high"] .text-size-button:hover:not(:disabled) {
+    @apply bg-lime-400 text-navy;
+}
+
+:root[data-contrast="high"] .text-size-button:focus-visible,
+:root[data-contrast="high"] .text-size-controls input:focus-visible {
+    @apply outline-lime-400;
 }
 
 /* Menu items */
@@ -206,12 +282,12 @@
 :root[data-contrast="high"] .options-toggle[aria-expanded="true"],
 :root[data-contrast="high"] .options-item:not(:disabled):hover,
 :root[data-contrast="high"] .options-close:hover {
-    @apply bg-yellow text-navy;
+    @apply bg-lime-400 text-navy;
 }
 
 :root[data-contrast="high"] .options-item:focus-visible,
 :root[data-contrast="high"] .options-close:focus-visible {
-    @apply outline-yellow;
+    @apply outline-lime-400;
 }
 
 /* Reduced motion */

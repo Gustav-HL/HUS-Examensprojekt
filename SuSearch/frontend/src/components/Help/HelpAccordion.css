@@ -2,8 +2,7 @@
 
 /* Help accordion */
 .help-section {
-  @apply mx-auto my-2 w-full max-w-[1150px] min-w-0 px-4;
-
+    @apply mx-auto my-2 w-full max-w-[1150px] min-w-0 px-4;
 }
 
 .help-wrapper {
@@ -129,9 +128,19 @@
     @apply text-xl text-yellow-300;
 }
 
+:root[data-contrast="high"] .help-toggle:hover,
+:root[data-contrast="high"] .help-item summary:hover {
+    @apply bg-lime-400/10;
+}
+
 :root[data-contrast="high"] .help-toggle:focus-visible,
 :root[data-contrast="high"] .help-item summary:focus-visible {
-    @apply outline-yellow-300;
+    @apply outline-lime-400;
+}
+
+:root[data-contrast="high"] .help-wrapper[open] > .help-toggle::after,
+:root[data-contrast="high"] .help-item[open] > summary::before {
+    @apply text-lime-400;
 }
 
 :root[data-contrast="high"] .help-subitems {

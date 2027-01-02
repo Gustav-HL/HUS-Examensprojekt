@@ -127,7 +127,11 @@ button.app-header__brand:focus-visible,
 }
 
 :root[data-contrast="high"] .app-header__nav-link:hover {
-    @apply text-yellow-300 underline;
+    @apply text-lime-400 underline;
+}
+
+:root[data-contrast="high"] button.app-header__brand:hover {
+    @apply opacity-100 outline-2 outline-offset-4 outline-lime-400;
 }
 
 :root[data-contrast="high"] .app-header__separator {
@@ -140,5 +144,5 @@ button.app-header__brand:focus-visible,
 
 :root[data-contrast="high"] button.app-header__brand:focus-visible,
 :root[data-contrast="high"] .app-header__nav-link:focus-visible {
-    @apply outline-yellow-300;
+    @apply outline-lime-400;
 }

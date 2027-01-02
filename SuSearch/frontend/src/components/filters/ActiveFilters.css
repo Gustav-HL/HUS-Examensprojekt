@@ -132,19 +132,19 @@
 }
 
 :root[data-contrast="high"] .filter-status-dot.is-active {
-  @apply bg-yellow;
+  @apply bg-lime-400;
 }
 
 :root[data-contrast="high"] .active-filter-tag {
-  @apply border-yellow bg-navy text-yellow text-xl;
+  @apply border-lime-400 bg-lime-400/20 text-yellow text-xl;
 }
 
 :root[data-contrast="high"] .active-filter-tag:hover {
-  @apply bg-yellow text-navy;
+  @apply bg-lime-400 text-navy;
 }
 
 :root[data-contrast="high"] .active-filter-tag:focus-visible {
-  @apply outline-yellow;
+  @apply outline-lime-400;
 }
 
 :root[data-contrast="high"] .remove-filter-icon,
@@ -157,7 +157,7 @@
 }
 
 :root[data-contrast="high"] .active-filter-tag--excluded:hover {
-  @apply bg-yellow text-navy;
+  @apply border-lime-400 bg-red-900 text-yellow;
 }
 
 /* Responsive layout */
